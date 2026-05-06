@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>诺因智能 Agent × VLA 逐题回答导航版</title>
+<style>
+:root {
+  --bg: #f7f4ec;
+  --paper: rgba(255, 253, 248, 0.9);
+  --ink: #142236;
+  --muted: #586574;
+  --line: rgba(20, 34, 54, 0.12);
+  --accent: #0f6c7b;
+  --accent-2: #b65336;
+  --accent-3: #64783d;
+  --navy: #173451;
+  --shadow: 0 18px 54px rgba(20, 34, 54, 0.1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", Arial, sans-serif;
+  line-height: 1.75;
+  background:
+    radial-gradient(circle at 88% 5%, rgba(15,108,123,0.13), transparent 28%),
+    radial-gradient(circle at 8% 20%, rgba(182,83,54,0.1), transparent 24%),
+    linear-gradient(180deg, #fbf8f1 0%, #f2ebdd 48%, #f8f5ee 100%);
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.shell {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+.hero,
+.toc,
+.section,
+.answer {
+  border: 1px solid rgba(20, 34, 54, 0.08);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+.hero {
+  padding: 34px;
+  border-radius: 28px;
+}
+.eyebrow {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(20,34,54,0.06);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+h1 {
+  margin: 16px 0 10px;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.subline {
+  max-width: 1060px;
+  color: var(--muted);
+  font-size: 17px;
+}
+.actions,
+.chips,
+.quick-grid,
+.answer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.actions { margin-top: 20px; }
+.btn,
+.chip,
+.tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.btn {
+  justify-content: center;
+  padding: 10px 15px;
+  border: 1px solid rgba(20,34,54,0.1);
+  background: rgba(255,255,255,0.78);
+  color: var(--ink);
+}
+.btn.primary {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--accent), #155f91);
+}
+.chip,
+.tag {
+  padding: 6px 10px;
+  background: rgba(20,34,54,0.06);
+  color: var(--navy);
+  font-size: 12px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+.toc {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  padding: 18px;
+  border-radius: 22px;
+}
+.toc h2,
+.section h2 {
+  margin: 0 0 10px;
+}
+.toc p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.toc a {
+  display: block;
+  padding: 9px 12px;
+  margin: 5px 0;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.toc a:hover,
+.toc a.active {
+  color: var(--navy);
+  background: rgba(15,108,123,0.1);
+  text-decoration: none;
+}
+#searchBox {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.88);
+  color: var(--ink);
+  font-size: 14px;
+}
+.section {
+  margin-bottom: 22px;
+  padding: 26px;
+  border-radius: 24px;
+}
+.lead {
+  color: var(--muted);
+  max-width: 1000px;
+}
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.index-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.64);
+}
+.index-card h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 17px;
+}
+.index-card a {
+  display: block;
+  margin: 6px 0;
+  font-size: 14px;
+}
+.answer {
+  margin-top: 16px;
+  padding: 20px;
+  border-radius: 18px;
+  scroll-margin-top: 18px;
+}
+.answer h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 21px;
+}
+.answer h4 {
+  margin: 16px 0 6px;
+  font-size: 15px;
+}
+.answer p { margin: 8px 0; }
+.answer ul,
+.answer ol { margin: 8px 0 8px 20px; }
+.answer li + li { margin-top: 4px; }
+.answer-tags { margin: 10px 0 4px; }
+.back {
+  display: inline-flex;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.note {
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  background: rgba(15,108,123,0.08);
+}
+.warn {
+  border-left-color: var(--accent-2);
+  background: rgba(182,83,54,0.08);
+}
+.success {
+  border-left-color: var(--accent-3);
+  background: rgba(100,120,61,0.09);
+}
+.hidden { display: none !important; }
+@media (max-width: 1120px) {
+  .workspace,
+  .index-grid { grid-template-columns: 1fr; }
+  .toc { position: relative; top: 0; }
+}
+@media (max-width: 720px) {
+  .shell { padding: 20px 14px 56px; }
+  .hero,
+  .section,
+  .answer { padding: 18px; }
+}
+</style>
+<style id="interlink-hub-style">
+.interlink-hub{position:fixed;right:18px;bottom:18px;z-index:9999;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 36px);font-family:"Aptos","PingFang SC","Microsoft YaHei",sans-serif}
+.interlink-hub a{display:inline-flex;align-items:center;padding:8px 10px;border-radius:8px;border:1px solid rgba(14,105,113,.28);background:rgba(255,255,255,.94);color:#0e6971!important;text-decoration:none!important;font-size:13px;font-weight:800;box-shadow:0 10px 24px rgba(25,43,54,.12);backdrop-filter:blur(10px)}
+.interlink-hub a:hover{border-color:rgba(14,105,113,.55);background:#f5fbfa}
+@media print{.interlink-hub{display:none!important}}
+</style>
+</head>
+<body>
+<div class="interlink-hub" data-interlink-hub><a href="./面试知识库_互跳总入口.html">知识库总入口</a><a href="./诺因拓竹_VLA大模型_面试知识库/诺因拓竹_VLA大模型_面试备战总手册.html">诺因/拓竹总手册</a></div>
+
+<div class="shell">
+  <header class="hero" id="top">
+    <span class="eyebrow">Answer Navigator · based on 总纲 / 知识细节 / 论文精讲 / 项目深挖</span>
+    <h1>诺因智能 Agent × VLA 逐题回答导航版</h1>
+    <p class="subline">
+      这个页面把原总纲中的学习资料、核心技术、论文路线和面试追问整理成可点击问答。
+      你可以从索引直接跳到某个问题，看完后点“返回索引”继续刷题；也可以用搜索框按关键词定位。
+    </p>
+    <div class="chips">
+      <span class="chip">资料怎么用</span>
+      <span class="chip">技术怎么答</span>
+      <span class="chip">论文怎么讲</span>
+      <span class="chip">项目怎么接</span>
+      <span class="chip">面试怎么收束</span>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="#index">进入问题索引</a>
+      <a class="btn" href="./诺因智能_Agent_VLA学习与项目升级总纲.html">返回原总纲</a>
+      <a class="btn" href="./诺因智能_Agent_VLA知识细节手册.html">知识细节手册</a>
+      <a class="btn" href="./诺因智能_Agent_VLA论文精讲与双语面试稿.html">论文精讲</a>
+      <a class="btn" href="./诺因智能_项目技术深挖手册.md">项目深挖</a>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="toc">
+      <h2>导航</h2>
+      <p>先看索引，再按“资料、技术、论文、项目追问”的顺序复习。</p>
+      <a href="#index">问题索引</a>
+      <a href="#resource-answers">资料与学习路线</a>
+      <a href="#tech-answers">技术概念回答</a>
+      <a href="#paper-answers">论文逐篇回答</a>
+      <a href="#project-answers">项目与面试追问</a>
+      <a href="#closing">最后串讲</a>
+      <input id="searchBox" type="text" placeholder="搜索 OpenVLA / ACT / 标定 / RAG">
+    </aside>
+
+    <main>
+      <section class="section search-item" id="index">
+        <h2>问题索引</h2>
+        <p class="lead">这里是总入口。每个问题都能跳到具体回答，回答末尾可跳回这里。</p>
+        <div class="index-grid">
+          <div class="index-card">
+            <h3>一、资料与学习路线</h3>
+            <a href="#q-roadmap">1. 12 周学习主线该怎么执行？</a>
+            <a href="#q-open-source">2. 开源复现为什么按 ACT → Diffusion → Octo/OpenVLA？</a>
+            <a href="#q-lerobot">3. LeRobot 在你的路线里到底是什么角色？</a>
+            <a href="#q-deploy">4. 算法部署与工程坑点应该重点补什么？</a>
+            <a href="#q-rag-notes">5. RAG 面试补充和具身 Agent 有什么关系？</a>
+            <a href="#q-resume-material">6. 这些材料怎么转成简历与面试话术？</a>
+          </div>
+          <div class="index-card">
+            <h3>二、核心技术</h3>
+            <a href="#q-agent-brain">7. Embodied Agent Brain 是什么？</a>
+            <a href="#q-workflow-agent">8. Workflow 和 Agent 的边界在哪里？</a>
+            <a href="#q-planner-policy-tool">9. Planner、Policy、Tool 怎么区分？</a>
+            <a href="#q-grounding">10. Grounding / Affordance 为什么重要？</a>
+            <a href="#q-bc-act-diffusion">11. BC、ACT、Diffusion Policy 怎么一口气讲清？</a>
+            <a href="#q-vla">12. VLA 和普通 VLM 的本质区别是什么？</a>
+            <a href="#q-action-repr">13. Tokenized Action 与 Continuous Action 怎么讲？</a>
+            <a href="#q-embodiment-gap">14. Embodiment Gap 为什么难？</a>
+            <a href="#q-scale">15. 机器人里的 scale strategy 是什么？</a>
+            <a href="#q-latency">16. Latency budget 为什么是部署核心？</a>
+            <a href="#q-calibration">17. 手眼标定 / 触觉标定怎么答？</a>
+          </div>
+          <div class="index-card">
+            <h3>三、论文逐篇回答</h3>
+            <a href="#p-cot">18. CoT 解决什么问题？</a>
+            <a href="#p-react">19. ReAct 为什么是 Agent 基础？</a>
+            <a href="#p-saycan">20. SayCan 怎么把语言落到机器人动作？</a>
+            <a href="#p-palme">21. PaLM-E 的核心贡献是什么？</a>
+            <a href="#p-rt2">22. RT-2 为什么是 VLA 里程碑？</a>
+            <a href="#p-act">23. ALOHA / ACT 该怎么讲？</a>
+            <a href="#p-diffusion">24. Diffusion Policy 为什么强也为什么重？</a>
+            <a href="#p-openx">25. Open X-Embodiment 解决什么？</a>
+            <a href="#p-droid">26. DROID 为什么贴近家庭机器人？</a>
+            <a href="#p-octo">27. Octo 的位置在哪里？</a>
+            <a href="#p-openvla">28. OpenVLA 为什么最值得亲手做？</a>
+            <a href="#p-oft">29. OpenVLA-OFT 带来什么优化？</a>
+            <a href="#p-lora">30. LoRA / QLoRA / Chinchilla 怎么串？</a>
+          </div>
+          <div class="index-card">
+            <h3>四、项目与面试追问</h3>
+            <a href="#q-arm-hardest">31. 机械臂项目 hardest 的部分是什么？</a>
+            <a href="#q-arm-planning">32. 路径规划、轨迹规划、控制怎么区分？</a>
+            <a href="#q-arm-upgrade">33. 机械臂如何升级到 Agent × VLA？</a>
+            <a href="#q-tactile">34. 视觉-触觉项目怎么体现多模态价值？</a>
+            <a href="#q-cnn-bilstm">35. 为什么用 CNN-BiLSTM-Attention？</a>
+            <a href="#q-genkibot">36. GenkiBot 为什么不是教学玩具？</a>
+            <a href="#q-rag-agent">37. RAG + ReAct Agent 怎么迁移到机器人？</a>
+            <a href="#q-shortcoming">38. 如果被问短板，怎么回答？</a>
+            <a href="#q-story">39. 最后怎么把所有内容串成你的故事？</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section search-item" id="resource-answers">
+        <h2>一、资料与学习路线</h2>
+
+        <article class="answer search-item" id="q-roadmap">
+          <h3>1. 12 周学习主线该怎么执行？</h3>
+          <div class="answer-tags"><span class="tag">学习路线</span><span class="tag">输出导向</span></div>
+          <p>不要把 12 周路线当成“读书计划”，而要当成“产出计划”。每一阶段都必须留下可展示物：一页系统图、一个能跑的复现实验、一份 failure taxonomy、一段可放简历的实验结论。</p>
+          <ul>
+            <li>第 1-2 周：建立 Agent × VLA 总图，能讲清上层任务理解、中层策略、下层控制。</li>
+            <li>第 3-6 周：跑通 LeRobot / ACT / Diffusion Policy 至少一个闭环，形成实验记录。</li>
+            <li>第 7-9 周：读 Open X、Octo、OpenVLA，把数据、动作空间、微调和部署问题连起来。</li>
+            <li>第 10-12 周：把你的机械臂、触觉、RAG Agent 项目统一升级成一个面试叙事。</li>
+          </ul>
+          <div class="note success">面试表达：我不是泛泛看论文，而是按“总图认知 → 开源复现 → 真机映射 → 简历产出”的路径补能力。</div>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-open-source">
+          <h3>2. 开源复现为什么按 ACT → Diffusion → Octo/OpenVLA？</h3>
+          <div class="answer-tags"><span class="tag">复现阶梯</span><span class="tag">Baseline</span></div>
+          <p>这个顺序的核心是从“低层动作策略”逐步走向“通用机器人策略”和“视觉语言动作模型”。ACT 最适合作为稳定基线，Diffusion Policy 用来理解更强的动作分布建模，Octo 和 OpenVLA 则把语言条件、多任务数据和跨本体泛化带进来。</p>
+          <ul>
+            <li>ACT：结构清楚，action chunking 直观，适合先建立 imitation learning 手感。</li>
+            <li>Diffusion Policy：表达力更强，但推理更重，适合理解性能和部署时延的 trade-off。</li>
+            <li>Octo：开源 generalist policy，适合理解跨任务和跨 observation/action space 微调。</li>
+            <li>OpenVLA：真正进入 VLA，重点看语言 grounding、动作 token、LoRA 微调和真实部署。</li>
+          </ul>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-lerobot">
+          <h3>3. LeRobot 在你的路线里到底是什么角色？</h3>
+          <div class="answer-tags"><span class="tag">LeRobot</span><span class="tag">数据闭环</span></div>
+          <p>LeRobot 不是一个普通 demo 库，而是你的 mini robot learning 实验台。它把 record、replay、visualize、train、checkpoint 这些环节放到统一框架里，让你后面切 ACT、Diffusion 或 VLA 时不用重新造数据链路。</p>
+          <p>面试时可以这样说：LeRobot 的价值在于标准化示教采集和训练闭环。对我来说，它是把真实机械臂经验升级成 robot learning 实验能力的中间层。</p>
+          <div class="note">追问点：要会讲 episode、observation、action、timestamp、policy checkpoint，以及图像、状态、动作同步问题。</div>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-deploy">
+          <h3>4. 算法部署与工程坑点应该重点补什么？</h3>
+          <div class="answer-tags"><span class="tag">部署</span><span class="tag">Profiling</span><span class="tag">Quantization</span></div>
+          <p>要重点补三类问题：训练能不能复现，推理能不能跑快，真机能不能稳定。机器人部署不是只看模型离线成功率，而要看控制频率、延迟、异常恢复和资源占用。</p>
+          <ul>
+            <li>Profile：拆出相机采集、预处理、模型推理、动作解码、通信、控制器执行各自耗时。</li>
+            <li>量化：理解 8-bit、4-bit、LoRA/QLoRA 对显存、速度和精度的影响。</li>
+            <li>服务化：会讲异步队列、超时、重试、日志、trace、版本管理。</li>
+            <li>安全层：工作空间限制、速度限制、非法动作拦截、急停和回退策略。</li>
+          </ul>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-rag-notes">
+          <h3>5. RAG 面试补充和具身 Agent 有什么关系？</h3>
+          <div class="answer-tags"><span class="tag">RAG</span><span class="tag">Agent Brain</span></div>
+          <p>RAG 项目的价值不只是在问答，而在于它训练了你对“外部知识、工具调用、状态管理、可观测性”的系统理解。迁移到具身 Agent 时，知识库工具可以换成视觉检测、地图查询、关节状态、抓取控制和日志回放工具。</p>
+          <p>最稳的表达是：软件 Agent 和具身 Agent 的共同点是任务拆解、工具调用、反馈闭环；差异是具身 Agent 多了实时性、物理安全和连续控制约束。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-resume-material">
+          <h3>6. 这些材料怎么转成简历与面试话术？</h3>
+          <div class="answer-tags"><span class="tag">简历</span><span class="tag">表达</span></div>
+          <p>材料不能原样堆进简历，要转成“做了什么、解决了什么、指标是什么、下一步能怎么升级”。你的主线应当是：已经做过真实机器人系统的感知、控制、数据和 Agent 链路，正在补 VLA 复现和训练部署能力。</p>
+          <div class="note success">可用收束句：我不是把 Agent、VLA、机械臂、触觉当作分散经历，而是在把它们收束成一条从高层任务理解到低层真机执行的技术链。</div>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+      </section>
+
+      <section class="section search-item" id="tech-answers">
+        <h2>二、核心技术回答</h2>
+
+        <article class="answer search-item" id="q-agent-brain">
+          <h3>7. Embodied Agent Brain 是什么？</h3>
+          <p>Embodied Agent Brain 可以理解为机器人的“大脑层”：它不直接等同于一个 LLM，而是负责把语言目标、环境状态、工具能力、技能库和安全约束组织成可执行计划。它通常不直接输出电机控制量，而是调用感知工具、规划模块、技能 policy 或控制器。</p>
+          <p>在家庭机器人里，它要解决的是长时程任务分解、环境理解、失败恢复和人机交互，而低层 policy 负责短时域动作执行。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-workflow-agent">
+          <h3>8. Workflow 和 Agent 的边界在哪里？</h3>
+          <p>Workflow 是预先写好的固定流程，Agent 是根据目标、工具反馈和环境状态动态决定下一步。不是所有自动化都应该叫 Agent。如果流程、分支、动作都被写死，那更像 workflow；如果系统能根据 observation 重新规划、调用工具、处理失败，才有 Agent 的价值。</p>
+          <div class="note">面试金句：Agent 的价值不在于“看起来像聊天”，而在于它能在不确定环境里做状态依赖决策。</div>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-planner-policy-tool">
+          <h3>9. Planner、Policy、Tool 怎么区分？</h3>
+          <ul>
+            <li>Planner：决定目标、步骤、技能序列，例如“先找杯子，再靠近，再抓取”。</li>
+            <li>Policy：给定观测输出动作，尤其是连续控制或动作 chunk。</li>
+            <li>Tool：可被 Agent 调用的外部能力，例如检测、检索、IK、MoveIt、夹爪控制。</li>
+          </ul>
+          <p>机器人系统里最常见的分层是：Planner 做任务分解，Tool 查询状态和调用模块，Policy 执行短时域动作。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-grounding">
+          <h3>10. Grounding / Affordance 为什么重要？</h3>
+          <p>Grounding 是把语言语义落到当前环境和机器人能力上。Affordance 是某个动作在当前状态下是否可行。比如大模型说“拿杯子”很容易，但机器人必须知道杯子在哪里、能不能抓、从哪个角度抓、路径是否安全。</p>
+          <p>SayCan 的关键启发就是：高层语言概率不够，还要乘上低层可执行性。否则模型说得再合理，也可能做不出来。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-bc-act-diffusion">
+          <h3>11. BC、ACT、Diffusion Policy 怎么一口气讲清？</h3>
+          <p>BC 是基础监督学习：输入观测，回归动作。ACT 在 BC 上加入 action chunking，一次预测未来一段动作，缓解逐步控制的短视和抖动。Diffusion Policy 则把动作序列当成生成对象，通过条件去噪建模多峰动作分布。</p>
+          <ul>
+            <li>BC：简单稳定，但容易 compounding error 和平均化。</li>
+            <li>ACT：适合高频精细操作，chunk 边界和平滑是重点。</li>
+            <li>Diffusion：表达力强，适合多模态动作，但推理开销和延迟更大。</li>
+          </ul>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-vla">
+          <h3>12. VLA 和普通 VLM 的本质区别是什么？</h3>
+          <p>VLM 主要把图像和语言对齐，输出文本、分类、描述或推理结果。VLA 进一步把视觉和语言条件接到动作空间，输出机器人可执行动作。因此 VLA 的难点不仅是“看懂”，还包括动作表示、控制频率、数据标准化和真机泛化。</p>
+          <div class="note">一句话：VLM 回答“我看到了什么、该怎么理解”，VLA 回答“基于我看到和听到的，我现在该怎么做”。</div>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-action-repr">
+          <h3>13. Tokenized Action 与 Continuous Action 怎么讲？</h3>
+          <p>Tokenized Action 把连续动作离散成 token，便于复用 LLM 的自回归生成框架，但会带来离散误差和解码时延。Continuous Action 更贴近真实控制接口，适合高频控制，但需要改造训练目标和模型输出头。</p>
+          <p>OpenVLA-OFT 的意义就在这里：它说明 VLA 的落地效果不只取决于 backbone，还取决于动作表示、parallel decoding、action chunking 和损失函数。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-embodiment-gap">
+          <h3>14. Embodiment Gap 为什么难？</h3>
+          <p>不同机器人有不同相机视角、关节结构、工作空间、夹爪、控制频率和动作定义。同一份策略在 A 机器人上可行，换到 B 机器人上可能因为观测分布和动作接口不同而失效。这就是 embodiment gap。</p>
+          <p>Open X-Embodiment、Octo、OpenVLA 都在从数据格式、跨本体训练和微调适配角度解决这个问题。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-scale">
+          <h3>15. 机器人里的 scale strategy 是什么？</h3>
+          <p>机器人里的 scale 不是只把模型变大。它至少包括：数据规模、任务多样性、场景覆盖、动作定义、控制频率、模型容量、微调方法和部署资源。Chinchilla 提醒我们模型和数据要配平；LoRA/QLoRA 解决资源受限微调；OpenVLA-OFT 说明动作接口和解码效率也是 scale 的一部分。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-latency">
+          <h3>16. Latency budget 为什么是部署核心？</h3>
+          <p>机器人是闭环系统。一次动作从相机采集到模型推理，再到动作解码、通信和控制器执行，每一步都会贡献延迟。如果延迟超过控制频率允许范围，机器人看到的是旧观测，执行的是旧动作，容易出现 stale action、抖动和失败。</p>
+          <div class="note warn">面试不要只说“模型准确率高”，要主动说“我会 profile 每个环节，确保推理频率和控制频率匹配”。</div>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-calibration">
+          <h3>17. 手眼标定 / 触觉标定怎么答？</h3>
+          <p>手眼标定解决相机坐标系和机器人基坐标系的对齐，本质是坐标变换问题，常见形式是 AX=XB。触觉标定解决传感器输出和真实力、位置、接触状态之间的映射，需要考虑零漂、迟滞、材料回弹和长期稳定性。</p>
+          <p>你的优势是既能讲视觉反投影和手眼变换，也能讲磁触觉传感器的力标定、位置标定和系统级误差。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+      </section>
+
+      <section class="section search-item" id="paper-answers">
+        <h2>三、论文逐篇回答</h2>
+
+        <article class="answer search-item" id="p-cot">
+          <h3>18. CoT 解决什么问题？</h3>
+          <p>CoT 解决的是大模型复杂推理能力如何被更好调用出来的问题。它把示例从“问题 → 答案”改成“问题 → 中间推理步骤 → 答案”，让模型显式展开推理链。</p>
+          <p>面试重点不是背结果，而是说清启发：输出格式会影响模型能力释放，后续 Agent planning、ReAct 和可解释 trace 都受到这条思路影响。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="p-react">
+          <h3>19. ReAct 为什么是 Agent 基础？</h3>
+          <p>ReAct 把 reasoning 和 acting 放进同一个循环：Thought → Action → Observation → Thought。它让模型不只是离线想答案，而是能调用工具、读取反馈、更新计划。</p>
+          <p>局限也要说：ReAct 主要处理离散工具和文本环境，迁移到机器人时需要把 Action 替换成视觉、IK、运动控制和 skill policy 等工具。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="p-saycan">
+          <h3>20. SayCan 怎么把语言落到机器人动作？</h3>
+          <p>SayCan 的核心是把语言模型的“这个动作是否符合任务”与 affordance model 的“这个动作当前是否可执行”结合起来。它不是让 LLM 直接控制电机，而是让 LLM 在技能库里选更合理、更可执行的技能。</p>
+          <p>面试可讲：SayCan 是大小脑分层的经典例子，高层负责语义任务，低层负责可执行性评估和技能落地。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="p-palme">
+          <h3>21. PaLM-E 的核心贡献是什么？</h3>
+          <p>PaLM-E 的核心贡献是把多模态感知嵌入到语言模型里，让模型能处理视觉、状态和语言条件下的具身任务。它强调 embodied multimodal language model，即语言模型不只读文本，还接收与机器人环境相关的输入。</p>
+          <p>它的位置是 VLA 之前的重要桥梁：让大模型开始吸收机器人观测，但还不等同于直接输出底层动作的完整 VLA。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="p-rt2">
+          <h3>22. RT-2 为什么是 VLA 里程碑？</h3>
+          <p>RT-2 把 web-scale 的视觉语言知识迁移到机器人动作控制中，是 VLA 路线的重要里程碑。它展示了模型可以把视觉、语言和动作统一到一个序列建模框架中，让机器人利用互联网上学到的语义知识辅助动作决策。</p>
+          <p>局限是闭源、复现难、工程门槛高。因此面试里可以把 RT-2 讲成路线里程碑，把 OpenVLA 讲成更适合亲手实践的开源延续。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="p-act">
+          <h3>23. ALOHA / ACT 该怎么讲？</h3>
+          <p>ALOHA 提供低成本双臂硬件和示教平台，ACT 提出 action chunking transformer，一次预测未来一段动作，并用 temporal ensembling 平滑不同 chunk 的输出。</p>
+          <p>贡献是让低成本真实硬件上的双臂精细操作变得可复现；局限是 chunk 边界、平滑与反应性之间有 trade-off。对你而言，它是 VLA 前最该跑通的模仿学习基线。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="p-diffusion">
+          <h3>24. Diffusion Policy 为什么强也为什么重？</h3>
+          <p>Diffusion Policy 把动作序列生成看成条件去噪扩散过程，适合表达多峰动作分布。同一观测下可能有多种合理动作，普通回归容易平均化，而扩散策略更能保留多样性。</p>
+          <p>它的代价是推理步骤多，真机部署时容易碰到 latency、queue underflow、stale action 等问题。所以它强在表达力，难在部署效率。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="p-openx">
+          <h3>25. Open X-Embodiment 解决什么？</h3>
+          <p>Open X-Embodiment 解决的是机器人数据碎片化问题。它汇聚跨机构、跨机器人、跨任务的数据，并推动标准化数据格式，为 RT-X、Octo、OpenVLA 这类 generalist policy 提供数据底座。</p>
+          <p>面试要说边界：统一格式不等于统一质量，异构数据的噪声、标定、动作定义差异仍然是核心难点。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="p-droid">
+          <h3>26. DROID 为什么贴近家庭机器人？</h3>
+          <p>DROID 关注真实世界中的大规模机器人操作数据，场景、任务、采集者和环境变化更丰富。家庭机器人面对的是非结构化环境，所以不能只依赖干净实验台数据，必须覆盖更“野”的分布。</p>
+          <p>它的价值是提升数据分布真实度；挑战是数据治理更难，标定误差、采集者差异和质量波动也更明显。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="p-octo">
+          <h3>27. Octo 的位置在哪里？</h3>
+          <p>Octo 是开源 generalist robot policy，重点是可复现、可微调、支持新 observation 和 action space。它更像 policy foundation，而不是强语义 VLM。</p>
+          <p>你可以把它放在 Diffusion Policy 和 OpenVLA 之间：它比单任务策略更通用，比大型 VLA 更贴近策略学习底座。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="p-openvla">
+          <h3>28. OpenVLA 为什么最值得亲手做？</h3>
+          <p>OpenVLA 的意义是把 VLA 从闭源展示推进到开源可复现。它基于 Llama 2、DINOv2、SigLIP，在大量真实机器人演示上训练，并开放模型和微调链路。</p>
+          <p>对你而言，它最适合成为“可写进简历”的 VLA 实践对象：你可以做 inference、LoRA 微调、数据格式适配、延迟 profile 和真机接口设计。</p>
+          <div class="note warn">边界也要讲：OpenVLA 对 normalization、camera crop、control frequency、target-domain data 非常敏感，不是拿来即全场景碾压。</div>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="p-oft">
+          <h3>29. OpenVLA-OFT 带来什么优化？</h3>
+          <p>OpenVLA-OFT 不是单纯换更大模型，而是优化 VLA adaptation recipe。它强调 parallel decoding、action chunking、continuous action representation 和 L1 objective，让 VLA 更快、更稳、更适合高频控制。</p>
+          <p>面试核心：机器人里的性能不只来自 backbone，还来自动作表示、解码方式、chunk 长度和控制时延的联合设计。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="p-lora">
+          <h3>30. LoRA / QLoRA / Chinchilla 怎么串？</h3>
+          <p>LoRA 解决参数高效微调：冻结大模型，只训练低秩适配器。QLoRA 进一步把底座量化到 4-bit，再做 LoRA，降低显存门槛。Chinchilla 则提醒 scale 要考虑模型和数据的配平，不是只加参数。</p>
+          <p>串讲方式：LoRA/QLoRA 是“有限资源下怎么调”，Chinchilla 是“资源固定时模型和数据怎么配”。迁移到机器人，就是模型、数据、任务、动作接口和部署预算一起设计。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+      </section>
+
+      <section class="section search-item" id="project-answers">
+        <h2>四、项目与面试追问</h2>
+
+        <article class="answer search-item" id="q-arm-hardest">
+          <h3>31. 机械臂项目 hardest 的部分是什么？</h3>
+          <p>最难的不是把 LLM 接上去，而是把自然语言、视觉目标、坐标变换、运动学求解和真实控制链路稳定接通。语言是语义空间，视觉是像素和相机坐标，机械臂是关节空间和时间序列，难点在这些空间之间的可靠映射和失败恢复。</p>
+          <div class="note success">可答：我认为 hardest part 是跨表示空间的闭环，而不是单点模型。</div>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-arm-planning">
+          <h3>32. 路径规划、轨迹规划、控制怎么区分？</h3>
+          <ul>
+            <li>路径规划回答走哪条几何路径，例如 RRT、PRM、A*。</li>
+            <li>轨迹规划回答什么时间、什么速度、什么加速度走，例如梯形速度、S 曲线、五次多项式。</li>
+            <li>控制回答如何让电机或机械臂真实跟踪轨迹，例如 PID、前馈反馈、阻抗控制。</li>
+          </ul>
+          <p>一句话：路径规划决定走哪条路，轨迹规划决定按什么节奏走，控制负责真的走到位。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-arm-upgrade">
+          <h3>33. 机械臂如何升级到 Agent × VLA？</h3>
+          <p>升级方向应该是分层的：上层 Agent 负责任务理解、工具调用、状态管理和失败恢复；中层 VLA / policy 负责从视觉语言条件生成短时域动作；下层控制器负责运动学、安全约束、轨迹执行和急停。</p>
+          <ol>
+            <li>先把现有自然语言控制改成结构化 task graph。</li>
+            <li>把视觉、IK、夹爪、状态查询封装为 tools。</li>
+            <li>用 LeRobot 采集示教数据，跑 ACT / Diffusion baseline。</li>
+            <li>尝试 OpenVLA inference 或 LoRA 微调，记录延迟和失败模式。</li>
+          </ol>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-tactile">
+          <h3>34. 视觉-触觉项目怎么体现多模态价值？</h3>
+          <p>视觉负责抓取前的全局定位，触觉负责接触后的局部状态确认和原位感知。两者不是简单拼接，而是在流程上互补：看得到不代表抓得稳，抓到了也不代表知道内部质构。</p>
+          <p>项目价值在于它不是单模型分类，而是“软体执行器 + 磁触觉传感 + RGB-D 视觉 + 机械臂 + 状态机”的真实闭环系统。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-cnn-bilstm">
+          <h3>35. 为什么用 CNN-BiLSTM-Attention？</h3>
+          <p>因为触觉数据是多通道时序信号。CNN 提取局部波形特征，BiLSTM 建模接触建立、稳定、释放等前后时序依赖，Attention 让模型关注更关键的时间片段。</p>
+          <p>如果被问为什么不用 Transformer，可以回答：Transformer 值得尝试，但在数据规模有限、工程稳定性优先的场景下，CNN-BiLSTM-Attention 更稳、更省数据，也更容易部署验证。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-genkibot">
+          <h3>36. GenkiBot 为什么不是教学玩具？</h3>
+          <p>因为它不只是演示机械臂动作，而是可以沉淀示教、采集、回放、训练、评估的闭环。只要有标准化数据 schema 和可复现实验流程，它就是低成本 embodied learning 实验台。</p>
+          <p>可答：教学平台只是形式，我真正看重的是它能让我持续验证 ACT、Diffusion Policy 和 OpenVLA 相关方法。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-rag-agent">
+          <h3>37. RAG + ReAct Agent 怎么迁移到机器人？</h3>
+          <p>把原来的检索工具、知识库工具、业务 API 换成机器人工具：视觉检测、地图查询、关节状态、IK 求解、运动控制、日志回放。Agent loop 仍然是 Thought / Action / Observation，只是 Observation 从文本结果变成真实环境状态。</p>
+          <p>差异是机器人多了实时性和安全约束，所以不能让 LLM 直接下发无约束动作，必须经过工具层、技能层和安全层。</p>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-shortcoming">
+          <h3>38. 如果被问短板，怎么回答？</h3>
+          <p>不要假装没有短板。最稳的答法是：我现在最缺的是系统化 OpenVLA / OFT 级别复现，以及更完整的 scale experiment 经验。但我的优势是已有真实硬件、标定、控制、触觉和 Agent 工程基础，所以补这块的路径很清楚。</p>
+          <div class="note">可用句：我不是从纯 NLP 或纯 CV 硬转，而是在真实机器人闭环基础上继续补 VLA 训练与部署。</div>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+
+        <article class="answer search-item" id="q-story">
+          <h3>39. 最后怎么把所有内容串成你的故事？</h3>
+          <p>你的故事应该是：我做过真实机器人系统的感知、标定、控制和多模态闭环，也做过 RAG / ReAct 这类 Agent 软件链路。现在我把这两条线收束到 Embodied Agent × VLA：上层用 Agent 做任务理解和工具编排，中层用 ACT / Diffusion / OpenVLA 做策略学习，下层用运动学、控制和安全层保证真机执行。</p>
+          <div class="note success">最终收束句：我最有价值的地方，是能把论文里的 VLA 方法放回真实机器人系统里思考，而不是只停留在模型名词。</div>
+          <a class="back" href="#index">返回索引</a>
+        </article>
+      </section>
+
+      <section class="section search-item" id="closing">
+        <h2>最后串讲</h2>
+        <p class="lead">
+          面试时不要按论文列表背。最好的总线是：
+          <strong>CoT / ReAct 解释上层推理与工具调用，SayCan / PaLM-E / RT-2 解释具身 grounding 和 VLA 起点，
+          ACT / Diffusion 解释低层策略，Open X / DROID 解释数据，Octo / OpenVLA / OFT 解释开源通用策略和部署优化，
+          LoRA / QLoRA / Chinchilla 解释资源与 scale。</strong>
+        </p>
+        <div class="note success">
+          最适合你的定位：具备真实机器人闭环经验的 Agent × VLA 候选人，能从软件 Agent、机器人控制、模仿学习和多模态感知之间搭桥。
+        </div>
+        <a class="back" href="#index">返回索引</a>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+const searchBox = document.getElementById("searchBox");
+const searchItems = [...document.querySelectorAll(".search-item")];
+const tocLinks = [...document.querySelectorAll(".toc a[href^='#']")];
+
+searchBox.addEventListener("input", () => {
+  const query = searchBox.value.trim().toLowerCase();
+  searchItems.forEach((item) => {
+    const text = item.textContent.toLowerCase();
+    item.classList.toggle("hidden", query && !text.includes(query));
+  });
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const id = entry.target.id;
+    tocLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+    });
+  });
+}, { rootMargin: "-20% 0px -65% 0px", threshold: 0.01 });
+
+document.querySelectorAll("section[id]").forEach((section) => observer.observe(section));
+</script>
+</body>
+</html>

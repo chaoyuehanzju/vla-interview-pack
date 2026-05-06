@@ -1,0 +1,212 @@
+<mujoco model="ur5_tabletop">
+  <!-- ============================================
+  UR5 + 桌面 + 抓取物 MuJoCo 仿真场景
+  
+  用途: 运动学验证、路径规划、抓取仿真
+  
+  包含:
+  - UR5 机械臂 (6-DOF)
+  - 桌面 (带视觉纹理)
+  - 抓取物 (可配置的方块)
+  - 灯光和相机
+  
+  运行方式:
+    python scripts/simulate_kinematics.py
+  ============================================ -->
+
+  <compiler angle="radian" meshdir="meshes"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81">
+    <flag contact="enable" energy="enable"/>
+  </option>
+
+  <visual>
+    <headlight ambient="0.4 0.4 0.4" diffuse="0.6 0.6 0.6" specular="0.1 0.1 0.1"/>
+    <map stiffness="100" force="0.01"/>
+    <scale forcewidth="0.02" contactwidth="0.3" contactheight="0.3"/>
+  </visual>
+
+  <!-- Assets -->
+  <asset>
+    <!-- Gripper mesh (simplified parallel jaw) -->
+    <material name="mat_gripper" rgba="0.3 0.3 0.3 1"/>
+    <material name="mat_block" rgba="0.2 0.6 0.9 1"/>
+    <material name="mat_target" rgba="0.2 0.9 0.3 0.4"/>
+  </asset>
+
+  <!-- Default settings for joints and geoms -->
+  <default>
+    <joint limited="true" damping="0.8" armature="0.01"/>
+    <geom contype="1" conaffinity="1" condim="3" friction="1.0 0.005 0.0001" solref="0.02 1"/>
+    <position ctrllimited="true"/>
+  </default>
+
+  <!-- ============================================
+  World: Ground + Table + Lighting
+  ============================================ -->
+  <worldbody>
+    <!-- Ground -->
+    <geom name="ground" type="plane" size="2 2 0.05" rgba="0.85 0.85 0.85 1"/>
+
+    <!-- Ambient lighting -->
+    <light name="ambient" pos="0 0 3" dir="0 0 -1" diffuse="0.5 0.5 0.5"/>
+
+    <!-- Table -->
+    <body name="table" pos="0.4 -0.2 0">
+      <geom name="table_top" type="box" size="0.5 0.4 0.02" pos="0 0 0.4" rgba="0.6 0.4 0.2 1"/>
+      <geom name="table_leg1" type="cylinder" size="0.02 0.38" pos="-0.45 -0.35 0.19" rgba="0.5 0.3 0.2 1"/>
+      <geom name="table_leg2" type="cylinder" size="0.02 0.38" pos="-0.45 0.35 0.19" rgba="0.5 0.3 0.2 1"/>
+      <geom name="table_leg3" type="cylinder" size="0.02 0.38" pos="0.45 -0.35 0.19" rgba="0.5 0.3 0.2 1"/>
+      <geom name="table_leg4" type="cylinder" size="0.02 0.38" pos="0.45 0.35 0.19" rgba="0.5 0.3 0.2 1"/>
+      
+      <!-- Target block (goal position marker) -->
+      <body name="target_marker" pos="0.3 0.15 0.44">
+        <geom name="target_cube" type="box" size="0.02 0.02 0.02" material="mat_target" contype="0" conaffinity="0"/>
+      </body>
+
+      <!-- Manipulation object (moved to worldbody for free joint) -->
+    </body>
+
+    <!-- Manipulation object (top-level for free joint support) -->
+    <body name="block" pos="0.5 -0.3 0.44">
+      <joint name="block_joint" type="free" damping="0.5"/>
+      <geom name="block_geom" type="box" size="0.025 0.025 0.025" material="mat_block" mass="0.1"/>
+      <site name="block_site" type="sphere" size="0.005" rgba="1 0 0 1"/>
+    </body>
+
+    <!-- UR5 Robot Arm -->
+    <body name="ur5_base" pos="0 0 0">
+      <!-- Base -->
+      <geom name="base_cyl" type="cylinder" size="0.07 0.005" rgba="0.2 0.2 0.2 1"/>
+      <geom name="base_cyl2" type="cylinder" size="0.075 0.04" pos="0 0 0.025" rgba="0.4 0.4 0.4 1"/>
+
+      <!-- Joint 1: shoulder_pan -->
+      <body name="shoulder" pos="0 0 0.089159">
+        <joint name="j1" type="hinge" axis="0 0 1" range="-6.283 6.283"/>
+        <geom name="shoulder_geom" type="cylinder" size="0.06 0.06" pos="0 0.06 0" 
+              quat="0.707 0 0.707 0" rgba="0.75 0.75 0.78 1"/>
+        
+        <!-- Joint 2: shoulder_lift -->
+        <body name="upper_arm" pos="0 0.12 0">
+          <joint name="j2" type="hinge" axis="0 1 0" range="-6.283 6.283"/>
+          <geom name="upper_arm_geom" type="cylinder" size="0.05 0.2125" pos="-0.2125 0 0"
+                quat="0.707 0 0.707 0" rgba="0.75 0.75 0.78 1"/>
+          
+          <!-- Joint 3: elbow -->
+          <body name="forearm" pos="-0.425 0 0">
+            <joint name="j3" type="hinge" axis="0 1 0" range="-6.283 6.283"/>
+            <geom name="forearm_geom" type="cylinder" size="0.04 0.196125" pos="-0.196125 0 0"
+                  quat="0.707 0 0.707 0" rgba="0.75 0.75 0.78 1"/>
+            
+            <!-- Joint 4: wrist_1 -->
+            <body name="wrist1" pos="-0.39225 0 0">
+              <joint name="j4" type="hinge" axis="1 0 0" range="-6.283 6.283"/>
+              <geom name="wrist1_geom" type="cylinder" size="0.035 0.054575" pos="0 0 0.054575"
+                    quat="0.5 0.5 0.5 0.5" rgba="0.5 0.5 0.5 1"/>
+              
+              <!-- Joint 5: wrist_2 -->
+              <body name="wrist2" pos="0 0 0.10915">
+                <joint name="j5" type="hinge" axis="0 1 0" range="-6.283 6.283"/>
+                <geom name="wrist2_geom" type="cylinder" size="0.03 0.047325" pos="0 0 0.047325"
+                      quat="0.5 0.5 0.5 0.5" rgba="0.5 0.5 0.5 1"/>
+                
+                <!-- Joint 6: wrist_3 -->
+                <body name="wrist3" pos="0 0 0.09465">
+                  <joint name="j6" type="hinge" axis="0 0 1" range="-6.283 6.283"/>
+                  <geom name="ee_geom" type="cylinder" size="0.02 0.03" pos="0 0 0.015"
+                        rgba="0.0 0.2 0.8 1"/>
+                  
+                  <!-- End-effector TCP marker -->
+                  <site name="ee_site" type="sphere" size="0.012" pos="0 0 0.04" rgba="0.1 0.8 0.1 1"/>
+                  
+                  <!-- Simple gripper -->
+                  <body name="gripper" pos="0 0 0.04">
+                    <geom name="gripper_left" type="box" size="0.005 0.003 0.02" 
+                          pos="0 0.015 0" rgba="0.3 0.3 0.3 1"/>
+                    <geom name="gripper_right" type="box" size="0.005 0.003 0.02"
+                          pos="0 -0.015 0" rgba="0.3 0.3 0.3 1"/>
+                    <geom name="gripper_pad_left" type="box" size="0.003 0.001 0.015"
+                          pos="0.003 0.015 0" rgba="0.2 0.2 0.2 1"/>
+                    <geom name="gripper_pad_right" type="box" size="0.003 0.001 0.015"
+                          pos="0.003 -0.015 0" rgba="0.2 0.2 0.2 1"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- World frame visualization axes -->
+    <body name="world_frame" pos="0 0 0">
+      <site name="world_origin" type="sphere" size="0.005" rgba="1 0 0 0.5"/>
+    </body>
+
+  </worldbody>
+
+  <!-- ============================================
+  Actuators
+  ============================================ -->
+  <actuator>
+    <position name="j1_pos" joint="j1" kp="100" kv="20" ctrlrange="-6.283 6.283"/>
+    <position name="j2_pos" joint="j2" kp="100" kv="20" ctrlrange="-6.283 6.283"/>
+    <position name="j3_pos" joint="j3" kp="100" kv="20" ctrlrange="-6.283 6.283"/>
+    <position name="j4_pos" joint="j4" kp="100" kv="20" ctrlrange="-6.283 6.283"/>
+    <position name="j5_pos" joint="j5" kp="100" kv="20" ctrlrange="-6.283 6.283"/>
+    <position name="j6_pos" joint="j6" kp="100" kv="20" ctrlrange="-6.283 6.283"/>
+  </actuator>
+
+  <!-- ============================================
+  Sensors
+  ============================================ -->
+  <sensor>
+    <!-- Joint position sensors -->
+    <jointpos name="j1_sensor" joint="j1"/>
+    <jointpos name="j2_sensor" joint="j2"/>
+    <jointpos name="j3_sensor" joint="j3"/>
+    <jointpos name="j4_sensor" joint="j4"/>
+    <jointpos name="j5_sensor" joint="j5"/>
+    <jointpos name="j6_sensor" joint="j6"/>
+    
+    <!-- Joint velocity sensors -->
+    <jointvel name="j1_vel" joint="j1"/>
+    <jointvel name="j2_vel" joint="j2"/>
+    <jointvel name="j3_vel" joint="j3"/>
+    <jointvel name="j4_vel" joint="j4"/>
+    <jointvel name="j5_vel" joint="j5"/>
+    <jointvel name="j6_vel" joint="j6"/>
+    
+    <!-- End-effector position sensor (via site) -->
+    <framepos name="ee_pos" objtype="site" objname="ee_site"/>
+    <framequat name="ee_quat" objtype="site" objname="ee_site"/>
+    
+    <!-- Block position sensor -->
+    <framepos name="block_pos" objtype="body" objname="block"/>
+  </sensor>
+
+  <!-- ============================================
+  Cameras
+  ============================================ -->
+  <worldbody>
+    <!-- Top-down view -->
+    <camera name="top_camera" pos="0.4 0 2.0" xyaxes="1 0 0 0 1 0" fovy="50"/>
+    
+    <!-- Front view -->
+    <camera name="front_camera" pos="1.0 0 0.8" xyaxes="0 1 0 -0.5 0 1" fovy="45"/>
+    
+    <!-- Side view -->
+    <camera name="side_camera" pos="0 1.2 0.6" xyaxes="-1 0 0 0 0.5 0.8" fovy="45"/>
+    
+    <!-- Wrist camera (fixed above workspace) -->
+    <camera name="wrist_camera" pos="-0.4 0 0.6" xyaxes="0 1 0 -0.5 0 1" fovy="45"/>
+  </worldbody>
+
+  <!-- ============================================
+  Keyframe (Home position)
+  ============================================ -->
+  <keyframe>
+    <key name="home" qpos="0 -1.57 1.57 -1.57 -1.57 0 0.5 -0.3 0.44 1 0 0 0"/>
+  </keyframe>
+
+</mujoco>

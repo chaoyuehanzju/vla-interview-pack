@@ -1,0 +1,2884 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>寒武纪 AI现场应用工程师面试备战手册</title>
+  <style>
+    :root {
+      --bg: #edf3f6;
+      --bg-soft: #f8fbfc;
+      --paper: rgba(255, 255, 255, 0.84);
+      --paper-strong: #ffffff;
+      --ink: #132431;
+      --muted: #5b6e7c;
+      --line: #d6e1e8;
+      --accent: #cf6d2a;
+      --accent-2: #0f6b74;
+      --accent-3: #154d8b;
+      --good: #2c7a4b;
+      --warn: #a35d11;
+      --danger: #9d3d35;
+      --shadow: 0 18px 42px rgba(21, 44, 70, 0.08);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 18px;
+      --header-h: 62px;
+      --content-w: 1520px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(21, 77, 139, 0.08), transparent 28%),
+        radial-gradient(circle at left 20%, rgba(15, 107, 116, 0.08), transparent 24%),
+        radial-gradient(circle at bottom right, rgba(207, 109, 42, 0.08), transparent 30%),
+        linear-gradient(180deg, #f3f8fa 0%, var(--bg) 100%);
+      font-family: "Bahnschrift", "Aptos", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.78;
+      font-size: 15px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(19, 36, 49, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(19, 36, 49, 0.035) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.28), transparent 85%);
+    }
+
+    a {
+      color: var(--accent-2);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code, pre {
+      font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      background: rgba(240, 247, 250, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(214, 225, 232, 0.92);
+    }
+
+    .topbar-inner {
+      max-width: var(--content-w);
+      margin: 0 auto;
+      min-height: var(--header-h);
+      padding: 10px 22px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background:
+        linear-gradient(135deg, rgba(207, 109, 42, 0.18), rgba(15, 107, 116, 0.16)),
+        linear-gradient(135deg, #f6f8fb, #eef4f7);
+      border: 1px solid rgba(21, 77, 139, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-badge::before,
+    .brand-badge::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(21, 77, 139, 0.22);
+    }
+
+    .brand-badge::before {
+      width: 18px;
+      height: 18px;
+      top: 6px;
+      left: 6px;
+    }
+
+    .brand-badge::after {
+      width: 12px;
+      height: 12px;
+      right: 7px;
+      bottom: 7px;
+      background: rgba(207, 109, 42, 0.28);
+    }
+
+    .topbar-brand strong {
+      display: block;
+      font-size: 0.98rem;
+      line-height: 1.2;
+    }
+
+    .topbar-brand span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .topbar-links {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .topbar-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .topbar-links a {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      transition: 0.18s ease;
+    }
+
+    .topbar-links a:hover,
+    .topbar-links a.active {
+      color: var(--ink);
+      background: rgba(15, 107, 116, 0.1);
+      text-decoration: none;
+    }
+
+    .topbar-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .shell {
+      max-width: var(--content-w);
+      margin: 0 auto;
+      padding: calc(var(--header-h) + 26px) 22px 72px;
+      display: grid;
+      grid-template-columns: 294px minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: calc(var(--header-h) + 18px);
+      align-self: start;
+      background: rgba(248, 251, 252, 0.86);
+      border: 1px solid rgba(214, 225, 232, 0.88);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      padding: 22px 18px;
+      max-height: calc(100vh - var(--header-h) - 38px);
+      overflow-y: auto;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: rgba(91, 110, 124, 0.24);
+      border-radius: 999px;
+    }
+
+    .sidebar .brand {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .sidebar .brand h1 {
+      margin: 0 0 6px;
+      font-size: 1.1rem;
+      line-height: 1.35;
+      font-family: "STZhongsong", "Noto Serif SC", "Songti SC", serif;
+    }
+
+    .sidebar .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .meta-stack {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .meta-card {
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(214, 225, 232, 0.88);
+    }
+
+    .meta-card strong {
+      display: block;
+      font-size: 0.84rem;
+      margin-bottom: 4px;
+      color: var(--accent-3);
+    }
+
+    .meta-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .search {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      outline: none;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+
+    .search:focus {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 4px rgba(15, 107, 116, 0.08);
+    }
+
+    .toc {
+      display: grid;
+      gap: 8px;
+    }
+
+    .toc a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      transition: 0.18s ease;
+    }
+
+    .toc a:hover,
+    .toc a.active {
+      color: var(--ink);
+      background: rgba(15, 107, 116, 0.08);
+      text-decoration: none;
+    }
+
+    .main {
+      min-width: 0;
+      display: grid;
+      gap: 24px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top right, rgba(21, 77, 139, 0.12), transparent 30%),
+        radial-gradient(circle at left bottom, rgba(207, 109, 42, 0.12), transparent 28%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(244, 249, 251, 0.94));
+      border: 1px solid rgba(214, 225, 232, 0.92);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      padding: 34px 32px 28px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -60px -60px auto;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(15, 107, 116, 0.08), transparent 68%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(15, 107, 116, 0.08);
+      color: var(--accent-2);
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 3vw, 3rem);
+      line-height: 1.12;
+      font-family: "STZhongsong", "Noto Serif SC", "Songti SC", serif;
+      max-width: 920px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 980px;
+      font-size: 0.98rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 22px;
+      margin-top: 26px;
+    }
+
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(214, 225, 232, 0.88);
+      border-radius: 24px;
+      padding: 20px;
+    }
+
+    .hero-panel h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    .hero-panel p {
+      font-size: 0.93rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 14px 14px 13px;
+      border-radius: 18px;
+      background: rgba(248, 251, 252, 0.96);
+      border: 1px solid rgba(214, 225, 232, 0.92);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--accent-3);
+      margin-bottom: 2px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      background: rgba(21, 77, 139, 0.08);
+      color: var(--accent-3);
+      border: 1px solid rgba(21, 77, 139, 0.1);
+    }
+
+    .section {
+      background: var(--paper);
+      border: 1px solid rgba(214, 225, 232, 0.92);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      padding: 26px 28px;
+      backdrop-filter: blur(12px);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h3 {
+      margin: 0;
+      font-size: 1.4rem;
+      line-height: 1.2;
+      font-family: "STZhongsong", "Noto Serif SC", "Songti SC", serif;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 860px;
+    }
+
+    .card-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(214, 225, 232, 0.9);
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      min-width: 0;
+    }
+
+    .card h4 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .list li + li {
+      margin-top: 8px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .timeline-card {
+      position: relative;
+      padding: 18px 18px 16px;
+      border-radius: 24px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(247, 250, 252, 0.92));
+      border: 1px solid rgba(214, 225, 232, 0.9);
+      overflow: hidden;
+    }
+
+    .timeline-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 6px;
+      background: linear-gradient(180deg, var(--accent-3), var(--accent-2));
+    }
+
+    .timeline-card small {
+      display: inline-block;
+      margin-bottom: 8px;
+      color: var(--accent-3);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .timeline-card h4 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    .timeline-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .timeline-card li + li {
+      margin-top: 7px;
+    }
+
+    .qa-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .qa-item {
+      border: 1px solid rgba(214, 225, 232, 0.92);
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .qa-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .qa-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .qa-index {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: inline-grid;
+      place-items: center;
+      color: var(--paper-strong);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-3), var(--accent-2));
+    }
+
+    .qa-title {
+      min-width: 0;
+    }
+
+    .qa-title strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .qa-title span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .qa-chevron {
+      font-size: 1.15rem;
+      color: var(--muted);
+      transition: transform 0.18s ease;
+    }
+
+    details[open] .qa-chevron {
+      transform: rotate(90deg);
+    }
+
+    .qa-body {
+      border-top: 1px solid rgba(214, 225, 232, 0.9);
+      padding: 18px 20px 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .qa-grid {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 16px;
+    }
+
+    .note {
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      background: rgba(248, 251, 252, 0.92);
+      border: 1px solid rgba(214, 225, 232, 0.9);
+    }
+
+    .note strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.94rem;
+    }
+
+    .note p,
+    .note ul {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .note ul {
+      padding-left: 18px;
+    }
+
+    .note li + li {
+      margin-top: 7px;
+    }
+
+    .script-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .script-card {
+      border-radius: 24px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(214, 225, 232, 0.92);
+    }
+
+    .script-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .script-head h4 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .copy-btn {
+      border: 1px solid rgba(21, 77, 139, 0.12);
+      background: rgba(21, 77, 139, 0.07);
+      color: var(--accent-3);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font: inherit;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(21, 77, 139, 0.12);
+    }
+
+    .script-card pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--ink);
+      background: rgba(247, 250, 252, 0.95);
+      border: 1px solid rgba(214, 225, 232, 0.86);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .knowledge-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1px solid rgba(214, 225, 232, 0.92);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(214, 225, 232, 0.9);
+      vertical-align: top;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: rgba(15, 107, 116, 0.08);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .check-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .check-card {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(214, 225, 232, 0.9);
+    }
+
+    .check-card h4 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+
+    .badge.good {
+      background: rgba(44, 122, 75, 0.1);
+      color: var(--good);
+    }
+
+    .badge.warn {
+      background: rgba(163, 93, 17, 0.1);
+      color: var(--warn);
+    }
+
+    .badge.danger {
+      background: rgba(157, 61, 53, 0.1);
+      color: var(--danger);
+    }
+
+    .sources {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .source-item {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(214, 225, 232, 0.9);
+    }
+
+    .source-item strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.94rem;
+    }
+
+    .source-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 12px;
+    }
+
+    .hidden-by-search {
+      display: none !important;
+    }
+
+    @media (max-width: 1240px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: relative;
+        top: 0;
+        max-height: none;
+      }
+
+      .hero-grid,
+      .qa-grid,
+      .sources {
+        grid-template-columns: 1fr;
+      }
+
+      .card-grid,
+      .timeline,
+      .check-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .topbar-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-brand span,
+      .topbar-tools {
+        white-space: normal;
+      }
+
+      .shell {
+        padding-inline: 16px;
+      }
+
+      .hero,
+      .section {
+        padding-inline: 18px;
+      }
+
+      .stats,
+      .card-grid,
+      .timeline,
+      .script-grid,
+      .knowledge-grid,
+      .check-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .qa-item summary {
+        grid-template-columns: auto 1fr;
+      }
+
+      .qa-chevron {
+        display: none;
+      }
+    }
+  </style>
+<style id="interlink-hub-style">
+.interlink-hub{position:fixed;right:18px;bottom:18px;z-index:9999;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 36px);font-family:"Aptos","PingFang SC","Microsoft YaHei",sans-serif}
+.interlink-hub a{display:inline-flex;align-items:center;padding:8px 10px;border-radius:8px;border:1px solid rgba(14,105,113,.28);background:rgba(255,255,255,.94);color:#0e6971!important;text-decoration:none!important;font-size:13px;font-weight:800;box-shadow:0 10px 24px rgba(25,43,54,.12);backdrop-filter:blur(10px)}
+.interlink-hub a:hover{border-color:rgba(14,105,113,.55);background:#f5fbfa}
+@media print{.interlink-hub{display:none!important}}
+</style>
+</head>
+<body>
+<div class="interlink-hub" data-interlink-hub><a href="../面试知识库_互跳总入口.html">知识库总入口</a><a href="../诺因拓竹_VLA大模型_面试知识库/诺因拓竹_VLA大模型_面试备战总手册.html">诺因/拓竹总手册</a></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <div class="brand-badge" aria-hidden="true"></div>
+        <div>
+          <strong>寒武纪 AI现场应用工程师备战手册</strong>
+          <span>面试复盘 + 回答优化 + 线下背诵稿 + 产品知识储备</span>
+        </div>
+      </div>
+      <nav class="topbar-links" aria-label="页面导航">
+        <a href="#overview">复盘判断</a>
+        <a href="#timeline">面试主线</a>
+        <a href="#qa">优化问答</a>
+        <a href="#scripts">背诵稿</a>
+        <a href="#supervisor">主管交流</a>
+        <a href="#quick10">10分钟速背</a>
+        <a href="#mock3rd">三面模拟</a>
+        <a href="#knowledge">知识储备</a>
+        <a href="#kb">知识库</a>
+        <a href="#onsite">线下实操</a>
+        <a href="#sources">方法与来源</a>
+      </nav>
+      <div class="topbar-tools">更新于 2026-04-23</div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>寒武纪二面复盘与强化版本</h1>
+        <p>主线以两张长截图 OCR 重建为准，结合寒武纪官方课程与公开产品页补齐公司与岗位背景。</p>
+      </div>
+
+      <div class="meta-stack">
+        <div class="meta-card">
+          <strong>候选人画像</strong>
+          <span>多模态感知 + 机器人系统集成 + 边缘部署 + 现场问题闭环</span>
+        </div>
+        <div class="meta-card">
+          <strong>岗位关键词</strong>
+          <span>模型移植、推理优化、性能分析、客户项目支撑、系统联调</span>
+        </div>
+        <div class="meta-card">
+          <strong>材料组成</strong>
+          <span>2 张面试长截图、1097 行 OCR 文本、170 个对话块、官方课程与产品页</span>
+        </div>
+      </div>
+
+      <input id="searchInput" class="search" type="search" placeholder="搜索问题、脚本、关键词..." />
+
+      <nav class="toc" aria-label="侧边导航">
+        <a href="#overview">1. 复盘判断</a>
+        <a href="#timeline">2. 面试主线</a>
+        <a href="#qa">3. 优化问答</a>
+        <a href="#scripts">4. 线下背诵稿</a>
+        <a href="#supervisor">5. 主管线下交流</a>
+        <a href="#quick10">6. 10分钟速背版</a>
+        <a href="#mock3rd">7. 三面模拟问答</a>
+        <a href="#knowledge">8. 知识储备</a>
+        <a href="#kb">9. 检索知识库</a>
+        <a href="#onsite">10. 线下实操</a>
+        <a href="#sources">11. 方法与来源</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section class="hero searchable" id="hero" data-search="寒武纪 AI现场应用工程师 面试 复盘 背诵稿 产品知识 模型移植 推理优化 客户项目">
+        <div class="eyebrow">从“原始口语表达”升级到“岗位适配表达”</div>
+        <h2>把这场二面，整理成一份你下次线下面试可以直接带着走的作战手册。</h2>
+        <p>
+          这份页面不只是复述截图内容，而是做了三层加工：第一层，用
+          <code>RapidOCR + OpenCV</code> 把两张长截图抽成可用对话；第二层，按真实面试流程重构问题与面试官关注点；
+          第三层，结合寒武纪公开课程、产品页和工具链文档，把回答补成更像 AI 现场应用工程师会说、也更容易在线下面试中拿分的版本。
+        </p>
+
+        <div class="hero-grid">
+          <div class="hero-panel">
+            <h3>你这轮面试最值得保留的优势</h3>
+            <p>
+              你最大的亮点不是“会某个单点算法”，而是你已经形成了
+              “项目能落地”的能力组合：会做传感器和数据采集，会训练和部署模型，会搭系统，会联调，会在现场场景里解决问题。
+              这恰好是寒武纪这类平台型岗位最看重的底层素质。
+            </p>
+            <div class="chip-row">
+              <span class="chip">多模态感知</span>
+              <span class="chip">边缘部署</span>
+              <span class="chip">系统联调</span>
+              <span class="chip">客户支撑</span>
+              <span class="chip">具身智能</span>
+              <span class="chip">端云协同</span>
+            </div>
+          </div>
+
+          <div class="hero-panel">
+            <h3>本页核心产出</h3>
+            <div class="stats">
+              <div class="stat">
+                <strong>12+</strong>
+                <span>高频问题重述与优化回答</span>
+              </div>
+              <div class="stat">
+                <strong>6</strong>
+                <span>可直接背诵的现场话术</span>
+              </div>
+              <div class="stat">
+                <strong>5</strong>
+                <span>岗位必备知识块</span>
+              </div>
+              <div class="stat">
+                <strong>1</strong>
+                <span>可长期复用的 OCR 提取脚本</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="overview" data-search="复盘 判断 优势 风险 面试官 看重 迁移 芯片 工程 客户">
+        <div class="section-head">
+          <div>
+            <h3>复盘判断</h3>
+            <p>先给结论：这场面试整体是正向的，面试官对你的经历兴趣很高，也愿意展开介绍岗位细节，说明他认为你有匹配度。真正的短板不是经历弱，而是表达还不够“芯片应用工程师化”。</p>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <h4>你已经证明了什么</h4>
+            <ul class="list">
+              <li>你不是纯论文型选手，能把模型、硬件、控制、部署串成闭环。</li>
+              <li>你不是只懂一个场景，农业、机器人、无人机、具身智能之间有迁移能力。</li>
+              <li>你愿意追问岗位细节，说明你不是海投式面试，而是真的在做选择。</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>这轮回答的主要风险</h4>
+            <ul class="list">
+              <li>技术点有时绕得太久，结论没有先给出来。</li>
+              <li>BEV、世界模型、端到端这些概念讲得有想法，但边界还不够稳。</li>
+              <li>对寒武纪产品和工具链认知偏泛，缺少“迁移、跑通、调优”这条主线。</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>面试官真实想看什么</h4>
+            <ul class="list">
+              <li>能不能把开源模型迁到寒武纪平台上，并把性能榨出来。</li>
+              <li>能不能在客户环境、异构硬件和混乱现场里把问题定位清楚。</li>
+              <li>能不能接受岗位很“宽”，不仅写算法，还要联调、沟通和交付。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="card-grid" style="margin-top: 16px;">
+          <article class="card">
+            <h4>你下次最该强化的三件事</h4>
+            <ul class="list">
+              <li>把“农业背景”重写成“复杂场景 AI 落地经验”，别让场景盖过能力。</li>
+              <li>把“我会部署”具体化成模型导出、算子兼容、profile、量化和瓶颈定位。</li>
+              <li>把“我了解寒武纪”具体化成产品线、软件栈、岗位日常和客户项目逻辑。</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>这轮给人的总体印象</h4>
+            <p>
+              工程广度不错，学习意愿强，项目经历真实，和岗位存在明显交集。
+              如果下次把表达收得更利落，芯片平台和工具链再补一层，竞争力会明显上一个台阶。
+            </p>
+          </article>
+          <article class="card">
+            <h4>一句话定位你自己</h4>
+            <p>
+              “我不是只会训练模型的人，我更擅长把模型、设备和场景真正跑起来。”
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section searchable" id="timeline" data-search="面试流程 时间线 自我介绍 技术深挖 岗位沟通 反问 薪资 意愿">
+        <div class="section-head">
+          <div>
+            <h3>面试主线</h3>
+            <p>根据两张长截图的 OCR 结果，我把整场二面压成了三段。蓝色原始口述里混有大量口语和追问，我已经按真实语义重新梳理。</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-card">
+            <small>阶段一</small>
+            <h4>开场破冰与项目盘点</h4>
+            <ul>
+              <li>先看了你上传的项目/PPT，要求你口述自我介绍即可。</li>
+              <li>你介绍了教育背景、奖项、视觉触觉分拣、SLAM 导航、无人机产量评估等经历。</li>
+              <li>面试官迅速判断出你的优势在“多传感器融合 + 系统部署”。</li>
+            </ul>
+          </article>
+          <article class="timeline-card">
+            <small>阶段二</small>
+            <h4>技术深挖与岗位迁移判断</h4>
+            <ul>
+              <li>为什么从农业场景转到寒武纪这类 AI 芯片平台。</li>
+              <li>追问 BEV、世界模型、传统模块化与端到端路线的理解。</li>
+              <li>继续考边缘部署、端云算力、Jetson 与 A100、具身智能与 AI 算力关系。</li>
+            </ul>
+          </article>
+          <article class="timeline-card">
+            <small>阶段三</small>
+            <h4>岗位认知、双向沟通与意愿确认</h4>
+            <ul>
+              <li>面试官介绍了应届生前三个月的培养路径：评测、移植、优化、客户项目支撑。</li>
+              <li>强调岗位是客户项目制，需要处理模型、环境、硬件、联调和现场问题。</li>
+              <li>最后聊到 offer、工作强度、城市偏好、意愿和薪资边界。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section searchable" id="qa" data-search="问题 重述 回答 优化 自我介绍 农业 BEV 世界模型 端到端 部署 量化 具身智能 A100 Jetson 寒武纪 意愿 薪资">
+        <div class="section-head">
+          <div>
+            <h3>优化问答</h3>
+            <p>下面不是逐字转录，而是把原始问题重述成线下面试里更常见的问法，再给出“更像你本人但更成熟”的回答版本。每一题都优先贴近寒武纪 AI 现场应用工程师岗位。</p>
+          </div>
+        </div>
+
+        <div class="qa-stack">
+          <details class="qa-item" open>
+            <summary>
+              <span class="qa-index">01</span>
+              <span class="qa-title">
+                <strong>请做一个 1 分钟自我介绍，并讲清楚你最核心的项目能力。</strong>
+                <span>原始线索：PPT/作品展示、视觉触觉分拣、SLAM 导航、无人机项目、自我介绍偏长。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="qa-grid">
+                <div class="note">
+                  <strong>面试官真正想听</strong>
+                  <ul>
+                    <li>你不是流水账简历，而是要有一条“能力主线”。</li>
+                    <li>这条主线最好能落到模型部署、系统联调、现场问题闭环上。</li>
+                    <li>自我介绍里就埋下“为什么适合寒武纪”的伏笔。</li>
+                  </ul>
+                </div>
+                <div class="note">
+                  <strong>优化回答</strong>
+                  <p>
+                    您好，我叫韩超越。本科就读于西北农林科技大学电子信息工程，以专业第一成绩保研至浙江大学，硕士方向是农业机械化工程。
+                    虽然专业名称偏农业，但我过去的主线一直是复杂场景里的 AI 系统落地，重点是多模态感知、边缘部署和真实设备联调。
+                    硕士期间我最核心的项目是视觉触觉融合分拣系统，我从磁触觉传感器设计与标定、多通道数据采集，到 CNN-BiLSTM-Attention 模型训练、YOLOv8 视觉定位，再到 UR5 机械臂手眼标定和整机联调都有深度参与。系统在 88 次连续测试中成功率达到 97.77%，平均单周期 18.6 秒。
+                    此外，我还做过 SLAM 导航机器人、低空无人机产量评估和自然语言驱动机械臂系统。这些经历共同沉淀出的能力是：我既能理解模型，也能把模型放到受限硬件、真实设备和现场场景里跑通。投寒武纪，是希望把这套“从模型到落地”的能力迁移到 AI 芯片平台，在模型迁移、性能优化和客户项目交付中创造价值。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">02</span>
+              <span class="qa-title">
+                <strong>你在农业场景已经积累很多了，为什么还想来寒武纪？</strong>
+                <span>原始线索：面试官明确追问“离开农业是不是可惜”，你回答了“技术相通”。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="qa-grid">
+                <div class="note">
+                  <strong>回答要点</strong>
+                  <ul>
+                    <li>不要把自己定义成“农业转行”。</li>
+                    <li>把能力抽象到跨场景通用层：感知、部署、联调、现场闭环。</li>
+                    <li>说明为什么平台型公司能放大你的能力边界。</li>
+                  </ul>
+                </div>
+                <div class="note">
+                  <strong>优化回答</strong>
+                  <p>
+                    我其实不把自己理解成从农业转到 AI，而是把 AI 技术应用在农业场景里的人。
+                    我过去真正积累下来的核心能力，不是某个农业业务细节，而是多传感器融合、边缘设备部署、系统联调和复杂现场问题闭环。
+                    这些能力在机器人、智能驾驶、工业视觉和 AI 芯片应用里都是通用的。
+                    寒武纪更吸引我的地方在于，它不是只做一个垂直场景，而是做底层算力平台和工具链。
+                    如果我加入这里，我可以把过去在单个场景里做落地的经验，升级成围绕平台去支撑更多客户场景，这对我的成长更大。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">03</span>
+              <span class="qa-title">
+                <strong>你怎么理解 BEV、世界模型，以及传统模块化和端到端路线？</strong>
+                <span>原始线索：这部分你有观点，但口语重复较多，概念边界容易混。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="qa-grid">
+                <div class="note">
+                  <strong>面试高分结构</strong>
+                  <ul>
+                    <li>先区分概念层级：空间表征、时空建模、决策范式。</li>
+                    <li>再讲两类路线的优缺点。</li>
+                    <li>最后给出你自己的工程判断，不要只背定义。</li>
+                  </ul>
+                </div>
+                <div class="note">
+                  <strong>优化回答</strong>
+                  <p>
+                    我会把这几个概念分成两层来看。第一层是感知表征层，像 BEV 更像把多视角图像或激光雷达统一到鸟瞰坐标系，便于后续做检测、占用和规划，本质上是“当前场景的空间表达”。第二层是更高一级的时空建模，世界模型不只表示当前环境，还要建模环境动态、主体交互和未来演化，用于预测和决策。
+                  </p>
+                  <p>
+                    再往下到工程路线，传统模块化方案把感知、预测、规划、控制拆开做，优点是可解释、可调试、验证链清晰；端到端方案的优点是整体优化空间更大、人工规则更少，能从大规模数据中学习到复杂特征，但它也更依赖数据，定位问题更难。
+                  </p>
+                  <p>
+                    我的判断是，中短期国内更现实的是融合路线：安全关键链路保留模块化，局部环节和高价值场景逐步引入端到端。这样既能保留工程可控性，也能享受到数据驱动带来的上限提升。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">04</span>
+              <span class="qa-title">
+                <strong>如果把模型部署到边缘设备，怎样保证实时性？</strong>
+                <span>原始线索：面试官对白盒工程能力很关心，这题和寒武纪岗位高度重合。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="qa-grid">
+                <div class="note">
+                  <strong>回答时最好主动带出的词</strong>
+                  <ul>
+                    <li>模型层优化：结构、分辨率、剪枝、量化、蒸馏。</li>
+                    <li>图和算子层：算子兼容、图优化、内存搬运、融合。</li>
+                    <li>系统层：预处理、推理、后处理流水线化。</li>
+                  </ul>
+                </div>
+                <div class="note">
+                  <strong>优化回答</strong>
+                  <p>
+                    我理解实时性不是单看模型推理快不快，而是看整条链路的端到端时延和稳定性。
+                    我通常会从三层去做。第一层是模型层，先控制模型规模和输入分辨率，必要时做剪枝、量化或者蒸馏，避免一开始就把过重的结构硬塞到边缘端。第二层是推理图和算子层，把训练模型转成更适合目标硬件的推理图，重点看有没有不支持的算子、有没有频繁的数据搬运、能不能做算子融合和混合精度。第三层是系统层，把预处理、推理、后处理和 IO 做流水线化，尽量减少 CPU、设备和总线空转。
+                  </p>
+                  <p>
+                    如果映射到寒武纪岗位，我会特别关注两个指标：一是功能上能不能稳定跑通，二是性能上有没有把平台能力真正发挥出来。前者是移植问题，后者是优化问题。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">05</span>
+              <span class="qa-title">
+                <strong>如果模型在实验室效果很好，但到了真实场景就掉点，你怎么处理？</strong>
+                <span>原始线索：截图里出现了这类追问，但你没有一版特别凝练的标准答案。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="qa-grid">
+                <div class="note">
+                  <strong>不要只说“继续调参”</strong>
+                  <ul>
+                    <li>先定性为分布偏移或系统链路问题。</li>
+                    <li>再说明如何做数据回流和分层排查。</li>
+                    <li>最后讲怎么形成闭环，避免问题反复出现。</li>
+                  </ul>
+                </div>
+                <div class="note">
+                  <strong>优化回答</strong>
+                  <p>
+                    我通常先把这类问题分成两类：一类是数据分布变了，比如光照、背景、视角、噪声、安装位置和现场工况与实验室不同；另一类是系统链路变了，比如相机延迟、同步误差、设备带宽、预处理方式和部署环境导致的性能波动。
+                  </p>
+                  <p>
+                    所以我的处理方式一般是四步。第一步做现场数据回流，把失败样本收回来，不是凭感觉猜。第二步按链路拆问题，分别看输入、模型、后处理和系统时延。第三步做针对性修复，比如补现场数据、调整预处理、做鲁棒增强或者重新校准。第四步把这次问题沉淀成验证用例，确保后续换模型、换设备、换环境时还能复现和回归。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">06</span>
+              <span class="qa-title">
+                <strong>心理辅导员、助教、沙漠调研这些经历，和岗位到底有什么关系？</strong>
+                <span>原始线索：面试官对这些非技术经历很感兴趣，说明他在看“沟通与协作画像”。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="qa-grid">
+                <div class="note">
+                  <strong>正确转译方式</strong>
+                  <ul>
+                    <li>不要停留在“我很热心”“我吃苦耐劳”。</li>
+                    <li>要转成岗位可用能力：沟通拆解、跨团队协作、现场协调、主动承担。</li>
+                    <li>尽量举 1 个能落到工作场景里的具体例子。</li>
+                  </ul>
+                </div>
+                <div class="note">
+                  <strong>优化回答</strong>
+                  <p>
+                    这些经历对我最大的价值，不是简历上“看起来丰富”，而是让我更擅长处理人与问题之间的复杂关系。
+                    比如做心理辅导员时，我需要先听懂对方真正的问题，再把模糊情绪翻译成可以处理的具体事项；做助教时，我需要针对不同背景的人调整表达方式；做调研负责人时，我要整合不同专业同学、推进现场采样和任务分工。
+                  </p>
+                  <p>
+                    这些能力放到 AI 现场应用工程师岗位里，其实非常直接。客户现场很多时候不是技术难到完全无解，而是需求表述不清、跨团队边界不清、问题责任不清。我比较擅长把这种模糊状态拆成可验证、可推进、可闭环的问题。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">07</span>
+              <span class="qa-title">
+                <strong>你对寒武纪和这个岗位的理解是什么？</strong>
+                <span>原始线索：你提到了“国内头部 AI 芯片公司”，但还可以更像做过功课的人。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="qa-grid">
+                <div class="note">
+                  <strong>建议的回答结构</strong>
+                  <ul>
+                    <li>先说公司定位：AI 芯片 + 基础系统软件 + 云边端协同。</li>
+                    <li>再说岗位本质：不是单纯写模型，而是做平台化落地。</li>
+                    <li>最后说你为什么匹配。</li>
+                  </ul>
+                </div>
+                <div class="note">
+                  <strong>优化回答</strong>
+                  <p>
+                    我对寒武纪的理解，不只是做芯片，而是做 AI 计算平台。公开课程和产品资料里能看到，寒武纪的产品布局覆盖云端和边缘，同时软件侧也有围绕模型迁移、部署和优化的工具链。对我来说，这类公司的核心价值不在于某个单点型号，而在于它能把“模型能力”真正变成“可运行、可优化、可交付”的平台能力。
+                  </p>
+                  <p>
+                    我理解 AI 现场应用工程师的本质，是站在模型、芯片和客户场景的交汇处。前面要面对开源框架和模型迁移，往下要面对算子、运行时和性能优化，往外要面对客户环境、异构硬件和交付压力。这和我过去做机器人和边缘部署的经历非常契合，因为我本来就习惯在“算法可行”和“系统可落地”之间来回切换。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">08</span>
+              <span class="qa-title">
+                <strong>具身智能和 AI 算力芯片的区别与联系是什么？</strong>
+                <span>原始线索：你已经抓到了联系，但还能再往“岗位语言”上靠一层。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="qa-grid">
+                <div class="note">
+                  <strong>更稳的讲法</strong>
+                  <ul>
+                    <li>具身智能是任务需求牵引，芯片是算力供给与实现约束。</li>
+                    <li>前者定义“想做什么”，后者定义“能否做成”。</li>
+                    <li>把实时性、功耗、稳定性、成本都带进去。</li>
+                  </ul>
+                </div>
+                <div class="note">
+                  <strong>优化回答</strong>
+                  <p>
+                    我会把具身智能看成需求牵引层，把 AI 芯片看成能力供给层。
+                    具身智能要解决的是机器在物理世界里如何感知、理解和执行任务；AI 芯片要解决的是这些模型能不能在真实设备上以合适的时延、功耗、成本和稳定性跑起来。
+                  </p>
+                  <p>
+                    两者的关系非常紧：具身智能对低时延、低功耗、本地推理和多模态处理的需求，会反过来推动芯片架构和工具链演进；而芯片平台能力越成熟，具身智能落地的天花板就越高。所以我觉得寒武纪这种平台型公司，和机器人、智能体、智能驾驶这些方向不是平行关系，而是上下游强耦合关系。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">09</span>
+              <span class="qa-title">
+                <strong>端侧算力和云端算力、Jetson 和 A100，该怎么比较？</strong>
+                <span>原始线索：你讲到了“训练 vs 部署”，但可以更系统地组织。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="qa-grid">
+                <div class="note">
+                  <strong>推荐结构</strong>
+                  <ul>
+                    <li>按任务目标比较：训练 / 高吞吐推理 / 端侧实时控制。</li>
+                    <li>按约束比较：功耗、体积、时延、网络依赖、成本。</li>
+                    <li>最后落回“不同平台优化方法不同”。</li>
+                  </ul>
+                </div>
+                <div class="note">
+                  <strong>优化回答</strong>
+                  <p>
+                    云端算力和端侧算力最本质的区别，是它们服务的目标不同。
+                    云端更适合做大模型训练、批量离线推理和高吞吐任务，强调集群能力和扩展性；端侧更适合做本地实时感知和控制，强调时延、功耗、体积和稳定性。
+                  </p>
+                  <p>
+                    所以像 A100 这类卡，非常适合训练和重负载推理，但不可能直接装到机械臂或移动机器人上；Jetson 或边缘加速卡这类平台，更适合本体侧部署，但你必须接受它在功耗和算力上的约束，然后通过模型剪裁、量化、图优化和系统流水线设计去把效果做出来。
+                  </p>
+                  <p>
+                    我理解寒武纪这个岗位的价值，就在于把原本在 GPU 上跑通的模型，迁到更合适的目标平台上，让它在真实业务场景里达到可交付状态。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">10</span>
+              <span class="qa-title">
+                <strong>如果面试官问：你没直接用过寒武纪工具链，怎么证明你能上手？</strong>
+                <span>原始线索：岗位非常看重迁移和优化，这题你要提前准备，不要等被动追问。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="qa-grid">
+                <div class="note">
+                  <strong>回答原则</strong>
+                  <ul>
+                    <li>先承认工具链经验不完全重合。</li>
+                    <li>再说明迁移流程的共性。</li>
+                    <li>用你自己的项目证明学习和落地速度。</li>
+                  </ul>
+                </div>
+                <div class="note">
+                  <strong>优化回答</strong>
+                  <p>
+                    我确实还没有直接用过寒武纪的整套工具链，但我不回避这个点。我更看重的是，模型迁移和性能优化背后的核心逻辑其实是相通的：先建功能基线，再做算子兼容检查，再做 profile 定位瓶颈，之后通过精度和性能的 trade-off 持续迭代。
+                  </p>
+                  <p>
+                    我过去在 Jetson、ROS、机器人边缘部署这些项目里，已经习惯了“环境不一样、资源受限、要快速跑通并排障”的工作方式。所以我对自己适应寒武纪平台的信心，主要来自两点：第一，我有跨栈迁移的经验；第二，我愿意从框架、算子、运行时和系统链路逐层补齐，而不是只停留在模型训练层。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">11</span>
+              <span class="qa-title">
+                <strong>你为什么愿意从智能底盘/算法岗，转到寒武纪这类平台型岗位？</strong>
+                <span>原始线索：面试里明确聊到了你手上已有 offer，以及两个方向的比较。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="qa-grid">
+                <div class="note">
+                  <strong>别只谈“薪资更高”</strong>
+                  <ul>
+                    <li>先讲赛道差异，再讲个人偏好。</li>
+                    <li>重点放在成长曲线和能力积累方式上。</li>
+                    <li>最后再补一句：如果合作合适，我意愿高。</li>
+                  </ul>
+                </div>
+                <div class="note">
+                  <strong>优化回答</strong>
+                  <p>
+                    我把这两个方向看成不同层级的机会。智能底盘更偏应用侧研发，强调具体系统里的感知、规划和控制；寒武纪这类平台型岗位更偏底层能力建设，它做的是模型和硬件之间的桥梁。
+                  </p>
+                  <p>
+                    对我来说，前者能让我继续深耕某一类应用场景，后者能让我更系统地理解模型迁移、算子优化、平台适配和客户落地。我目前更被后者吸引，因为这会把我的工程半径拉得更大，也更符合我想从“做一个项目”走向“解决一类问题”的职业方向。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">12</span>
+              <span class="qa-title">
+                <strong>已有 offer 的情况下，怎么表达对寒武纪的意愿、工作强度接受度和薪资态度？</strong>
+                <span>原始线索：你们聊到了已有 offer、工作节奏、城市、薪资，但这部分最容易失分。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="qa-grid">
+                <div class="note">
+                  <strong>稳妥表达法</strong>
+                  <ul>
+                    <li>先肯定岗位吸引力，再谈已有选择。</li>
+                    <li>工作强度不要引用未经证实的网络信息。</li>
+                    <li>薪资只给原则和区间，别把谈判重心提前暴露。</li>
+                  </ul>
+                </div>
+                <div class="note">
+                  <strong>优化回答</strong>
+                  <p>
+                    我确实手上有其他机会，所以我会更认真比较岗位内容和成长空间。就我个人判断，寒武纪这个岗位对我的吸引力是很高的，因为它同时覆盖模型、平台和客户场景，和我的经历匹配度很强。
+                  </p>
+                  <p>
+                    对工作节奏，我的理解是这类客户项目制岗位在项目高峰期一定会比较忙，我对阶段性高强度投入是有心理预期的，但我更看重的是忙得有没有价值，能不能在真实项目里快速成长。
+                  </p>
+                  <p>
+                    至于薪资，我希望和岗位职责、技术要求以及上海的生活成本相匹配，具体我更愿意和 HR 在流程后段做理性沟通。如果双方在工作内容和发展空间上都认可，我是愿意积极推进的。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section searchable" id="scripts" data-search="背诵稿 自我介绍 why cambricon 岗位意愿 项目介绍 反问 工作强度 薪资">
+        <div class="section-head">
+          <div>
+            <h3>线下面试背诵稿</h3>
+            <p>这里的脚本不是让你逐字硬背，而是给你一个稳定骨架。建议先背结构，再用你自己的词替换掉其中 10% 到 20% 的表达。</p>
+          </div>
+        </div>
+
+        <div class="script-grid">
+          <article class="script-card searchable" data-search="30秒 自我介绍 极简版">
+            <div class="script-head">
+              <h4>30 秒极简版</h4>
+              <button class="copy-btn" data-copy-target="script-intro-30s">复制</button>
+            </div>
+            <pre id="script-intro-30s">您好，我叫韩超越，本科电子信息工程，以专业第一成绩保研至浙江大学。我的主线不是单一算法，而是复杂场景里的 AI 系统落地，尤其是多模态感知、边缘部署和系统联调。硕士做的视觉触觉融合分拣系统，从传感器、数据、模型到 UR5 真机联调都有参与，88 次连续测试成功率 97.77%，平均单周期 18.6 秒。我选择寒武纪，是希望把这套“模型到落地”的能力迁移到 AI 芯片平台和客户项目中。</pre>
+          </article>
+
+          <article class="script-card searchable" data-search="1分钟 自我介绍 标准版">
+            <div class="script-head">
+              <h4>1 分钟标准版</h4>
+              <button class="copy-btn" data-copy-target="script-intro-1m">复制</button>
+            </div>
+            <pre id="script-intro-1m">您好，我叫韩超越。本科是西北农林科技大学电子信息工程，以专业第一成绩保研至浙江大学，硕士方向是农业机械化工程。
+
+我的经历有一条比较清晰的主线：不是只做某个农业场景，也不是只追离线模型指标，而是做复杂真实场景里的 AI 落地，把模型、硬件设备和系统联调真正串起来。
+
+硕士期间最核心的项目是视觉触觉融合自动分拣系统。硬件侧，我参与磁触觉传感器设计与标定；数据侧，完成多通道触觉信号采集、清洗和标注；算法侧，用 CNN-BiLSTM-Attention 处理触觉时序，用 YOLOv8 做视觉定位；系统侧，完成 UR5 手眼标定、运动控制和整机联调。最终系统在 88 次连续测试中成功率达到 97.77%，平均单周期 18.6 秒。
+
+除此之外，我还做过 SLAM 导航机器人、低空无人机产量评估和自然语言驱动机械臂系统。这些项目让我形成了一个稳定能力组合：既能理解模型，也能把模型部署到受限硬件和真实设备上，还能处理多模块联调、性能问题和现场不确定性。
+
+我选择寒武纪，是因为 AI 现场应用工程师正好站在模型、芯片平台和客户项目的交汇处。它不只是模型迁移和性能优化，还要把客户需求、平台能力和工程交付串成闭环，这和我过去的系统工程经历高度一致。</pre>
+          </article>
+
+          <article class="script-card searchable" data-search="90秒 自我介绍">
+            <div class="script-head">
+              <h4>90 秒深度版</h4>
+              <button class="copy-btn" data-copy-target="script-intro">复制</button>
+            </div>
+            <pre id="script-intro">您好，我叫韩超越。本科是西北农林科技大学电子信息工程，以专业第一成绩保研至浙江大学农业机械化工程硕士。我对自己的定位比较清晰：不是只做某一个应用场景，也不是只停留在离线模型训练，而是做复杂真实场景里的 AI 系统落地，尤其关注多模态感知、边缘部署和系统联调。
+
+本科阶段我就开始做机器人竞赛和机械创新设计竞赛，也担任过队长。这段经历让我很早意识到，工程项目真正难的不是某一个技术点，而是多个模块怎么协同，在真实约束下把系统做稳定。
+
+硕士三年，我最核心的工作是视觉触觉融合自动分拣系统。这个项目给我最大的训练，是让我完整走过一套 AI 系统从实验室验证到真实设备运行的过程。我参与了磁触觉传感器设计与标定，搭建多通道触觉数据采集流程，做数据清洗和标注；算法侧构建 CNN-BiLSTM-Attention 模型处理触觉时序数据，并结合 YOLOv8 做视觉定位；系统侧完成 UR5 手眼标定、运动规划和整机联调。最终系统在 88 次连续测试中成功率达到 97.77%，平均单周期 18.6 秒。
+
+除此之外，我还做过基于 SLAM 的导航机器人、低空无人机产量评估，以及自然语言驱动机械臂系统。这些项目看起来场景不同，但底层能力是一致的：感知模型怎么和真实硬件对接，部署后怎么保证时延和稳定性，现场出现问题时怎么定位到数据、模型、控制还是设备链路。
+
+所以我现在比较稳定的能力是：既能理解和优化深度学习模型，也能把模型部署到资源受限的边缘设备和真实系统里，还能处理多个子系统之间的联调、性能分析和问题定位。我选择寒武纪 AI 现场应用工程师，是因为这个岗位恰好要求这种能力组合：既要做模型迁移和性能优化，也要面对客户现场、推动问题闭环和交付落地。这和我过去的经历高度一致。</pre>
+          </article>
+
+          <article class="script-card searchable" data-search="项目介绍 触觉 分拣 系统">
+            <div class="script-head">
+              <h4>90 秒核心项目介绍</h4>
+              <button class="copy-btn" data-copy-target="script-project">复制</button>
+            </div>
+            <pre id="script-project">我最核心的项目是视觉触觉融合的水果原位感知与自动分拣系统。这个项目里我不是只负责某个算法点，而是从传感器、数据、模型到机器人系统集成都有深度参与。
+
+硬件侧，我参与 1x4 霍尔阵列磁触觉传感器设计与标定；数据侧，搭建多通道触觉信号采集流程，做清洗和标注；算法侧，构建 CNN-BiLSTM-Attention 模型处理触觉时序数据，水果分类准确率达到 99.26%，猕猴桃成熟度分级准确率达到 96.88%；系统侧，结合 YOLOv8 视觉定位、UR5 手眼标定和运动控制完成整机联调。
+
+这个项目对我最大的训练，不只是模型指标本身，而是让我真正理解一个 AI 系统要怎么从实验室走向可运行、可验证、可复现的真实设备。寒武纪现场应用工程师也需要把模型、平台和客户场景打通，所以这段经历对岗位是可以迁移的。</pre>
+          </article>
+
+          <article class="script-card searchable" data-search="为什么选择寒武纪 why cambricon">
+            <div class="script-head">
+              <h4>为什么选择寒武纪</h4>
+              <button class="copy-btn" data-copy-target="script-cambricon">复制</button>
+            </div>
+            <pre id="script-cambricon">寒武纪吸引我有三点。
+
+第一，它做的不只是某一个应用场景，而是 AI 芯片和系统软件平台，这意味着我可以把过去在机器人和边缘部署里积累的经验迁移到更广的客户场景中。
+
+第二，这个岗位不是单纯做算法，而是要做模型迁移、性能优化、客户现场支撑和系统联调，这和我过去“把东西跑起来”的经历高度一致。
+
+第三，我希望未来几年把自己成长成既懂模型、又懂平台、还能面对真实客户场景的工程师。寒武纪这个岗位给我的，不只是一个职位，而是一条更完整的成长路径。</pre>
+          </article>
+
+          <article class="script-card searchable" data-search="为什么不是农业 为什么转方向">
+            <div class="script-head">
+              <h4>为什么不是继续做农业</h4>
+              <button class="copy-btn" data-copy-target="script-agri">复制</button>
+            </div>
+            <pre id="script-agri">我并不认为自己是在离开农业，而是在把过去在农业场景里打磨出来的 AI 落地能力迁移到更广的技术平台上。
+
+我的核心积累不是农业知识本身，而是多传感器融合、边缘部署、复杂设备联调和现场问题闭环。这些能力在机器人、智能驾驶、工业视觉和 AI 芯片应用里都是通用的。
+
+如果去寒武纪，我不是把过去推翻重来，而是把过去做单个系统落地的经验，升级成围绕平台服务更多客户场景的能力。我觉得这是更适合我长期发展的路径。</pre>
+          </article>
+
+          <article class="script-card searchable" data-search="反问 面试官 入职 三个月 六个月">
+            <div class="script-head">
+              <h4>高质量反问模板</h4>
+              <button class="copy-btn" data-copy-target="script-ask">复制</button>
+            </div>
+            <pre id="script-ask">我有两个问题想请教一下。
+
+第一，如果我顺利入职，前三个月和前六个月最典型的工作内容分别是什么？比如会更偏评测、模型移植，还是已经开始接触真实客户项目？
+
+第二，从团队视角看，一个应届生在这个岗位上成长得比较快，通常体现在哪些具体指标上？是模型迁移效率、性能优化能力，还是和客户、算法、驱动同学的协作能力？
+
+如果面试官聊得比较深入，可以再补第三个问题：团队当前最常接触的模型类型和最棘手的性能瓶颈，通常集中在哪些环节？</pre>
+          </article>
+
+          <article class="script-card searchable" data-search="意愿 薪资 工作强度">
+            <div class="script-head">
+              <h4>意愿、工作强度与薪资表达</h4>
+              <button class="copy-btn" data-copy-target="script-offer">复制</button>
+            </div>
+            <pre id="script-offer">我目前手上确实有其他机会，所以我会更认真比较岗位内容和成长空间。就我自己的判断，寒武纪这个岗位对我的吸引力是很高的，因为它同时覆盖模型、平台和客户场景，和我的经历匹配度很强。
+
+对工作节奏，我对这类客户项目制岗位有心理预期，项目高峰期忙一些我可以接受，但我更关注的是这种投入是否能换来真实成长和更高价值的问题。
+
+薪资方面，我希望和岗位职责、技术要求以及工作城市匹配，具体数字我更愿意在流程后段和 HR 做理性沟通。如果双方对岗位内容和发展空间都认可，我是愿意积极推进的。</pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="section searchable" id="supervisor" data-search="主管 线下交流 咖啡馆 一对一 意愿 稳定性 长期发展 中国AI芯片 趋势 反问 模型迁移 客户项目">
+        <div class="section-head">
+          <div>
+            <h3>主管线下交流准备</h3>
+            <p>这部分按“咖啡馆一对一交流”单独重写，不再沿用普通技术面的答题节奏，而是更偏向岗位校准、长期动机、技术成熟度和主管视角的双向确认。你可以把它当成今天出门前最后一轮的主复习区。同内容也保留了 Markdown 版：<a href="./寒武纪_主管线下交流准备稿_2026-04-23.md">主管线下交流准备稿</a>。</p>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <article class="card searchable" data-search="真实目的 考察点 意愿 稳定性 可培养性">
+            <h4>这次交流真正想看什么</h4>
+            <ul class="list">
+              <li>你是不是真的想来寒武纪，而不是把它当作纯备选。</li>
+              <li>你能不能从“会做项目的学生”成长成“能扛客户项目的应用工程师”。</li>
+              <li>你能不能接受岗位的宽度：模型移植、性能优化、环境部署、系统联调和客户沟通都会碰。</li>
+              <li>你对寒武纪、国产 AI 芯片和岗位价值的理解，是不是已经形成了自己的判断。</li>
+              <li>你的沟通风格是不是稳定、真诚、有方法，值不值得主管继续往下推。</li>
+            </ul>
+          </article>
+
+          <article class="card searchable" data-search="四条主线 多模态 部署 联调 平台型岗位">
+            <h4>今天必须主动打出去的 4 条主线</h4>
+            <ul class="list">
+              <li>我不是只会做模型，我更擅长把模型放进真实系统，长期在多模态感知、边缘部署和系统联调里做事。</li>
+              <li>我不是在离开农业，而是在把场景化落地能力升级到更底层的平台型岗位。</li>
+              <li>我理解寒武纪的价值不只是芯片，而是芯片、基础软件、工具链和客户交付能力的组合。</li>
+              <li>我知道这个岗位的难点不只是技术，而是客户项目里的不确定性、边界澄清和问题闭环。</li>
+            </ul>
+          </article>
+
+          <article class="card searchable" data-search="交流气质 线下交流 避坑 真诚 稳定">
+            <h4>今天最该呈现的状态</h4>
+            <ul class="list">
+              <li>不要把自己讲成“什么都做过，但没有主线”，核心标签始终围绕多模态感知、部署、联调和落地。</li>
+              <li>不要过度吹自己已经很熟寒武纪工具链，更好的表达是“我知道学习地图，也形成了迁移和排障的方法论”。</li>
+              <li>不要把岗位理解成纯算法优化岗，要主动承认它是技术深度和客户交付并重的岗位。</li>
+              <li>不要表现得太佛，主管更在意你是否真的想来、是否能长期做下去。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="script-grid" style="margin-top: 16px;">
+          <article class="script-card searchable" data-search="1分钟自我介绍 主管交流">
+            <div class="script-head">
+              <h4>1 分钟自我介绍</h4>
+              <button class="copy-btn" data-copy-target="supervisor-intro">复制</button>
+            </div>
+            <pre id="supervisor-intro">主管您好，我是韩超越，浙江大学硕士。本科是电子信息工程，以专业第一成绩保研至浙大。过去几年我的主线是复杂场景里的 AI 系统落地，不是只做某个单点算法，而是把多模态感知、边缘部署和真实设备联调串起来。
+
+我硕士最核心的项目是视觉触觉融合自动分拣系统。这不只是一个算法项目，而是一套从传感器到机器人闭环的系统工程。我参与了磁触觉传感器设计与标定、多通道数据采集、CNN-BiLSTM-Attention 模型训练、YOLOv8 视觉定位，一直到 UR5 机械臂手眼标定和整机联调。最终系统在 88 次连续测试中成功率 97.77%，平均单周期 18.6 秒。
+
+除此之外，我还做过 SLAM 导航机器人、低空无人机产量评估，以及自然语言驱动机械臂系统。这些经历让我形成了一个稳定能力组合：既能理解和优化模型，也能把模型部署到受限硬件和真实设备上，还能处理复杂系统的多模块联调。
+
+我选择寒武纪，是因为这个岗位正好处在模型、芯片平台和客户项目落地的交汇处。不是说我要离开之前的方向，而是希望把单个系统的部署经验，升级成面向多个客户项目的模型迁移、性能优化和技术支撑能力。</pre>
+          </article>
+
+          <article class="script-card searchable" data-search="3分钟自我介绍 扩展版">
+            <div class="script-head">
+              <h4>3 分钟扩展版</h4>
+              <button class="copy-btn" data-copy-target="supervisor-intro-long">复制</button>
+            </div>
+            <pre id="supervisor-intro-long">我本科是西北农林科技大学电子信息工程，以专业第一成绩保研至浙江大学，硕士方向是农业机械化工程。但我对自己的定位一直不是“只做农业场景”，而是把自己放在“AI + 真实系统落地”这个交叉位置。
+
+硕士三年我做过视觉触觉分拣、SLAM 导航、低空无人机评估和自然语言机械臂几个项目，但最重要的是视觉触觉融合自动分拣系统。这个项目的特殊性在于，它不是某个技术点的展示，而是一套完整 AI 工程从零到一跑起来的过程。
+
+**硬件层：** 我参与了 1x4 霍尔阵列磁触觉传感器设计与标定，涉及磁场响应、信号采集、结构安装和传感器一致性调试。
+
+**数据层：** 我搭建多通道触觉信号采集流程，处理实时采样、降噪、同步和标注问题，保证后续模型训练的数据质量和可复现性。
+
+**算法层：** 我构建 CNN-BiLSTM-Attention 架构处理触觉时序数据，水果分类准确率 99.26%，成熟度分级准确率 96.88%。后续结合 YOLOv8 视觉定位，把视觉的空间信息和触觉的接触信息放到同一套分拣流程里。
+
+**系统层：** 我参与 UR5 机械臂手眼标定、运动规划、实时控制和整机联调。这个过程涉及坐标系变换、抓取位姿生成、执行节拍控制和异常情况处理。
+
+最终指标是 88 次连续测试成功率 97.77%，平均单周期 18.6 秒。这个结果对我最重要的意义不是“一个项目指标”，而是证明我有能力把传感器、模型、控制和真实设备串成闭环。
+
+**其他项目经历：**
+- SLAM 导航机器人：激光雷达、IMU、轮式里程计等多传感器融合
+- 低空无人机产量评估：从数据采集、视觉模型训练到边缘端部署
+- 自然语言驱动机械臂：把大模型、语音识别和机械臂控制流程串起来
+
+所以我现在形成的稳定能力是：既能理解和优化深度学习模型，也能把模型部署到边缘设备和真实系统里，还能处理多子系统联调、性能分析和问题定位。
+
+**为什么来寒武纪？**
+
+我经过思考，认为自己的下一步应该往平台型方向走。不是想离开过去的方向，而是希望把单个系统的落地经验，升级成围绕平台服务多个客户场景的能力。
+
+AI 现场应用工程师这个岗位的价值，我的理解是：不只是做模型迁移和性能优化，而是真正站在客户现场，理解客户模型和业务约束，把芯片平台能力转化成可运行、可测试、可交付的方案，并处理现场的不确定性和问题闭环。这和我过去做系统工程的思维很一致。
+
+寒武纪作为平台型 AI 公司，既做芯片，也做基础软件和工具链。我希望在这样的平台上，把自己从“能把一个系统跑通”进一步训练成“能帮助多个客户把模型稳定跑起来、跑得更快并完成交付”的工程师。</pre>
+          </article>
+
+          <article class="script-card searchable" data-search="为什么寒武纪 平台型公司">
+            <div class="script-head">
+              <h4>为什么是寒武纪</h4>
+              <button class="copy-btn" data-copy-target="supervisor-cambricon">复制</button>
+            </div>
+            <pre id="supervisor-cambricon">我选择寒武纪，核心有三点。
+第一，寒武纪是平台型 AI 公司，不只是做芯片本身，也做基础软件和工具链。这对我很有吸引力，因为我更想做“模型怎么真正跑起来、跑快、交付出去”这类事情。
+第二，这个岗位覆盖模型移植、性能优化、系统联调和客户项目，这和我过去一直在做的“从实验室模型到真实场景落地”的工作方式很一致。
+第三，我希望未来几年把自己成长成既懂模型、又懂平台、还能面对真实客户场景的工程师。寒武纪给我的不是一个单点岗位，而是一条更完整的成长路径。</pre>
+          </article>
+
+          <article class="script-card searchable" data-search="岗位理解 AI现场应用工程师 客户交付">
+            <div class="script-head">
+              <h4>岗位理解</h4>
+              <button class="copy-btn" data-copy-target="supervisor-role">复制</button>
+            </div>
+            <pre id="supervisor-role">我理解 AI 现场应用工程师，本质上是站在模型、芯片和客户场景的交汇处。
+往上要接开源模型、训练框架和算法团队，往下要接算子、运行时和硬件平台，往外要接客户环境、业务指标和交付压力。
+所以这个岗位不是单纯做算法，也不是传统意义上的纯 FAE，而是要把“模型能力”转成“客户可交付的工程能力”。
+具体工作我理解会包括三层：第一层是评测和迁移，把模型先跑通；第二层是定位瓶颈、做性能优化，把平台能力发挥出来；第三层是真实客户项目里的环境部署、系统联调、问题归因和交付支持。</pre>
+          </article>
+
+          <article class="script-card searchable" data-search="中国AI芯片趋势 国产AI芯片 平台生态">
+            <div class="script-head">
+              <h4>中国 AI 芯片趋势表达</h4>
+              <button class="copy-btn" data-copy-target="supervisor-trend">复制</button>
+            </div>
+            <pre id="supervisor-trend">我对中国 AI 芯片趋势的理解，核心是四点。
+第一，需求侧已经从“有没有算力”转向“算力怎么真正服务场景”，尤其是大模型、智能体、机器人和工业智能化，都会更强调推理部署、能效、稳定性和交付效率。
+第二，竞争不再只是单点芯片指标，而是软硬件协同能力。谁能把芯片、运行时、编译、推理引擎、框架适配和工具链做好，谁才更容易真正落地。
+第三，云端、边缘和端侧会继续分层演进。云端看大模型训练和高吞吐推理，边缘和端侧更看时延、功耗、成本和本地部署能力。
+第四，国产 AI 芯片未来比拼的不只是替代能力，而是生态能力，包括高性能芯片、基础软件、高质量数据集、行业标准和开发者生态。</pre>
+          </article>
+        </div>
+
+        <div class="table-wrap" style="margin-top: 18px;">
+          <table>
+            <thead>
+              <tr>
+                <th>主管高概率会问什么</th>
+                <th>考察点</th>
+                <th>你回答时要抓住什么</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="searchable" data-search="为什么转平台型岗位 农业 机器人 AI芯片">
+                <td>你为什么从农业/机器人场景转到 AI 芯片平台？</td>
+                <td>长期动机是否稳定</td>
+                <td>不是离开农业，而是把场景化落地能力升级到平台层。</td>
+              </tr>
+              <tr class="searchable" data-search="为什么还来寒武纪 其他offer">
+                <td>你已经有其他机会了，为什么还来寒武纪？</td>
+                <td>意愿度和长期判断</td>
+                <td>强调平台型岗位更难，但成长更完整，愿意认真推进。</td>
+              </tr>
+              <tr class="searchable" data-search="岗位和纯算法岗的区别">
+                <td>寒武纪这个岗位和纯算法岗最大的区别是什么？</td>
+                <td>岗位理解是否准确</td>
+                <td>核心不是做效果，而是把模型变成客户可交付系统。</td>
+              </tr>
+              <tr class="searchable" data-search="没用过寒武纪工具链 怎么上手">
+                <td>你没直接用过寒武纪工具链，怎么证明自己能上手？</td>
+                <td>可培养性和迁移能力</td>
+                <td>不回避短板，但强调迁移、兼容、profile、优化、回归这一套方法论是相通的。</td>
+              </tr>
+              <tr class="searchable" data-search="客户说先跑起来再说 需求字段化">
+                <td>如果客户说“先跑起来再说”，你会怎么做？</td>
+                <td>需求定义能力</td>
+                <td>先把“跑起来”字段化成业务指标、验收口径和边界风险。</td>
+              </tr>
+              <tr class="searchable" data-search="模型能跑但性能差 先查什么">
+                <td>如果模型能跑，但性能很差，你会先查什么？</td>
+                <td>工程白盒能力</td>
+                <td>先确认 baseline，再查图和算子兼容，再做 profile 定位瓶颈。</td>
+              </tr>
+              <tr class="searchable" data-search="岗位很宽 能否接受">
+                <td>你能接受工作内容比较宽吗？</td>
+                <td>是否愿意干项目杂活和联调</td>
+                <td>主动承认这就是岗位本质，很多价值来自问题定义、归因和闭环。</td>
+              </tr>
+              <tr class="searchable" data-search="三年规划 长期发展">
+                <td>你未来 3 年想成为什么样的人？</td>
+                <td>职业规划是否和岗位一致</td>
+                <td>短期补平台经验，中期能独立扛项目，长期成为懂模型、懂平台、懂交付的人。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-grid" style="margin-top: 16px;">
+          <article class="card searchable" data-search="主管已回答 3个月 6个月 培养路径 模型移植 性能优化">
+            <h4>主管已经回答过：前 3 个月和 6 个月做什么</h4>
+            <ul class="list">
+              <li>前几个月对应届生来说，核心不是脱产培训，而是“跟着做事”的培养。</li>
+              <li>起步通常先做评测、模型移植和性能数据跑通，把一个新模型先在寒武纪产品上运行起来。</li>
+              <li>第一阶段重点是“能跑通”，第二阶段重点是“性能优化”，要能定位到底是哪一块拖了性能。</li>
+              <li>再往后会逐步进入真实客户项目，协助客户做和寒武纪相关的模型迁移、优化和交付支持。</li>
+            </ul>
+          </article>
+
+          <article class="card searchable" data-search="主管已回答 技术栈 框架 算子 运行时 驱动">
+            <h4>主管已经回答过：团队最看重什么技术栈</h4>
+            <ul class="list">
+              <li>核心在框架、算子，以及算子下面的运行时库和驱动。</li>
+              <li>运行时和驱动层面“会用就行”，不要求一上来就对内核理解很深。</li>
+              <li>更重要的是熟悉框架和算子，能判断模型为什么跑不起来、是哪个算子不兼容。</li>
+              <li>进一步要能分析这个算子是什么结构、能否用别的算子拼接出来，再适配回框架并嵌入上层应用。</li>
+            </ul>
+          </article>
+
+          <article class="card searchable" data-search="主管已回答 日常 协作 项目组 大客户 小客户 mentor">
+            <h4>主管已经回答过：团队日常怎么协作</h4>
+            <ul class="list">
+              <li>团队是明显的客户项目制，工作节奏和资源分配都围绕项目走。</li>
+              <li>大客户一般几个人一起做，会有一个牵头；小客户可能一个人主做，但对应届生不会直接放养。</li>
+              <li>同项目组沟通最密集，不同项目组之间会做通用技术经验交流。</li>
+              <li>新人默认有 mentor 带，而且团队对新人保护比较彻底，不会一上来就独立扛项目。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="card-grid" style="margin-top: 16px;">
+          <article class="card searchable" data-search="主管已回答 工作节奏 加班 客户上线 节奏可控">
+            <h4>主管已经回答过：工作节奏和强度</h4>
+            <ul class="list">
+              <li>强度主要跟客户项目节奏绑定，不是固定长期高压。</li>
+              <li>如果客户正处于上线冲刺期，客户忙到几点，团队往往就要配合到几点。</li>
+              <li>如果项目进入平稳期，节奏就会明显放松。</li>
+              <li>主管原话的核心态度是：不是为了加班而加班，而是有事才加，没事会鼓励大家下班。</li>
+            </ul>
+          </article>
+
+          <article class="card searchable" data-search="主管已回答 客户支持范围 模型移植 环境部署 硬件联调">
+            <h4>主管已经回答过：客户支持会支持到多深</h4>
+            <ul class="list">
+              <li>客户如果对模型移植不熟，要支持模型移植。</li>
+              <li>客户如果对环境部署不熟，要支持环境部署。</li>
+              <li>客户如果对硬件结构和系统联调不熟，也可能要跟进去。</li>
+              <li>甚至在寒武纪芯片、别家 CPU、别家网卡混合联调时，只要甲方压过来，团队也可能要协助证明问题是不是寒武纪侧导致的。</li>
+            </ul>
+          </article>
+
+          <article class="card searchable" data-search="主管已回答 成长指标 新人评估 学习速度 独立带项目">
+            <h4>主管已经回答过：团队怎么判断新人是否成长起来</h4>
+            <ul class="list">
+              <li>主管强调没有单独的“考试式评估”，更看真实项目表现。</li>
+              <li>第一看学习速度和适应新事物的能力，做过一遍的事，换个场景能不能尽快自己接住。</li>
+              <li>第二看移植和优化的深度，比如复杂模型别人两周能做出来，你三四周还做不出来，那差距会很明显。</li>
+              <li>第三看岗位宽度接受度，是否愿意处理算法之外的环境、联调和客户问题；这会直接决定成长上限。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="table-wrap" style="margin-top: 18px;">
+          <table>
+            <thead>
+              <tr>
+                <th>你当时问过什么</th>
+                <th>主管回答的核心结论</th>
+                <th>你今天怎么利用这个信息</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="searchable" data-search="入职后3个月 6个月">
+                <td>入职后近 3 个月、近 6 个月会负责什么？</td>
+                <td>前期先评测、移植、性能跑通，后面再逐步进真实客户项目。</td>
+                <td>今天别再泛问培养路径，改问“哪类项目最能让新人进入正循环”。</td>
+              </tr>
+              <tr class="searchable" data-search="技术栈 芯片适配 模型优化">
+                <td>这个岗位主要负责哪类芯片算法适配、会碰哪些技术难题？</td>
+                <td>核心是框架、算子、运行时和驱动，重点是定位算子兼容和性能瓶颈。</td>
+                <td>今天可以往“最常见瓶颈是什么、最难的是图还是算子还是系统链路”上追问。</td>
+              </tr>
+              <tr class="searchable" data-search="团队日常 节奏 协作">
+                <td>团队日常和工作节奏是怎样的？</td>
+                <td>客户项目制，按项目配人，节奏跟客户上线节点走，同组沟通密集。</td>
+                <td>今天可以问“主管更欣赏什么样的协作方式、什么样的人会很快被信任”。</td>
+              </tr>
+              <tr class="searchable" data-search="新人怎么评估 成长指标">
+                <td>团队如何评估新人是否成长起来、能否独立带项目？</td>
+                <td>看学习速度、移植优化效率、客户问题解决能力和岗位宽度接受度。</td>
+                <td>今天可以把自己主动往这几个维度上对齐，别空泛说“我能学”。</td>
+              </tr>
+              <tr class="searchable" data-search="FAE 德州仪器 相似点">
+                <td>这个岗位和德州仪器那类 FAE 像不像？</td>
+                <td>有共通处，但更聚焦 AI 模型和芯片协同优化。</td>
+                <td>今天可以把岗位说成“技术深度更强的 AI 应用交付岗”，不要说成传统售前。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="check-grid" style="margin-top: 16px;">
+          <article class="check-card searchable" data-search="反问问题 主管 3个月 6个月 成长指标">
+            <div class="badge good">建议必问</div>
+            <h4>最值得问主管的 3 个问题</h4>
+            <ul class="list">
+              <li>如果我顺利入职，前 3 个月和前 6 个月最典型的工作内容分别会是什么？</li>
+              <li>从团队视角看，一个应届生在这个岗位上成长得比较快，通常体现在哪些具体指标上？</li>
+              <li>团队当前最常见、最棘手的问题类型主要集中在哪些环节？是算子适配、性能瓶颈、环境部署，还是客户场景复杂性？</li>
+            </ul>
+          </article>
+
+          <article class="check-card searchable" data-search="最后30分钟 复习顺序">
+            <div class="badge warn">临出门速复习</div>
+            <h4>最后 30 分钟怎么过</h4>
+            <ul class="list">
+              <li>先背顺 1 分钟自我介绍和“为什么寒武纪”。</li>
+              <li>再过一遍岗位理解和中国 AI 芯片趋势表达。</li>
+              <li>把“模型迁移四步法”再说顺一次：跑通 baseline、查兼容、做 profile、做优化回归。</li>
+              <li>最后记住 3 个主问题，不要到现场临时想反问。</li>
+            </ul>
+          </article>
+
+          <article class="check-card searchable" data-search="主管交流 气质 真诚 稳定 有方法">
+            <div class="badge good">最重要</div>
+            <h4>今天最该呈现的气质</h4>
+            <ul class="list">
+              <li>真诚：承认自己还没上过寒武纪真机，但不会把短板藏起来。</li>
+              <li>稳定：不是情绪性转方向，而是长期路线更清晰了。</li>
+              <li>有方法：你不是泛泛说“我能学”，而是知道自己怎么学、怎么跑通、怎么排障。</li>
+              <li>愿意干活：主管最看重的不是嘴上热情，而是你是否真的能进项目、扛问题、做闭环。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section searchable" id="quick10" data-search="10分钟 速背 自我介绍 why cambricon 模型迁移 量化 优化 反问 薪资 记忆卡片">
+        <div class="section-head">
+          <div>
+            <h3>10 分钟速背版</h3>
+            <p>这部分是线下面试进门前最后一轮复盘。按分钟走，不求面面俱到，目标是把“高分主线”迅速激活：你是谁、你做过什么、你怎么解决问题、你为什么选寒武纪。</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-card searchable" data-search="第1分钟 定位">
+            <small>第 1 分钟</small>
+            <h4>先定身份与主线</h4>
+            <ul>
+              <li>一句话身份：多模态感知 + 边缘部署 + 系统联调。</li>
+              <li>一句话能力：我擅长把模型真正跑到真实设备和真实场景。</li>
+              <li>一句话动机：从单场景落地升级到平台化落地。</li>
+            </ul>
+          </article>
+          <article class="timeline-card searchable" data-search="第2-3分钟 项目">
+            <small>第 2-3 分钟</small>
+            <h4>讲透一个项目闭环</h4>
+            <ul>
+              <li>按“数据采集 → 模型训练 → 部署联调 → 指标结果”讲。</li>
+              <li>说清自己负责的关键动作，不泛谈团队成果。</li>
+              <li>最后补一句岗位映射：这套能力可迁移到芯片平台。</li>
+            </ul>
+          </article>
+          <article class="timeline-card searchable" data-search="第4-6分钟 技术核心">
+            <small>第 4-6 分钟</small>
+            <h4>技术题四步框架</h4>
+            <ul>
+              <li>先给结论，再给步骤，再给指标，再给取舍。</li>
+              <li>部署题固定顺序：跑通基线、算子兼容、profile、优化回归。</li>
+              <li>所有回答都回到“可交付、可复现、可维护”。</li>
+            </ul>
+          </article>
+          <article class="timeline-card searchable" data-search="第7-8分钟 公司岗位">
+            <small>第 7-8 分钟</small>
+            <h4>公司与岗位认知</h4>
+            <ul>
+              <li>寒武纪是平台型公司：芯片 + 系统软件 + 落地生态。</li>
+              <li>岗位本质：模型迁移、性能优化、客户项目支撑。</li>
+              <li>你的匹配点：跨场景迁移能力和现场问题闭环能力。</li>
+            </ul>
+          </article>
+          <article class="timeline-card searchable" data-search="第9-10分钟 反问 薪资">
+            <small>第 9-10 分钟</small>
+            <h4>反问与收尾</h4>
+            <ul>
+              <li>问 3 个月/6 个月职责和成长指标。</li>
+              <li>对工作强度：可接受阶段高压，但关注成长价值。</li>
+              <li>对薪资：后段和 HR 理性沟通，先确认岗位匹配。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="script-grid" style="margin-top: 16px;">
+          <article class="script-card searchable" data-search="速背自我介绍 30秒">
+            <div class="script-head">
+              <h4>30 秒速背：自我定位</h4>
+              <button class="copy-btn" data-copy-target="quick-intro">复制</button>
+            </div>
+            <pre id="quick-intro">我是韩超越，主线不是只做模型训练，而是做“模型到真实系统落地”的闭环。我在多模态感知、边缘部署和机器人联调里积累比较多，能把算法、设备和现场问题串起来。这也是我选择寒武纪 AI 现场应用工程师的核心原因。</pre>
+          </article>
+          <article class="script-card searchable" data-search="速背迁移流程 30秒">
+            <div class="script-head">
+              <h4>30 秒速背：迁移优化流程</h4>
+              <button class="copy-btn" data-copy-target="quick-migrate">复制</button>
+            </div>
+            <pre id="quick-migrate">我的迁移流程是固定四步：先跑通功能基线，再做算子与图兼容检查，然后用 profile 定位瓶颈，最后做量化/融合/流水线等优化并回归精度和时延。这样做的目标不是单点提速，而是把模型做到可交付。</pre>
+          </article>
+          <article class="script-card searchable" data-search="速背公司理解 30秒">
+            <div class="script-head">
+              <h4>30 秒速背：寒武纪理解</h4>
+              <button class="copy-btn" data-copy-target="quick-company">复制</button>
+            </div>
+            <pre id="quick-company">我理解寒武纪是平台型 AI 公司，不只是卖芯片，而是同时做芯片和系统软件，让模型在真实业务里跑通、跑快、可维护。这个岗位最核心的价值，就是把模型能力转成客户可落地的工程能力。</pre>
+          </article>
+          <article class="script-card searchable" data-search="速背反问 30秒">
+            <div class="script-head">
+              <h4>30 秒速背：高质量反问</h4>
+              <button class="copy-btn" data-copy-target="quick-ask">复制</button>
+            </div>
+            <pre id="quick-ask">如果我顺利入职，前三个月和六个月最典型的工作内容分别是什么？团队评估新人是否可以独立带项目时，最关键的两个技术指标是什么？目前你们最常见的性能瓶颈主要在哪个环节？</pre>
+          </article>
+        </div>
+
+        <div class="table-wrap" style="margin-top: 18px;">
+          <table>
+            <thead>
+              <tr>
+                <th>高频概念</th>
+                <th>30 秒记忆点</th>
+                <th>知识链接</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ONNX 与模型导出</td>
+                <td>ONNX 是模型交换格式，迁移的目标是可复用图表示与跨平台部署。</td>
+                <td>
+                  <a href="https://onnx.ai/onnx/intro/">ONNX Intro</a><br />
+                  <a href="https://docs.pytorch.org/docs/stable/onnx.html">PyTorch ONNX</a>
+                </td>
+              </tr>
+              <tr>
+                <td>量化与性能折中</td>
+                <td>量化先看代表性校准集，再看敏感层，目标是“可接受精度损失下的延迟收益”。</td>
+                <td>
+                  <a href="https://docs.pytorch.org/docs/stable/quantization.html">PyTorch Quantization</a><br />
+                  <a href="https://arxiv.org/abs/1510.00149">Deep Compression</a>
+                </td>
+              </tr>
+              <tr>
+                <td>性能剖析</td>
+                <td>没有 profile 的优化基本是猜；先定位瓶颈，再做针对优化。</td>
+                <td>
+                  <a href="https://docs.pytorch.org/docs/stable/profiler.html">PyTorch Profiler</a><br />
+                  <a href="https://onnxruntime.ai/docs/performance/">ONNX Runtime Performance</a>
+                </td>
+              </tr>
+              <tr>
+                <td>BEV 感知</td>
+                <td>核心是把多视角观测统一到鸟瞰空间，利于感知与规划。</td>
+                <td>
+                  <a href="https://arxiv.org/abs/2008.05711">Lift-Splat-Shoot</a><br />
+                  <a href="https://arxiv.org/abs/2203.17270">BEVFormer</a>
+                </td>
+              </tr>
+              <tr>
+                <td>世界模型</td>
+                <td>不只表示当前状态，还做动态演化与未来预测。</td>
+                <td>
+                  <a href="https://arxiv.org/abs/1803.10122">World Models</a>
+                </td>
+              </tr>
+              <tr>
+                <td>推理引擎认知</td>
+                <td>推理优化是图、算子、内存、并行策略的系统工程，不是单点 trick。</td>
+                <td>
+                  <a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/quick-start-guide.html">TensorRT Quick Start</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section searchable" id="mock3rd" data-search="三面 模拟问答 寒武纪 现场应用工程师 模型迁移 性能优化 客户沟通 逻辑回答">
+        <div class="section-head">
+          <div>
+            <h3>寒武纪三面模拟问答</h3>
+            <p>这一轮按“技术深度 + 业务理解 + 协作成熟度”来设计。每题给你：考察意图、作答逻辑和示范回答。建议先练第 1、2、3、5、8 题。</p>
+          </div>
+        </div>
+
+        <div class="qa-stack">
+          <details class="qa-item" open>
+            <summary>
+              <span class="qa-index">Q1</span>
+              <span class="qa-title">
+                <strong>你已经有 offer，为什么还要来寒武纪？</strong>
+                <span>考察：动机真实性、职业规划清晰度、风险承受能力。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="note">
+                <strong>作答逻辑</strong>
+                <ul>
+                  <li>先承认已有选择，再说明比较维度是“成长路径而非短期收益”。</li>
+                  <li>强调寒武纪岗位与个人能力的结构匹配：模型迁移 + 平台优化 + 客户落地。</li>
+                  <li>最后给积极信号：如果双向匹配，会优先推进。</li>
+                </ul>
+              </div>
+              <div class="note">
+                <strong>示范回答</strong>
+                <p>我手上确实有其他机会，所以我会更认真比较长期成长曲线。对我来说，寒武纪岗位吸引力在于它不是单一业务算法岗，而是把模型、芯片和客户场景连起来的岗位。我的核心优势正是多模态部署和系统联调，如果在寒武纪做平台化落地，我的能力半径会更大。如果双方在岗位内容和发展路径上达成一致，我会优先推进寒武纪。</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">Q2</span>
+              <span class="qa-title">
+                <strong>给你一个在 GPU 上跑通的大模型，你怎么迁到目标芯片平台？</strong>
+                <span>考察：工程方法、迁移经验、指标意识。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="note">
+                <strong>作答逻辑</strong>
+                <ul>
+                  <li>先定义成功标准：功能正确、精度可接受、时延/吞吐达标。</li>
+                  <li>再讲步骤：模型导出 → 算子兼容 → 跑通基线 → profile → 优化回归。</li>
+                  <li>最后讲交付：脚本化、文档化、可复现。</li>
+                </ul>
+              </div>
+              <div class="note">
+                <strong>示范回答</strong>
+                <p>我会先把目标拆成三类指标：正确性、性能和稳定性。工程上先完成导出和图转换，确保模型功能先跑通；然后做算子和动态 shape 兼容检查，建立 baseline；接着用 profile 把瓶颈定位到算子、内存搬运或并行策略；最后按瓶颈做优化，比如图融合、量化、混合精度和流水线处理，并在真实数据上回归精度与延迟。整个过程会沉淀成可重复的迁移脚本和验收报告，保证可交付。</p>
+              </div>
+              <div class="note">
+                <strong>知识链接</strong>
+                <ul>
+                  <li><a href="https://onnx.ai/onnx/intro/">ONNX Introduction</a></li>
+                  <li><a href="https://docs.pytorch.org/docs/stable/onnx.html">torch.onnx</a></li>
+                  <li><a href="https://onnxruntime.ai/docs/performance/">ONNX Runtime Performance</a></li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">Q3</span>
+              <span class="qa-title">
+                <strong>量化后性能提升了，但精度下降明显，你怎么做 trade-off？</strong>
+                <span>考察：量化实践、误差定位、工程决策能力。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="note">
+                <strong>示范回答</strong>
+                <p>我会先定业务上能接受的精度边界，再做分层敏感性分析。通常先用代表性校准集做 PTQ baseline，如果退化过大，就定位高敏感层并做混合精度；对关键模块保留更高精度，对低敏感模块继续量化。必要时引入 QAT。目标不是“盲目最低 bit”，而是在验收指标下拿到最大性能收益。</p>
+              </div>
+              <div class="note">
+                <strong>知识链接</strong>
+                <ul>
+                  <li><a href="https://docs.pytorch.org/docs/stable/quantization.html">PyTorch Quantization</a></li>
+                  <li><a href="https://arxiv.org/abs/1510.00149">Deep Compression</a></li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">Q4</span>
+              <span class="qa-title">
+                <strong>客户现场联调时，CPU/网卡/加速卡混合环境出现问题，你如何界定责任边界？</strong>
+                <span>考察：现场排障框架、跨团队协作能力、风险控制。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="note">
+                <strong>示范回答</strong>
+                <p>我会优先构建最小复现实验，把问题从“大系统”压缩到“单链路可复现”。然后按输入、通信、算子执行、输出四段做日志和时间戳对齐，逐步切断可疑模块。并行推进两件事：一是内部定位根因，二是对客户做透明同步，明确当前证据和下一步动作。最终输出归因报告和回归用例，避免同类问题重复出现。</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">Q5</span>
+              <span class="qa-title">
+                <strong>请解释 BEV、世界模型、端到端三者关系，并给出你对落地路径的判断。</strong>
+                <span>考察：概念边界清晰度 + 工程落地判断。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="note">
+                <strong>示范回答</strong>
+                <p>我会把它们分三层：BEV 是空间表示层，把多视角观测统一到鸟瞰空间；世界模型是时空建模层，强调环境动态和未来演化预测；端到端是决策范式层，强调从传感输入到控制输出的整体优化。短中期我更看好融合路径：安全关键链路保留可解释模块化，局部高价值环节逐步引入端到端模型。</p>
+              </div>
+              <div class="note">
+                <strong>知识链接</strong>
+                <ul>
+                  <li><a href="https://arxiv.org/abs/2008.05711">Lift-Splat-Shoot (BEV)</a></li>
+                  <li><a href="https://arxiv.org/abs/2203.17270">BEVFormer</a></li>
+                  <li><a href="https://arxiv.org/abs/1803.10122">World Models</a></li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">Q6</span>
+              <span class="qa-title">
+                <strong>你如何证明“优化有效”，而不是只看到了偶然提速？</strong>
+                <span>考察：实验设计、统计意识、工程严谨性。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="note">
+                <strong>示范回答</strong>
+                <p>我会固定环境和输入分布，先做 baseline，再单变量改动并重复多次测量，关注均值和抖动区间。指标不只看时延，还看吞吐、资源占用和精度变化。所有优化都要附带回归用例和复现实验脚本，确保换机器、换版本后结论仍成立。</p>
+              </div>
+              <div class="note">
+                <strong>知识链接</strong>
+                <ul>
+                  <li><a href="https://docs.pytorch.org/docs/stable/profiler.html">PyTorch Profiler</a></li>
+                  <li><a href="https://onnxruntime.ai/docs/performance/">ONNX Runtime Performance</a></li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">Q7</span>
+              <span class="qa-title">
+                <strong>如何把“客户说先跑起来”转成可验收的技术目标？</strong>
+                <span>考察：需求澄清、交付管理、沟通能力。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="note">
+                <strong>示范回答</strong>
+                <p>我会把“跑起来”拆成三个字段：业务目标、验收口径、边界风险。比如业务目标是某场景下可连续推理，验收口径是时延、吞吐、精度阈值，边界风险是数据分布和硬件约束。三项都书面确认后再执行，这样可以显著减少返工和责任不清。</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">Q8</span>
+              <span class="qa-title">
+                <strong>你最大的技术短板是什么？如果入职，怎么补？</strong>
+                <span>考察：自我认知、学习闭环、执行计划。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="note">
+                <strong>示范回答</strong>
+                <p>我当前短板是对目标平台工具链的实操深度还不够，但我对迁移优化的方法论是成熟的。入职后我会按“1 周熟悉工具链 + 2 周跑通典型模型 + 4 周完成一次完整优化闭环”的节奏推进，并把过程沉淀成可复用文档。我的经验是，只要方法正确、反馈频率高，平台迁移学习速度会非常快。</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">Q9</span>
+              <span class="qa-title">
+                <strong>你怎么平衡“技术深度”和“客户沟通”？</strong>
+                <span>考察：岗位适配度，不是纯研发也不是纯商务。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="note">
+                <strong>示范回答</strong>
+                <p>我把沟通当作技术工作的一部分，而不是额外负担。客户沟通的目标不是“说服”，而是确保问题定义和验收口径一致。技术深度保证我能把问题做实，沟通能力保证我能把问题推进到闭环。AI 现场应用工程师需要的正是这两种能力的组合。</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>
+              <span class="qa-index">Q10</span>
+              <span class="qa-title">
+                <strong>最后反问：你会问什么，来判断这个团队值不值得加入？</strong>
+                <span>考察：候选人是否具备成熟职业判断。</span>
+              </span>
+              <span class="qa-chevron">›</span>
+            </summary>
+            <div class="qa-body">
+              <div class="note">
+                <strong>建议反问</strong>
+                <ul>
+                  <li>新人 3 个月和 6 个月分别对应的“可独立交付标准”是什么？</li>
+                  <li>团队最近 6 个月最有挑战的一次迁移/优化项目是什么？</li>
+                  <li>当前最常见的技术瓶颈位于算子、图优化还是系统联调链路？</li>
+                  <li>技术深耕与客户侧解决方案，是否有可定制成长路径？</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section searchable" id="knowledge" data-search="知识储备 产品线 MLU370 MLU220 MagicMind Neuware CNToolkit BANG PyTorch 模型迁移 性能优化 量化 客户项目">
+        <div class="section-head">
+          <div>
+            <h3>知识储备稿</h3>
+            <p>
+              这里分成两部分：第一部分是你要会讲的寒武纪“公司与平台画像”；第二部分是面向 AI 现场应用工程师的“技术与岗位知识骨架”。
+              注意：产品介绍视频是 <strong>2022-09-08</strong> 上传的公开课程版本，我用它理解产品框架；具体公开产品线则以当前官网页面补充为准。
+            </p>
+          </div>
+        </div>
+
+        <div class="knowledge-grid">
+          <article class="card">
+            <h4>公司与平台画像</h4>
+            <ul class="list">
+              <li>寒武纪的公开定位不是只卖芯片，而是做 AI 芯片与基础系统软件平台，强调云边端协同和软硬件一体。</li>
+              <li>从官方课程到官网产品页都能看到，它的价值链包含硬件产品、框架适配、推理部署、性能分析与客户落地。</li>
+              <li>所以这类岗位的关键不只是“会训练模型”，而是“能让模型在寒武纪平台上跑通、跑快、交付出去”。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h4>你可以直接说出的产品线版本</h4>
+            <ul class="list">
+              <li>云端：官网公开展示了 <code>MLU370-S4</code>、<code>MLU370-X8</code> 等云端 AI 加速卡，分别覆盖高密推理/训练和中高端训练场景。</li>
+              <li>边缘：官网公开展示了 <code>MLU220-M.2</code> 这类边缘 AI 加速卡，关键词是低功耗、易升级、适合端侧部署。</li>
+              <li>软件侧：开发者课程与文档里常见 <code>Cambricon PyTorch</code>、<code>MagicMind</code>、<code>CNToolkit</code>、<code>BANG C</code>、<code>CNStream</code> 等工具链与开发能力。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="table-wrap" style="margin-top: 18px;">
+          <table>
+            <thead>
+              <tr>
+                <th>知识点</th>
+                <th>你要讲出的版本</th>
+                <th>它和岗位的关系</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>产品理解</td>
+                <td>寒武纪公开产品覆盖云端与边缘，重点不是背型号，而是理解平台如何承接模型迁移、部署和优化。</td>
+                <td>体现你不是只懂算法，而是懂平台型公司的价值链。</td>
+              </tr>
+              <tr>
+                <td>Cambricon PyTorch / 框架适配</td>
+                <td>会意识到模型迁移通常从熟悉的开源框架入口开始，再往下走到算子和运行时。</td>
+                <td>对应“先把开源模型迁到寒武纪平台”。</td>
+              </tr>
+              <tr>
+                <td>MagicMind</td>
+                <td>把它理解成面向推理部署与图优化的核心工具之一，重点关注模型编译、部署和插件能力。</td>
+                <td>对应“跑通与跑快”的中间桥梁。</td>
+              </tr>
+              <tr>
+                <td>CNToolkit / Neuware</td>
+                <td>把它理解成编译、调试、分析、运行的工具集合，而不是单一库。</td>
+                <td>对应性能定位、问题排障和平台使用。</td>
+              </tr>
+              <tr>
+                <td>BANG C</td>
+                <td>理解为面向寒武纪平台的高性能开发与自定义算子能力，不需要面试时硬背语法，但要知道它存在的意义。</td>
+                <td>对应算子适配和深度优化的上层入口。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="knowledge-grid" style="margin-top: 18px;">
+          <article class="card searchable" data-search="模型迁移 流程">
+            <h4>模型迁移 8 步骨架</h4>
+            <ul class="list">
+              <li>明确目标模型、输入输出、精度基线和目标硬件。</li>
+              <li>检查框架版本、依赖和算子兼容性。</li>
+              <li>完成模型导出或转换，先追求功能跑通。</li>
+              <li>建立 baseline：精度、延迟、吞吐、显存/内存占用。</li>
+              <li>做 profile，定位瓶颈到底在算子、图、带宽还是前后处理。</li>
+              <li>按需做图优化、算子替换、混合精度、量化、并行或流水线优化。</li>
+              <li>在真实业务数据和真实环境中回归验证。</li>
+              <li>沉淀成可复用脚本、文档和用例，方便客户交付与后续维护。</li>
+            </ul>
+          </article>
+
+          <article class="card searchable" data-search="性能优化 量化 剪枝 profile">
+            <h4>性能优化回答模板</h4>
+            <ul class="list">
+              <li>先做功能对，再谈性能，不要一上来就只追 FPS。</li>
+              <li>量化要配代表性校准集，先看整体退化，再看敏感层混合精度。</li>
+              <li>剪枝优先考虑冗余通道或低贡献模块，不能伤到关键检测头/注意力/归一化层。</li>
+              <li>优化要同时看延迟、吞吐、稳定性和资源占用，别只看单点指标。</li>
+            </ul>
+          </article>
+
+          <article class="card searchable" data-search="客户项目 联调 现场支持">
+            <h4>客户项目制岗位的真实能力</h4>
+            <ul class="list">
+              <li>客户不会只问“模型怎么跑”，还会问环境怎么装、硬件怎么联、问题到底是谁的。</li>
+              <li>你要能把模糊需求改写成明确指标、验收口径和边界风险。</li>
+              <li>很多价值不在写代码本身，而在定位问题、推进协作、减少返工。</li>
+            </ul>
+          </article>
+
+          <article class="card searchable" data-search="新人培养 三个月 六个月">
+            <h4>从截图里推断出的岗位培养路径</h4>
+            <ul class="list">
+              <li>前三个月通常是跟着老同事做评测、模型移植和性能优化，不是纯脱产培训。</li>
+              <li>再往后会进入真实客户项目，按“客户要什么、平台缺什么”拆解问题。</li>
+              <li>面试官提到的核心成长维度，本质上是学习速度、迁移能力、问题闭环能力和技术宽度。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section searchable" id="kb" data-search="知识库 通识 基础概念 技术概念 检索 复习 ONNX 量化 蒸馏 剪枝 BEV 世界模型 推理优化">
+        <div class="section-head">
+          <div>
+            <h3>检索知识库（通识 + 基础 + 技术）</h3>
+            <p>这一块按“最小定义、记忆钩子、常见误区、权威链接”整理。面试前可全文搜索关键词，平时可按主题刷题式复习。</p>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <article class="card searchable" data-search="通识 沟通 协作 RCA">
+            <h4>通识与工程协作</h4>
+            <ul class="list">
+              <li><strong>RCA</strong>：根因分析不是找背锅人，是找“可复现、可修复”的主因链。</li>
+              <li><strong>SLA/SLO</strong>：先定义服务目标，优化才有边界，不然全是主观判断。</li>
+              <li><strong>需求字段化</strong>：目标指标、验收口径、边界风险三项缺一不可。</li>
+            </ul>
+          </article>
+          <article class="card searchable" data-search="AI基础 过拟合 泛化 蒸馏 剪枝">
+            <h4>AI 基础与压缩</h4>
+            <ul class="list">
+              <li><strong>过拟合与泛化</strong>：上线问题常来自分布偏移，而非训练集指标不足。</li>
+              <li><strong>蒸馏</strong>：用教师模型迁移暗知识，提高小模型性价比。</li>
+              <li><strong>剪枝/量化</strong>：目标是系统级收益，不是只比参数量。</li>
+            </ul>
+          </article>
+          <article class="card searchable" data-search="部署 推理 ONNX Runtime TensorRT">
+            <h4>部署与推理系统</h4>
+            <ul class="list">
+              <li><strong>ONNX</strong>：跨框架交换格式，不等于天然高性能。</li>
+              <li><strong>推理引擎</strong>：核心是图优化、算子实现、内存与调度策略。</li>
+              <li><strong>Profile 先行</strong>：先定位瓶颈，再做优化，避免盲目改动。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="table-wrap" style="margin-top: 18px;">
+          <table>
+            <thead>
+              <tr>
+                <th>主题</th>
+                <th>最小定义</th>
+                <th>记忆钩子</th>
+                <th>常见误区</th>
+                <th>知识链接</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="searchable" data-search="ONNX 模型交换">
+                <td>ONNX</td>
+                <td>神经网络模型的开放交换格式，便于跨框架、跨运行时部署。</td>
+                <td>“先统一表示，再谈运行优化”。</td>
+                <td>把 ONNX 当作性能优化工具本身。</td>
+                <td>
+                  <a href="https://onnx.ai/onnx/intro/">ONNX Intro</a>
+                </td>
+              </tr>
+              <tr class="searchable" data-search="torch.onnx 导出">
+                <td>torch.onnx</td>
+                <td>PyTorch 到 ONNX 的导出流程与兼容机制。</td>
+                <td>“能导出只是第一步，可部署才是目标”。</td>
+                <td>忽视动态 shape 与算子支持差异。</td>
+                <td>
+                  <a href="https://docs.pytorch.org/docs/stable/onnx.html">PyTorch ONNX Docs</a>
+                </td>
+              </tr>
+              <tr class="searchable" data-search="量化 PTQ QAT">
+                <td>量化（PTQ/QAT）</td>
+                <td>用低比特表示权重/激活，换取速度、内存和功耗收益。</td>
+                <td>“先 PTQ，必要时 QAT”。</td>
+                <td>只看速度，不看精度与稳定性回归。</td>
+                <td>
+                  <a href="https://docs.pytorch.org/docs/stable/quantization.html">PyTorch Quantization</a>
+                </td>
+              </tr>
+              <tr class="searchable" data-search="蒸馏 Distillation">
+                <td>知识蒸馏</td>
+                <td>通过教师模型软目标训练学生模型，提升小模型表现。</td>
+                <td>“以大带小，迁移暗知识”。</td>
+                <td>把蒸馏当成万能提速手段。</td>
+                <td>
+                  <a href="https://arxiv.org/abs/1503.02531">Distilling the Knowledge in a Neural Network</a>
+                </td>
+              </tr>
+              <tr class="searchable" data-search="剪枝 pruning">
+                <td>剪枝</td>
+                <td>移除低贡献连接/通道，减少计算与参数。</td>
+                <td>“剪枝看系统收益，不只看参数量”。</td>
+                <td>剪完不做结构重整与硬件友好映射。</td>
+                <td>
+                  <a href="https://arxiv.org/abs/1506.02626">Learning both Weights and Connections</a>
+                </td>
+              </tr>
+              <tr class="searchable" data-search="Deep Compression">
+                <td>压缩体系</td>
+                <td>剪枝 + 量化 + 编码协同，构建端侧可部署模型。</td>
+                <td>“三件套：剪、量、编”。</td>
+                <td>只做单一手段，忽略组合收益。</td>
+                <td>
+                  <a href="https://arxiv.org/abs/1510.00149">Deep Compression</a>
+                </td>
+              </tr>
+              <tr class="searchable" data-search="Profiler 性能分析">
+                <td>性能剖析</td>
+                <td>定位时延热点、算子耗时、内存瓶颈与流水线空转。</td>
+                <td>“无 profile，不优化”。</td>
+                <td>凭感觉改参数，缺少可复现证据链。</td>
+                <td>
+                  <a href="https://docs.pytorch.org/docs/stable/profiler.html">PyTorch Profiler</a>
+                </td>
+              </tr>
+              <tr class="searchable" data-search="ONNX Runtime 性能优化">
+                <td>ONNX Runtime 优化</td>
+                <td>围绕执行提供器、图优化、线程与内存策略调优。</td>
+                <td>“执行器决定下限，图优化决定上限”。</td>
+                <td>跳过 baseline 与回归测试直接上优化。</td>
+                <td>
+                  <a href="https://onnxruntime.ai/docs/performance/">ORT Performance</a>
+                </td>
+              </tr>
+              <tr class="searchable" data-search="TensorRT 推理引擎">
+                <td>TensorRT（对标认知）</td>
+                <td>面向 NVIDIA 平台的推理优化工具链，可帮助理解通用引擎思路。</td>
+                <td>“图、算子、内存、并行四件事”。</td>
+                <td>把不同平台工具链机械等同。</td>
+                <td>
+                  <a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/quick-start-guide.html">TensorRT Quick Start</a>
+                </td>
+              </tr>
+              <tr class="searchable" data-search="BEV 感知">
+                <td>BEV 感知</td>
+                <td>将多视角观测映射到鸟瞰空间，便于统一空间推理。</td>
+                <td>“从视角碎片到统一地图”。</td>
+                <td>把 BEV 误认为端到端决策本身。</td>
+                <td>
+                  <a href="https://arxiv.org/abs/2008.05711">Lift-Splat-Shoot</a><br />
+                  <a href="https://arxiv.org/abs/2203.17270">BEVFormer</a>
+                </td>
+              </tr>
+              <tr class="searchable" data-search="世界模型 World Model">
+                <td>世界模型</td>
+                <td>学习环境动态与未来演化，用于预测与决策评估。</td>
+                <td>“不只看现在，更要预测未来”。</td>
+                <td>把世界模型简化成单帧感知模型。</td>
+                <td>
+                  <a href="https://arxiv.org/abs/1803.10122">World Models</a>
+                </td>
+              </tr>
+              <tr class="searchable" data-search="寒武纪 产品 课程">
+                <td>寒武纪产品与平台认知</td>
+                <td>理解“芯片 + 系统软件 + 生态落地”的平台化定位。</td>
+                <td>“不是只卖算力，是交付能力”。</td>
+                <td>只背型号，不理解岗位价值链。</td>
+                <td>
+                  <a href="https://developer.cambricon.com/index/curriculum/details/id/34/classid/7.html">官方课程：寒武纪产品介绍</a><br />
+                  <a href="https://www.cambricon.com/index.php?a=lists&c=index&catid=365&m=content">官方产品总览</a>
+                </td>
+              </tr>
+              <tr class="searchable" data-search="MLU370 MLU220">
+                <td>云端/边缘产品线</td>
+                <td>云端偏训练与高吞吐推理，边缘偏低功耗与实时部署。</td>
+                <td>“云强算力，边重实时”。</td>
+                <td>用云端指标直接类比端侧场景。</td>
+                <td>
+                  <a href="https://www.cambricon.com/index.php?a=show&c=index&catid=406&id=3035&m=content">MLU370-S4/S8</a><br />
+                  <a href="https://www.cambricon.com/index.php?a=show&c=index&catid=354&id=1054&m=content">MLU220-M.2</a>
+                </td>
+              </tr>
+              <tr class="searchable" data-search="大模型迁移 现场应用工程师">
+                <td>现场应用工程师核心</td>
+                <td>把“模型可行”转成“客户可用”，涵盖迁移、优化、联调、交付。</td>
+                <td>“跑通是起点，交付是终点”。</td>
+                <td>把岗位误解成纯算法岗或纯支持岗。</td>
+                <td>
+                  <a href="https://www.bilibili.com/video/BV1Ct4y1775f/?share_source=copy_web&vd_source=e6ef1bf5d41faea9df5532d01ccdb9ac">寒武纪产品介绍视频</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-grid" style="margin-top: 16px;">
+          <article class="card searchable" data-search="记忆法 复习法">
+            <h4>复习建议（1 天）</h4>
+            <ul class="list">
+              <li>上午：刷“10 分钟速背版”3 轮，确保主线脱稿。</li>
+              <li>下午：做“三面模拟”至少 5 题口述录音，回听压缩废话。</li>
+              <li>晚上：在本知识库里按关键词搜索补弱项，并二次复述。</li>
+            </ul>
+          </article>
+          <article class="card searchable" data-search="复习建议 3天">
+            <h4>复习建议（3 天）</h4>
+            <ul class="list">
+              <li>Day1：修“表达结构”，保证所有回答先结论后过程。</li>
+              <li>Day2：修“技术深度”，重点迁移、量化、profile、联调。</li>
+              <li>Day3：修“岗位语言”，把所有故事都映射到交付价值。</li>
+            </ul>
+          </article>
+          <article class="card searchable" data-search="检索提示 关键词">
+            <h4>检索提示词</h4>
+            <p>
+              可直接搜索：<code>ONNX</code>、<code>量化</code>、<code>BEV</code>、<code>世界模型</code>、<code>迁移</code>、<code>profile</code>、
+              <code>客户联调</code>、<code>SLA</code>、<code>反问</code>、<code>薪资表达</code>。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section searchable" id="onsite" data-search="线下实操 checklist 句式 替换 面试技巧">
+        <div class="section-head">
+          <div>
+            <h3>线下实操</h3>
+            <p>最后一部分不是知识，而是你站在面试现场时真正会用到的动作和句式。很多时候，同一段经历，换一种说法，面试官感受到的职业成熟度会完全不同。</p>
+          </div>
+        </div>
+
+        <div class="check-grid">
+          <article class="check-card">
+            <div class="badge good">建议做</div>
+            <h4>回答技术题时</h4>
+            <ul class="list">
+              <li>先用一句话给结论，再展开过程。</li>
+              <li>优先说你亲手做过的，不要被带着讲太多“我看过的”。</li>
+              <li>每个答案最后加一句“如果映射到寒武纪岗位，我会怎么做”。</li>
+            </ul>
+          </article>
+
+          <article class="check-card">
+            <div class="badge warn">容易失分</div>
+            <h4>表达产品理解时</h4>
+            <ul class="list">
+              <li>不要只说“寒武纪很厉害、很头部”。</li>
+              <li>不要把网络传闻式的工作强度、福利当成事实去讲。</li>
+              <li>不要把“农业/机器人/智能驾驶”说成完全不相关的几个赛道。</li>
+            </ul>
+          </article>
+
+          <article class="check-card">
+            <div class="badge good">推荐句式</div>
+            <h4>当你没直接做过时</h4>
+            <ul class="list">
+              <li>“这个工具链我还没直接上手，但迁移和优化的核心逻辑我有实战经验。”</li>
+              <li>“我会先把功能跑通，再用 profile 去定位性能瓶颈。”</li>
+              <li>“我不回避这个短板，但我知道应该怎么补，而且补得比较快。”</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="table-wrap" style="margin-top: 18px;">
+          <table>
+            <thead>
+              <tr>
+                <th>原来容易说成</th>
+                <th>更成熟的替换说法</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>我觉得这些技术都差不多，应该都能做。</td>
+                <td>我过去做的是跨场景的 AI 落地，所以我对不同业务场景的迁移是有信心的，但我会先抓住共性的模型、部署和联调问题。</td>
+              </tr>
+              <tr>
+                <td>我没太具体了解寒武纪这边的情况。</td>
+                <td>我对公开产品和工具链做过基础了解，也知道这个岗位核心在模型迁移、性能优化和客户项目支撑，后面更想在真实项目中把理解补深。</td>
+              </tr>
+              <tr>
+                <td>我可以接受加班，问题不大。</td>
+                <td>我对项目高峰期的强度是有预期的，我更关注忙得有没有价值，能不能在真实项目里快速成长和承担更多职责。</td>
+              </tr>
+              <tr>
+                <td>我现在主要看薪资。</td>
+                <td>我会综合看岗位内容、成长空间和薪资匹配度，如果工作内容和发展方向足够契合，我是愿意积极推进的。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section searchable" id="sources" data-search="方法 来源 OCR RapidOCR OpenCV bilibili 官网 MLU370 MLU220 CNToolkit BANG ONNX PyTorch BEV 世界模型 arxiv">
+        <div class="section-head">
+          <div>
+            <h3>方法与来源</h3>
+            <p>这部分把我本次用到的本地材料、开源工具和公开网页都列出来。关于工作强度和福利等非官方二手信息，我只把它当作面试沟通准备，不把它作为事实结论写进正文。</p>
+          </div>
+        </div>
+
+        <div class="sources">
+          <div class="source-list">
+            <div class="source-item">
+              <strong>本地材料</strong>
+              <p>
+                <a href="./面试对话1.jpg">面试对话1.jpg</a>、
+                <a href="./面试对话2.jpg">面试对话2.jpg</a>、
+                <a href="./ocr_chat_extract.py">ocr_chat_extract.py</a>、
+                <a href="./ocr_transcript.md">ocr_transcript.md</a>、
+                <a href="../简历_韩超越_最终版_v4.md">简历_韩超越_最终版_v4.md</a>
+              </p>
+            </div>
+            <div class="source-item">
+              <strong>开源工具</strong>
+              <p>
+                本次图片文字提取使用了 <code>RapidOCR</code> 与 <code>OpenCV</code>，采用长图分段切片、增强、OCR、块级去重的方式完成。
+              </p>
+            </div>
+            <div class="source-item">
+              <strong>寒武纪公开课程与官方资料</strong>
+              <p>
+                <a href="https://developer.cambricon.com/index/curriculum/details/id/34/classid/7.html">官方课程：寒武纪产品介绍</a><br />
+                <a href="https://developer.cambricon.com/index/curriculum/details/id/23/classid/">官方课程：寒武纪软件栈概览</a><br />
+                <a href="https://developer.cambricon.com/index/curriculum/details/id/35/classid/7.html">官方课程：寒武纪软件栈综述（上）</a><br />
+                <a href="https://developer.cambricon.com/index/curriculum/details/id/36/classid/11.html">官方课程：寒武纪软件栈综述（下）</a><br />
+                <a href="https://www.cambricon.com/index.php?a=lists&c=index&catid=406">官方产品页：云端 AI 加速卡 MLU370-X8</a><br />
+                <a href="https://www.cambricon.com/index.php?a=show&c=index&catid=406&id=3035&m=content">官方新闻页：云端 AI 加速卡 MLU370-S4/S8</a><br />
+                <a href="https://www.cambricon.com/index.php?a=show&c=index&catid=354&id=1054&m=content">官方新闻页：边缘 AI 加速卡 MLU220-M.2</a>
+              </p>
+            </div>
+            <div class="source-item">
+              <strong>工具链与开发生态资料</strong>
+              <p>
+                <a href="https://developer.cambricon.com/index/curriculum/details/id/24/classid/7.html">官方课程：寒武纪 BANG 语言</a><br />
+                <a href="https://developer.cambricon.com/index/curriculum/details/id/31/classid/7.html">官方课程：精度调试</a><br />
+                <a href="https://developer.cambricon.com/index/curriculum/details/id/30/classid/3.html">官方课程：EasyDK 使用教程</a><br />
+                <a href="https://developer.cambricon.com/uploads/20220901/393cf849068a2623a2fd2e69da85dcc4.pdf">寒武纪性能剖析工具用户手册（PDF）</a><br />
+                <a href="https://sdk.cambricon.com/download?sdk_version=SDK%20v3.5.2&type=toolkit">CNToolkit 下载页 / SDK 入口</a>
+              </p>
+            </div>
+            <div class="source-item">
+              <strong>通用推理与部署权威文档</strong>
+              <p>
+                <a href="https://onnx.ai/onnx/intro/">ONNX 官方文档</a><br />
+                <a href="https://docs.pytorch.org/docs/stable/onnx.html">PyTorch ONNX 导出文档</a><br />
+                <a href="https://docs.pytorch.org/docs/stable/quantization.html">PyTorch 量化文档</a><br />
+                <a href="https://docs.pytorch.org/docs/stable/profiler.html">PyTorch 性能剖析文档</a><br />
+                <a href="https://onnxruntime.ai/docs/performance/">ONNX Runtime 性能优化文档</a>
+              </p>
+            </div>
+            <div class="source-item">
+              <strong>关键论文（概念校验）</strong>
+              <p>
+                <a href="https://arxiv.org/abs/2008.05711">Lift-Splat-Shoot（BEV）</a><br />
+                <a href="https://arxiv.org/abs/2203.17270">BEVFormer</a><br />
+                <a href="https://arxiv.org/abs/1803.10122">World Models</a><br />
+                <a href="https://arxiv.org/abs/1503.02531">Knowledge Distillation</a><br />
+                <a href="https://arxiv.org/abs/1510.00149">Deep Compression</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="source-list">
+            <div class="source-item">
+              <strong>用户提供的视频链接</strong>
+              <p>
+                <a href="https://www.bilibili.com/video/BV1Ct4y1775f/?share_source=copy_web&vd_source=e6ef1bf5d41faea9df5532d01ccdb9ac">B 站视频：寒武纪产品介绍</a><br />
+                这支视频更适合把握公司与产品框架。由于它是较早的公开课程镜像，我在正文中对当前产品线优先采用官网页面补充。
+              </p>
+            </div>
+            <div class="source-item">
+              <strong>本页的使用建议</strong>
+              <p>
+                先看“复盘判断”和“线下面试背诵稿”，再看“优化问答”和“知识储备稿”。如果你后面还有三面或线下面试，建议先把第 01、02、04、07、12 题完全讲顺，它们最容易直接影响结果。
+              </p>
+            </div>
+            <div class="source-item">
+              <strong>多源校验策略（本页方法）</strong>
+              <p>
+                1) 公司与产品信息优先用寒武纪官网与开发者平台。<br />
+                2) 基础技术概念优先用官方文档（PyTorch、ONNX、ONNX Runtime）。<br />
+                3) 核心学术概念优先引用原论文（arXiv）。<br />
+                4) 非官方二手内容仅作为面试准备背景，不作为事实结论。
+              </p>
+            </div>
+            <div class="source-item">
+              <strong>一句提醒</strong>
+              <p>
+                你不是在补一份“万能面经”，你是在把自己已有的工程经历改写成更符合寒武纪岗位语言的版本。这个岗位要的人，不是最会背概念的人，而是能把模型真的跑起来的人。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="footer-note">
+          备注：截图中存在部分豆包生成的补充内容、二手信息和 OCR 噪声。正文已经尽量以“真实面试语义 + 官方公开资料”做交叉修正；外部资料检索与校验时间为 2026-04-21（UTC+8）。
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const searchable = Array.from(document.querySelectorAll('.searchable'));
+    const navLinks = Array.from(document.querySelectorAll('.topbar-links a, .toc a'));
+    const sectionAnchors = Array.from(document.querySelectorAll('main .section[id], .hero[id]'));
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        const query = searchInput.value.trim().toLowerCase();
+        searchable.forEach((el) => {
+          const haystack = ((el.dataset.search || '') + ' ' + el.textContent).toLowerCase();
+          const matched = !query || haystack.includes(query);
+          el.classList.toggle('hidden-by-search', !matched);
+        });
+      });
+    }
+
+    const setActiveLink = () => {
+      let currentId = '';
+      sectionAnchors.forEach((section) => {
+        const top = section.getBoundingClientRect().top;
+        if (top <= 150) {
+          currentId = section.id;
+        }
+      });
+      navLinks.forEach((link) => {
+        const href = link.getAttribute('href') || '';
+        link.classList.toggle('active', href === `#${currentId}`);
+      });
+    };
+
+    window.addEventListener('scroll', setActiveLink, { passive: true });
+    setActiveLink();
+
+    document.querySelectorAll('.copy-btn').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const targetId = button.dataset.copyTarget;
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        try {
+          await navigator.clipboard.writeText(target.textContent.trim());
+          const oldText = button.textContent;
+          button.textContent = '已复制';
+          setTimeout(() => {
+            button.textContent = oldText;
+          }, 1400);
+        } catch (err) {
+          button.textContent = '复制失败';
+          setTimeout(() => {
+            button.textContent = '复制';
+          }, 1400);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

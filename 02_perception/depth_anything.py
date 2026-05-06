@@ -155,6 +155,9 @@ class DepthAnything:
         return points
 
 
+DepthAnythingEstimator = DepthAnything
+
+
 def main():
     parser = argparse.ArgumentParser(description="DepthAnything V2 深度估计")
     parser.add_argument("--input", type=str, required=True, help="输入图片路径")

@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>诺因智能 VLA Agent + 拓竹大模型算法面试备战总手册</title>
+  <style>
+    :root {
+      --bg: #f3f6f5;
+      --paper: #ffffff;
+      --paper-soft: #f8faf9;
+      --ink: #14212b;
+      --muted: #5b6873;
+      --line: #d8e1df;
+      --teal: #0e6971;
+      --blue: #1d4f86;
+      --orange: #bd5b2f;
+      --green: #40733f;
+      --red: #9c3f3f;
+      --code: #17202a;
+      --shadow: 0 14px 34px rgba(25, 43, 54, 0.08);
+      --radius: 8px;
+      --content: 1480px;
+      --topbar: 64px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, #eef4f3 0%, #f7f8f5 48%, #f1f4f6 100%);
+      font-family: "Aptos", "Bahnschrift", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(20, 33, 43, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(20, 33, 43, 0.035) 1px, transparent 1px);
+      background-size: 30px 30px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.32), transparent 82%);
+    }
+
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre { font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      background: rgba(246, 249, 248, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(216, 225, 223, 0.95);
+    }
+
+    .topbar-inner {
+      max-width: var(--content);
+      min-height: var(--topbar);
+      margin: 0 auto;
+      padding: 10px 22px;
+      display: grid;
+      grid-template-columns: minmax(250px, auto) minmax(260px, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(14, 105, 113, 0.2);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(14, 105, 113, 0.16), rgba(189, 91, 47, 0.12)),
+        #f9fbfb;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: var(--teal);
+      letter-spacing: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -2px;
+    }
+
+    .search {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 10px 12px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+      padding: 9px 11px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .btn:hover {
+      border-color: rgba(14, 105, 113, 0.38);
+      color: var(--teal);
+    }
+
+    .layout {
+      max-width: var(--content);
+      margin: 0 auto;
+      padding: calc(var(--topbar) + 26px) 22px 72px;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      gap: 22px;
+      position: relative;
+    }
+
+    aside {
+      position: sticky;
+      top: calc(var(--topbar) + 18px);
+      align-self: start;
+      max-height: calc(100vh - var(--topbar) - 34px);
+      overflow: auto;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+    }
+
+    .nav-title {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      margin: 4px 0 8px;
+    }
+
+    .nav a {
+      display: block;
+      padding: 7px 8px;
+      border-radius: 6px;
+      color: var(--ink);
+      font-size: 13px;
+      border: 1px solid transparent;
+    }
+
+    .nav a:hover {
+      background: var(--paper-soft);
+      border-color: var(--line);
+      text-decoration: none;
+      color: var(--teal);
+    }
+
+    main { min-width: 0; }
+
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--blue);
+      font-weight: 800;
+      letter-spacing: 0;
+      padding: 4px 0;
+      border-bottom: 2px solid rgba(29, 79, 134, 0.18);
+    }
+
+    h1, h2, h3, h4 { line-height: 1.28; letter-spacing: 0; }
+    h1 {
+      margin: 14px 0 12px;
+      font-size: clamp(28px, 4vw, 46px);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      padding-top: 8px;
+      font-size: 26px;
+    }
+
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 20px;
+    }
+
+    h4 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+    }
+
+    .lead {
+      max-width: 980px;
+      color: #40505b;
+      font-size: 17px;
+      margin: 0;
+    }
+
+    .stats {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper-soft);
+      padding: 12px;
+    }
+
+    .stat b {
+      display: block;
+      font-size: 24px;
+      color: var(--teal);
+      line-height: 1.2;
+    }
+
+    .stat span { color: var(--muted); font-size: 13px; }
+
+    section.block {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin: 18px 0;
+      scroll-margin-top: calc(var(--topbar) + 18px);
+    }
+
+    .grid-2, .grid-3, .grid-4 {
+      display: grid;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper-soft);
+      padding: 14px;
+    }
+
+    .card h3, .card h4 {
+      margin-top: 0;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      padding: 2px 7px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 2px 4px 2px 0;
+    }
+
+    .tag.teal { color: var(--teal); border-color: rgba(14, 105, 113, 0.28); }
+    .tag.orange { color: var(--orange); border-color: rgba(189, 91, 47, 0.28); }
+    .tag.green { color: var(--green); border-color: rgba(64, 115, 63, 0.28); }
+    .tag.blue { color: var(--blue); border-color: rgba(29, 79, 134, 0.28); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: table;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px 11px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #edf4f2;
+      color: #20303a;
+      font-weight: 800;
+    }
+
+    .quote {
+      border-left: 4px solid var(--teal);
+      background: #f4f9f8;
+      padding: 12px 14px;
+      margin: 12px 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      color: #24333d;
+    }
+
+    .warn {
+      border-left-color: var(--orange);
+      background: #fff7f1;
+    }
+
+    .danger {
+      border-left-color: var(--red);
+      background: #fff6f6;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 0;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 12px 14px;
+      font-weight: 800;
+      background: #f5f8f8;
+      color: #1c2d38;
+    }
+
+    details[open] summary {
+      border-bottom: 1px solid var(--line);
+      color: var(--teal);
+    }
+
+    .details-body {
+      padding: 14px;
+    }
+
+    pre {
+      overflow: auto;
+      border-radius: var(--radius);
+      background: var(--code);
+      color: #ecf4f7;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      line-height: 1.62;
+    }
+
+    code {
+      background: rgba(20, 33, 43, 0.07);
+      color: #233543;
+      border-radius: 5px;
+      padding: 1px 5px;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .flow div {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 10px;
+      text-align: center;
+      font-weight: 800;
+      color: #263946;
+    }
+
+    .hot-grid {
+      columns: 2;
+      column-gap: 26px;
+      margin-top: 8px;
+    }
+
+    .hot-grid li {
+      break-inside: avoid;
+      margin: 0 0 6px;
+      padding-left: 2px;
+    }
+
+    .source-list li { margin-bottom: 8px; }
+    .hidden { display: none !important; }
+
+    .search-status {
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 72px;
+      text-align: right;
+    }
+
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static; max-height: none; }
+      .topbar-inner { grid-template-columns: 1fr; }
+      .top-actions { justify-content: space-between; }
+      .stats, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-2, .flow { grid-template-columns: 1fr; }
+      .hot-grid { columns: 1; }
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 14px; }
+      .layout { padding: calc(var(--topbar) + 100px) 12px 44px; }
+      .hero, section.block { padding: 18px; }
+      .stats { grid-template-columns: 1fr; }
+      table { display: block; overflow-x: auto; }
+    }
+
+    @media print {
+      .topbar, aside, .btn { display: none !important; }
+      body { background: #fff; }
+      body::before { display: none; }
+      .layout { display: block; padding: 0; max-width: none; }
+      .hero, section.block { box-shadow: none; break-inside: avoid; }
+      a { color: #000; text-decoration: underline; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">VLA</div>
+        <div>
+          <div class="brand-title">诺因智能 + 拓竹 面试备战总手册</div>
+          <div class="brand-sub">VLA Agent / 大模型算法 / 代码复现 / Hot100</div>
+        </div>
+      </div>
+      <input class="search" id="searchBox" type="search" placeholder="搜索：OpenVLA、ACT、MCP、vLLM、手写Attention、打印失败诊断..." />
+      <div class="top-actions">
+        <span class="search-status" id="searchStatus">全部</span>
+        <button class="btn" onclick="toggleDetails(true)">展开问答</button>
+        <button class="btn" onclick="toggleDetails(false)">收起问答</button>
+        <button class="btn" onclick="window.print()">打印</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <div class="nav-title">目录</div>
+      <nav class="nav">
+        <a href="../面试知识库_互跳总入口.html">互跳总入口</a>
+        <a href="#overview">作战总览</a>
+        <a href="#final-sprint">最终冲刺</a>
+        <a href="#local-graph">本地知识网</a>
+        <a href="#map">能力知识图谱</a>
+        <a href="#knowin">诺因智能专项</a>
+        <a href="#gigaai">极佳视界专项</a>
+        <a href="#bambu">拓竹专项</a>
+        <a href="#github-repos">GitHub 项目库</a>
+        <a href="#qa">高频问答库</a>
+        <a href="#coding">代码复现与 Vibe Coding</a>
+        <a href="#hot100">Hot100 刷题库</a>
+        <a href="#plan">四周训练计划</a>
+        <a href="#sources">资料来源</a>
+      </nav>
+      <div class="nav-title" style="margin-top:16px;">本地 Markdown</div>
+      <nav class="nav">
+        <a href="./00_README_版图与使用路径.md">00 README</a>
+        <a href="./01_能力知识图谱.md">01 能力图谱</a>
+        <a href="./02_诺因智能_VLA_Agent_专项知识库.md">02 诺因专项</a>
+        <a href="./03_拓竹_大模型算法_专项知识库.md">03 拓竹专项</a>
+        <a href="./14_极佳视界_GigaAI_具身基模专项知识库.md">14 极佳专项</a>
+        <a href="./15_极佳视界_GigaAI_面试问答与背诵稿.md">15 极佳问答</a>
+        <a href="./06_Hot100刷题库.md">06 Hot100</a>
+        <a href="./08_GitHub优质项目源码阅读路线.md">08 源码路线</a>
+        <a href="./09_知识点交叉索引.md">09 交叉索引</a>
+        <a href="./10_最终背诵稿_压缩版.md">10 最终背诵</a>
+        <a href="./11_自主迭代学习法_ACT_PLAN.md">11 自主迭代</a>
+        <a href="./12_模拟面试压测题库.md">12 模拟压测</a>
+        <a href="./13_本轮自主优化总结.md">13 优化总结</a>
+      </nav>
+    </aside>
+
+    <main>
+      <article class="hero searchable" id="overview">
+        <div class="eyebrow">2026-04-29 版 · 单页合并 HTML</div>
+        <h1>诺因智能 VLA Agent + 拓竹大模型算法面试备战总手册</h1>
+        <p class="lead">
+          这份 HTML 把新增知识库、面试库、问答库、代码复现库和 Hot100 刷题库合并成一份可搜索、可打印、可持续扩展的面试总稿。当前已扩展极佳视界 GigaAI 具身基模线，覆盖世界模型、VLA、后训练、数据闭环和 benchmark。核心目标不是堆概念，而是把回答训练成“结论清楚、机制扎实、项目可证、边界诚实”的工程表达。
+        </p>
+        <div class="stats">
+          <div class="stat"><b>3</b><span>目标岗位：诺因 VLA Agent / 拓竹大模型算法 / 极佳具身基模</span></div>
+          <div class="stat"><b>7</b><span>知识模块：VLA、Agent、RAG、部署、3D、代码、算法</span></div>
+          <div class="stat"><b>20+</b><span>高频问答与项目追问</span></div>
+          <div class="stat"><b>100</b><span>Hot100 手撕算法清单</span></div>
+        </div>
+      </article>
+
+      <section class="block searchable" id="final-sprint">
+        <h2>最终冲刺入口</h2>
+        <p>
+          如果只剩最后一天，按这四个入口走：先背诵，再压测，再补源码证据，最后刷算法模板。不要再漫无目的扩资料。
+        </p>
+        <div class="grid-4">
+          <div class="card">
+            <h3>背诵</h3>
+            <p>15 秒、45 秒、2 分钟自我介绍；诺因/拓竹核心回答；最终反问。</p>
+            <a class="tag teal" href="./10_最终背诵稿_压缩版.md">最终背诵稿</a>
+          </div>
+          <div class="card">
+            <h3>压测</h3>
+            <p>诺因 2 小时模拟、拓竹大模型模拟、快问快答、评分表。</p>
+            <a class="tag orange" href="./12_模拟面试压测题库.md">模拟面试题库</a>
+          </div>
+          <div class="card">
+            <h3>源码</h3>
+            <p>LeRobot、OpenVLA、ACT、Diffusion、LangGraph、MCP、vLLM、BambuStudio。</p>
+            <a class="tag blue" href="./08_GitHub优质项目源码阅读路线.md">源码阅读路线</a>
+          </div>
+          <div class="card">
+            <h3>算法</h3>
+            <p>Hot100 题型模板和压测清单，重点保正确率和讲解节奏。</p>
+            <a class="tag green" href="./06_Hot100刷题库.md">Hot100</a>
+          </div>
+        </div>
+        <div class="quote">
+          自主迭代方法：<a href="./11_自主迭代学习法_ACT_PLAN.md">Plan -> Act -> Review -> Re-plan</a>。每轮都必须产出能背、能跑、能讲或能复盘的东西。
+        </div>
+      </section>
+
+      <section class="block searchable" id="local-graph">
+        <h2>本地知识网</h2>
+        <p>
+          这一节是“跳转地图”：从公司、知识点、源码项目三个角度，把本地已有资料串起来。更完整的交互式入口在
+          <a href="../面试知识库_互跳总入口.html">面试知识库互跳总入口</a>。
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>公司主线</h3>
+            <p>寒武纪、诺因、拓竹、极佳视界四条线统一放到同一个入口，方便面试前切换。</p>
+            <div>
+              <a class="tag teal" href="../面试知识库_互跳总入口.html">总入口</a>
+              <a class="tag blue" href="../寒武纪/寒武纪_AI现场应用工程师面试备战手册.html">寒武纪</a>
+              <a class="tag orange" href="./02_诺因智能_VLA_Agent_专项知识库.md">诺因</a>
+              <a class="tag green" href="./03_拓竹_大模型算法_专项知识库.md">拓竹</a>
+              <a class="tag teal" href="./极佳视界_GigaAI_具身基模面试手册.html">极佳视界</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3>知识点连线</h3>
+            <p>VLA、Agent Brain、RAG、vLLM、3D 打印、Hot100 都做了交叉索引。</p>
+            <div>
+              <a class="tag teal" href="./09_知识点交叉索引.md">交叉索引</a>
+              <a class="tag teal" href="./10_最终背诵稿_压缩版.md">最终背诵</a>
+              <a class="tag blue" href="../Agent_VLA记忆与大小脑协同补充手册.md">记忆与大小脑</a>
+              <a class="tag orange" href="../诺因智能_算法部署与工程坑点手册.md">部署坑点</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3>源码阅读</h3>
+            <p>10 个 GitHub 项目已拉取到本地，并整理成源码阅读路线。</p>
+            <div>
+              <a class="tag teal" href="./08_GitHub优质项目源码阅读路线.md">源码路线</a>
+              <a class="tag blue" href="../../_external_refs/github_interview_repos/openvla/README.md">OpenVLA</a>
+              <a class="tag teal" href="../../_external_refs/github_interview_repos/giga-brain-0/README.md">GigaBrain</a>
+              <a class="tag green" href="../../_external_refs/github_interview_repos/BambuStudio/README.md">BambuStudio</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block searchable" id="map">
+        <h2>能力知识图谱</h2>
+        <div class="quote">
+          面试定位：你不是只会背大模型名词的人，也不是只会做传统机器人控制的人。更好的画像是：有真实机器人闭环经验，也做过 Agent/RAG 系统，正在把两条线汇合到具身 Agent / VLA / 大模型产品工程化方向。
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>机器人闭环</h3>
+            <p>传感器、采集、标定、模型、真机部署、失败复盘。</p>
+            <span class="tag teal">触觉分拣</span><span class="tag teal">UR5</span><span class="tag teal">机械臂</span>
+          </div>
+          <div class="card">
+            <h3>VLA / Policy</h3>
+            <p>LeRobot、ACT、Diffusion Policy、OpenVLA、动作表示、控制频率。</p>
+            <span class="tag orange">Action Chunk</span><span class="tag orange">Policy</span><span class="tag orange">真机评测</span>
+          </div>
+          <div class="card">
+            <h3>Agent Brain</h3>
+            <p>任务拆解、工具调用、状态维护、记忆、失败恢复、安全约束。</p>
+            <span class="tag green">ReAct</span><span class="tag green">MCP</span><span class="tag green">RAG</span>
+          </div>
+        </div>
+
+        <h3>岗位能力矩阵</h3>
+        <table>
+          <thead><tr><th>模块</th><th>面试官想验证</th><th>你的证据</th><th>继续补强</th></tr></thead>
+          <tbody>
+            <tr><td>机器人系统闭环</td><td>是否懂真实环境中的感知、控制、部署</td><td>触觉分拣、UR5、机械臂语音视觉控制</td><td>用指标和失败模式讲深</td></tr>
+            <tr><td>VLA / 模仿学习</td><td>是否理解数据、动作、horizon、真机坑</td><td>LeRobot、ACT、Diffusion、OpenVLA 学习线</td><td>小规模复现脚本和日志</td></tr>
+            <tr><td>大模型算法</td><td>Transformer、RAG、微调、推理是否扎实</td><td>RAG Agent、LLM 调用和工具编排</td><td>vLLM、KV cache、LoRA、幻觉治理</td></tr>
+            <tr><td>工程与代码</td><td>能否现场写出可运行代码</td><td>Python 项目、机械臂控制链路</td><td>手写 attention、Agent loop、Hot100</td></tr>
+          </tbody>
+        </table>
+
+        <h3>标准回答骨架</h3>
+        <pre><code>我的结论是...
+原因有三点...
+放到我的项目里，对应的是...
+如果继续做，我会优先验证...
+这个方案的边界是...</code></pre>
+      </section>
+
+      <section class="block searchable" id="knowin">
+        <h2>诺因智能 VLA Agent 专项</h2>
+        <p>
+          公开资料中，诺因智能围绕家庭机器人和具身智能展开，关键词包括 KnowinDream、KnowinBrain、Action Tokenizer。面试时不要把无法验证的内部实现说死，更稳的表达是：从公开信息看，岗位核心会落在家庭机器人场景下的任务理解、VLA/policy、动作表示、数据闭环和真机执行。
+        </p>
+
+        <div class="flow">
+          <div>用户任务</div>
+          <div>Agent Brain</div>
+          <div>VLA / Policy</div>
+          <div>Safety Controller</div>
+          <div>真实机器人</div>
+        </div>
+
+        <h3>VLA 的正确理解</h3>
+        <div class="grid-2">
+          <div class="card">
+            <h4>一句话</h4>
+            <p>VLA 是把图像、语言和机器人状态统一映射到动作或动作条件的模型。它的价值是跨任务泛化，落地难点是动作表示、本体适配、控制频率、数据质量和安全执行。</p>
+          </div>
+          <div class="card">
+            <h4>不要这样讲</h4>
+            <p>不要只说“VLA 就是视觉语言模型加动作头”。机器人动作会进入物理世界，错一次可能撞、掉、卡，所以必须考虑控制链路和安全边界。</p>
+          </div>
+        </div>
+
+        <h3>Agent Brain 和 VLA 的分工</h3>
+        <table>
+          <thead><tr><th>层级</th><th>职责</th><th>输入</th><th>输出</th><th>失败风险</th></tr></thead>
+          <tbody>
+            <tr><td>Agent Brain</td><td>理解任务、拆子任务、维护状态、调用工具、重规划</td><td>用户指令、记忆、环境摘要</td><td>子目标、工具调用、恢复策略</td><td>状态过期、工具乱调、计划不可执行</td></tr>
+            <tr><td>VLA / Policy</td><td>给定观测和子目标，生成动作或 action chunk</td><td>图像、语言子目标、机器人状态</td><td>连续动作、离散 skill、action token</td><td>动作漂移、域差异、归一化错误</td></tr>
+            <tr><td>Safety / Controller</td><td>限速、插值、碰撞保护、急停</td><td>策略动作、关节状态、约束</td><td>安全控制命令</td><td>延迟、抖动、保护不足</td></tr>
+          </tbody>
+        </table>
+
+        <h3>开源方法对比</h3>
+        <table>
+          <thead><tr><th>方法</th><th>核心思想</th><th>优点</th><th>真机风险</th><th>面试抓手</th></tr></thead>
+          <tbody>
+            <tr><td>LeRobot</td><td>机器人学习数据、训练、评估基础设施</td><td>统一 record/replay/visualize/train</td><td>schema、同步、动作语义仍需自己核对</td><td>先打通数据链路，再谈大模型</td></tr>
+            <tr><td>ACT</td><td>一次预测未来一段 action chunk</td><td>训练稳定，适合 baseline</td><td>chunk 边界抖动、响应滞后、reset 不彻底</td><td>监控边界 L2 jump 和队列状态</td></tr>
+            <tr><td>Diffusion Policy</td><td>用去噪过程生成动作序列</td><td>适合多峰动作和复杂操作</td><td>推理慢、queue underflow、stale action</td><td>latency、queue size、控制频率一起看</td></tr>
+            <tr><td>OpenVLA / Octo</td><td>视觉语言动作统一建模</td><td>语义泛化强，多任务潜力大</td><td>本体差异、crop、unnormalization、target-domain gap</td><td>zero-shot 不是终点，适配和评测才关键</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Action Tokenizer 怎么讲</h3>
+        <div class="quote">
+          我会把 Action Tokenizer 理解为把机器人连续动作转换成模型更容易学习和生成的表示。它的好处是能和 token-based 模型统一，但必须小心量化误差、动作平滑和不同机器人动作空间的适配。
+        </div>
+
+        <h3>机器人数据闭环</h3>
+        <table>
+          <thead><tr><th>环节</th><th>关键问题</th><th>你要讲出的工程判断</th></tr></thead>
+          <tbody>
+            <tr><td>采集</td><td>谁示教、采什么、频率多少</td><td>图像、关节、夹爪、语言、成功失败标签都要保留</td></tr>
+            <tr><td>对齐</td><td>图像和动作是否同步</td><td>统一时间戳、插值、丢帧检测，不然后面 loss 没意义</td></tr>
+            <tr><td>清洗</td><td>哪些数据不能训练</td><td>卡顿、误操作、无意义 pause、标定错误要剔除或标记</td></tr>
+            <tr><td>表示</td><td>action 到底是什么</td><td>joint position、joint delta、EE pose、velocity、skill token 要明确</td></tr>
+            <tr><td>回流</td><td>失败如何再利用</td><td>建立 failure taxonomy，做 hard case 再采样</td></tr>
+          </tbody>
+        </table>
+
+        <h3>真机部署坑点</h3>
+        <div class="grid-3">
+          <div class="card"><h4>动作接口</h4><p>归一化、joint order、夹爪编码、单位、限位。先 replay raw action，不经过模型也要能成功。</p></div>
+          <div class="card"><h4>控制时序</h4><p>policy latency、控制频率、action queue、异步推理。不要只盯离线 loss。</p></div>
+          <div class="card"><h4>视觉输入</h4><p>crop、分辨率、相机标定、光照和遮挡。模型看到的图必须可视化检查。</p></div>
+        </div>
+      </section>
+
+      <section class="block searchable" id="gigaai">
+        <h2>极佳视界 GigaAI 具身基模专项</h2>
+        <p>
+          这条线按“世界模型数据引擎 + VLA 具身大脑 + 本体场景闭环”准备。重点不是泛泛背具身智能，而是能把 GigaWorld、GigaBrain、后训练、benchmark 和真实数据闭环说成一套能运行的工程系统。
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>GigaWorld</h3>
+            <p>世界模型作为数据引擎，生成更丰富的具身交互数据，再由真实 benchmark 校准。</p>
+            <a class="tag teal" href="./极佳视界_GigaAI_具身基模面试手册.html#papers">论文精讲</a>
+            <a class="tag blue" href="../../_external_refs/github_interview_repos/giga-world-0/README.md">源码</a>
+          </div>
+          <div class="card">
+            <h3>GigaBrain</h3>
+            <p>世界模型增强的 VLA，重点看 LeRobot 数据、动作归一化、训练、推理和 server/client。</p>
+            <a class="tag orange" href="./14_极佳视界_GigaAI_具身基模专项知识库.md">专项知识库</a>
+            <a class="tag blue" href="../../_external_refs/github_interview_repos/giga-brain-0/README.md">源码</a>
+          </div>
+          <div class="card">
+            <h3>Benchmark / 数据闭环</h3>
+            <p>从任务切片、失败归因、补数据策略到回归测试，回答预训练和后训练岗位最常见追问。</p>
+            <a class="tag green" href="./15_极佳视界_GigaAI_面试问答与背诵稿.md">问答背诵</a>
+            <a class="tag teal" href="./极佳视界_GigaAI_具身基模面试手册.html#benchmark">Benchmark</a>
+          </div>
+        </div>
+        <h3>极佳视界 60 秒回答</h3>
+        <div class="quote">
+          我理解极佳视界的核心路线是：用 GigaWorld 提升具身数据效率，用 GigaBrain 承接视觉、语言和动作的泛化执行，再用本体、场景和 benchmark 把模型拉回真实物理世界。这个方向和我自己的经历匹配：我有真实机器人闭环经验，知道数据、动作和控制器会怎么出问题；我也做过大模型 Agent，知道复杂任务需要状态、工具和失败恢复。
+        </div>
+      </section>
+
+      <section class="block searchable" id="bambu">
+        <h2>拓竹大模型算法专项</h2>
+        <p>
+          拓竹的业务不是纯聊天机器人，而是 3D 打印全链路产品。大模型算法岗最有价值的准备方式，是把 Transformer/RAG/推理部署这些通用能力，落到 Bambu Studio、Bambu Handy、MakerWorld、切片、材料、打印失败诊断等具体业务入口。
+        </p>
+
+        <h3>3D 打印 AI 工作流</h3>
+        <div class="flow">
+          <div>模型获取</div>
+          <div>模型检查</div>
+          <div>切片参数</div>
+          <div>打印监控</div>
+          <div>失败复盘</div>
+        </div>
+
+        <h3>大模型基础必会</h3>
+        <div class="grid-3">
+          <div class="card">
+            <h4>Attention</h4>
+            <p><code>softmax(QK^T / sqrt(d_k))V</code>。Query 查什么，Key 被查索引，Value 被聚合。Multi-Head 让不同子空间关注不同关系。</p>
+          </div>
+          <div class="card">
+            <h4>KV Cache</h4>
+            <p>自回归推理缓存历史 K/V，新 token 只算当前 Q/K/V。它能省计算，但长上下文会吃显存。</p>
+          </div>
+          <div class="card">
+            <h4>LoRA</h4>
+            <p>冻结原模型，用低秩矩阵近似权重增量。适合低成本领域适配，但 rank、目标层和数据质量很关键。</p>
+          </div>
+        </div>
+
+        <h3>RAG 与幻觉治理</h3>
+        <table>
+          <thead><tr><th>风险</th><th>3D 打印例子</th><th>处理方式</th></tr></thead>
+          <tbody>
+            <tr><td>知识过期</td><td>不同固件、机型、切片版本参数不同</td><td>metadata 过滤：机型、材料、版本、来源、时间</td></tr>
+            <tr><td>参数乱编</td><td>随口给喷嘴温度、热床温度、速度</td><td>参数必须来自检索证据或安全范围</td></tr>
+            <tr><td>不安全建议</td><td>让用户拆高温、电气、运动部件</td><td>安全规则硬约束，高风险问题保守回答</td></tr>
+            <tr><td>场景不清</td><td>不知道材料、机型、失败现象</td><td>先追问，拿到最小诊断信息再回答</td></tr>
+          </tbody>
+        </table>
+
+        <h3>vLLM / Serving 面试抓手</h3>
+        <div class="quote">
+          大模型部署不是只看参数量，而要同时看首 token 延迟、平均 token 延迟、并发吞吐、显存占用和上下文长度。产品里要按场景权衡：故障诊断要更准，实时交互要更快，知识问答要可追溯。
+        </div>
+
+        <h3>打印失败诊断助手设计</h3>
+        <table>
+          <thead><tr><th>模块</th><th>输入</th><th>算法能力</th><th>输出</th></tr></thead>
+          <tbody>
+            <tr><td>信息收集</td><td>机型、材料、喷嘴、温度、层高、用户描述</td><td>表单约束 + 追问策略</td><td>结构化 case</td></tr>
+            <tr><td>现象识别</td><td>失败图片、日志、设备状态</td><td>多模态识别、规则校验</td><td>首层失败、拉丝、翘边、堵头等候选标签</td></tr>
+            <tr><td>知识检索</td><td>候选标签、机型、材料</td><td>RAG + rerank + metadata 过滤</td><td>官方或可信证据片段</td></tr>
+            <tr><td>诊断生成</td><td>证据、用户上下文</td><td>LLM 生成 + 安全约束</td><td>原因排序、验证步骤、修复建议、引用来源</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="block searchable" id="github-repos">
+        <h2>GitHub 项目库速查</h2>
+        <p>
+          项目都在 <code>_external_refs/github_interview_repos</code> 下，使用 shallow + sparse checkout 拉取，主要服务面试读源码和小复现。详细阅读路线见
+          <a href="./08_GitHub优质项目源码阅读路线.md">GitHub 优质项目源码阅读路线</a>。
+        </p>
+        <table>
+          <thead><tr><th>项目</th><th>本地入口</th><th>对应面试问题</th><th>先看文件</th></tr></thead>
+          <tbody>
+            <tr><td>LeRobot</td><td><a href="../../_external_refs/github_interview_repos/lerobot/README.md">README</a></td><td>机器人数据链路怎么打通？</td><td><code>lerobot_record.py</code>、<code>lerobot_train.py</code>、policy 目录</td></tr>
+            <tr><td>OpenVLA</td><td><a href="../../_external_refs/github_interview_repos/openvla/README.md">README</a></td><td>VLA 如何从图像和语言输出动作？</td><td><code>openvla_utils.py</code>、<code>run_libero_eval.py</code></td></tr>
+            <tr><td>GigaWorld-0</td><td><a href="../../_external_refs/github_interview_repos/giga-world-0/README.md">README</a></td><td>世界模型怎样成为具身数据引擎？</td><td><code>pack_data.py</code>、<code>inference.py</code>、<code>giga_world_0_video.py</code></td></tr>
+            <tr><td>GigaBrain-0</td><td><a href="../../_external_refs/github_interview_repos/giga-brain-0/README.md">README</a></td><td>世界模型增强 VLA 如何训练和部署？</td><td><code>compute_norm_stats.py</code>、<code>convert_from_hdf5.py</code>、<code>inference_server.py</code></td></tr>
+            <tr><td>GigaWorld-Policy</td><td><a href="../../_external_refs/github_interview_repos/giga-world-policy/Readme.md">README</a></td><td>action-centered WAM 如何兼顾动作质量和推理效率？</td><td><code>compute_t5_embedding.py</code>、<code>wa_pipeline.py</code>、<code>transformer_wa.py</code></td></tr>
+            <tr><td>ACT</td><td><a href="../../_external_refs/github_interview_repos/act/README.md">README</a></td><td>action chunking 有什么优缺点？</td><td><code>policy.py</code>、<code>detr_vae.py</code></td></tr>
+            <tr><td>Diffusion Policy</td><td><a href="../../_external_refs/github_interview_repos/diffusion_policy/README.md">README</a></td><td>扩散策略为什么适合复杂动作？</td><td><code>diffusion_policy/policy</code>、<code>diffusion_policy/model</code></td></tr>
+            <tr><td>LangGraph</td><td><a href="../../_external_refs/github_interview_repos/langgraph/README.md">README</a></td><td>Agent 怎么做状态图和中断恢复？</td><td><code>libs/langgraph</code>、tests</td></tr>
+            <tr><td>MCP Python SDK</td><td><a href="../../_external_refs/github_interview_repos/mcp-python-sdk/README.md">README</a></td><td>MCP 和 Function Calling 什么关系？</td><td><code>src/mcp/client/session.py</code>、<code>types</code></td></tr>
+            <tr><td>vLLM</td><td><a href="../../_external_refs/github_interview_repos/vllm/README.md">README</a></td><td>大模型服务如何优化吞吐和延迟？</td><td><code>entrypoints</code>、<code>sampling_params.py</code>、<code>forward_context.py</code></td></tr>
+            <tr><td>BambuStudio</td><td><a href="../../_external_refs/github_interview_repos/BambuStudio/README.md">README</a></td><td>拓竹业务链路和切片软件怎么理解？</td><td><code>src/libslic3r</code>、<code>src/slic3r</code></td></tr>
+            <tr><td>TripoSR</td><td><a href="../../_external_refs/github_interview_repos/TripoSR/README.md">README</a></td><td>图像到 3D 和可打印性怎么结合？</td><td><code>run.py</code>、<code>tsr/system.py</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="block searchable" id="qa">
+        <h2>高频问答库</h2>
+
+        <details open>
+          <summary>Q1：请你做一个 1 分钟自我介绍。</summary>
+          <div class="details-body">
+            <p>我是韩超越，浙江大学机械工程硕士。我的经历比较像一条从真实机器人闭环走向具身智能的路线：硕士阶段做过视觉-触觉融合的水果分拣机器人，从传感器、采集、建模到 UR5 真机闭环都参与；另外独立做过自然语言驱动的机械臂系统，把语音、LLM、视觉和执行链路串起来；也做过 RAG + ReAct Agent 项目，熟悉工具调用、知识库和系统边界。所以我现在希望往 VLA / Embodied Agent / 大模型工程化方向继续走，做的不只是模型 demo，而是能在真实系统里稳定运行的智能能力。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q2：为什么投诺因智能？</summary>
+          <div class="details-body">
+            <p>我看重的是诺因做的是具身智能里最核心的系统问题：家庭机器人需要理解任务、维护状态、调用多种能力，并把结果落到真实动作上。我的经历正好在真实机器人闭环和 Agent 系统之间，所以我希望参与这种把 Agent Brain、VLA、数据闭环和真机执行结合起来的工作。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q3：为什么投拓竹？</summary>
+          <div class="details-body">
+            <p>拓竹吸引我的地方是，它不是把 AI 放在一个抽象场景里，而是有非常明确的硬件产品和用户工作流。3D 打印里有大量知识密集问题，比如材料、切片、模型修复、失败诊断、社区内容理解，大模型能真正降低用户成本。我做过 RAG/Agent 和真实系统集成，所以对这种“模型能力落到产品链路”的方向很感兴趣。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q4：你的触觉项目和 VLA 有什么关系？</summary>
+          <div class="details-body">
+            <p>它不是 VLA 项目，但它给了我真实机器人最后一公里的经验。VLA 在接触阶段经常会遇到视觉不足、物体滑移、抓取状态不确定的问题，而触觉正好补的是这部分信息。我做触觉项目时，从传感器、数据、模型到 UR5 闭环都做过，所以我对真实部署里的噪声、标定、延迟和失败模式有比较直接的体感。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q5：你的机械臂语言控制项目是不是只是 demo？</summary>
+          <div class="details-body">
+            <p>我不会把它夸成完整 VLA，但它不是普通聊天 demo。它至少打通了语言输入、意图解析、技能映射、动作执行和安全回退这条链路。它的价值是让我理解了一个具身 Agent 原型最基本的问题：大模型不能裸输出控制量，必须经过结构化动作、约束和回退。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q6：ACT、Diffusion Policy、OpenVLA 怎么比较？</summary>
+          <div class="details-body">
+            <p>ACT 是很好的小脑 baseline，一次预测 action chunk，结构清晰但要注意 chunk 边界抖动；Diffusion Policy 更擅长复杂多峰动作分布，但推理成本更高；OpenVLA 更强调视觉语言动作统一和语义泛化，但落地时要处理动作接口和目标域适配。我会先用 ACT/Diffusion 建稳定基线，再接 OpenVLA 做泛化能力提升。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q7：如果 VLA 真机效果不好，你怎么排查？</summary>
+          <div class="details-body">
+            <p>我会先分层排查，而不是直接调模型。第一看数据和动作接口：归一化、joint order、控制频率、相机预处理；第二看策略输出：动作幅度、chunk 边界、是否 stale；第三看环境：标定、光照、物体位置；最后才判断模型能力不足。这样能避免把工程 bug 误判成算法问题。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q8：Function Calling、MCP、ReAct 怎么区分？</summary>
+          <div class="details-body">
+            <p>Function Calling 是结构化工具调用，让模型输出可校验的工具名和参数；MCP 更像工具和资源接入协议，解决不同工具如何标准化暴露给 Agent 的问题；ReAct 是推理和行动交替的范式，模型根据观察结果继续规划。三者可以组合：MCP 提供工具，Function Calling 调工具，ReAct 组织多步循环。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q9：RAG 和微调怎么选？</summary>
+          <div class="details-body">
+            <p>如果知识频繁变化、需要可追溯，比如机型参数、材料设置、故障手册，我会优先 RAG；如果是稳定的表达风格或任务格式，比如客服语气、分类输出格式，可以用 SFT/LoRA 固化。两者不是替代关系，实际产品里常常是 RAG 提供事实，微调提供能力和风格。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q10：怎么降低大模型幻觉？</summary>
+          <div class="details-body">
+            <p>我会从三层做：第一，检索层保证证据质量，用 metadata、rerank 和版本过滤；第二，生成层要求答案引用来源，缺证据时追问或拒答；第三，业务层加安全规则，比如涉及拆机、高温、电气风险的建议必须保守。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q11：Multi-Head Attention 怎么讲？</summary>
+          <div class="details-body">
+            <p>Attention 是用 Query 和 Key 算相关性，再加权聚合 Value。Multi-Head 是把表示空间切成多个头，让不同头关注不同关系，最后拼接并线性变换。实现时最容易错的是张量维度、mask 广播和 <code>sqrt(d_k)</code> 缩放。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q12：vLLM 的价值是什么？</summary>
+          <div class="details-body">
+            <p>vLLM 的核心价值在 serving 效率，尤其是 KV cache 管理和高并发场景。产品里很多请求上下文长度不同，如果 KV cache 管理低效，显存碎片和吞吐都会很差。vLLM 这类框架能更好地利用显存，提高吞吐，降低部署成本。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q13：如果让你设计拓竹打印失败诊断助手？</summary>
+          <div class="details-body">
+            <p>我会先定义输入：用户描述、机型、材料、切片参数、打印日志、失败照片。系统上用多模态模型做图像现象识别，用 RAG 检索对应机型和材料的官方知识，再让 LLM 生成分层诊断：最可能原因、验证步骤、低风险修复建议。评测上不仅看答案对不对，还要看是否安全、是否可执行、是否减少用户重试成本。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q14：你最大的短板是什么？</summary>
+          <div class="details-body">
+            <p>我在大规模 VLA 训练上还没有工业级经验，这是事实。但我不是从零开始：我有真实机器人闭环、Agent/RAG 工程、LeRobot/ACT/Diffusion/OpenVLA 的学习线。我的补法是先把小规模复现和数据链路打扎实，再逐步上更大的模型和更多任务。</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="block searchable" id="coding">
+        <h2>代码复现与 Vibe Coding</h2>
+        <div class="quote">
+          现场写代码的核心不是炫技巧，而是稳定交付：复述需求，明确输入输出，先写最小可运行版本，再补边界、日志和复杂度解释。
+        </div>
+
+        <h3>必练任务清单</h3>
+        <table>
+          <thead><tr><th>任务</th><th>训练目标</th><th>面试官可能追问</th></tr></thead>
+          <tbody>
+            <tr><td>手写 Multi-Head Attention</td><td>张量维度、mask、softmax、缩放</td><td>为什么除以 sqrt(d_k)，KV cache 怎么接</td></tr>
+            <tr><td>最小 ReAct Agent</td><td>工具调用循环、观察反馈、终止条件</td><td>如何防止乱调工具和死循环</td></tr>
+            <tr><td>Function Calling 校验</td><td>JSON schema、工具白名单、参数校验</td><td>为什么不能信任模型输出</td></tr>
+            <tr><td>Action Chunk Queue</td><td>policy 一次输出 k 个动作，控制器逐步消费</td><td>chunk 边界抖动怎么检测</td></tr>
+            <tr><td>RAG 检索评测</td><td>Recall@k、MRR、引用准确率</td><td>怎么区分检索错和生成错</td></tr>
+            <tr><td>打印失败诊断 MVP</td><td>结构化输入 + RAG + 安全生成</td><td>如何处理不确定和高风险建议</td></tr>
+          </tbody>
+        </table>
+
+        <h3>手写 Multi-Head Attention 最小版</h3>
+        <pre><code>import math
+import torch
+from torch import nn
+
+
+class MultiHeadSelfAttention(nn.Module):
+    def __init__(self, embed_dim: int, num_heads: int, dropout: float = 0.0):
+        super().__init__()
+        assert embed_dim % num_heads == 0
+        self.embed_dim = embed_dim
+        self.num_heads = num_heads
+        self.head_dim = embed_dim // num_heads
+        self.qkv = nn.Linear(embed_dim, 3 * embed_dim)
+        self.proj = nn.Linear(embed_dim, embed_dim)
+        self.drop = nn.Dropout(dropout)
+
+    def forward(self, x: torch.Tensor, mask: torch.Tensor | None = None) -> torch.Tensor:
+        bsz, seq_len, dim = x.shape
+        qkv = self.qkv(x)
+        qkv = qkv.view(bsz, seq_len, 3, self.num_heads, self.head_dim)
+        qkv = qkv.permute(2, 0, 3, 1, 4)
+        q, k, v = qkv[0], qkv[1], qkv[2]
+
+        scores = q @ k.transpose(-2, -1)
+        scores = scores / math.sqrt(self.head_dim)
+        if mask is not None:
+            scores = scores.masked_fill(mask == 0, float("-inf"))
+
+        attn = torch.softmax(scores, dim=-1)
+        attn = self.drop(attn)
+        out = attn @ v
+        out = out.transpose(1, 2).contiguous().view(bsz, seq_len, dim)
+        return self.proj(out)</code></pre>
+
+        <h3>Action Chunk Queue 最小版</h3>
+        <pre><code>from collections import deque
+
+
+class ActionChunkRunner:
+    def __init__(self, policy, chunk_size):
+        self.policy = policy
+        self.chunk_size = chunk_size
+        self.queue = deque()
+
+    def reset(self):
+        self.queue.clear()
+
+    def select_action(self, obs):
+        if not self.queue:
+            chunk = self.policy(obs)
+            assert len(chunk) == self.chunk_size
+            self.queue.extend(chunk)
+        return self.queue.popleft()</code></pre>
+
+        <div class="quote warn">
+          面试解释：这个结构的风险是 chunk 边界可能出现动作跳变，所以真机部署时要监控边界前后动作差值，必要时做 temporal ensemble 或阶段切换时 flush queue。
+        </div>
+      </section>
+
+      <section class="block searchable" id="hot100">
+        <h2>Hot100 刷题库</h2>
+        <p>目标是 20-30 分钟内写出正确代码、讲清复杂度、说出边界条件。每题复盘四行：题型、关键不变量、复杂度、第一次错在哪里。</p>
+
+        <h3>四周节奏</h3>
+        <table>
+          <thead><tr><th>周</th><th>重点</th><th>目标</th></tr></thead>
+          <tbody>
+            <tr><td>第 1 周</td><td>哈希、双指针、滑窗、数组、矩阵</td><td>建立基本代码手感</td></tr>
+            <tr><td>第 2 周</td><td>链表、二叉树、图、回溯</td><td>训练递归和指针</td></tr>
+            <tr><td>第 3 周</td><td>二分、栈、堆、贪心</td><td>建立模板</td></tr>
+            <tr><td>第 4 周</td><td>动态规划、技巧题、二刷错题</td><td>面试压测</td></tr>
+          </tbody>
+        </table>
+
+        <h3>100 题清单</h3>
+        <ol class="hot-grid">
+          <li>两数之和 - 哈希</li><li>字母异位词分组 - 哈希</li><li>最长连续序列 - 哈希</li><li>移动零 - 双指针</li><li>盛最多水的容器 - 双指针</li>
+          <li>三数之和 - 排序双指针</li><li>接雨水 - 双指针/栈</li><li>无重复字符的最长子串 - 滑窗</li><li>找到字符串中所有字母异位词 - 滑窗</li><li>和为 K 的子数组 - 前缀和</li>
+          <li>滑动窗口最大值 - 单调队列</li><li>最小覆盖子串 - 滑窗</li><li>最大子数组和 - DP</li><li>合并区间 - 排序</li><li>轮转数组 - 三次反转</li>
+          <li>除自身以外数组的乘积 - 前后缀</li><li>缺失的第一个正数 - 原地哈希</li><li>矩阵置零 - 标记</li><li>螺旋矩阵 - 边界</li><li>旋转图像 - 转置反转</li>
+          <li>搜索二维矩阵 II - 右上角</li><li>相交链表 - 双指针</li><li>反转链表 - 三指针</li><li>回文链表 - 快慢指针</li><li>环形链表 - 快慢指针</li>
+          <li>环形链表 II - 入环点</li><li>合并两个有序链表 - dummy</li><li>两数相加 - carry</li><li>删除倒数第 N 个结点 - 快慢指针</li><li>两两交换链表节点 - dummy</li>
+          <li>K 个一组翻转链表 - 分组反转</li><li>随机链表复制 - 哈希</li><li>排序链表 - 归并</li><li>合并 K 个升序链表 - 堆</li><li>LRU 缓存 - 哈希双链表</li>
+          <li>二叉树中序遍历 - 栈/递归</li><li>二叉树最大深度 - DFS</li><li>翻转二叉树 - 递归</li><li>对称二叉树 - 镜像</li><li>二叉树直径 - 树形 DP</li>
+          <li>二叉树层序遍历 - BFS</li><li>有序数组转 BST - 分治</li><li>验证 BST - 中序/上下界</li><li>BST 第 K 小 - 中序</li><li>二叉树右视图 - BFS</li>
+          <li>二叉树展开为链表 - 后序</li><li>前序中序构造二叉树 - 分治</li><li>路径总和 III - 前缀和</li><li>最近公共祖先 - 递归</li><li>二叉树最大路径和 - 树形 DP</li>
+          <li>岛屿数量 - DFS/BFS</li><li>腐烂的橘子 - 多源 BFS</li><li>课程表 - 拓扑排序</li><li>实现 Trie - 前缀树</li><li>全排列 - 回溯</li>
+          <li>子集 - 回溯</li><li>电话号码字母组合 - 回溯</li><li>组合总和 - 回溯</li><li>括号生成 - 回溯</li><li>单词搜索 - 回溯</li>
+          <li>分割回文串 - 回溯/DP</li><li>N 皇后 - 回溯</li><li>搜索插入位置 - 二分</li><li>搜索二维矩阵 - 二分</li><li>查找元素首尾位置 - 二分</li>
+          <li>搜索旋转排序数组 - 二分</li><li>寻找旋转数组最小值 - 二分</li><li>两个正序数组中位数 - 二分</li><li>有效括号 - 栈</li><li>最小栈 - 辅助栈</li>
+          <li>字符串解码 - 栈</li><li>每日温度 - 单调栈</li><li>柱状图最大矩形 - 单调栈</li><li>数组第 K 大 - 快选/堆</li><li>前 K 个高频元素 - 堆/桶</li>
+          <li>数据流中位数 - 双堆</li><li>买卖股票最佳时机 - 贪心</li><li>跳跃游戏 - 贪心</li><li>跳跃游戏 II - 贪心</li><li>划分字母区间 - 贪心</li>
+          <li>爬楼梯 - DP</li><li>杨辉三角 - DP</li><li>打家劫舍 - DP</li><li>完全平方数 - DP/BFS</li><li>零钱兑换 - 完全背包</li>
+          <li>单词拆分 - DP</li><li>最长递增子序列 - DP/贪心</li><li>乘积最大子数组 - DP</li><li>分割等和子集 - 01 背包</li><li>最长有效括号 - DP/栈</li>
+          <li>不同路径 - DP</li><li>最小路径和 - DP</li><li>最长回文子串 - 中心扩展</li><li>最长公共子序列 - DP</li><li>编辑距离 - DP</li>
+          <li>只出现一次的数字 - 异或</li><li>多数元素 - Boyer-Moore</li><li>颜色分类 - 荷兰国旗</li><li>下一个排列 - 数组</li><li>寻找重复数 - 快慢指针</li>
+        </ol>
+      </section>
+
+      <section class="block searchable" id="plan">
+        <h2>四周训练计划</h2>
+        <table>
+          <thead><tr><th>阶段</th><th>每天训练</th><th>交付物</th></tr></thead>
+          <tbody>
+            <tr><td>第 1 周：打地基</td><td>Transformer 1h，VLA 1h，Hot100 3-5 题，问答朗读 30min</td><td>手写 attention 过一遍，Hot100 完成 20 题</td></tr>
+            <tr><td>第 2 周：复现</td><td>MHA、ReAct Agent、Action Queue、RAG 检索评测</td><td>4 个最小可运行脚本</td></tr>
+            <tr><td>第 3 周：岗位专项</td><td>诺因练 VLA/Agent/真机坑；拓竹练 RAG/部署/3D 业务</td><td>两家公司各 30 个问答</td></tr>
+            <tr><td>第 4 周：压测</td><td>完整模拟面试 2 次，Hot100 二刷错题</td><td>30 秒版、2 分钟版、深挖版回答</td></tr>
+          </tbody>
+        </table>
+
+        <div class="quote">
+          两小时面试建议节奏：0-15 分钟自我介绍和项目概览；15-40 分钟项目深挖；40-70 分钟 VLA/Agent/大模型；70-95 分钟代码复现；95-115 分钟手撕算法；最后 5 分钟反问。
+        </div>
+      </section>
+
+      <section class="block searchable" id="sources">
+        <h2>资料来源与开源项目</h2>
+        <ul class="source-list">
+          <li><a href="https://knowinai.com/" target="_blank">诺因智能官网</a>：用于理解公开技术叙事，如 KnowinDream、KnowinBrain、Action Tokenizer、家庭机器人。</li>
+          <li><a href="https://gigaai.cc/about" target="_blank">极佳视界官网</a>：用于理解公司公开定位、GigaWorld、GigaBrain、Maker 和具身智能叙事。</li>
+          <li><a href="https://bambulab.cn/zh-cn" target="_blank">拓竹官网</a>：用于理解产品线、Bambu Studio、Bambu Handy、MakerWorld 等业务入口。</li>
+          <li><a href="https://github.com/bambulab/BambuStudio" target="_blank">Bambu Studio GitHub</a>：用于理解拓竹开源切片软件和工程生态。</li>
+          <li><a href="https://huggingface.co/docs/lerobot/index" target="_blank">LeRobot 文档</a>：机器人学习数据、训练、评估基础设施。</li>
+          <li><a href="https://openvla.github.io/" target="_blank">OpenVLA 项目</a> 与 <a href="https://arxiv.org/abs/2406.09246" target="_blank">OpenVLA 论文</a>：视觉语言动作统一建模。</li>
+          <li><a href="https://github.com/open-gigaai/giga-world-0" target="_blank">GigaWorld-0 GitHub</a> 与 <a href="https://arxiv.org/abs/2511.19861" target="_blank">GigaWorld-0 论文</a>：世界模型作为具身数据引擎。</li>
+          <li><a href="https://github.com/open-gigaai/giga-brain-0" target="_blank">GigaBrain-0 GitHub</a> 与 <a href="https://arxiv.org/abs/2510.19430" target="_blank">GigaBrain-0 论文</a>：世界模型增强的 VLA。</li>
+          <li><a href="https://github.com/open-gigaai/giga-world-policy" target="_blank">GigaWorld-Policy GitHub</a> 与 <a href="https://arxiv.org/abs/2603.17240" target="_blank">GigaWorld-Policy 论文</a>：action-centered World-Action Model。</li>
+          <li><a href="https://tonyzhaozh.github.io/aloha/" target="_blank">ALOHA / ACT 项目</a>：Action Chunking Transformer 和低成本机器人操作。</li>
+          <li><a href="https://diffusion-policy.cs.columbia.edu/" target="_blank">Diffusion Policy 项目</a>：基于扩散模型的机器人动作生成。</li>
+          <li><a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol</a>：工具、资源和提示词的标准化接入。</li>
+          <li><a href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank">LangGraph 文档</a>：状态图、Agent 工作流、可控多步执行。</li>
+          <li><a href="https://docs.vllm.ai/en/latest/" target="_blank">vLLM 文档</a>：LLM serving、KV cache、吞吐和部署效率。</li>
+          <li><a href="https://pytorch.org/docs/stable/generated/torch.nn.MultiheadAttention.html" target="_blank">PyTorch MultiheadAttention</a>：核对 MHA 输入输出和参数。</li>
+          <li><a href="https://arxiv.org/abs/2106.09685" target="_blank">LoRA 论文</a>：低秩适配原理。</li>
+          <li><a href="https://mp.weixin.qq.com/s/H4d21YxWZe7TRgz-YeRk8Q" target="_blank">手写 Multi-Head Attention 微信文章</a>：作为手撕深度学习代码题训练。</li>
+          <li><a href="https://mp.weixin.qq.com/s/eE8PHFRXyTirRMrlJDyZGg" target="_blank">Agent / Function Call / MCP / A2A / ReAct 微信文章</a>：作为 Agent 面试关键词参考。</li>
+        </ul>
+        <div class="quote warn">
+          微信文章和面经只作为题型与表达参考，不作为公司事实依据。涉及公司技术路线时，优先引用官网、官方文档和开源项目。
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const searchBox = document.getElementById("searchBox");
+    const searchStatus = document.getElementById("searchStatus");
+    const blocks = Array.from(document.querySelectorAll(".searchable"));
+
+    function normalizeText(text) {
+      return text.toLowerCase().replace(/\s+/g, " ").trim();
+    }
+
+    searchBox.addEventListener("input", () => {
+      const query = normalizeText(searchBox.value);
+      let visible = 0;
+      blocks.forEach((block) => {
+        const hit = !query || normalizeText(block.innerText).includes(query);
+        block.classList.toggle("hidden", !hit);
+        if (hit) visible += 1;
+      });
+      searchStatus.textContent = query ? `${visible}/${blocks.length}` : "全部";
+    });
+
+    function toggleDetails(open) {
+      document.querySelectorAll("details").forEach((detail) => {
+        detail.open = open;
+      });
+    }
+  </script>
+</body>
+</html>

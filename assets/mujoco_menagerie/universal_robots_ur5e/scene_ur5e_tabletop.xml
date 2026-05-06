@@ -1,0 +1,32 @@
+<mujoco model="ur5e_tabletop">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+
+  <option integrator="implicitfast" timestep="0.002"/>
+
+  <visual>
+    <global azimuth="135" elevation="-30" offwidth="1200" offheight="900"/>
+  </visual>
+
+  <asset>
+    <texture name="texplane" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.15 0.2 0.3" width="512" height="512"/>
+    <material name="matplane" texture="texplane" texrepeat="2 2" specular="0.1" reflectance="0.05"/>
+  </asset>
+
+  <worldbody>
+    <!-- 地面 -->
+    <geom name="floor" type="plane" size="2 2 0.01" material="matplane"/>
+    <light name="light" directional="true" diffuse="0.8 0.8 0.8" specular="0.2 0.2 0.2" pos="1 1 3" dir="-1 -1 -3"/>
+
+    <!-- 桌子 -->
+    <body name="table" pos="0 0.4 0">
+      <geom name="tabletop" type="box" size="0.6 0.4 0.02" pos="0 0 0.4" rgba="0.55 0.45 0.35 1"/>
+      <geom name="leg1" type="cylinder" size="0.02 0.38" pos="-0.5 -0.3 0.2" rgba="0.4 0.3 0.2 1"/>
+      <geom name="leg2" type="cylinder" size="0.02 0.38" pos="0.5 -0.3 0.2" rgba="0.4 0.3 0.2 1"/>
+      <geom name="leg3" type="cylinder" size="0.02 0.38" pos="-0.5 0.3 0.2" rgba="0.4 0.3 0.2 1"/>
+      <geom name="leg4" type="cylinder" size="0.02 0.38" pos="0.5 0.3 0.2" rgba="0.4 0.3 0.2 1"/>
+    </body>
+
+    <!-- 官方 UR5e -->
+    <include file="ur5e.xml"/>
+  </worldbody>
+</mujoco>

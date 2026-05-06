@@ -1,0 +1,115 @@
+%-------------------------
+% 韩超越 — 秋招简历 LaTeX 模板（具身智能方向）
+% 基于 moderncv + 自定义布局
+% 编译方式: XeLaTeX
+%-------------------------
+\documentclass[11pt,a4paper,sans]{moderncv}
+
+\moderncvstyle{classic}
+\moderncvcolor{blue}
+
+\usepackage[utf8]{inputenc}
+\usepackage[scale=0.88]{geometry}
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setlength{\hintscolumnwidth}{2.8cm}
+
+%----- 个人信息 -----
+\name{韩超越}{}
+\title{具身智能 · 机器人感知与控制}
+\phone[mobile]{176-6375-0642}
+\email{22313003@zju.edu.cn}
+\homepage{beyondhan.github.io}
+\social[github]{BeyondHan}
+\extrainfo{中共党员 | 男 | 山东济南}
+
+\begin{document}
+\makecvtitle
+
+%===== 教育背景 =====
+\section{教育背景}
+\cventry{2023.09--2026.06}{农业机械化工程 硕士}{浙江大学（985/C9）}{}{GPA: 3.86/4.0}{导师：平建峰（杰青）\quad 方向：具身智能、机器人多模态感知与自主控制}
+\cventry{2019.09--2023.06}{电子信息工程 学士}{西北农林科技大学（985）}{}{GPA: 3.83/4.0}{专业排名：\textbf{1/61} \quad 加权：91.03/100 \quad IELTS: 7.0 \quad CET-6: 593}
+
+%===== 研究方向 =====
+\section{研究方向}
+\cvitem{}{具身智能、机器人多模态感知与自主控制。具备从\textbf{软体执行器设计 $\to$ 触觉传感 $\to$ 视觉定位 $\to$ 机械臂控制 $\to$ 深度学习感知 $\to$ LLM Agent 智能交互}的全栈项目经验，能够围绕真实任务构建完整的感知-决策-执行闭环系统。}
+
+%===== 技能 =====
+\section{技能}
+\cvitem{编程语言}{Python, C/C++, MATLAB}
+\cvitem{深度学习}{PyTorch, PaddlePaddle, YOLO, CNN-BiLSTM-Attention}
+\cvitem{机器人开发}{ROS1, URDF, OpenCV, LeRobot, 运动学求解, 手眼标定, PID控制}
+\cvitem{AI 工具链}{LangChain, Ollama, Whisper, ChromaDB, RAG, MCP}
+\cvitem{嵌入式}{ESP32, STM32, LabVIEW, Proteus, SOP8 MCU}
+\cvitem{建模仿真}{SolidWorks, COMSOL, ABAQUS}
+\cvitem{其他}{Linux, Git, Docker, LaTeX, 3D打印 (FDM/DIW/SLA)}
+
+%===== 科研经历 =====
+\section{科研经历}
+
+\cventry{2023.09--至今}{视觉-触觉融合的水果原位感知与自动分拣机器人系统}{硕士核心课题}{国家自然科学基金}{}{
+设计并实现集成自研气动软体末端执行器、磁触觉传感器阵列、深度学习感知与机械臂控制的\textbf{感知-决策-执行闭环系统}。\newline
+-- 基于 FDM+DIW 增材制造完成全 3D 打印气动软体抓手参数化设计，实现柔顺抓取与力控\newline
+-- 设计 1$\times$4 霍尔阵列磁触觉传感器，RF 力预测 R²=0.957，k-NN 位置识别 99.77\%\newline
+-- 构建触觉时序数据集，CNN-BiLSTM-Attention 模型水果分类 99.26\%、成熟度分级 96.88\%\newline
+-- RGB-D (D435i) + YOLOv8 目标检测与三维抓取位姿生成，Eye-to-Hand 手眼标定\newline
+-- UR5 + PLC + ESP32 自动化分拣平台，88次整机成功率 \textbf{97.77\%}，单周期 18.6s
+}
+
+\cventry{2024--2025}{具身智能机械臂全栈控制系统}{独立开源项目}{GitHub: BeyondHan/Embodied-AI-Robot-Arm}{}{
+独立设计自然语言驱动的具身智能机械臂全栈控制系统。\newline
+-- Ollama (Qwen2.5:3b) 本地部署，RSTC 提示词 + 三级意图回退机制\newline
+-- Whisper ASR $\to$ LLM 推理 $\to$ Edge-TTS 语音合成全链路\newline
+-- Three.js + URDF Loader 6-DOF 实时渲染，WebSocket 状态同步\newline
+-- Streamlit + WebSocket Bridge + Three.js 三端分离架构
+}
+
+\cventry{2024--2025}{基于 RAG + ReAct Agent 的智能客服系统}{AI Agent 实践}{GitHub: BeyondHan/SmartSweep-RAG-Agent}{}{
+五层架构智能代理系统，7 个 Function Calling 工具，动态提示词中间件。\newline
+-- 展示层 $\to$ 决策层 $\to$ 中间件层 $\to$ 工具层 $\to$ RAG 数据层解耦架构\newline
+-- 3 层中间件实现 System Prompt 实时热切换\newline
+-- ChromaDB + Top-3 检索 + Factory 模式 Ollama/DashScope 切换
+}
+
+\cventry{2020--2022}{基于超低空 UAV 的育种麦田实时产量评估}{国家级大创}{第二负责人}{}{
+-- PP-YOLO V2 改进，2000+ 张自建数据集，mAP \textbf{94\%}\newline
+-- Pixhawk4 飞控集成与 GPS 航线规划\newline
+-- 产量评估效率提升 \textbf{40 倍}（2小时 $\to$ 3分钟）
+}
+
+\cventry{2021--2022}{基于 SLAM 技术的智能导航喷药机器人}{省级大创}{第二负责人}{}{
+-- Jetson Nano + 激光雷达 + STM32 + IMU 多传感器集成\newline
+-- Cartographer SLAM 实时建图、定位与自主导航\newline
+-- 农田环境实机精准喷洒验证
+}
+
+%===== 项目实习 =====
+\section{项目实习}
+\cventry{2024.06--至今}{山主机器人}{智能农业机器人研发}{浙江}{}{
+-- AI 除杂机器人系统：双目深度相机 + 轻量级 ML，作物/杂草识别 $>$95\%，延迟 $<$100ms\newline
+-- 效率提升超 20 倍，获 \textbf{CCTV 采访报道}
+}
+
+%===== 代表性论文 =====
+\section{代表性论文}
+\cvitem{[Q1]}{\textbf{Han, C.}, et al. (2025). A 3D-Printing Soft Pneumatic Gripper Integrated with Magnetic Tactile Sensor for Fruit Grasping and Detection. \textit{Comput. Electron. Agric.} (under review)}
+\cvitem{[Q1]}{Ye, Y., \textbf{Han, C.}, et al. (2024). Variable-Curvature Soft Gripper for Orientating Broccoli. \textit{Comput. Electron. Agric.} (Online)}
+\cvitem{[Q2]}{\textbf{Han, C.}, et al. (2023). THz Spectroscopy for Herbal Plants Detection: A Review. \textit{Crit. Rev. Anal. Chem.} (Online)}
+\cvitem{[EI]}{\textbf{Han, C.}, et al. (2025). Data-Driven Bending Deformation Capture of Soft Actuators. \textit{Discov. Robot.} (Online)}
+\cvitem{[ASABE]}{\textbf{Han, C.}, Ye, Y. (2025). Damage-less Robotic Kiwifruit Maturity Recognition. \textit{ASABE 2025}. (Oral)}
+
+%===== 竞赛与荣誉 =====
+\section{竞赛获奖}
+\cvitem{国家级}{中国机器人大赛舞蹈机器人二等奖 (2021) | 机械创新设计大赛二等奖·队长 (2022)}
+\cvitem{国家级}{全国大学生英语竞赛二等奖 (2020) | 中国机器人大赛三等奖 (2022)}
+\cvitem{省级}{全国大学生数学竞赛陕西省一等奖 (2021)}
+
+\section{荣誉奖项}
+\cvitem{2026}{浙江大学优秀毕业生（公示）}
+\cvitem{2024}{浙江大学优秀研究生 / 优秀研究生干部}
+\cvitem{2023}{\textbf{国家奖学金} | 陕西省优秀毕业生}
+\cvitem{2021}{\textbf{校长奖学金}（1\%）| 社会实践标兵（2\%）}
+\cvitem{2019--2023}{一等专业奖学金（连续4年）}
+
+\end{document}

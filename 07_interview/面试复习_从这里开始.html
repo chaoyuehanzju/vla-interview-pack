@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>面试复习从这里开始</title>
+  <style>
+    :root {
+      --bg: #f3f6f5;
+      --paper: #ffffff;
+      --soft: #f8faf9;
+      --ink: #14212b;
+      --muted: #5c6872;
+      --line: #d8e1df;
+      --teal: #0e6971;
+      --blue: #1d4f86;
+      --orange: #bd5b2f;
+      --green: #40733f;
+      --red: #9c3f3f;
+      --shadow: 0 14px 34px rgba(25, 43, 54, 0.08);
+      --radius: 8px;
+      --content: 1320px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(180deg, #eef4f3, #f8f8f4);
+      font-family: "Aptos", "Bahnschrift", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: rgba(20, 33, 43, 0.08); border-radius: 5px; padding: 1px 5px; }
+    .shell { max-width: var(--content); margin: 0 auto; padding: 28px 22px 72px; }
+    .hero, .block {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin: 16px 0;
+    }
+    h1, h2, h3 { line-height: 1.28; letter-spacing: 0; }
+    h1 { margin: 8px 0 12px; font-size: clamp(28px, 4vw, 44px); }
+    h2 { margin: 0 0 14px; font-size: 24px; }
+    h3 { margin: 0 0 8px; font-size: 18px; }
+    .lead { color: #3c4d58; max-width: 980px; font-size: 17px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--soft);
+      padding: 14px;
+      min-height: 118px;
+    }
+    .card p { margin: 6px 0 10px; color: var(--muted); }
+    .pill {
+      display: inline-flex;
+      border: 1px solid rgba(14, 105, 113, 0.25);
+      border-radius: 6px;
+      background: #fff;
+      padding: 6px 9px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--teal);
+      margin: 4px 6px 0 0;
+    }
+    .tag {
+      display: inline-flex;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      margin-right: 4px;
+    }
+    .tag.blue { color: var(--blue); border-color: rgba(29, 79, 134, 0.25); }
+    .tag.orange { color: var(--orange); border-color: rgba(189, 91, 47, 0.25); }
+    .tag.green { color: var(--green); border-color: rgba(64, 115, 63, 0.25); }
+    .tag.red { color: var(--red); border-color: rgba(156, 63, 63, 0.25); }
+    .quote {
+      border-left: 4px solid var(--teal);
+      background: #f5faf9;
+      padding: 12px 14px;
+      margin: 12px 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    table { width: 100%; border-collapse: collapse; background: #fff; margin: 12px 0; }
+    th, td { border: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
+    th { background: #edf4f2; }
+    ol, ul { padding-left: 22px; }
+    li { margin: 4px 0; }
+    .sticky {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246, 249, 248, 0.94);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      backdrop-filter: blur(12px);
+    }
+    @media (max-width: 1000px) {
+      .grid, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div><span class="tag blue">Start Here</span><span class="tag orange">只保留主线</span><span class="tag green">按天执行</span></div>
+      <h1>面试复习从这里开始</h1>
+      <p class="lead">
+        现在不要再从一堆文件里找入口。你只需要先按这张路线复习：先背能直接说出口的内容，再补公司专项，再做算法和代码复现。其他资料都只是下钻参考，不是每天都要打开。
+      </p>
+      <div>
+        <a class="pill" href="./面试知识库_互跳总入口.html">返回总入口</a>
+        <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/诺因拓竹_VLA大模型_面试备战总手册.html">综合总手册</a>
+        <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/10_最终背诵稿_压缩版.md">最终背诵稿</a>
+        <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/12_模拟面试压测题库.md">模拟压测题库</a>
+      </div>
+    </section>
+
+    <nav class="sticky">
+      <a class="pill" href="#only-six">只看 6 个</a>
+      <a class="pill" href="#today">今天怎么开始</a>
+      <a class="pill" href="#plans">按剩余时间</a>
+      <a class="pill" href="#company">公司专项</a>
+      <a class="pill" href="#daily">每日模板</a>
+      <a class="pill" href="#avoid">先别看什么</a>
+    </nav>
+
+    <section class="block" id="only-six">
+      <h2>第一原则：先只看这 6 个入口</h2>
+      <div class="quote">
+        复习顺序是：背诵稿 -> 模拟题 -> 公司专项 -> 代码复现 -> Hot100 -> 源码证据。不是从资料来源、论文列表、旧 HTML 开始。
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>1. 最终背诵稿</h3>
+          <p>先把自我介绍、为什么投、项目迁移、反问练到能开口。</p>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/10_最终背诵稿_压缩版.md">打开</a>
+        </div>
+        <div class="card">
+          <h3>2. 模拟压测题库</h3>
+          <p>用题目倒逼复习，不会的再回专项材料查。</p>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/12_模拟面试压测题库.md">打开</a>
+        </div>
+        <div class="card">
+          <h3>3. 极佳视界手册</h3>
+          <p>准备世界模型、GigaWorld、GigaBrain、benchmark、数据闭环。</p>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/极佳视界_GigaAI_具身基模面试手册.html">打开</a>
+        </div>
+        <div class="card">
+          <h3>4. 诺因专项</h3>
+          <p>准备 VLA Agent、机器人数据、真机部署、代码复现。</p>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/02_诺因智能_VLA_Agent_专项知识库.md">打开</a>
+        </div>
+        <div class="card">
+          <h3>5. 拓竹专项</h3>
+          <p>准备 LLM、RAG、vLLM、3D 打印业务和故障诊断。</p>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/03_拓竹_大模型算法_专项知识库.md">打开</a>
+        </div>
+        <div class="card">
+          <h3>6. Hot100</h3>
+          <p>每天固定刷，不和知识点复习抢脑子。</p>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/06_Hot100刷题库.md">打开</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="today">
+      <h2>今天就这样开始</h2>
+      <table>
+        <thead><tr><th>时间</th><th>任务</th><th>打开哪个文件</th><th>产出</th></tr></thead>
+        <tbody>
+          <tr><td>30 分钟</td><td>读最终背诵稿，只读不扩展</td><td><a href="./诺因拓竹_VLA大模型_面试知识库/10_最终背诵稿_压缩版.md">最终背诵稿</a></td><td>能说出 1 分钟自我介绍</td></tr>
+          <tr><td>45 分钟</td><td>选最近要面的公司专项</td><td>极佳 / 诺因 / 拓竹 三选一</td><td>写下 5 个不会的问题</td></tr>
+          <tr><td>45 分钟</td><td>用模拟题抽问自己</td><td><a href="./诺因拓竹_VLA大模型_面试知识库/12_模拟面试压测题库.md">模拟压测题库</a></td><td>每题 60 秒口述</td></tr>
+          <tr><td>60 分钟</td><td>Hot100 刷 2-3 题</td><td><a href="./诺因拓竹_VLA大模型_面试知识库/06_Hot100刷题库.md">Hot100</a></td><td>写出复杂度和边界</td></tr>
+          <tr><td>20 分钟</td><td>复盘卡住点</td><td><a href="./诺因拓竹_VLA大模型_面试知识库/09_知识点交叉索引.md">交叉索引</a></td><td>明天只补 3 个点</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="block" id="plans">
+      <h2>按剩余时间选路线</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>只剩 24 小时</h3>
+          <ol>
+            <li>背 `10_最终背诵稿`。</li>
+            <li>做 `12_模拟压测题库` 里目标公司 10 题。</li>
+            <li>Hot100 只刷高频模板：两数之和、无重复子串、反转链表、层序遍历、二分。</li>
+            <li>源码只准备 2 个证据：OpenVLA 或 GigaBrain，加 vLLM 或 BambuStudio。</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>还有 3 天</h3>
+          <ol>
+            <li>Day 1：最终背诵 + 最近公司专项。</li>
+            <li>Day 2：代码复现 + Hot100 + 源码证据。</li>
+            <li>Day 3：模拟面试两轮，修卡住的回答。</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>还有 7 天以上</h3>
+          <ol>
+            <li>每天一个公司专项，不求一次看完。</li>
+            <li>每天 2-3 道 Hot100，必须复盘。</li>
+            <li>隔天做一次 30 分钟口述模拟。</li>
+            <li>每两天补一个源码证据。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="company">
+      <h2>公司专项怎么选</h2>
+      <table>
+        <thead><tr><th>如果下一场是</th><th>优先级 1</th><th>优先级 2</th><th>优先级 3</th><th>别先看</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>极佳视界</td>
+            <td><a href="./诺因拓竹_VLA大模型_面试知识库/极佳视界_GigaAI_具身基模面试手册.html">极佳 HTML 手册</a></td>
+            <td><a href="./诺因拓竹_VLA大模型_面试知识库/15_极佳视界_GigaAI_面试问答与背诵稿.md">极佳问答背诵</a></td>
+            <td><a href="./诺因拓竹_VLA大模型_面试知识库/08_GitHub优质项目源码阅读路线.md">GigaAI 源码路线</a></td>
+            <td>旧诺因长 HTML、全部论文来源列表</td>
+          </tr>
+          <tr>
+            <td>诺因智能</td>
+            <td><a href="./诺因拓竹_VLA大模型_面试知识库/02_诺因智能_VLA_Agent_专项知识库.md">诺因专项</a></td>
+            <td><a href="./诺因智能_项目技术深挖手册.md">项目深挖</a></td>
+            <td><a href="./诺因拓竹_VLA大模型_面试知识库/05_代码复现与VibeCoding训练库.md">代码复现</a></td>
+            <td>拓竹 3D 业务、资料来源列表</td>
+          </tr>
+          <tr>
+            <td>拓竹</td>
+            <td><a href="./诺因拓竹_VLA大模型_面试知识库/03_拓竹_大模型算法_专项知识库.md">拓竹专项</a></td>
+            <td><a href="./诺因拓竹_VLA大模型_面试知识库/08_GitHub优质项目源码阅读路线.md">vLLM / BambuStudio 源码</a></td>
+            <td><a href="./诺因拓竹_VLA大模型_面试知识库/05_代码复现与VibeCoding训练库.md">MHA / RAG 代码</a></td>
+            <td>极佳世界模型深论文</td>
+          </tr>
+          <tr>
+            <td>寒武纪</td>
+            <td><a href="./寒武纪/寒武纪_AI现场应用工程师面试备战手册.html">寒武纪手册</a></td>
+            <td><a href="./寒武纪/自我介绍_终版优化_2026-04-29.md">寒武纪自我介绍</a></td>
+            <td><a href="./面试知识库_互跳总入口.html">总入口查缺</a></td>
+            <td>VLA 论文源码细节</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="block" id="daily">
+      <h2>每天固定复习模板</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>工作日 2.5 小时版</h3>
+          <ul>
+            <li>30 分钟：背诵稿口述。</li>
+            <li>45 分钟：目标公司专项。</li>
+            <li>35 分钟：模拟题 5 道。</li>
+            <li>50 分钟：Hot100 2 题。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>完整 5 小时版</h3>
+          <ul>
+            <li>45 分钟：背诵稿 + 录音复盘。</li>
+            <li>90 分钟：公司专项。</li>
+            <li>60 分钟：源码或代码复现。</li>
+            <li>90 分钟：Hot100 3-4 题。</li>
+            <li>15 分钟：写下明天 3 个任务。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="quote">
+        每天结束只问自己四件事：我能不能讲清自我介绍？目标公司为什么选我？今天能不能手写一道题？我有没有一个源码或项目证据？
+      </div>
+    </section>
+
+    <section class="block" id="avoid">
+      <h2>先别看这些，除非被问到</h2>
+      <table>
+        <thead><tr><th>资料类型</th><th>为什么先别看</th><th>什么时候打开</th></tr></thead>
+        <tbody>
+          <tr><td>旧版诺因多个 HTML</td><td>内容细，但会让你重复阅读。</td><td>诺因专项里某个问题答不深时。</td></tr>
+          <tr><td>资料来源与论文清单</td><td>它是引用库，不是复习入口。</td><td>需要核对来源或补论文链接时。</td></tr>
+          <tr><td>全部 GitHub 源码</td><td>读源码很容易耗散。</td><td>每家公司只挑 2 个证据文件。</td></tr>
+          <tr><td>所有公司同时复习</td><td>会让回答没有主线。</td><td>先按最近面试公司，再横向迁移。</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

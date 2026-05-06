@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纬钛科技老板聊天与触觉具身前沿调研面试稿</title>
+<style>
+:root {
+  --paper: rgba(255,253,248,0.94);
+  --ink: #172433;
+  --muted: #5d6875;
+  --line: rgba(23,36,51,0.12);
+  --accent: #0f6c7b;
+  --accent2: #b65336;
+  --accent3: #657a3d;
+  --navy: #173451;
+  --shadow: 0 18px 54px rgba(23,36,51,0.10);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", Arial, sans-serif;
+  line-height: 1.78;
+  background:
+    radial-gradient(circle at 86% 4%, rgba(15,108,123,0.14), transparent 28%),
+    radial-gradient(circle at 8% 20%, rgba(182,83,54,0.09), transparent 24%),
+    linear-gradient(180deg, #fbf8f2 0%, #f1eadc 48%, #f8f5ef 100%);
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre, .mono { font-family: "JetBrains Mono", Consolas, "SFMono-Regular", monospace; }
+.shell { max-width: 1520px; margin: 0 auto; padding: 28px 20px 80px; }
+.hero, .toc, .section, .card {
+  border: 1px solid rgba(23,36,51,0.08);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+.hero { padding: 34px; border-radius: 28px; }
+.eyebrow {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(23,36,51,0.06);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+h1 { margin: 16px 0 10px; font-size: clamp(34px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.02em; }
+.subline { max-width: 1120px; color: var(--muted); font-size: 17px; }
+.actions, .chips, .meta { display: flex; flex-wrap: wrap; gap: 10px; }
+.actions { margin-top: 20px; }
+.btn, .chip, .tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.btn {
+  justify-content: center;
+  padding: 10px 15px;
+  border: 1px solid rgba(23,36,51,0.1);
+  background: rgba(255,255,255,0.78);
+  color: var(--ink);
+}
+.btn.primary { color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--accent), #155f91); }
+.chip, .tag { padding: 6px 10px; background: rgba(23,36,51,0.06); color: var(--navy); font-size: 12px; }
+.workspace { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+.toc { position: sticky; top: 20px; align-self: start; padding: 18px; border-radius: 22px; max-height: calc(100vh - 40px); overflow: auto; }
+.toc h2, .section h2 { margin: 0 0 10px; }
+.toc p { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.toc a { display: block; padding: 8px 12px; margin: 4px 0; border-radius: 12px; color: var(--muted); font-size: 14px; }
+.toc a:hover, .toc a.active { color: var(--navy); background: rgba(15,108,123,0.1); text-decoration: none; }
+.mini-index {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+.mini-index strong {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 14px;
+}
+.mini-index a {
+  padding: 6px 9px;
+  margin: 3px 0;
+  font-size: 12px;
+  line-height: 1.42;
+}
+#searchBox {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.88);
+  color: var(--ink);
+  font-size: 14px;
+}
+.section { margin-bottom: 22px; padding: 26px; border-radius: 24px; }
+.lead { color: var(--muted); max-width: 1080px; }
+.grid { display: grid; gap: 14px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card { margin-top: 16px; padding: 20px; border-radius: 18px; scroll-margin-top: 18px; }
+.card h3 { margin: 0 0 8px; color: var(--navy); font-size: 22px; line-height: 1.32; }
+.card h4 { margin: 18px 0 6px; font-size: 15px; color: var(--navy); }
+.card p { margin: 8px 0; }
+.card ul, .card ol { margin: 8px 0 8px 20px; }
+.card li + li { margin-top: 5px; }
+.box {
+  padding: 15px 16px;
+  border: 1px solid rgba(23,36,51,0.09);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.64);
+}
+.script {
+  margin-top: 12px;
+  padding: 15px 16px;
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  background: rgba(15,108,123,0.08);
+}
+.warn { border-left-color: var(--accent2); background: rgba(182,83,54,0.08); }
+.memory { border-left-color: var(--accent3); background: rgba(101,122,61,0.09); }
+table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14px; }
+th, td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+th { color: var(--navy); background: rgba(15,108,123,0.08); }
+pre {
+  margin: 10px 0 0;
+  padding: 14px;
+  overflow: auto;
+  border-radius: 14px;
+  background: #142236;
+  color: #f8f5ef;
+  font-size: 13px;
+  line-height: 1.58;
+}
+.back { display: inline-flex; margin-top: 12px; font-size: 13px; font-weight: 800; }
+.hidden { display: none !important; }
+@media (max-width: 1120px) {
+  .workspace, .grid.two, .grid.three { grid-template-columns: 1fr; }
+  .toc { position: relative; top: 0; max-height: none; }
+}
+@media (max-width: 720px) {
+  .shell { padding: 20px 14px 56px; }
+  .hero, .section, .card { padding: 18px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero" id="top">
+    <span class="eyebrow">For 2026-04-26 founder conversation · sourced from public reports, official docs, local repos</span>
+    <h1>纬钛科技老板聊天与触觉具身前沿调研面试稿</h1>
+    <p class="subline">
+      这份稿子面向你明天与纬钛科技创始人/老板聊天：先理解李瑞博士的技术背景和创业路线，
+      再把公司产品、视触觉算法、最新触觉具身论文、开源复现路径和你的磁触觉项目连接成一条自然、有深度、可对话的主线。
+    </p>
+    <div class="chips">
+      <span class="chip">创始人背景</span>
+      <span class="chip">公司技术路线</span>
+      <span class="chip">触觉具身前沿</span>
+      <span class="chip">论文输入输出</span>
+      <span class="chip">复现工程难点</span>
+      <span class="chip">老板聊天稿</span>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="#quick">先看 5 分钟速背</a>
+      <a class="btn" href="./纬钛科技_技术面试备战手册.html">返回原纬钛手册</a>
+      <a class="btn" href="./诺因智能_Agent_VLA学习与项目升级_详细背诵面试版.html">Agent/VLA 背诵版</a>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="toc">
+      <h2>目录</h2>
+      <p>老板聊天优先看：背景、你的开场、前沿论文、反问问题。</p>
+      <a href="#quick">5 分钟速背</a>
+      <a href="#founder">李瑞博士背景</a>
+      <a href="#company">纬钛路线判断</a>
+      <a href="#your-position">你的定位话术</a>
+      <a href="#papers">前沿论文地图</a>
+      <a href="#models">模型逐篇讲解</a>
+      <a href="#glossary">术语逐个解释</a>
+      <a href="#deep-scripts">逐题完整讲稿</a>
+      <a href="#reproduce">复现与工程难点</a>
+      <a href="#scripts">老板聊天稿</a>
+      <a href="#questions">高质量反问</a>
+      <a href="#sources">资料来源</a>
+      <div class="mini-index">
+        <strong>逐题索引</strong>
+        <a href="#script-self">1. 你是谁，为什么匹配纬钛？</a>
+        <a href="#script-founder">2. 怎么评价李瑞博士路线？</a>
+        <a href="#script-vitai">3. 纬钛技术壁垒是什么？</a>
+        <a href="#script-tactile">4. 视触觉到底是什么？</a>
+        <a href="#script-magnetic">5. 磁触觉和视触觉怎么对比？</a>
+        <a href="#script-vtouch">6. VTouch 数据集价值？</a>
+        <a href="#script-sparsh">7. Sparsh 怎么讲？</a>
+        <a href="#script-vitacformer">8. ViTacFormer 怎么讲？</a>
+        <a href="#script-normalflow">9. NormalFlow 怎么讲？</a>
+        <a href="#script-reproduce">10. 你准备怎么复现？</a>
+        <a href="#script-risk">11. 工程难点怎么判断？</a>
+      </div>
+      <input id="searchBox" type="text" placeholder="搜索 李瑞 / VTouch / Sparsh / AnySkin / 复现">
+    </aside>
+
+    <main>
+      <section class="section search-item" id="quick">
+        <h2>5 分钟速背</h2>
+        <div class="grid two">
+          <div class="box">
+            <h4>明天聊天的核心目标</h4>
+            <p>让李瑞博士觉得你不是“听说触觉很热”，而是理解视触觉从传感器、标定、状态重建、数据集、策略学习到真实操控闭环的全链路，并且你的磁触觉项目能迁移到纬钛的产品与算法体系。</p>
+          </div>
+          <div class="box">
+            <h4>一句话定位</h4>
+            <p>我过去做的是磁触觉和视触融合闭环，路线和纬钛的视触觉不同，但核心问题高度相通：材料/封装、采集、标定、漂移、力估计、滑移检测、状态接口和机械臂闭环。</p>
+          </div>
+        </div>
+        <div class="script">
+          <h4>30 秒开场</h4>
+          <p>李总您好，我非常关注您从 MIT GelSight 路线到纬钛机器人产品化这条路径。我硕士期间做的是磁触觉传感和水果分拣闭环，虽然传感原理和视触觉不一样，但我自己完整做过传感器结构、数据采集、标定、时序建模、机械臂执行和失败分析。所以我这次最想和您交流的是：触觉状态如何从传感器信号真正变成操控策略可用的状态，以及大规模视触觉数据和 VLA/模仿学习未来怎么结合。</p>
+        </div>
+        <div class="script memory">
+          <strong>全场主线：</strong>不要把自己讲成“想学贵司技术的人”，要讲成“已经做过触觉闭环、能把磁触觉经验迁移到视触觉产品和算法的人”。
+        </div>
+      </section>
+
+      <section class="section search-item" id="founder">
+        <h2>李瑞博士背景与聊天切入点</h2>
+        <p class="lead">以下均按公开资料整理。你聊天时要自然引用，不要像背新闻。</p>
+        <table>
+          <thead>
+            <tr><th>维度</th><th>公开信息</th><th>你怎么接话</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>学术源头</td>
+              <td>公开报道显示，李瑞博士毕业于 MIT EECS，在 CSAIL 师从 Edward Adelson 教授，并参与开创基于视觉的触觉传感路线，研发 GelSight 指尖传感器。</td>
+              <td>“我理解纬钛不是突然做触觉，而是从 GelSight 这条高分辨率视触觉路线自然产业化延伸出来的。”</td>
+            </tr>
+            <tr>
+              <td>产业经历</td>
+              <td>公开资料提到他曾在硅谷创办无人配送公司 Robby Technologies，入选 YC，并获得 OpenAI 董事等投资。</td>
+              <td>“您之前做自动驾驶/无人配送，后来回到视触觉，我理解这里共同点是让机器在真实物理世界里闭环执行。”</td>
+            </tr>
+            <tr>
+              <td>创业时间</td>
+              <td>公开报道称纬钛机器人 2024 年 1 月在上海成立，聚焦视触觉传感器、执行器、数采设备与灵巧操作场景。</td>
+              <td>“这很像从核心传感器切入，再向机器人操控平台扩展，而不是单点硬件公司。”</td>
+            </tr>
+            <tr>
+              <td>近期进展</td>
+              <td>2025 年 4 月公开报道显示，公司完成近亿元天使及天使+轮融资；2026 年 1 月白虎-VTouch 数据集发布；2026 年 3 月新品 GF515 和 VT-UMI85 被报道。</td>
+              <td>“我特别关注 VTouch 数据集和 VT-UMI85，因为它们说明触觉正在从单传感器输出走向大规模训练数据。”</td>
+            </tr>
+            <tr>
+              <td>技术价值观</td>
+              <td>李瑞在近期采访中强调“让机器人不只是看得见，还要真正有手感，能够像人一样干活，实现心灵手巧”，也提到“做难而正确的事”。</td>
+              <td>“我很认同触觉不是锦上添花，而是精细操作从 demo 走向工业/家庭真实场景的必要环节。”</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="script warn">
+          <strong>注意：</strong>不要上来就夸“大模型很厉害”。对李瑞博士更有效的是讲接触、物理交互、数据和产品化，因为这才是他的长期路线。
+        </div>
+      </section>
+
+      <section class="section search-item" id="company">
+        <h2>纬钛技术路线判断</h2>
+        <div class="grid three">
+          <div class="box">
+            <h4>1. 不是单个传感器</h4>
+            <p>纬钛公开 SDK 和产品信息显示，它在做从 GF225/GF515 指尖、夹爪、灵巧手、数据采集平台到仿真/ROS2/状态接口的一整套链路。</p>
+          </div>
+          <div class="box">
+            <h4>2. 不是只输出图像</h4>
+            <p>本地 SDK 示例显示可读取 warped image、slip state、force6d vector 等状态，说明公司在把视触觉图像抽象成控制可用变量。</p>
+          </div>
+          <div class="box">
+            <h4>3. 正在走向数据和模型</h4>
+            <p>白虎-VTouch、VT-UMI85 和相关报道说明，纬钛正在从传感硬件公司走向视触觉多模态数据与具身训练基础设施。</p>
+          </div>
+        </div>
+        <div class="script memory">
+          <strong>一句话判断：</strong>纬钛的壁垒不只是“硬件能看到形变”，而是把接触形变变成稳定状态接口，再变成可训练、可部署、可复用的操控能力。
+        </div>
+      </section>
+
+      <section class="section search-item" id="your-position">
+        <h2>你的定位话术</h2>
+        <div class="script">
+          <h4>90 秒自我介绍，适合老板聊天</h4>
+          <p>李总您好，我是韩超越，浙江大学机械工程硕士，主线是机器人触觉感知和机械臂闭环。我硕士期间做过一套磁触觉传感器和水果分拣系统，从传感器结构、PCB、ESP32/STM32 采集、数据清洗、力/位置标定、CNN-BiLSTM-Attention 时序模型，到 UR5 和软体抓手整机部署，我基本走过了一遍从触觉信号到执行闭环的全链路。</p>
+          <p>我知道纬钛主要是视触觉路线，和我的磁触觉原理不同，但我觉得底层问题是相通的：怎么做稳定标定，怎么处理漂移和噪声，怎么从原始信号里重建接触状态、力、滑移和物体位姿，最后怎么把这些状态接入抓取、装配和灵巧操作策略。我也看了 GelSight、DIGIT、TACTO、Sparsh、NormalFlow，以及纬钛 SDK 示例，对视触觉算法链有做功课。</p>
+          <p>所以我今天最想表达的是，我不是只对具身智能概念感兴趣，而是对“接触状态怎样真正进入机器人控制和学习系统”这个问题很感兴趣，也希望能在纬钛这样从传感器到数据再到操控平台都在做的团队里继续深挖。</p>
+        </div>
+        <div class="script warn">
+          <strong>不要说：</strong>“我的磁触觉比视触觉更好。”<br>
+          <strong>要说：</strong>“路线不同，但接触感知、标定、力估计、滑移检测和闭环控制这些核心问题相通。”
+        </div>
+      </section>
+
+      <section class="section search-item" id="papers">
+        <h2>近期触觉具身智能论文地图</h2>
+        <table>
+          <thead>
+            <tr><th>论文/工作</th><th>核心问题</th><th>输入</th><th>输出</th><th>适合和李瑞博士聊什么</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>VTouch++ / 白虎-VTouch 方向，2026</td>
+              <td>大规模视触觉多模态数据稀缺，双臂/跨本体接触操作难训练。</td>
+              <td>视触觉、RGB-D、关节位姿、任务标签、多机器人本体数据。</td>
+              <td>跨模态检索、策略训练、真实机器人评估、数据基准。</td>
+              <td>纬钛正在从传感器走向数据底座，这是触觉版 Open X-Embodiment 的早期形态。</td>
+            </tr>
+            <tr>
+              <td>ViTacFormer，2025</td>
+              <td>视觉和触觉如何融合成能驱动灵巧手的表示。</td>
+              <td>外部视觉、高分辨率触觉、历史动作/接触序列。</td>
+              <td>跨模态 latent、未来触觉预测、模仿学习动作。</td>
+              <td>未来触觉预测很关键，机器人不只是感知当前接触，还要预测下一步会不会滑、卡、错位。</td>
+            </tr>
+            <tr>
+              <td>Sparsh，CoRL 2024</td>
+              <td>触觉模型过于依赖任务标签和传感器定制，缺通用触觉表征。</td>
+              <td>DIGIT/GelSight 触觉图像，无标签预训练数据，下游少量标签。</td>
+              <td>触觉 backbone、force/slip/pose/grasp/textile 下游任务。</td>
+              <td>这对应“触觉 foundation model”路线，适合和纬钛 VTouch 数据集结合想象。</td>
+            </tr>
+            <tr>
+              <td>3D-ViTac，CoRL 2024</td>
+              <td>低成本触觉和视觉如何融合到统一 3D 表示，提升精细双臂操作。</td>
+              <td>视觉、密集触觉阵列、机器人状态、示教动作。</td>
+              <td>3D 多模态表示 + diffusion policy 动作。</td>
+              <td>和纬钛的视触觉状态接口很像：触觉不是分类标签，而是进入策略的几何/物理状态。</td>
+            </tr>
+            <tr>
+              <td>AnySkin，2024</td>
+              <td>触觉皮肤如何做到可替换、耐用、零样本跨实例泛化。</td>
+              <td>磁触觉皮肤阵列信号、滑移/力/策略学习数据。</td>
+              <td>滑移检测、policy 输入、跨皮肤实例泛化。</td>
+              <td>和你的磁触觉项目强相关，可作为你和纬钛聊“磁触觉路线”的桥。</td>
+            </tr>
+            <tr>
+              <td>NormalFlow，RA-L 2024</td>
+              <td>只靠接触形变如何做物体 6DoF 位姿跟踪。</td>
+              <td>GelSight/DIGIT 触觉图像序列、法向/深度/接触几何。</td>
+              <td>帧间 SE(3) 位姿变换，实时跟踪状态。</td>
+              <td>这是“触觉状态用于控制”的典型例子，适合说明你不是只懂触觉分类。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section search-item" id="models">
+        <h2>模型逐篇详细讲解：输入输出、优缺点、复现</h2>
+
+        <article class="card search-item" id="paper-vtouch">
+          <div class="meta"><span class="tag">2026 最新</span><span class="tag">Dataset</span><span class="tag">Bimanual Manipulation</span></div>
+          <h3>1. VTouch++ / 白虎-VTouch：视触觉数据底座</h3>
+          <div class="script">
+            <h4>30 秒讲法</h4>
+            <p>这条线解决的是视触觉具身智能缺少大规模、多本体、多任务数据的问题。公开报道中的白虎-VTouch 超过 6 万分钟，涵盖视觉、触觉、关节位姿等模态；VTouch++ 论文进一步把 vision-based tactile sensing 用到双臂操作数据和真实机器人评估。它的意义类似机器人触觉版 Open X-Embodiment：先有数据底座，才可能训练通用接触操作策略。</p>
+          </div>
+          <div class="grid two">
+            <div class="box">
+              <h4>输入输出</h4>
+              <ul>
+                <li>输入模态：视触觉传感器图像/状态、RGB-D、关节位姿、动作、任务描述。</li>
+                <li>训练任务：跨模态检索、行为克隆、扩散策略、跨机器人泛化。</li>
+                <li>输出：动作策略、物理接触表示、任务成功率、跨本体评估结果。</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h4>优缺点</h4>
+              <ul>
+                <li>优点：数据规模大，触觉信息高保真，能覆盖接触全过程。</li>
+                <li>优点：多本体、多任务让模型有机会学习共性物理交互。</li>
+                <li>缺点：同步、标定、动作定义和数据质量治理非常难。</li>
+                <li>缺点：不同触觉传感器之间的域差异仍然会影响泛化。</li>
+              </ul>
+            </div>
+          </div>
+          <h4>工程复现路线</h4>
+          <ol>
+            <li>先不用全量复现，选一个小任务：双臂搬运/插入/折叠中的一个子任务。</li>
+            <li>用统一 schema 保存：<span class="mono">rgb, depth, tactile, joint, action, timestamp, task_id</span>。</li>
+            <li>先做离线对齐：检查视觉、触觉、关节状态的 timestamp drift。</li>
+            <li>训练 baseline：vision-only BC / vision+tactile BC / diffusion policy 三组对比。</li>
+            <li>看触觉增益：遮挡、滑移、柔性物体、精密插入这些场景最容易体现触觉价值。</li>
+          </ol>
+          <pre><code>sample = {
+  "rgb": [T, H, W, 3],
+  "depth": [T, H, W],
+  "tactile": [T, N_sensor, Ht, Wt, C],
+  "joint_pos": [T, J],
+  "action": [T, action_dim],
+  "task": "insert / fold / grasp / transfer"
+}</code></pre>
+          <div class="script memory"><strong>可聊句：</strong>我觉得 VTouch 的价值不只是数据量，而是把“接触”变成和视觉、关节动作同等地位的训练语料。</div>
+          <a class="back" href="#papers">返回论文地图</a>
+        </article>
+
+        <article class="card search-item" id="paper-vitacformer">
+          <div class="meta"><span class="tag">ViTacFormer</span><span class="tag">Cross-Attention</span><span class="tag">Tactile Prediction</span></div>
+          <h3>2. ViTacFormer：视觉触觉跨模态表示 + 未来触觉预测</h3>
+          <div class="script">
+            <h4>30 秒讲法</h4>
+            <p>ViTacFormer 的核心是用 cross-attention 融合视觉和触觉，再加一个 autoregressive tactile prediction head 去预测未来接触信号。它不是简单把触觉拼到视觉后面，而是让模型学习“当前视觉-触觉状态会导致什么未来接触变化”，再把这个表示用于灵巧手模仿学习。</p>
+          </div>
+          <div class="grid two">
+            <div class="box">
+              <h4>输入输出</h4>
+              <ul>
+                <li>输入：外部视觉图像、手部/指尖触觉图像、历史动作、任务状态。</li>
+                <li>中间：cross-modal latent representation。</li>
+                <li>辅助输出：未来触觉序列预测。</li>
+                <li>策略输出：灵巧手动作或 action chunk。</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h4>优缺点</h4>
+              <ul>
+                <li>优点：未来触觉预测能让表示更懂接触动力学。</li>
+                <li>优点：cross-attention 比简单 concat 更适合处理模态互补。</li>
+                <li>缺点：数据采集复杂，需要高质量同步触觉和视觉。</li>
+                <li>缺点：灵巧手硬件、任务、传感器差异会影响迁移。</li>
+              </ul>
+            </div>
+          </div>
+          <h4>复现思路</h4>
+          <pre><code>vision_tokens = vision_encoder(rgb)
+tactile_tokens = tactile_encoder(tactile)
+fused = cross_attention(query=vision_tokens, key=tactile_tokens, value=tactile_tokens)
+future_touch = tactile_pred_head(fused, history_actions)
+action = policy_head(fused)
+loss = action_loss + lambda_tactile * future_tactile_loss</code></pre>
+          <div class="script warn">
+            <strong>工程难点：</strong>未来触觉预测的标签必须严格时间对齐。触觉信号比视觉更高频，若不做 resampling 和 phase alignment，模型会学到错误的接触滞后。
+          </div>
+          <div class="script memory"><strong>可聊句：</strong>我很喜欢 ViTacFormer 的一点，是它把触觉从“当前反馈”提升成“未来接触预测”，这对精密操作很关键。</div>
+          <a class="back" href="#papers">返回论文地图</a>
+        </article>
+
+        <article class="card search-item" id="paper-sparsh">
+          <div class="meta"><span class="tag">Sparsh</span><span class="tag">SSL</span><span class="tag">TacBench</span></div>
+          <h3>3. Sparsh：触觉 foundation representation</h3>
+          <div class="script">
+            <h4>30 秒讲法</h4>
+            <p>Sparsh 解决的是触觉模型太依赖任务和传感器定制的问题。它用 MAE、DINO、IJEPA、VJEPA 等自监督方法，在 DIGIT 和 GelSight 系列触觉图像上预训练通用触觉表示，再用少量标签做 force、slip、pose、grasp stability、textile 等下游任务。它的结论是触觉也可以像视觉一样先学通用表征，再迁移到下游任务。</p>
+          </div>
+          <div class="grid two">
+            <div class="box">
+              <h4>输入输出</h4>
+              <ul>
+                <li>预训练输入：无标签触觉图像/视频帧，包含 no-contact background。</li>
+                <li>预训练输出：tactile encoder backbone。</li>
+                <li>下游输入：触觉图像 + 少量 force/slip/pose/grasp 标签。</li>
+                <li>下游输出：力、滑移、位姿、抓取稳定性、材质分类等。</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h4>优缺点</h4>
+              <ul>
+                <li>优点：降低每个任务从零训练的标签成本。</li>
+                <li>优点：适配 DIGIT、GelSight'17、GelSight Mini 等视觉触觉传感器。</li>
+                <li>缺点：对新传感器仍需要背景图、域适配和下游 probe。</li>
+                <li>缺点：预训练成本高，原论文训练资源较大。</li>
+              </ul>
+            </div>
+          </div>
+          <h4>怎么复现</h4>
+          <ol>
+            <li>最轻量：不预训练，直接下载官方 pretrained backbone。</li>
+            <li>跑下游：force/slip/pose 中选一个，用 frozen encoder + lightweight decoder。</li>
+            <li>你的迁移：把磁触觉时序信号转成类似 tactile token，或做自己的 encoder + probe。</li>
+            <li>和纬钛结合：如果有 GF225/GF515 数据，可先做背景归一化，再训练 force/slip probe。</li>
+          </ol>
+          <pre><code>encoder = load_sparsh_backbone("dino")
+encoder.freeze()
+z = encoder(tactile_image)
+pred_force = force_decoder(z)
+loss = mse(pred_force, force_gt)</code></pre>
+          <div class="script memory"><strong>可聊句：</strong>Sparsh 对纬钛最有启发的是：当 VTouch 数据规模起来以后，触觉自监督预训练可能会变成视触觉策略的基础设施。</div>
+          <a class="back" href="#papers">返回论文地图</a>
+        </article>
+
+        <article class="card search-item" id="paper-3dvitac">
+          <div class="meta"><span class="tag">3D-ViTac</span><span class="tag">3D Fusion</span><span class="tag">Diffusion Policy</span></div>
+          <h3>4. 3D-ViTac：把视觉和触觉融合到统一 3D 表示</h3>
+          <div class="script">
+            <h4>30 秒讲法</h4>
+            <p>3D-ViTac 的核心是：视觉和触觉都不是孤立二维图像，而应该被放到统一 3D 空间中表示。它用低成本密集触觉传感器补充视觉盲区，把视觉和触觉融合成保留空间关系的 3D 多模态表示，再接 diffusion policy 做精细双臂操作。</p>
+          </div>
+          <div class="grid two">
+            <div class="box">
+              <h4>输入输出</h4>
+              <ul>
+                <li>输入：RGB-D/视觉点云、触觉阵列、机器人状态、示教动作。</li>
+                <li>中间：统一 3D representation。</li>
+                <li>输出：diffusion policy 生成的动作 chunk。</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h4>优缺点</h4>
+              <ul>
+                <li>优点：触觉和视觉在空间上对齐，适合精细接触任务。</li>
+                <li>优点：对脆弱物体、遮挡、长时程 in-hand 操作有优势。</li>
+                <li>缺点：标定难，需要知道触觉传感器相对机器人/物体的空间位置。</li>
+                <li>缺点：低成本触觉阵列与视触觉图像路线的数据形态不同，迁移需改 adapter。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="script memory"><strong>可聊句：</strong>3D-ViTac 给我的启发是，触觉最终不应只是一个分类向量，而应该和视觉一样进入空间表示，服务操作策略。</div>
+          <a class="back" href="#papers">返回论文地图</a>
+        </article>
+
+        <article class="card search-item" id="paper-anyskin">
+          <div class="meta"><span class="tag">AnySkin</span><span class="tag">Magnetic Tactile</span><span class="tag">Zero-shot Generalization</span></div>
+          <h3>5. AnySkin：可替换磁触觉皮肤</h3>
+          <div class="script">
+            <h4>30 秒讲法</h4>
+            <p>AnySkin 是一个 plug-and-play 磁触觉皮肤系统，重点不是追求单个传感器最高分辨率，而是可替换、耐用、低成本和跨实例泛化。它展示了滑移检测、policy learning，以及在一个 AnySkin 实例上训练的模型能 zero-shot 泛化到新实例。</p>
+          </div>
+          <div class="grid two">
+            <div class="box">
+              <h4>输入输出</h4>
+              <ul>
+                <li>输入：磁传感器阵列读数，可能包含法向/切向接触变化。</li>
+                <li>输出：slip state、接触特征、策略输入或动作反馈。</li>
+                <li>训练：滑移标签、控制任务成功/失败、策略学习数据。</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h4>优缺点</h4>
+              <ul>
+                <li>优点：和你的磁触觉项目高度相关，强调耐用和可替换。</li>
+                <li>优点：跨实例泛化对产品化很重要。</li>
+                <li>缺点：空间分辨率通常不如高分辨率视触觉。</li>
+                <li>缺点：磁场漂移、装配一致性和环境干扰仍是挑战。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="script memory"><strong>可聊句：</strong>AnySkin 和我的项目都说明磁触觉的产业价值可能不在极致分辨率，而在耐用、可替换、低成本和模型跨实例泛化。</div>
+          <a class="back" href="#papers">返回论文地图</a>
+        </article>
+
+        <article class="card search-item" id="paper-normalflow">
+          <div class="meta"><span class="tag">NormalFlow</span><span class="tag">6DoF Tracking</span><span class="tag">CPU 70Hz</span></div>
+          <h3>6. NormalFlow：接触式 6DoF 位姿跟踪</h3>
+          <div class="script">
+            <h4>30 秒讲法</h4>
+            <p>NormalFlow 用视觉触觉传感器做接触式物体 6DoF 位姿跟踪。它的价值在于：即使物体视觉纹理很少，接触区域的法向/几何变化也能提供稳定位姿线索。开源 README 显示它可在标准 CPU 上约 70Hz 运行，并支持 GelSight Mini 和 DIGIT。</p>
+          </div>
+          <div class="grid two">
+            <div class="box">
+              <h4>输入输出</h4>
+              <ul>
+                <li>输入：连续触觉图像或重建的法向/深度。</li>
+                <li>核心：帧间配准，估计接触表面变化。</li>
+                <li>输出：参考帧到当前帧的 SE(3) 变换。</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h4>优缺点</h4>
+              <ul>
+                <li>优点：低纹理物体也可跟踪，适合接触操作闭环。</li>
+                <li>优点：实时性强，适合控制环使用。</li>
+                <li>缺点：需要接触区域足够重叠，接触丢失会失败。</li>
+                <li>缺点：依赖标定质量和传感器帧率。</li>
+              </ul>
+            </div>
+          </div>
+          <h4>复现路径</h4>
+          <ol>
+            <li>安装 normalflow，先跑 <span class="mono">test_tracking</span> 离线视频。</li>
+            <li>再接 GelSight Mini，跑 <span class="mono">realtime_object_tracking</span>。</li>
+            <li>看 <span class="mono">normalflow/registration.py</span>，理解 frame-to-frame tracking。</li>
+            <li>工程上重点测：帧率、延迟、接触面积、失败检测。</li>
+          </ol>
+          <div class="script memory"><strong>可聊句：</strong>NormalFlow 是我会重点借鉴的方向，因为它把触觉从“感知分类”推进到“可用于控制的物体状态估计”。</div>
+          <a class="back" href="#papers">返回论文地图</a>
+        </article>
+      </section>
+
+      <section class="section search-item" id="glossary">
+        <h2>术语、技术、知识点逐个解释</h2>
+        <p class="lead">这一节是为了防止聊天时“知道词但讲不透”。每个术语都按“是什么、输入输出、为什么重要、面试怎么讲”整理。</p>
+        <div class="grid two">
+          <div class="card search-item" id="term-vbt">
+            <h3>1. 视触觉传感器 Vision-based Tactile Sensor</h3>
+            <p><strong>是什么：</strong>它本质上是一个“看弹性体形变的相机系统”。当物体压到透明/半透明弹性体表面时，内部相机拍到颜色、亮度、marker 或纹理变化，再由算法反推出接触几何、深度、滑移、力或位姿。</p>
+            <p><strong>输入：</strong>内部相机图像，通常是 RGB 或灰度视频帧；有些系统还有 marker 点阵。</p>
+            <p><strong>输出：</strong>raw image、warped image、diff image、depth map、normal map、marker displacement、slip state、force vector、pose tracking 等。</p>
+            <p><strong>为什么重要：</strong>普通视觉看不到被遮挡的接触面，也不知道抓得稳不稳；视触觉能在接触发生后提供局部几何和力学状态。</p>
+            <div class="script memory"><strong>背诵句：</strong>视触觉不是“多装了一个摄像头”，而是把接触形变变成机器人可用的几何和力学状态。</div>
+          </div>
+
+          <div class="card search-item" id="term-calibration">
+            <h3>2. 背景标定 / Calibration</h3>
+            <p><strong>是什么：</strong>在无接触状态下采一张或多张 reference background，作为后续接触变化的基准。纬钛 SDK 示例中的 <span class="mono">vtsensor.calibrate()</span> 就是这条链路的起点。</p>
+            <p><strong>输入：</strong>无接触图像、相机参数、传感器配置、marker 初始位置。</p>
+            <p><strong>输出：</strong>背景图、透视矫正参数、marker origin、归一化基准。</p>
+            <p><strong>为什么重要：</strong>depth、slip、force、marker offset 都依赖“相对背景变化”。背景漂移会导致所有状态一起漂。</p>
+            <div class="script memory"><strong>背诵句：</strong>触觉算法里 calibration 不是 demo 前的形式动作，而是所有状态估计的零点。</div>
+          </div>
+
+          <div class="card search-item" id="term-depth-normal">
+            <h3>3. Normal / Depth Reconstruction</h3>
+            <p><strong>是什么：</strong>从触觉 RGB 图像恢复接触表面的法向量或高度图。GelSight Mini 开源代码里常见路线是用小网络把颜色和像素坐标映射到法向，再用 Poisson 积分得到 depth。</p>
+            <p><strong>输入：</strong>接触图像、背景图、像素坐标、校准网络或标定表。</p>
+            <p><strong>输出：</strong>normal map <span class="mono">(nx, ny, nz)</span>、gradient <span class="mono">(dz/dx, dz/dy)</span>、depth map、point cloud。</p>
+            <p><strong>特点：</strong>优点是几何信息密集；缺点是对光照、弹性体材料、相机参数和标定质量敏感。</p>
+            <div class="script memory"><strong>背诵句：</strong>深度重建的本质是把“图像亮度/颜色变化”恢复成“接触表面的三维形变”。</div>
+          </div>
+
+          <div class="card search-item" id="term-marker-slip">
+            <h3>4. Marker Tracking / Slip Detection</h3>
+            <p><strong>是什么：</strong>在弹性体表面布置黑点/marker，通过接触前后 marker 位移估计切向变形和滑移趋势。</p>
+            <p><strong>输入：</strong>marker origin vector、marker current vector、连续帧图像。</p>
+            <p><strong>输出：</strong>marker offset vector、局部切向位移场、slip/no-slip 状态、滑移方向。</p>
+            <p><strong>为什么重要：</strong>滑移是抓取稳定性最直接的信号之一。视觉能看到物体在不在手里，但触觉能更早发现“快要滑了”。</p>
+            <div class="script memory"><strong>背诵句：</strong>slip detection 的价值是提前发现抓取失稳，让控制器在物体掉落前调节夹持力或姿态。</div>
+          </div>
+
+          <div class="card search-item" id="term-force6d">
+            <h3>5. Force6D / 6 维力</h3>
+            <p><strong>是什么：</strong>指三维力 <span class="mono">Fx, Fy, Fz</span> 和三维力矩 <span class="mono">Mx, My, Mz</span>。纬钛 SDK 示例中可读取 <span class="mono">FORCE6D_VECTOR</span> 并实时画曲线。</p>
+            <p><strong>输入：</strong>接触图像、深度/marker/形变场、标定数据，可能还包括 FEM 或学习模型。</p>
+            <p><strong>输出：</strong>长度为 6 的向量，前三维是力，后三维是力矩。</p>
+            <p><strong>工程难点：</strong>6D force 很难直接从图像唯一确定，必须依赖良好标定、材料模型或监督数据。公开资料未说明纬钛内部具体实现，所以面试要说“从 API 能力推断”，不要断言内部模型。</p>
+            <div class="script memory"><strong>背诵句：</strong>6D 力不是图像天然给出的，而是把形变场通过标定、物理模型或学习模型映射出来的状态。</div>
+          </div>
+
+          <div class="card search-item" id="term-tactile-policy">
+            <h3>6. 触觉如何进入 Policy</h3>
+            <p><strong>是什么：</strong>触觉可以作为 observation 输入策略模型，也可以先被处理成 force、slip、pose、contact map 等状态后再输入控制器。</p>
+            <p><strong>输入：</strong>视觉图像、触觉图像/状态、机器人 proprioception、语言指令、历史动作。</p>
+            <p><strong>输出：</strong>action chunk、末端位姿增量、关节速度、夹爪开合、力控目标。</p>
+            <p><strong>两种路线：</strong>一种是 end-to-end，把触觉图像直接喂给 policy；另一种是 state interface，先重建 force/slip/pose，再给控制器。产品化中通常两者会结合。</p>
+            <div class="script memory"><strong>背诵句：</strong>触觉进入 policy 的关键不是“多一个模态”，而是它能不能提供视觉无法提供的接触状态。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section search-item" id="deep-scripts">
+        <h2>逐题完整讲稿与面试背诵稿</h2>
+        <p class="lead">这一节可以直接背。每题包含“完整讲稿”和“压缩背诵版”。</p>
+
+        <article class="card search-item" id="script-self">
+          <h3>1. 你是谁，为什么匹配纬钛？</h3>
+          <div class="script">
+            <h4>完整讲稿</h4>
+            <p>李总您好，我是韩超越，浙江大学机械工程硕士，过去主要围绕触觉传感和机器人闭环做研究。我硕士期间最核心的项目是一套磁触觉传感器和水果原位感知分拣系统：我从传感器结构、PCB、采集电路、上位机、信号处理，到力/位置标定、深度学习时序模型，再到 UR5 机械臂和软体抓手的整机部署，都完整做过。</p>
+            <p>我知道纬钛主要是基于视觉的触觉传感路线，和我做的磁触觉原理不同。但我觉得真正核心的问题是相通的：传感器怎么稳定采集，怎么标定，怎么处理漂移和噪声，怎么把原始信号变成力、滑移、接触位置、物体状态这些可控制变量，最后怎么进入机器人抓取和操控闭环。</p>
+            <p>所以我不是只对“触觉”这个概念感兴趣，而是已经在一个具体触觉系统里走过从硬件到算法再到执行的链路。我希望把这套经验迁移到纬钛的视触觉产品、SDK 状态接口、数据集和灵巧操控任务中。</p>
+          </div>
+          <div class="script memory"><strong>压缩背诵版：</strong>我匹配纬钛的地方在于，我做过从触觉传感器到机械臂闭环的一整条链；虽然我的磁触觉和纬钛视触觉路线不同，但标定、漂移、力估计、滑移检测和状态接入控制这些核心问题高度相通。</div>
+        </article>
+
+        <article class="card search-item" id="script-founder">
+          <h3>2. 怎么评价李瑞博士路线？</h3>
+          <div class="script">
+            <h4>完整讲稿</h4>
+            <p>我看公开资料后，对李总路线最深的理解是：这不是一个单纯从硬件创业切入的故事，而是从 MIT GelSight 高分辨率触觉传感研究出发，再经过真实机器人和无人配送系统的产业经验，最后回到“让机器人真正有手感”这个问题上。</p>
+            <p>我觉得这条路线很有说服力，因为机器人要进入真实世界，单靠视觉和语言是不够的。视觉能告诉机器人物体在哪里、看起来是什么，但很多关键状态只有接触后才知道，比如抓得稳不稳、有没有滑移、装配是不是卡住、柔性物体受力是否合适。李总从 GelSight 到纬钛，本质上是在补机器人和真实物理世界交互的最后一块高密度感知。</p>
+          </div>
+          <div class="script memory"><strong>压缩背诵版：</strong>我理解李总路线的核心，是把 GelSight 这种高分辨率触觉研究，推进成真实机器人可用的产品、数据和操控能力。</div>
+        </article>
+
+        <article class="card search-item" id="script-vitai">
+          <h3>3. 纬钛技术壁垒是什么？</h3>
+          <div class="script">
+            <h4>完整讲稿</h4>
+            <p>我理解纬钛的壁垒不是单颗传感器，而是“硬件 + 状态接口 + 数据 + 操控闭环”的组合。第一层是视触觉硬件，包括 GF225、GF515 这类指尖/灵巧手形态，它们决定了接触信息质量。第二层是 SDK 和状态接口，公开示例里已经能输出 warped image、slip state、force6d vector 等，这说明纬钛不是只把图像丢给用户，而是在做控制可用的中间状态。第三层是数据和平台，比如 VTouch、VT-UMI85，这决定未来能否训练触觉 foundation model 或 VTLA 策略。</p>
+            <p>所以我会把纬钛理解成一个触觉具身基础设施公司：它既做传感器，也在做触觉状态抽象、数据采集和机器人操作能力。</p>
+          </div>
+          <div class="script memory"><strong>压缩背诵版：</strong>纬钛的壁垒不只是传感器分辨率，而是把接触形变稳定变成状态接口，再把状态接口变成可训练、可部署的操控能力。</div>
+        </article>
+
+        <article class="card search-item" id="script-tactile">
+          <h3>4. 视触觉到底是什么？</h3>
+          <div class="script">
+            <h4>完整讲稿</h4>
+            <p>视触觉传感器可以理解为“用视觉方法观测触觉形变”。它内部通常有相机、光源和弹性体。当物体压到弹性体表面时，接触会造成局部凹陷、切向拉伸、marker 位移或颜色变化。算法再从这些变化中估计接触几何、深度、滑移、力和物体相对位姿。</p>
+            <p>它和普通相机最大的不同是，普通相机看外部世界，视触觉相机看的是“接触界面”。这让它能获取视觉看不到的信息，例如遮挡后的接触形状、微小滑移、物体边缘和表面纹理。对机器人来说，视触觉的价值不是好看，而是能让抓取、插入、装配、柔性操作这些任务更稳定。</p>
+          </div>
+          <div class="script memory"><strong>压缩背诵版：</strong>视触觉就是用相机看弹性体形变，再把形变反推成接触几何、滑移、力和位姿等机器人可用状态。</div>
+        </article>
+
+        <article class="card search-item" id="script-magnetic">
+          <h3>5. 磁触觉和视触觉怎么对比？</h3>
+          <div class="script">
+            <h4>完整讲稿</h4>
+            <p>磁触觉和视触觉都是触觉路线，但信息获取方式不同。磁触觉通常依赖磁弹性体形变导致磁场变化，再由霍尔传感器阵列读取磁场变化；视触觉依赖弹性体形变导致图像变化，再由相机读取。磁触觉的优势是结构可以比较紧凑、封装灵活、对光学结构依赖小，也适合做柔性皮肤和可替换模块。视触觉的优势是空间分辨率高，能直接看到接触表面几何、纹理、marker 位移，适合精细操作和高密度状态重建。</p>
+            <p>我不会说哪条路线绝对更好。对产品来说，关键要看任务：如果追求高分辨率接触几何，视触觉优势明显；如果追求耐用、低成本、可替换或大面积覆盖，磁触觉也有价值。我的经验能迁移，是因为两者最终都要解决标定、漂移、力估计、滑移检测和控制闭环这些问题。</p>
+          </div>
+          <div class="script memory"><strong>压缩背诵版：</strong>磁触觉看磁场变化，视触觉看图像形变；路线不同，但最终都要把接触变化转成稳定、可控、可训练的机器人状态。</div>
+        </article>
+
+        <article class="card search-item" id="script-vtouch">
+          <h3>6. VTouch 数据集价值怎么讲？</h3>
+          <div class="script">
+            <h4>完整讲稿</h4>
+            <p>我理解 VTouch 的价值不只是“数据量大”，而是它把触觉变成了具身模型训练中的一等模态。过去很多机器人学习数据主要是视觉、关节状态和动作，触觉要么缺失，要么只是小规模专项实验。VTouch 这类数据如果能同时记录视觉、触觉、关节、动作和任务，就能让模型学习“接触发生时，物体和手之间到底发生了什么”。</p>
+            <p>从算法上看，它可以支持三类任务：第一是触觉 foundation model，比如像 Sparsh 那样做自监督预训练；第二是视觉触觉模仿学习，比如训练 action policy；第三是跨模态理解，比如从视觉预测触觉、从触觉推断物体状态。对纬钛来说，传感器硬件是入口，VTouch 数据是把硬件价值放大到模型生态的关键。</p>
+          </div>
+          <div class="script memory"><strong>压缩背诵版：</strong>VTouch 的意义是让触觉从“小规模实验信号”变成能训练具身模型的大规模多模态语料。</div>
+        </article>
+
+        <article class="card search-item" id="script-sparsh">
+          <h3>7. Sparsh 怎么讲？</h3>
+          <div class="script">
+            <h4>完整讲稿</h4>
+            <p>Sparsh 是触觉自监督表征学习工作。它的核心问题是：触觉任务标签很贵，不同传感器和不同任务都从零训练很低效。Sparsh 用 MAE、DINO、I-JEPA、V-JEPA 等自监督方法，在 DIGIT、GelSight 等视觉触觉图像上预训练 encoder，再在下游任务上冻结 encoder，只训练轻量 decoder。</p>
+            <p>它的输入是触觉图像或触觉视频帧；预训练输出是一个 tactile backbone；下游输出可以是 force estimation、slip detection、pose estimation、grasp stability、textile classification 等。优点是数据效率高、迁移性强；缺点是如果换到新的传感器，比如纬钛 GF 系列，仍需要背景归一化、域适配和下游 probe。</p>
+          </div>
+          <div class="script memory"><strong>压缩背诵版：</strong>Sparsh 的价值是证明触觉也可以像视觉一样先做自监督预训练，再迁移到力、滑移、位姿和抓取稳定性任务。</div>
+        </article>
+
+        <article class="card search-item" id="script-vitacformer">
+          <h3>8. ViTacFormer 怎么讲？</h3>
+          <div class="script">
+            <h4>完整讲稿</h4>
+            <p>ViTacFormer 关注的是视觉和触觉怎么融合到灵巧操控策略里。它不是简单把两个模态 concat，而是用 cross-attention 学习视觉和触觉之间的关联，同时引入未来触觉预测，让模型不仅知道当前接触状态，还能预测下一步接触会如何变化。</p>
+            <p>它的输入包括外部视觉、指尖触觉、历史动作或状态；中间输出是跨模态 latent；辅助输出是未来触觉；最终输出是灵巧手动作。优点是对接触动力学更敏感，适合精细操作；缺点是数据采集和同步难度很高，而且对硬件平台和任务分布依赖较强。</p>
+          </div>
+          <div class="script memory"><strong>压缩背诵版：</strong>ViTacFormer 最值得记的是“未来触觉预测”：它让模型学会当前动作会带来什么接触后果。</div>
+        </article>
+
+        <article class="card search-item" id="script-normalflow">
+          <h3>9. NormalFlow 怎么讲？</h3>
+          <div class="script">
+            <h4>完整讲稿</h4>
+            <p>NormalFlow 是用视觉触觉传感器做接触式物体 6DoF 位姿跟踪。它解决的问题是：很多物体外部视觉纹理少，普通视觉跟踪困难，但接触面形变里其实包含丰富几何信息。NormalFlow 通过触觉图像/法向/接触几何做帧间配准，输出物体相对传感器的 SE(3) 变换。</p>
+            <p>输入是连续触觉帧或由触觉帧重建的几何信息；输出是 6DoF pose update。优点是能在低纹理物体上稳定工作，而且 README 中提到可在 CPU 上实时运行；缺点是需要持续接触和足够重叠的接触区域，接触丢失或形变太小会影响跟踪。它特别适合和纬钛聊，因为它把触觉从“分类/检测”推进到了“控制闭环中的状态估计”。</p>
+          </div>
+          <div class="script memory"><strong>压缩背诵版：</strong>NormalFlow 的价值是把触觉变成物体位姿跟踪信号，让接触状态可以直接服务控制。</div>
+        </article>
+
+        <article class="card search-item" id="script-reproduce">
+          <h3>10. 你准备怎么复现？</h3>
+          <div class="script">
+            <h4>完整讲稿</h4>
+            <p>我会按从设备到算法再到策略的顺序复现。第一步先吃透纬钛 SDK：找设备、采图、校准、读 warped/diff/depth、读 slip state、读 force6d，并把这些状态用 ROS2 publisher 发出来。第二步复现 GelSight Mini 的开源算法链，包括 background、normal/depth reconstruction、marker tracking。第三步跑 NormalFlow，把触觉帧转成物体位姿跟踪。第四步跑 Sparsh，不从零预训练，而是用 pretrained encoder 做 force/slip downstream。第五步才考虑 ViTacFormer 或 VTouch++ 这种更重的策略和数据集复现。</p>
+            <p>这样做的原因是，触觉不是先追大模型，而是先确保传感器状态可靠、时序同步可靠、坐标系可靠。否则模型再复杂，也会学到错误信号。</p>
+          </div>
+          <div class="script memory"><strong>压缩背诵版：</strong>我的复现顺序是 SDK 状态链路 → 经典重建算法 → 位姿/力/滑移下游任务 → 再到视触觉策略模型。</div>
+        </article>
+
+        <article class="card search-item" id="script-risk">
+          <h3>11. 工程难点怎么判断？</h3>
+          <div class="script">
+            <h4>完整讲稿</h4>
+            <p>我会把触觉工程难点分成六类。第一是 calibration，背景不稳会影响所有后续状态。第二是时序同步，视觉、触觉、动作、关节状态频率不同，错位后模型会学错因果。第三是坐标系，触觉局部坐标、手指坐标、末端坐标和世界坐标必须对齐。第四是材料和耐久性，gel 或磁弹性体会磨损、老化、污染。第五是标签和数据质量，force、slip、pose 的 ground truth 采集成本很高。第六是策略接入，触觉状态必须低延迟、稳定、可解释，才能进入控制器或 policy。</p>
+          </div>
+          <div class="script memory"><strong>压缩背诵版：</strong>触觉工程不是只看模型指标，而要看标定、同步、坐标、材料、标签和控制接入六件事。</div>
+        </article>
+      </section>
+
+      <section class="section search-item" id="reproduce">
+        <h2>复现与工程难点</h2>
+        <div class="grid two">
+          <div class="box">
+            <h4>最快可展示复现：纬钛 SDK + 状态读取</h4>
+            <ol>
+              <li>跑 <span class="mono">vts_find_sensor.py</span> 确认设备。</li>
+              <li>跑 <span class="mono">vts_read_image.py</span> 获取 raw/warped/diff。</li>
+              <li>跑 <span class="mono">vts_slip_detect.py</span>，理解 slip state 不是直接分类魔法，而依赖背景校准和形变变化。</li>
+              <li>跑 <span class="mono">vts_force6d.py</span>，把 6D force 画成实时曲线。</li>
+              <li>再接 ROS2 publisher/subscriber，把触觉状态送进控制节点。</li>
+            </ol>
+          </div>
+          <div class="box">
+            <h4>算法复现优先级</h4>
+            <ol>
+              <li>GelSight Mini：背景标定、normal/depth、marker tracking。</li>
+              <li>NormalFlow：接触位姿跟踪，最适合讲控制闭环。</li>
+              <li>Sparsh：用 pretrained encoder 跑 force/slip downstream。</li>
+              <li>3D-ViTac / ViTacFormer：先复现结构思想，不必立刻复现全灵巧手实验。</li>
+              <li>VTouch++：先做 dataset schema 和小规模 policy baseline。</li>
+            </ol>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>工程难点</th><th>为什么难</th><th>你该怎么讲</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>背景标定</td>
+              <td>视触觉输出大多是相对 no-contact 背景的变化，背景漂会影响 depth、marker、slip、force。</td>
+              <td>“我会把 calibrate() 当作整条链路的起点，而不是 demo 前的小步骤。”</td>
+            </tr>
+            <tr>
+              <td>时序同步</td>
+              <td>触觉、RGB-D、关节和动作频率不同，错位会让策略学到错误因果。</td>
+              <td>“我会先做 timestamp 对齐、缓存重采样，再谈模型融合。”</td>
+            </tr>
+            <tr>
+              <td>标定与坐标系</td>
+              <td>触觉局部坐标、机器人末端坐标、世界坐标需要统一，尤其是 3D 表示和 6D 位姿跟踪。</td>
+              <td>“如果状态不能落到统一坐标系，就很难被控制器稳定使用。”</td>
+            </tr>
+            <tr>
+              <td>材料和磨损</td>
+              <td>gel/皮肤长期使用会老化、污染、破损，信号分布漂移。</td>
+              <td>“触觉产品化不能只看初始精度，还要看 durability 和 recalibration 成本。”</td>
+            </tr>
+            <tr>
+              <td>数据质量</td>
+              <td>触觉标签如 force/slip/pose 获取成本高，且强依赖实验装置。</td>
+              <td>“Sparsh 和 VTouch 的意义就是降低标签依赖、扩大真实交互数据。”</td>
+            </tr>
+            <tr>
+              <td>策略接入</td>
+              <td>触觉状态要进入控制环或 policy，必须满足低延迟、稳定、可解释。</td>
+              <td>“触觉不是给人看的可视化，而是给控制器和策略用的状态。”</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section search-item" id="scripts">
+        <h2>老板聊天稿</h2>
+        <div class="card">
+          <h3>1. 开场 1 分钟</h3>
+          <div class="script">
+            <p>李总您好，我这两天专门看了纬钛的公开资料和 SDK，也补了 GelSight、Sparsh、NormalFlow、AnySkin、ViTacFormer 这些论文。我的感受是，纬钛做的不是单点传感器，而是在把接触状态做成机器人学习和操控系统能直接使用的数据接口。</p>
+            <p>我自己过去做的是磁触觉，但完整经历过传感器结构、采集、标定、漂移、力估计、时序建模和机械臂部署，所以对“触觉如何从原始信号变成控制可用状态”这个问题特别有共鸣。今天很希望听听您怎么看视触觉从产品化到大规模数据、再到具身模型训练这条路径。</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>2. 如果他问“你为什么适合纬钛？”</h3>
+          <div class="script">
+            <p>我觉得我的匹配点主要有三个。第一，我不是只做过算法模型，而是做过传感器到机械臂闭环，知道触觉项目最麻烦的往往是采集、标定、漂移和状态稳定性。第二，我做过磁触觉，虽然路线不同，但对力、位置、滑移、接触状态这些变量很敏感，能和视触觉快速对齐。第三，我还做过机械臂和 Agent/RAG 系统，能把触觉状态往上接到任务和策略层，而不只是停留在传感器输出。</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>3. 如果他问“你怎么看最新触觉具身算法？”</h3>
+          <div class="script">
+            <p>我理解现在有三条线在汇合。第一条是 Sparsh 这种触觉自监督表征，解决标签贵和传感器定制化的问题；第二条是 NormalFlow、3D-ViTac 这种把触觉变成位姿、几何和 3D 状态的路线，解决触觉如何进入控制；第三条是 VTouch++、ViTacFormer 这种大规模视触觉数据和跨模态融合路线，解决触觉如何进入模仿学习和具身模型。纬钛的价值正好在这三条线交汇处：有硬件、有状态接口、有数据采集平台，也有真实任务场景。</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>4. 如果他问“你能做什么切入？”</h3>
+          <div class="script">
+            <p>如果加入团队，我觉得我可以从三个方向切入。短期可以做 SDK/ROS2 状态链路和算法验证，比如 force/slip/depth/marker 的稳定性测试、数据可视化、采集工具和 benchmark。中期可以做视触觉下游任务，比如滑移检测、力估计、抓取稳定性、物体位姿跟踪，并把我的磁触觉标定和时序建模经验迁移过来。长期我希望做触觉状态到操控策略的闭环，比如把视触觉接进 imitation learning、diffusion policy 或 VLA/VTLA 数据管线。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section search-item" id="questions">
+        <h2>高质量反问</h2>
+        <div class="grid two">
+          <div class="box">
+            <h4>技术路线类</h4>
+            <ol>
+              <li>纬钛现在更希望把视触觉优先做成稳定状态接口，还是直接进入端到端策略训练？</li>
+              <li>在 GF225/GF515 的实际客户场景里，最常被用到的是 force6d、slip、depth 还是 marker tracking？</li>
+              <li>视触觉传感器产品化时，您最看重的是分辨率、耐用性、标定便利性还是和策略模型的接口？</li>
+              <li>白虎-VTouch 这类数据集后续会更偏 benchmark，还是更偏训练 VTLA / tactile foundation model？</li>
+            </ol>
+          </div>
+          <div class="box">
+            <h4>岗位贡献类</h4>
+            <ol>
+              <li>像我这种做过磁触觉、机械臂闭环和算法部署的候选人，您觉得最适合从哪个问题切入？</li>
+              <li>团队目前更缺传感器算法、数据管线、policy learning，还是真实任务集成和 benchmark？</li>
+              <li>新同学加入后，前 3 个月最希望交付的是 demo、算法模块、数据工具还是客户项目支持？</li>
+              <li>如果我要提前补一块能力，您更建议我深入 NormalFlow/Sparsh 这类算法，还是先把纬钛 SDK/ROS2 设备链路吃透？</li>
+            </ol>
+          </div>
+        </div>
+        <div class="script memory">
+          <strong>反问策略：</strong>多问“状态怎么被策略使用、产品怎么落地、数据怎么闭环”，少问泛泛的融资、规模、待遇。
+        </div>
+      </section>
+
+      <section class="section search-item" id="sources">
+        <h2>资料来源</h2>
+        <ul>
+          <li>李瑞博士近期采访与创业路线：<a href="https://finance.sina.com.cn/wm/2026-04-19/doc-inhuznpc9337968.shtml">新浪财经/大河财立方采访</a>。</li>
+          <li>李瑞博士 MIT/CSAIL、Edward Adelson、GelSight、Robby Technologies 等公开背景：<a href="https://www.eet-china.com/mp/a429247.html">电子工程专辑活动介绍</a>。</li>
+          <li>白虎-VTouch 数据集公开报道：<a href="https://news.cctv.com/2026/01/28/ARTIuAWxbjH0OWCpPuMgvKuF260128.shtml">央视新闻</a>。</li>
+          <li>VTouch++ 论文：<a href="https://arxiv.org/abs/2604.20444">arXiv:2604.20444</a>。</li>
+          <li>ViTacFormer 论文：<a href="https://arxiv.org/abs/2506.15953">arXiv:2506.15953</a>。</li>
+          <li>AnySkin 论文：<a href="https://arxiv.org/abs/2409.08276">arXiv:2409.08276</a>。</li>
+          <li>3D-ViTac 论文：<a href="https://arxiv.org/abs/2410.24091">arXiv:2410.24091</a>。</li>
+          <li>Sparsh 论文与代码：<a href="https://arxiv.org/abs/2410.24090">arXiv</a>、<a href="https://github.com/facebookresearch/sparsh">GitHub</a>。</li>
+          <li>NormalFlow 代码与论文入口：<a href="https://github.com/rpl-cmu/normalflow">GitHub</a>。</li>
+          <li>本地代码阅读：<span class="mono">tactile_github/ViTai-SDK-Release-2</span>、<span class="mono">gsrobotics</span>、<span class="mono">digit-interface</span>、<span class="mono">tacto</span>、<span class="mono">sparsh</span>、<span class="mono">normalflow</span>。</li>
+        </ul>
+        <div class="script warn">
+          <strong>严谨性说明：</strong>纬钛内部 proprietary 算法、6D force 模型和量产标定细节没有完全公开，本稿只基于公开 SDK/API、官方文档、公开报道和同路线开源工作做保守推断。
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+const searchBox = document.getElementById("searchBox");
+const searchItems = [...document.querySelectorAll(".search-item")];
+const tocLinks = [...document.querySelectorAll(".toc a[href^='#']")];
+
+searchBox.addEventListener("input", () => {
+  const query = searchBox.value.trim().toLowerCase();
+  searchItems.forEach((item) => {
+    const text = item.textContent.toLowerCase();
+    item.classList.toggle("hidden", query && !text.includes(query));
+  });
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const id = entry.target.id;
+    tocLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+    });
+  });
+}, { rootMargin: "-20% 0px -65% 0px", threshold: 0.01 });
+
+document.querySelectorAll("section[id]").forEach((section) => observer.observe(section));
+</script>
+</body>
+</html>

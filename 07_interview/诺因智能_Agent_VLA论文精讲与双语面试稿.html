@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>诺因智能 Agent × VLA 论文精讲与双语面试稿</title>
+<style>
+:root {
+  --bg: #f6f1e8;
+  --bg-soft: #fbf8f2;
+  --paper: rgba(255, 252, 247, 0.88);
+  --ink: #112238;
+  --muted: #526170;
+  --line: rgba(17, 34, 56, 0.12);
+  --accent: #0f6c7b;
+  --accent-2: #c05a36;
+  --accent-3: #7a8d54;
+  --navy: #173451;
+  --shadow: 0 18px 60px rgba(17, 34, 56, 0.10);
+  --radius: 18px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  line-height: 1.75;
+  background:
+    radial-gradient(circle at top right, rgba(15,108,123,0.14), transparent 28%),
+    radial-gradient(circle at left 20%, rgba(192,90,54,0.10), transparent 26%),
+    linear-gradient(180deg, #f8f4ed 0%, #f2ecdf 48%, #f7f3eb 100%);
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, .mono {
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+}
+.shell {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 34px;
+  border: 1px solid rgba(17, 34, 56, 0.08);
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.84), rgba(250,244,234,0.82)),
+    linear-gradient(135deg, rgba(15,108,123,0.08), rgba(192,90,54,0.06));
+  box-shadow: var(--shadow);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -40px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(15,108,123,0.16), transparent 70%);
+  pointer-events: none;
+}
+.eyebrow {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(17,34,56,0.05);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 16px 0 10px;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.subline {
+  max-width: 1040px;
+  font-size: 17px;
+  color: var(--muted);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(17,34,56,0.06);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(17,34,56,0.10);
+  background: rgba(255,255,255,0.82);
+  color: var(--ink);
+  font-weight: 700;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(15,108,123,0.35);
+  box-shadow: 0 10px 28px rgba(15,108,123,0.12);
+  text-decoration: none;
+}
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), #135f95);
+  color: #fff;
+  border-color: transparent;
+}
+.hero-grid,
+.grid {
+  display: grid;
+  gap: 18px;
+}
+.hero-grid {
+  grid-template-columns: 1.35fr 1fr;
+  margin-top: 24px;
+}
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.panel,
+.card {
+  padding: 18px 20px;
+  border: 1px solid rgba(17,34,56,0.08);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.68);
+}
+.panel h3,
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+.panel p,
+.card p,
+.card ul {
+  margin: 0;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+.toc {
+  position: sticky;
+  top: 22px;
+  align-self: start;
+  padding: 18px;
+  border: 1px solid rgba(17,34,56,0.08);
+  border-radius: 22px;
+  background: rgba(255,255,255,0.72);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+.toc h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+.toc p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.toc a {
+  display: block;
+  padding: 9px 12px;
+  margin: 6px 0;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+.toc a:hover,
+.toc a.active {
+  color: var(--navy);
+  background: rgba(15,108,123,0.10);
+  text-decoration: none;
+  transform: translateX(2px);
+}
+.search-wrap { margin-top: 14px; }
+#searchBox {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(17,34,56,0.12);
+  background: rgba(255,255,255,0.92);
+  color: var(--ink);
+  font-size: 14px;
+}
+.content section {
+  margin-bottom: 22px;
+  padding: 26px;
+  border: 1px solid rgba(17,34,56,0.08);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+.content h2 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.content h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+.lead {
+  color: var(--muted);
+  max-width: 1040px;
+}
+.note {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-left: 4px solid var(--accent);
+  border-radius: 16px;
+  background: rgba(15,108,123,0.09);
+}
+.note.warn {
+  border-left-color: var(--accent-2);
+  background: rgba(192,90,54,0.08);
+}
+.paper-card {
+  margin-top: 18px;
+  border: 1px solid rgba(17,34,56,0.08);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.65);
+  overflow: hidden;
+}
+.paper-card[open] {
+  box-shadow: 0 12px 32px rgba(17,34,56,0.08);
+}
+.paper-card summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  background: rgba(17,34,56,0.03);
+}
+.paper-card summary::-webkit-details-marker { display: none; }
+.summary-meta {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: right;
+}
+.paper-body {
+  padding: 20px;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.badge,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: rgba(17,34,56,0.06);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+.badge.strong {
+  background: rgba(15,108,123,0.12);
+}
+.script {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border: 1px solid rgba(17,34,56,0.08);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.76);
+}
+.script.en {
+  background: rgba(23,52,81,0.05);
+}
+.script h4 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.terms {
+  margin-top: 18px;
+}
+.terms h4,
+.sources h4 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sources {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.mini-list {
+  margin: 0;
+  padding-left: 18px;
+}
+.hidden {
+  display: none !important;
+}
+@media (max-width: 1120px) {
+  .workspace,
+  .hero-grid,
+  .grid.two,
+  .grid.three {
+    grid-template-columns: 1fr;
+  }
+  .toc {
+    position: relative;
+    top: 0;
+  }
+}
+@media (max-width: 720px) {
+  .shell { padding: 20px 14px 56px; }
+  .hero,
+  .content section,
+  .paper-body { padding: 18px; }
+  .paper-card summary {
+    padding: 16px 18px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .summary-meta {
+    text-align: left;
+  }
+}
+</style>
+<style id="interlink-hub-style">
+.interlink-hub{position:fixed;right:18px;bottom:18px;z-index:9999;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 36px);font-family:"Aptos","PingFang SC","Microsoft YaHei",sans-serif}
+.interlink-hub a{display:inline-flex;align-items:center;padding:8px 10px;border-radius:8px;border:1px solid rgba(14,105,113,.28);background:rgba(255,255,255,.94);color:#0e6971!important;text-decoration:none!important;font-size:13px;font-weight:800;box-shadow:0 10px 24px rgba(25,43,54,.12);backdrop-filter:blur(10px)}
+.interlink-hub a:hover{border-color:rgba(14,105,113,.55);background:#f5fbfa}
+@media print{.interlink-hub{display:none!important}}
+</style>
+</head>
+<body>
+<div class="interlink-hub" data-interlink-hub><a href="./面试知识库_互跳总入口.html">知识库总入口</a><a href="./诺因拓竹_VLA大模型_面试知识库/诺因拓竹_VLA大模型_面试备战总手册.html">诺因/拓竹总手册</a></div>
+
+<div class="shell">
+  <header class="hero">
+    <span class="eyebrow">Detailed Paper Handbook</span>
+    <h1>诺因智能 Agent × VLA 论文精讲与双语面试稿</h1>
+    <p class="subline">
+      这份子页承接你的 <strong>定向简历</strong>、<strong>总纲</strong> 和 <strong>总纲知识细节补充</strong>，
+      目标不是把论文标题堆给你，而是把每篇论文讲成一条可复述、可追问、可迁移到你自己项目上的技术主线。
+      我把内容拆成 <strong>问题定义、方法拆解、核心贡献、局限边界、中文讲稿、英文讲稿、术语发音</strong> 七层，方便你直接拿去面试准备。
+    </p>
+    <div class="tags">
+      <span class="tag">CoT / ReAct / SayCan</span>
+      <span class="tag">PaLM-E / RT-2</span>
+      <span class="tag">ACT / Diffusion Policy</span>
+      <span class="tag">Open X / DROID / Octo</span>
+      <span class="tag">OpenVLA / OFT</span>
+      <span class="tag">LoRA / QLoRA / Chinchilla</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn primary" href="./诺因智能_Agent_VLA学习与项目升级总纲.html">返回总纲主页面</a>
+      <a class="btn" href="./诺因智能_Agent_VLA知识细节手册.html">打开知识细节手册</a>
+      <a class="btn" href="#paper-cot">先看 CoT / ReAct</a>
+      <a class="btn" href="#paper-openvla">直接看 OpenVLA</a>
+      <a class="btn" href="#paper-oft">直接看 OpenVLA-OFT</a>
+    </div>
+    <div class="hero-grid">
+      <div class="panel">
+        <h3>推荐阅读顺序</h3>
+        <p>
+          最顺的顺序不是按年份背，而是按“能力链条”读：
+          先用 <strong>CoT + ReAct</strong> 理解 LLM 如何显式推理与调用动作，
+          再用 <strong>SayCan + PaLM-E + RT-2</strong> 理解具身 grounding 与 VLA 的起点，
+          然后用 <strong>ACT + Diffusion Policy + Open X + DROID + Octo + OpenVLA + OFT</strong> 补齐从数据、策略到部署的完整闭环。
+        </p>
+      </div>
+      <div class="panel">
+        <h3>面试使用建议</h3>
+        <p>
+          真正上场时，不要每篇论文都讲成读书报告。更好的做法是先说
+          <strong>“这篇论文解决了什么问题，它为什么重要，它和我的项目有什么连接”</strong>，
+          再根据追问展开方法和局限。你有真实机械臂、触觉感知、LeRobot、RAG Agent 这些经历，
+          所以最需要的是把论文讲成 <strong>与你简历项目互相支撑</strong> 的证据链。
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="toc">
+      <h2>目录</h2>
+      <p>搜索论文名、术语或项目关键词，例如 OpenVLA、grounding、action chunk。</p>
+      <a href="#overview">总线导读</a>
+      <a href="#llm-agent">1. LLM 推理与 Agent 基础</a>
+      <a href="#embodied">2. 具身规划与 VLA 起点</a>
+      <a href="#policy-data">3. Policy / Data / Open VLA</a>
+      <a href="#finetune-scale">4. 微调 / Scale / 资源</a>
+      <a href="#closing">5. 最后怎么串成你的故事</a>
+      <div class="search-wrap">
+        <input id="searchBox" type="text" placeholder="搜索论文、术语、项目映射">
+      </div>
+    </aside>
+
+    <main class="content">
+      <section id="overview" class="search-item">
+        <h2>总线导读</h2>
+        <p class="lead">
+          如果你只能记住一条主线，就记这句：
+          <strong>CoT 让模型把推理说出来，ReAct 让模型边想边做，SayCan 给高层语言决策加上 grounding，
+          PaLM-E 和 RT-2 把感知与动作逐步并入大模型，ACT 与 Diffusion Policy 提供可落地的策略基线，
+          Open X、DROID、Octo、OpenVLA、OpenVLA-OFT 则把这条路线推进到数据底座、开源复现和部署优化。</strong>
+        </p>
+        <div class="grid three">
+          <div class="card">
+            <h3>对你的简历最有帮助的论文组</h3>
+            <p>SayCan、ACT、Diffusion Policy、OpenVLA、OpenVLA-OFT。这几篇最容易与你的机械臂闭环、GenkiBot、Agent Brain 升级计划直接对齐。</p>
+          </div>
+          <div class="card">
+            <h3>对面试官最能体现“理解深度”的论文组</h3>
+            <p>PaLM-E、RT-2、Open X、DROID、Chinchilla。它们能帮你把“只是会跑模型”升级成“理解模型为何这样设计”。</p>
+          </div>
+          <div class="card">
+            <h3>对英文面试最友好的论文组</h3>
+            <p>CoT、ReAct、OpenVLA、LoRA。概念边界清楚、表达模板成熟，适合先建立双语回答的手感。</p>
+          </div>
+        </div>
+        <div class="note">
+          <strong>一句话策略：</strong>
+          技术面不要试图“篇篇讲全”，而是要让面试官感受到你能把论文放进
+          <strong>Agent 上层决策、VLA 中层策略、机器人下层执行</strong> 这张总图里。
+        </div>
+      </section>
+
+      <section id="llm-agent" class="search-item">
+        <h2>1. LLM 推理与 Agent 基础</h2>
+
+        <details class="paper-card search-item" id="paper-cot" open>
+          <summary>
+            <span>Chain-of-Thought Prompting（2022）</span>
+            <span class="summary-meta">Prompt engineering / reasoning / few-shot</span>
+          </summary>
+          <div class="paper-body">
+            <div class="meta">
+              <span class="badge strong">定位：LLM 推理起点</span>
+              <span class="badge">为什么重要：解释“为什么提示词真的会改变能力”</span>
+            </div>
+            <div class="grid two">
+              <div class="card">
+                <h3>论文在解决什么问题</h3>
+                <p>
+                  这篇论文观察到：标准 few-shot prompting 在复杂算术、常识和符号推理任务上经常不稳。
+                  作者提出一个很关键的问题，模型是真的不会推理，还是只是 <strong>没有被以合适的方式调用出来</strong>？
+                </p>
+              </div>
+              <div class="card">
+                <h3>方法怎么做</h3>
+                <p>
+                  核心做法是把 few-shot 示例从 <span class="mono">问题 → 答案</span> 改成
+                  <span class="mono">问题 → 中间推理步骤 → 答案</span>。
+                  官方摘要强调，这种 chain of thought prompting 在足够大的模型上可以显著提升复杂推理表现，
+                  甚至让 540B 模型仅凭 8 个示例就在 GSM8K 上取得很强结果。
+                </p>
+              </div>
+              <div class="card">
+                <h3>核心贡献与真正启发</h3>
+                <p>
+                  它最大的贡献不是新模型，而是证明了 <strong>输出格式本身会影响模型能力释放</strong>。
+                  这件事对后续 ReAct、Self-Consistency、Agent planning 都很关键，因为大家开始认真思考：
+                  语言模型不仅是“回答器”，还是可被结构化调用的推理器。
+                </p>
+              </div>
+              <div class="card">
+                <h3>局限与追问</h3>
+                <p>
+                  CoT 不是对所有模型都有效。论文指出它更像一种 scale-dependent 的 emergent ability；
+                  小模型往往只是生成看似流畅、实际不可靠的推理链。另一个边界是：
+                  <strong>写出思维链不等于真的会推理</strong>，它仍可能“过程像对的，答案却是错的”。
+                </p>
+              </div>
+            </div>
+            <div class="script">
+              <h4>面试讲稿（中文）</h4>
+              <p>
+                这篇 CoT 论文的重要性在于，它第一次系统证明了大模型的复杂推理能力不只取决于参数量，也取决于调用方式。
+                作者把 few-shot prompt 从“问题加答案”改成“问题加中间推理再加答案”，让模型先显式展开 reasoning trace。
+                结果是在算术、常识和符号推理任务上，大模型表现明显变强。
+                对我来说，这篇论文的价值不只是 prompt 技巧，而是它奠定了后续 Agent 系统里“显式推理链”和“结构化决策轨迹”的思想基础。
+              </p>
+            </div>
+            <div class="script en">
+              <h4>Interview Script (English)</h4>
+              <p>
+                This paper shows that large language models can reason much better when we explicitly prompt them with intermediate reasoning steps instead of only question-answer pairs.
+                The key contribution is not a new model architecture, but the finding that prompting format itself can unlock latent reasoning ability in sufficiently large models.
+                I see this paper as the conceptual starting point of later agent work, because it makes reasoning traces explicit and therefore easier to reuse in planning, debugging, and tool-oriented systems.
+              </p>
+            </div>
+            <div class="terms">
+              <h4>关键词发音</h4>
+              <div class="chips">
+                <span class="chip"><strong>Chain-of-Thought</strong> /tʃeɪn əv θɔːt/</span>
+                <span class="chip"><strong>Reasoning</strong> /ˈriːzənɪŋ/</span>
+                <span class="chip"><strong>Prompting</strong> /ˈprɑːmptɪŋ/</span>
+                <span class="chip"><strong>Emergent ability</strong> /ɪˈmɝːdʒənt əˈbɪləti/</span>
+              </div>
+            </div>
+            <div class="sources">
+              <h4>来源</h4>
+              原文：<a href="https://arxiv.org/abs/2201.11903">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="paper-card search-item" id="paper-react">
+          <summary>
+            <span>ReAct（ICLR 2023）</span>
+            <span class="summary-meta">Reasoning + acting / tool use / agent loop</span>
+          </summary>
+          <div class="paper-body">
+            <div class="meta">
+              <span class="badge strong">定位：Agent 行为范式</span>
+              <span class="badge">为什么重要：把“想”和“做”放进同一循环</span>
+            </div>
+            <div class="grid two">
+              <div class="card">
+                <h3>论文在解决什么问题</h3>
+                <p>
+                  早期很多工作把 reasoning 和 acting 分开研究：要么让模型只想不做，要么让模型只执行预定义动作。
+                  ReAct 指出这会导致两个问题：纯推理容易幻觉，纯行动又缺少动态更新能力。
+                </p>
+              </div>
+              <div class="card">
+                <h3>方法怎么做</h3>
+                <p>
+                  它把推理轨迹和行动轨迹交错起来，形成
+                  <span class="mono">Thought → Action → Observation → Thought</span> 的循环。
+                  官方摘要说明，reasoning trace 用于更新计划和处理异常，
+                  action 则让模型能接入外部知识库或环境，拿到新的 observation 再继续推理。
+                </p>
+              </div>
+              <div class="card">
+                <h3>核心贡献</h3>
+                <p>
+                  ReAct 的价值在于，它把 CoT 从“静态推理文本”推进成“与环境交互的决策过程”。
+                  摘要里还提到，它在 HotpotQA、FEVER、ALFWorld、WebShop 上都显示出效果，
+                  其中对 ALFWorld 和 WebShop 分别带来 34% 和 10% 的绝对成功率提升。
+                </p>
+              </div>
+              <div class="card">
+                <h3>局限与追问</h3>
+                <p>
+                  ReAct 主要适合离散工具或文本环境，并不直接解决连续机器人控制。
+                  真放到机器人里，还需要把 action 从“查百科、点网页”换成“调工具、调 skill、调 policy”，
+                  所以它更像 <strong>Agent Brain 的软件先修课</strong>，不是低层控制方案。
+                </p>
+              </div>
+            </div>
+            <div class="script">
+              <h4>面试讲稿（中文）</h4>
+              <p>
+                ReAct 这篇论文的核心贡献，是把 reasoning 和 acting 放进一个交替循环，而不是彼此割裂。
+                模型不是先把计划一次性想完，而是想一点、做一步、读 observation，再修正下一步。
+                这让系统既更可解释，也更不容易因为早期错误一路传染下去。
+                如果我把它映射到机器人场景里，我会把 action 理解成工具调用、技能调用或状态查询，
+                所以 ReAct 本质上是在定义 Agent 的工作流骨架。
+              </p>
+            </div>
+            <div class="script en">
+              <h4>Interview Script (English)</h4>
+              <p>
+                ReAct is important because it unifies reasoning and acting in one interleaved loop.
+                Instead of planning everything first, the model alternates between thoughts, actions, and observations, so it can update its plan based on feedback.
+                I view ReAct as a software-level blueprint for agent systems.
+                In embodied AI, the same pattern can later be mapped to tool calls, skill execution, and state queries.
+              </p>
+            </div>
+            <div class="terms">
+              <h4>关键词发音</h4>
+              <div class="chips">
+                <span class="chip"><strong>ReAct</strong> /riˈækt/</span>
+                <span class="chip"><strong>Observation</strong> /ˌɑːbzərˈveɪʃən/</span>
+                <span class="chip"><strong>Hallucination</strong> /həˌluːsəˈneɪʃən/</span>
+                <span class="chip"><strong>Interleaved</strong> /ˌɪntərˈliːvd/</span>
+              </div>
+            </div>
+            <div class="sources">
+              <h4>来源</h4>
+              原文：<a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="embodied" class="search-item">
+        <h2>2. 具身规划与 VLA 起点</h2>
+
+        <details class="paper-card search-item" id="paper-saycan" open>
+          <summary>
+            <span>SayCan（2022）</span>
+            <span class="summary-meta">Grounding / affordance / hierarchical planning</span>
+          </summary>
+          <div class="paper-body">
+            <div class="meta">
+              <span class="badge strong">定位：大小脑分层经典起点</span>
+              <span class="badge">与你最相关：Agent Brain + 机械臂技能层</span>
+            </div>
+            <div class="grid two">
+              <div class="card">
+                <h3>论文在解决什么问题</h3>
+                <p>
+                  语言模型有世界知识，但它不知道“当前这台机器人、当前这个环境、当前这组技能”到底能不能把任务做出来。
+                  SayCan 的问题意识非常现实：<strong>语义上对，不等于物理上可执行</strong>。
+                </p>
+              </div>
+              <div class="card">
+                <h3>方法怎么做</h3>
+                <p>
+                  官方摘要里说得很清楚：让预训练技能库约束语言模型提出的动作候选，
+                  再由每个 skill 的 value function 提供 grounding。
+                  换句话说，高层 LLM 负责判断“哪一步对任务有帮助”，低层 affordance / value 负责判断“这一步在当前状态下能不能做成”。
+                </p>
+              </div>
+              <div class="card">
+                <h3>为什么这篇论文很关键</h3>
+                <p>
+                  SayCan 不是端到端 VLA，但它把具身系统里最核心的分层逻辑讲透了：
+                  高层是语言和语义，低层是 skill coverage、状态依赖和成功率估计。
+                  这正好能解释你后续想做的 Agent Brain 架构。
+                </p>
+              </div>
+              <div class="card">
+                <h3>局限与追问</h3>
+                <p>
+                  它的能力上限受技能库覆盖范围限制，而且低层 skill 仍是外部给定的，不是统一学出来的。
+                  所以 SayCan 更像是“先把高层决策和环境 grounding 接起来”，
+                  后面 PaLM-E、RT-2、OpenVLA 这些工作才开始往统一模型方向走。
+                </p>
+              </div>
+            </div>
+            <div class="note">
+              <strong>和你的项目怎么连：</strong>
+              你的机械臂项目完全可以按 SayCan 的语言来重讲：
+              上层是自然语言解析和任务拆解，中层是状态查询与技能选择，下层是视觉、运动学和控制执行。
+            </div>
+            <div class="script">
+              <h4>面试讲稿（中文）</h4>
+              <p>
+                SayCan 这篇论文最值得记住的点，是它第一次非常清晰地把“LLM 会说”和“机器人能做”区分开了。
+                作者没有让语言模型直接控制电机，而是让语言模型给候选技能打“有用性分数”，再让每个技能的 value function 提供可执行性的 grounding。
+                最终机器人执行的是既有语义价值、又在当前环境中最可能成功的技能。
+                我觉得它最重要的意义，是给具身 Agent 提供了一个很自然的大小脑分层模板。
+              </p>
+            </div>
+            <div class="script en">
+              <h4>Interview Script (English)</h4>
+              <p>
+                SayCan is a classic paper because it separates semantic usefulness from physical feasibility.
+                The language model scores which skill is helpful for the task, while the robot-side value function scores whether that skill is actually feasible in the current environment.
+                I think its main contribution is not end-to-end control, but a grounded hierarchical decision framework.
+                This is very close to how I would describe an Agent Brain plus skill execution stack in robotics.
+              </p>
+            </div>
+            <div class="terms">
+              <h4>关键词发音</h4>
+              <div class="chips">
+                <span class="chip"><strong>Grounding</strong> /ˈɡraʊndɪŋ/</span>
+                <span class="chip"><strong>Affordance</strong> /əˈfɔːrdəns/</span>
+                <span class="chip"><strong>Value function</strong> /ˈvæljuː ˈfʌŋkʃən/</span>
+                <span class="chip"><strong>Embodiment</strong> /ɪmˈbɑːdimənt/</span>
+              </div>
+            </div>
+            <div class="sources">
+              <h4>来源</h4>
+              原文：<a href="https://arxiv.org/abs/2204.01691">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances</a>；
+              项目页：<a href="https://say-can.github.io/">SayCan</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="paper-card search-item" id="paper-palme">
+          <summary>
+            <span>PaLM-E（2023）</span>
+            <span class="summary-meta">Grounded multimodal LLM / embodied reasoning</span>
+          </summary>
+          <div class="paper-body">
+            <div class="meta">
+              <span class="badge strong">定位：具身多模态大模型标志作</span>
+              <span class="badge">为什么重要：把连续观测直接并入 LLM</span>
+            </div>
+            <div class="grid two">
+              <div class="card">
+                <h3>论文在解决什么问题</h3>
+                <p>
+                  LLM 很会处理文本，但机器人世界里真正关键的是图像、连续状态估计、对象关系和空间几何。
+                  PaLM-E 要解决的是：能不能让大模型真正“接地”，而不是只在文本层面假装理解世界。
+                </p>
+              </div>
+              <div class="card">
+                <h3>方法怎么做</h3>
+                <p>
+                  官方摘要指出，PaLM-E 将视觉和连续状态编码进与词向量同一空间，
+                  把它们与文本交错成 <strong>multi-modal sentences</strong>，
+                  再与预训练大语言模型端到端联合训练。这样，一个 decoder-only LLM 就能同时消费文本 token 和感知 token。
+                </p>
+              </div>
+              <div class="card">
+                <h3>真正的贡献</h3>
+                <p>
+                  这篇论文最强的地方是证明了 <strong>跨 robotics、vision-language、language 的正迁移</strong>。
+                  摘要还提到最大的 PaLM-E-562B 不仅能做机器人任务，还在 OK-VQA 上拿到很强结果，
+                  说明它追求的是 embodied generalist，而不是单一机器人专用模型。
+                </p>
+              </div>
+              <div class="card">
+                <h3>局限与追问</h3>
+                <p>
+                  PaLM-E 更像高层具身推理平台，而不是你短期最适合完整复现的控制基线。
+                  模型非常大，低层动作仍然依赖外部 policy 执行，所以它在现实里更适合作为
+                  <strong>理解路线与表述高度</strong> 的论文，而不一定是第一篇亲手落地的论文。
+                </p>
+              </div>
+            </div>
+            <div class="script">
+              <h4>面试讲稿（中文）</h4>
+              <p>
+                PaLM-E 的核心问题是，传统 LLM 没有和真实世界传感器建立稳定对应关系，所以很难做好具身推理。
+                它的做法是把图像、连续状态等观测编码成和词向量同空间的表示，与文本一起构成多模态句子输入 LLM。
+                这样模型内部的 Transformer 就能统一处理语言和感知。
+                我觉得它最重要的价值，是把“grounded multimodal LLM”这条路线真正立住了，也解释了为什么后来的 VLA 会越来越强调统一表示。
+              </p>
+            </div>
+            <div class="script en">
+              <h4>Interview Script (English)</h4>
+              <p>
+                PaLM-E addresses the grounding problem of large language models in the real world.
+                Instead of converting perception into a short caption first, it directly injects visual and continuous state observations into the language model embedding space, forming multimodal sentences.
+                Its key contribution is showing that one large embodied model can benefit from joint training across robotics, vision-language, and language tasks.
+                I see it as a foundational paper for grounded multimodal reasoning rather than a lightweight control baseline.
+              </p>
+            </div>
+            <div class="terms">
+              <h4>关键词发音</h4>
+              <div class="chips">
+                <span class="chip"><strong>Multimodal</strong> /ˌmʌltiˈmoʊdəl/</span>
+                <span class="chip"><strong>Continuous observation</strong> /kənˈtɪnjuəs ˌɑːbzərˈveɪʃən/</span>
+                <span class="chip"><strong>Positive transfer</strong> /ˈpɑːzətɪv ˈtrænsfɝː/</span>
+                <span class="chip"><strong>Object-centric</strong> /ˈɑːbdʒekt ˈsentrɪk/</span>
+              </div>
+            </div>
+            <div class="sources">
+              <h4>来源</h4>
+              原文：<a href="https://arxiv.org/abs/2303.03378">PaLM-E: An Embodied Multimodal Language Model</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="paper-card search-item" id="paper-rt2">
+          <summary>
+            <span>RT-2（2023）</span>
+            <span class="summary-meta">VLA / action-as-text / semantic generalization</span>
+          </summary>
+          <div class="paper-body">
+            <div class="meta">
+              <span class="badge strong">定位：早期代表性 VLA</span>
+              <span class="badge">为什么重要：把机器人动作编码成 token</span>
+            </div>
+            <div class="grid two">
+              <div class="card">
+                <h3>论文在解决什么问题</h3>
+                <p>
+                  RT-2 关注的是：互联网规模的视觉语言知识，能不能直接迁移到机器人控制，而不是只用于识别或问答。
+                  它要回答的不是“能不能看懂图”，而是“看懂图之后能不能直接出动作”。
+                </p>
+              </div>
+              <div class="card">
+                <h3>方法怎么做</h3>
+                <p>
+                  官方摘要和项目页都强调一个关键动作：<strong>把机器人动作写成文本 token</strong>，
+                  再和视觉语言任务一起做 co-fine-tuning。这样动作就像“另一种语言”，
+                  模型可以用同一生成框架同时处理语言、视觉和控制。
+                </p>
+              </div>
+              <div class="card">
+                <h3>核心贡献</h3>
+                <p>
+                  RT-2 把 VLA 这条路线真正推到台前。官方项目页显示，它在 6000 次评估试验中展示出对新物体、
+                  新命令和简单推理任务的泛化能力，并在 language-table 模拟基准上把成绩从 77% 拉到 90%。
+                  它还展示了将 CoT reasoning 接进控制的可能性。
+                </p>
+              </div>
+              <div class="card">
+                <h3>局限与追问</h3>
+                <p>
+                  RT-2 很强，但对大多数实验室来说更像“理解路线”的论文，而不是最容易亲手完整复现的论文。
+                  原因是它强依赖大规模预训练和闭源资源。你在面试里更适合把它讲成
+                  <strong>VLA 的历史里程碑</strong>，再自然过渡到 OpenVLA。
+                </p>
+              </div>
+            </div>
+            <div class="script">
+              <h4>面试讲稿（中文）</h4>
+              <p>
+                RT-2 的核心贡献，是把机器人动作也写成 token，让动作生成可以直接复用视觉语言模型的 next-token prediction 范式。
+                这样做的意义不只是统一格式，更重要的是把 web-scale 预训练得到的语义常识迁移到机器人控制里。
+                官方结果显示，它在新物体、新命令和简单推理任务上有明显泛化能力。
+                但从工程可落地性看，RT-2 更像路线标志，真正适合普通实验室上手的还是后面的 OpenVLA。
+              </p>
+            </div>
+            <div class="script en">
+              <h4>Interview Script (English)</h4>
+              <p>
+                RT-2 is a landmark VLA paper because it treats robot actions as text tokens and trains them in the same generative framework as language outputs.
+                This allows semantic knowledge from large vision-language pretraining to transfer into robotic control.
+                I think the key message is not only “unified formatting,” but “semantic generalization through tokenized action prediction.”
+                In practice, though, RT-2 is more of a milestone to understand than the easiest system to reproduce end to end.
+              </p>
+            </div>
+            <div class="terms">
+              <h4>关键词发音</h4>
+              <div class="chips">
+                <span class="chip"><strong>Vision-Language-Action</strong> /ˈvɪʒən ˈlæŋɡwɪdʒ ˈækʃən/</span>
+                <span class="chip"><strong>Tokenized action</strong> /ˈtoʊkənaɪzd ˈækʃən/</span>
+                <span class="chip"><strong>Generalization</strong> /ˌdʒenərəlaɪˈzeɪʃən/</span>
+                <span class="chip"><strong>Co-fine-tuning</strong> /koʊ faɪn ˈtuːnɪŋ/</span>
+              </div>
+            </div>
+            <div class="sources">
+              <h4>来源</h4>
+              原文：<a href="https://arxiv.org/abs/2307.15818">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</a>；
+              项目页：<a href="https://robotics-transformer2.github.io/">RT-2</a>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="policy-data" class="search-item">
+        <h2>3. Policy / Data / Open VLA</h2>
+
+        <details class="paper-card search-item" id="paper-act" open>
+          <summary>
+            <span>ALOHA / ACT（RSS 2023）</span>
+            <span class="summary-meta">Action chunking / imitation learning / low-cost hardware</span>
+          </summary>
+          <div class="paper-body">
+            <div class="meta">
+              <span class="badge strong">定位：你最该亲手跑通的基线之一</span>
+              <span class="badge">与你最相关：GenkiBot / LeRobot / 双臂操作</span>
+            </div>
+            <div class="grid two">
+              <div class="card">
+                <h3>论文在解决什么问题</h3>
+                <p>
+                  精细双臂操作特别怕 compounding error。一步一步回归动作时，只要前面稍微偏一点，后面就会一路崩掉。
+                  ALOHA 这篇论文同时给出一个低成本示教平台和一个更适合长时序精细操作的策略方法 ACT。
+                </p>
+              </div>
+              <div class="card">
+                <h3>方法怎么做</h3>
+                <p>
+                  官方摘要指出，ACT 通过学习动作序列的生成模型，一次预测未来一段动作 chunk，
+                  而不是只回归下一步。论文还结合了 temporal ensembling，
+                  用重叠 chunk 的平均提升动作平滑性。
+                </p>
+              </div>
+              <div class="card">
+                <h3>核心贡献</h3>
+                <p>
+                  这篇论文的价值在于把 <strong>低成本硬件 + 精细双臂示教 + action chunking</strong> 接成闭环。
+                  摘要直接给出结果：只用约 10 分钟演示，就能让机器人在 6 个现实双臂任务上取得 80% 到 90% 的成功率。
+                  对你来说，它是从机器人模仿学习走向 VLA 前最自然的过渡点。
+                </p>
+              </div>
+              <div class="card">
+                <h3>局限与追问</h3>
+                <p>
+                  chunk 太短会回到短视问题，chunk 太长又会让系统不够灵活。
+                  temporal ensembling 虽然更平滑，但会带来反应性和稳定性之间的 trade-off。
+                  所以面试里要会讲：ACT 不是万能，只是一个非常强的实用基线。
+                </p>
+              </div>
+            </div>
+            <div class="script">
+              <h4>面试讲稿（中文）</h4>
+              <p>
+                ALOHA / ACT 这篇论文要解决的是精细双臂操作里最常见的 compounding error 问题。
+                它不再每次只预测一步动作，而是让策略一次生成未来一小段 action chunk，从而缩短有效时域，让动作在短时间内更一致。
+                再加上 temporal ensembling，就能在平滑性和响应性之间取得较好的折中。
+                对我来说，这篇论文特别重要，因为它正好连接了低成本示教平台、真实机械臂闭环和后续更大规模 VLA 的升级路线。
+              </p>
+            </div>
+            <div class="script en">
+              <h4>Interview Script (English)</h4>
+              <p>
+                ALOHA and ACT address the compounding error problem in fine-grained bimanual manipulation.
+                Instead of predicting only the next action, ACT predicts a short future chunk of actions, which shortens the effective horizon and improves temporal consistency.
+                Together with temporal ensembling, this gives a practical balance between smoothness and responsiveness.
+                I consider ACT one of the most important reproduction baselines before moving to larger VLA models.
+              </p>
+            </div>
+            <div class="terms">
+              <h4>关键词发音</h4>
+              <div class="chips">
+                <span class="chip"><strong>Action chunking</strong> /ˈækʃən ˈtʃʌŋkɪŋ/</span>
+                <span class="chip"><strong>Temporal ensembling</strong> /ˈtempərəl ɑːnˈsɑːmblɪŋ/</span>
+                <span class="chip"><strong>Compounding error</strong> /kəmˈpaʊndɪŋ ˈerər/</span>
+                <span class="chip"><strong>Bimanual</strong> /baɪˈmænjuəl/</span>
+              </div>
+            </div>
+            <div class="sources">
+              <h4>来源</h4>
+              原文：<a href="https://arxiv.org/abs/2304.13705">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="paper-card search-item" id="paper-dp">
+          <summary>
+            <span>Diffusion Policy（RSS 2023）</span>
+            <span class="summary-meta">Conditional diffusion / multimodal action / receding horizon</span>
+          </summary>
+          <div class="paper-body">
+            <div class="meta">
+              <span class="badge strong">定位：比 ACT 更强表达的策略路线</span>
+              <span class="badge">与你最相关：LeRobot、动作分布、多模态抓取</span>
+            </div>
+            <div class="grid two">
+              <div class="card">
+                <h3>论文在解决什么问题</h3>
+                <p>
+                  机器人动作常常是多解的。对同一个抓取任务，机械臂可能有多条都能成功的轨迹。
+                  简单回归很容易把这些模式平均掉，最后学出一个谁都不像、执行还别扭的“中间动作”。
+                </p>
+              </div>
+              <div class="card">
+                <h3>方法怎么做</h3>
+                <p>
+                  官方摘要把策略表示成条件去噪扩散过程。
+                  模型学习动作分布的 score function，在推理时通过迭代去噪生成一段动作序列；
+                  同时引入 receding horizon control、visual conditioning 和 time-series diffusion transformer，
+                  让它适用于真实机器人闭环。
+                </p>
+              </div>
+              <div class="card">
+                <h3>核心贡献</h3>
+                <p>
+                  摘要给出的结果是：在 4 个 benchmark、12 个任务上，平均比已有 SOTA 高 46.9%。
+                  它的真正意义是把动作预测从“回归一个点”升级成“生成一段合理动作分布”，
+                  所以在复杂、多模态、高维动作空间里特别有优势。
+                </p>
+              </div>
+              <div class="card">
+                <h3>局限与追问</h3>
+                <p>
+                  扩散策略的代价是推理更重，延迟更高。
+                  真到机械臂部署时，你会碰到 stale action、队列拥堵、控制频率不够等现实问题。
+                  所以 Diffusion Policy 往往是离线表现更亮眼，工程上线难度也更高。
+                </p>
+              </div>
+            </div>
+            <div class="script">
+              <h4>面试讲稿（中文）</h4>
+              <p>
+                Diffusion Policy 的关键思想，是不再直接回归单个动作，而是把动作序列建模成条件扩散生成问题。
+                这样做的好处是模型更容易表达多模态动作分布，也更适合高维动作空间。
+                论文还专门加入了 receding horizon control，让策略不是开环把整条轨迹一次吐完，而是滚动生成和滚动执行。
+                我会把它理解成比 ACT 更强表达、但部署负担也更大的策略路线。
+              </p>
+            </div>
+            <div class="script en">
+              <h4>Interview Script (English)</h4>
+              <p>
+                Diffusion Policy models a visuomotor policy as a conditional denoising diffusion process instead of directly regressing one action.
+                This is valuable because robot actions are often multimodal, and diffusion models are better at representing rich action distributions in high-dimensional spaces.
+                The paper also combines diffusion with receding horizon control, so the policy can continuously replan in a closed-loop manner.
+                I see it as a stronger but heavier policy family than ACT.
+              </p>
+            </div>
+            <div class="terms">
+              <h4>关键词发音</h4>
+              <div class="chips">
+                <span class="chip"><strong>Diffusion</strong> /dɪˈfjuːʒən/</span>
+                <span class="chip"><strong>Denoising</strong> /diːˈnɔɪzɪŋ/</span>
+                <span class="chip"><strong>Receding horizon</strong> /rɪˈsiːdɪŋ həˈraɪzən/</span>
+                <span class="chip"><strong>Multimodal distribution</strong> /ˌmʌltiˈmoʊdəl ˌdɪstrɪˈbjuːʃən/</span>
+              </div>
+            </div>
+            <div class="sources">
+              <h4>来源</h4>
+              原文：<a href="https://arxiv.org/abs/2303.04137">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</a>；
+              项目页：<a href="https://diffusion-policy.cs.columbia.edu/">Diffusion Policy</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="paper-card search-item" id="paper-openx">
+          <summary>
+            <span>Open X-Embodiment（2023）</span>
+            <span class="summary-meta">Dataset mixture / cross-robot policy / standardization</span>
+          </summary>
+          <div class="paper-body">
+            <div class="meta">
+              <span class="badge strong">定位：generalist policy 的数据底座</span>
+              <span class="badge">为什么重要：先统一格式，再谈大模型</span>
+            </div>
+            <div class="grid two">
+              <div class="card">
+                <h3>论文在解决什么问题</h3>
+                <p>
+                  NLP 和 CV 之所以能出现 foundation model，一个重要前提是数据规模和格式统一。
+                  机器人一直没有这一步，所以很多模型只能在单机器人、单实验室、单任务里打转。
+                </p>
+              </div>
+              <div class="card">
+                <h3>方法怎么做</h3>
+                <p>
+                  官方项目页说明，Open X-Embodiment 汇聚了来自 21 个机构、22 种机器人本体、60 个已有数据集的
+                  1M+ 真实轨迹，并以标准化数据格式组织，进一步训练 RT-X 系列模型观察跨平台正迁移。
+                </p>
+              </div>
+              <div class="card">
+                <h3>核心贡献</h3>
+                <p>
+                  这项工作的真正贡献不是单个模型，而是让“generalist X-robot policy”变得可探索。
+                  对后来的 RT-2-X、Octo、OpenVLA 来说，Open X 更像土壤而不是果实。
+                </p>
+              </div>
+              <div class="card">
+                <h3>局限与追问</h3>
+                <p>
+                  数据一旦跨实验室、跨机器人，异构性和噪声就会急剧上升。
+                  所以 Open X 的难点不是“数据够不够大”，而是 <strong>不同动作空间、相机布局、语言标注、控制频率怎么揉到一起</strong>。
+                  这也是你后面整理自己数据链路时必须直面的工程问题。
+                </p>
+              </div>
+            </div>
+            <div class="script">
+              <h4>面试讲稿（中文）</h4>
+              <p>
+                Open X-Embodiment 最重要的地方，不是又多了一个模型，而是它先把跨实验室、跨机器人、跨任务的数据统一成可训练的底座。
+                官方项目页给出的规模是 1M+ 真实轨迹、22 种机器人本体、60 个已有数据集。
+                这件事对 generalist robot policy 至关重要，因为没有标准化数据混合，后面的 Octo、OpenVLA 都很难成立。
+                所以我会把 Open X 理解成机器人 foundation model 的“数据基础设施”。
+              </p>
+            </div>
+            <div class="script en">
+              <h4>Interview Script (English)</h4>
+              <p>
+                Open X-Embodiment is important because it tackles the data infrastructure problem behind generalist robot policies.
+                Instead of focusing on a single robot or a single benchmark, it standardizes a large cross-robot data mixture spanning many labs, tasks, and embodiments.
+                In my view, its main contribution is enabling positive transfer across platforms.
+                It is the data substrate that later open generalist policies build upon.
+              </p>
+            </div>
+            <div class="terms">
+              <h4>关键词发音</h4>
+              <div class="chips">
+                <span class="chip"><strong>Embodiment</strong> /ɪmˈbɑːdimənt/</span>
+                <span class="chip"><strong>Standardization</strong> /ˌstændərdəˈzeɪʃən/</span>
+                <span class="chip"><strong>Positive transfer</strong> /ˈpɑːzətɪv ˈtrænsfɝː/</span>
+                <span class="chip"><strong>Cross-robot</strong> /krɔːs ˈroʊˌbɑːt/</span>
+              </div>
+            </div>
+            <div class="sources">
+              <h4>来源</h4>
+              原文：<a href="https://arxiv.org/abs/2310.08864">Open X-Embodiment: Robotic Learning Datasets and RT-X Models</a>；
+              项目页：<a href="https://robotics-transformer-x.github.io/">Open X-Embodiment</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="paper-card search-item" id="paper-droid">
+          <summary>
+            <span>DROID（2024）</span>
+            <span class="summary-meta">In-the-wild dataset / diversity / robustness</span>
+          </summary>
+          <div class="paper-body">
+            <div class="meta">
+              <span class="badge strong">定位：真实分布数据飞轮范例</span>
+              <span class="badge">为什么重要：告诉你“真实世界数据长什么样”</span>
+            </div>
+            <div class="grid two">
+              <div class="card">
+                <h3>论文在解决什么问题</h3>
+                <p>
+                  很多机器人数据集虽然规模不小，但场景还是太干净、太实验室化。
+                  DROID 的问题意识是：如果要做更 robust 的策略，数据必须更接近现实世界的场景变化、人类差异和采集噪声。
+                </p>
+              </div>
+              <div class="card">
+                <h3>方法怎么做</h3>
+                <p>
+                  官方项目页给出的规模是 76k 轨迹、350 小时交互数据、564 个场景、86 个任务、50 位采集者，
+                  横跨北美、亚洲和欧洲。硬件上使用统一的 Franka + 双外置立体相机 + 腕部相机 + VR 遥操作方案，
+                  既保证一致性，又保留场景多样性。
+                </p>
+              </div>
+              <div class="card">
+                <h3>核心贡献</h3>
+                <p>
+                  DROID 强调的是 <strong>场景分布</strong> 而不是单点指标。
+                  官方量化比较显示，与 Open-X 或不做 co-training 相比，使用 DROID 可以在分布内提高 22% 绝对成功率，
+                  在 OOD 场景下提高 17%。
+                </p>
+              </div>
+              <div class="card">
+                <h3>局限与追问</h3>
+                <p>
+                  DROID 告诉我们，真实世界数据很贵，而且数据工程本身就是研究问题。
+                  对你来说，这篇论文最值得吸收的不是“数字有多大”，而是
+                  <strong>采集协议、相机标定、动作记录、语言标注、数据质检</strong> 这些工程意识。
+                </p>
+              </div>
+            </div>
+            <div class="script">
+              <h4>面试讲稿（中文）</h4>
+              <p>
+                DROID 的价值在于，它让我们真正看到“野外”机器人数据该怎么做。
+                它不是一个实验室自己录几十条 demo，而是把统一硬件、跨地区采集者、跨场景任务、相机标定和训练代码打成一套完整流程。
+                论文最重要的启发是，真实世界分布本身就是模型能力的一部分；
+                如果数据只来自干净桌面场景，策略的泛化和鲁棒性就很容易被高估。
+              </p>
+            </div>
+            <div class="script en">
+              <h4>Interview Script (English)</h4>
+              <p>
+                DROID is valuable because it focuses on large-scale, in-the-wild robot data rather than only clean laboratory demonstrations.
+                It combines standardized hardware with diverse scenes, collectors, and tasks, making the dataset much closer to real-world distribution shifts.
+                I think its biggest message is that data engineering is not secondary in robotics.
+                Collection protocol, calibration, annotation quality, and scene diversity directly shape policy robustness.
+              </p>
+            </div>
+            <div class="terms">
+              <h4>关键词发音</h4>
+              <div class="chips">
+                <span class="chip"><strong>In-the-wild</strong> /ɪn ðə waɪld/</span>
+                <span class="chip"><strong>Robustness</strong> /roʊˈbʌstnəs/</span>
+                <span class="chip"><strong>Calibration</strong> /ˌkælɪˈbreɪʃən/</span>
+                <span class="chip"><strong>Teleoperation</strong> /ˌtelɪˌɑːpəˈreɪʃən/</span>
+              </div>
+            </div>
+            <div class="sources">
+              <h4>来源</h4>
+              原文：<a href="https://arxiv.org/abs/2403.12945">DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset</a>；
+              项目页：<a href="https://droid-dataset.github.io/">DROID</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="paper-card search-item" id="paper-octo">
+          <summary>
+            <span>Octo（RSS 2024）</span>
+            <span class="summary-meta">Open generalist policy / diffusion decoding / fast finetune</span>
+          </summary>
+          <div class="paper-body">
+            <div class="meta">
+              <span class="badge strong">定位：开放、灵活、可适配的 generalist policy</span>
+              <span class="badge">为什么重要：开源路线上最像“政策底座”</span>
+            </div>
+            <div class="grid two">
+              <div class="card">
+                <h3>论文在解决什么问题</h3>
+                <p>
+                  RT-2 很强，但不够开放；传统 imitation policy 又太窄。
+                  Octo 想做的，是一个真正开源、可复现、可适配新 observation 与新 action space 的通用策略底座。
+                </p>
+              </div>
+              <div class="card">
+                <h3>方法怎么做</h3>
+                <p>
+                  官方项目页说明，Octo 是 transformer-based diffusion policy，
+                  预训练于 Open X 的 800k 轨迹上，支持自然语言指令、goal image、observation histories 和多模态动作分布，
+                  并专门强调对新机器人设置的高效微调能力。
+                </p>
+              </div>
+              <div class="card">
+                <h3>核心贡献</h3>
+                <p>
+                  Octo 的价值在于“开放、灵活、可落地”。项目页还给出两个版本：Octo-Small 27M、Octo-Base 93M。
+                  它在 9 个真实机器人设置上做评估，并在 ~100 条目标演示的微调条件下，平均比次优基线高 52%。
+                </p>
+              </div>
+              <div class="card">
+                <h3>局限与追问</h3>
+                <p>
+                  Octo 更偏机器人政策底座，而不是最强语义常识模型。
+                  与 RT-2 或 OpenVLA 相比，它对互联网语义的借力没有那么重，
+                  所以面试里要会把它讲成 “open generalist policy”，而不是 “full VLA semantic giant”。
+                </p>
+              </div>
+            </div>
+            <div class="script">
+              <h4>面试讲稿（中文）</h4>
+              <p>
+                Octo 的定位非常清楚，它不是先追最重最大的模型，而是先把“开放、可适配、可微调”这件事做对。
+                它基于 transformer 和 diffusion decoding，在 80 万条 Open X 轨迹上预训练，同时支持语言条件、goal image 条件，以及对新 observation 和新 action space 的快速适配。
+                所以我会把 Octo 理解成开源 generalist robot policy 的代表，而不是强调互联网语义推理的 VLA。
+              </p>
+            </div>
+            <div class="script en">
+              <h4>Interview Script (English)</h4>
+              <p>
+                Octo is best understood as an open and adaptable generalist robot policy rather than a giant semantic VLA.
+                It uses a transformer-based diffusion policy pretrained on a large Open X mixture, and it is designed to support flexible observations, goal images, language instructions, and new action spaces.
+                What I like about Octo is that it makes the open-source generalist policy story practical.
+                It is a strong bridge between classic imitation learning baselines and larger VLA systems.
+              </p>
+            </div>
+            <div class="terms">
+              <h4>关键词发音</h4>
+              <div class="chips">
+                <span class="chip"><strong>Generalist policy</strong> /ˈdʒenrəlɪst ˈpɑːləsi/</span>
+                <span class="chip"><strong>Goal image</strong> /ɡoʊl ˈɪmɪdʒ/</span>
+                <span class="chip"><strong>Observation history</strong> /ˌɑːbzərˈveɪʃən ˈhɪstəri/</span>
+                <span class="chip"><strong>Finetune</strong> /ˌfaɪnˈtuːn/</span>
+              </div>
+            </div>
+            <div class="sources">
+              <h4>来源</h4>
+              原文：<a href="https://arxiv.org/abs/2405.12213">Octo: An Open-Source Generalist Robot Policy</a>；
+              项目页：<a href="https://octo-models.github.io/">Octo</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="paper-card search-item" id="paper-openvla" open>
+          <summary>
+            <span>OpenVLA（2024）</span>
+            <span class="summary-meta">Open-source VLA / 7B / fine-tuneable robotics foundation model</span>
+          </summary>
+          <div class="paper-body">
+            <div class="meta">
+              <span class="badge strong">定位：你当前最值得亲手实践的开源 VLA 基线</span>
+              <span class="badge">与你最相关：VLA 复现、微调、部署</span>
+            </div>
+            <div class="grid two">
+              <div class="card">
+                <h3>论文在解决什么问题</h3>
+                <p>
+                  以往 VLA 工作要么闭源、要么没有把“新任务微调”这件事讲清楚，导致外界很难真正拿起来做实验。
+                  OpenVLA 解决的就是这个可复现性和可迁移性缺口。
+                </p>
+              </div>
+              <div class="card">
+                <h3>方法怎么做</h3>
+                <p>
+                  根据官方论文与项目页，OpenVLA 是 7B 参数模型，
+                  以 Llama 2 7B 为语言骨干，视觉端融合 SigLIP 和 DINOv2，
+                  预训练于 970k 条 Open X 真实机器人演示上。
+                  它输出 tokenized action，再解码成连续动作执行到机器人上。
+                </p>
+              </div>
+              <div class="card">
+                <h3>核心贡献</h3>
+                <p>
+                  论文摘要直接给出两个很关键的结论：
+                  第一，OpenVLA 在 29 个任务和多个机器人本体上，相比闭源 RT-2-X 高出 16.5% 的绝对成功率，参数却少 7 倍；
+                  第二，它在新设置微调时，尤其在多物体、多任务、强语言 grounding 场景下，较从头训练的 Diffusion Policy 高 20.4%。
+                  项目页还指出 LoRA 只训练 1.4% 参数就能匹配全量微调表现。
+                </p>
+              </div>
+              <div class="card">
+                <h3>局限与追问</h3>
+                <p>
+                  OpenVLA 虽然开放，但原始 tokenized action 路线在高频控制上仍有 latency 压力。
+                  官方项目页也展示出：在一些狭窄、单指令、精密微调任务上，从头训练的 Diffusion Policy 仍可能更强。
+                  所以面试里最好把它讲成“强默认基线”，而不是“所有任务都碾压”。
+                </p>
+              </div>
+            </div>
+            <div class="note">
+              <strong>和你的项目怎么连：</strong>
+              你现在最好的路线不是一上来追闭源巨模，而是先把自己的机械臂数据、语言模板、控制链路整理好，
+              然后以 OpenVLA 为开源基座做 inference、LoRA 微调和 latency 观察。
+            </div>
+            <div class="script">
+              <h4>面试讲稿（中文）</h4>
+              <p>
+                OpenVLA 最重要的意义，是把 VLA 从“只有大厂能玩的方向”推进成一个真正开源、可微调、可部署的研究基线。
+                它基于 Llama 2 7B，视觉端融合 SigLIP 和 DINOv2，在 97 万条真实机器人轨迹上预训练。
+                论文摘要指出，它在 29 个任务上比闭源 RT-2-X 高 16.5 个点，同时还能在新机器人设置上通过参数高效微调快速适配。
+                对我来说，OpenVLA 的价值不只是性能，而是它把 VLA 变成了我可以真实接到自己机械臂控制栈里的开源对象。
+              </p>
+            </div>
+            <div class="script en">
+              <h4>Interview Script (English)</h4>
+              <p>
+                OpenVLA is important because it turns VLA research into an actually open and reproducible baseline.
+                It is a 7B model built on Llama 2 with fused SigLIP and DINOv2 visual encoders, pretrained on 970k real robot demonstrations from Open X.
+                The paper reports strong generalist manipulation results, outperforming RT-2-X across 29 tasks while also supporting parameter-efficient fine-tuning for new setups.
+                For me, OpenVLA is the most practical entry point to hands-on VLA experimentation.
+              </p>
+            </div>
+            <div class="terms">
+              <h4>关键词发音</h4>
+              <div class="chips">
+                <span class="chip"><strong>OpenVLA</strong> /ˈoʊpən viː el eɪ/</span>
+                <span class="chip"><strong>Grounding</strong> /ˈɡraʊndɪŋ/</span>
+                <span class="chip"><strong>Parameter-efficient fine-tuning</strong> /pəˈræmɪtər ɪˈfɪʃənt faɪn ˈtuːnɪŋ/</span>
+                <span class="chip"><strong>Quantization</strong> /ˌkwɑːntəˈzeɪʃən/</span>
+              </div>
+            </div>
+            <div class="sources">
+              <h4>来源</h4>
+              原文：<a href="https://arxiv.org/abs/2406.09246">OpenVLA: An Open-Source Vision-Language-Action Model</a>；
+              项目页：<a href="https://openvla.github.io/">OpenVLA</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="paper-card search-item" id="paper-oft" open>
+          <summary>
+            <span>OpenVLA-OFT（RSS 2025）</span>
+            <span class="summary-meta">Optimized fine-tuning / continuous actions / fast decoding</span>
+          </summary>
+          <div class="paper-body">
+            <div class="meta">
+              <span class="badge strong">定位：把 VLA 真正拉向可部署</span>
+              <span class="badge">为什么重要：速度和成功率一起优化</span>
+            </div>
+            <div class="grid two">
+              <div class="card">
+                <h3>论文在解决什么问题</h3>
+                <p>
+                  OpenVLA 已经证明了开源 VLA 可以很强，但现实部署还有一个硬问题：
+                  <strong>动作怎么解码、动作怎么表示、推理延迟怎么压、微调 recipe 怎么选</strong>。
+                  OFT 就是在解决这组非常工程、但极其关键的问题。
+                </p>
+              </div>
+              <div class="card">
+                <h3>方法怎么做</h3>
+                <p>
+                  论文摘要给出的核心 recipe 是：
+                  parallel decoding、action chunking、continuous action representation 和 L1 regression objective。
+                  它不是重训一个全新基础模型，而是系统研究 VLA adaptation 中最关键的设计选择。
+                </p>
+              </div>
+              <div class="card">
+                <h3>核心贡献</h3>
+                <p>
+                  论文摘要直接报告：LIBERO 四套任务上的平均成功率从 76.5% 提升到 97.1%，动作生成吞吐提升 26 倍。
+                  官方项目页进一步说明，由于并行解码和 action chunking，整体 latency 还下降了约 3 倍。
+                  这说明机器人里的 scale strategy，绝不只是“模型更大”，而是“动作接口和部署效率一起设计”。
+                </p>
+              </div>
+              <div class="card">
+                <h3>局限与追问</h3>
+                <p>
+                  OFT 让系统更强，但也意味着更多设计选择和调参复杂度。
+                  另外，它的结论很大程度上建立在 OpenVLA 这一强 backbone 之上，
+                  所以你要会讲清楚：<strong>它优化的是 adaptation recipe，而不是替代所有策略家族</strong>。
+                </p>
+              </div>
+            </div>
+            <div class="note warn">
+              <strong>你最该记住的一句话：</strong>
+              在机器人里，scale 不只是参数和数据，还包括 action representation、chunk 长度、解码方式和控制时延。
+            </div>
+            <div class="script">
+              <h4>面试讲稿（中文）</h4>
+              <p>
+                OpenVLA-OFT 最值得讲的，不是它又做了一个更大的模型，而是它回答了一个真正决定落地效果的问题：
+                VLA 到底应该怎么微调，才能又快又好。
+                作者系统比较了动作解码、动作表示和学习目标，最后提出 parallel decoding、action chunking、continuous action 和 L1 的 OFT 配方。
+                结果是在 LIBERO 上把 OpenVLA 的平均成功率从 76.5% 提到 97.1%，动作吞吐提高 26 倍。
+                这篇论文让我非常确定，机器人里的 scaling strategy 本质上是模型、数据、动作接口和部署效率的联合设计。
+              </p>
+            </div>
+            <div class="script en">
+              <h4>Interview Script (English)</h4>
+              <p>
+                OpenVLA-OFT is important because it focuses on how to fine-tune and deploy VLAs effectively, not just how to pretrain a larger model.
+                The paper studies adaptation design choices such as decoding scheme, action representation, and training objective, and proposes an OFT recipe with parallel decoding, action chunking, continuous actions, and L1 regression.
+                This leads to a large gain in both success rate and inference efficiency.
+                To me, the key lesson is that robotics scaling is jointly about model capacity, action interface design, and control-time efficiency.
+              </p>
+            </div>
+            <div class="terms">
+              <h4>关键词发音</h4>
+              <div class="chips">
+                <span class="chip"><strong>Parallel decoding</strong> /ˈpærəlel diːˈkoʊdɪŋ/</span>
+                <span class="chip"><strong>Continuous action</strong> /kənˈtɪnjuəs ˈækʃən/</span>
+                <span class="chip"><strong>Throughput</strong> /ˈθruːpʊt/</span>
+                <span class="chip"><strong>Latency</strong> /ˈleɪtənsi/</span>
+              </div>
+            </div>
+            <div class="sources">
+              <h4>来源</h4>
+              原文：<a href="https://arxiv.org/abs/2502.19645">Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success</a>；
+              项目页：<a href="https://openvla-oft.github.io/">OpenVLA-OFT</a>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="finetune-scale" class="search-item">
+        <h2>4. 微调 / Scale / 资源</h2>
+
+        <details class="paper-card search-item" id="paper-lora">
+          <summary>
+            <span>LoRA（2021）</span>
+            <span class="summary-meta">Low-rank adaptation / parameter-efficient finetuning</span>
+          </summary>
+          <div class="paper-body">
+            <div class="grid two">
+              <div class="card">
+                <h3>一句话理解</h3>
+                <p>LoRA 冻结原模型参数，只在 Transformer 层里插入低秩可训练矩阵，让你不用全量改大模型也能做任务适配。</p>
+              </div>
+              <div class="card">
+                <h3>为什么你一定要会讲</h3>
+                <p>官方摘要给出一个很直观的数字：相对 GPT-3 全量微调，LoRA 可将可训练参数减少 10000 倍，GPU 显存需求降低约 3 倍，而且没有额外推理时延。这就是 OpenVLA 之类模型能在普通实验室微调的现实前提。</p>
+              </div>
+            </div>
+            <div class="script">
+              <h4>面试讲稿（中文）</h4>
+              <p>
+                LoRA 的核心思想是把“更新整个大模型”换成“只训练一组低秩适配器”。
+                它既保留了预训练模型的大部分能力，又显著降低了训练显存和参数开销。
+                所以在 VLA 微调里，LoRA 不只是一个工具名词，而是决定你能不能在有限资源上完成实验的关键工程手段。
+              </p>
+            </div>
+            <div class="script en">
+              <h4>Interview Script (English)</h4>
+              <p>
+                LoRA freezes the pretrained model and adds small trainable low-rank matrices, so adaptation becomes much cheaper than full fine-tuning.
+                Its value is not only lower training cost but also preserved inference efficiency.
+                For robotics foundation models, LoRA is often what makes practical fine-tuning feasible in the first place.
+              </p>
+            </div>
+            <div class="terms">
+              <h4>关键词发音</h4>
+              <div class="chips">
+                <span class="chip"><strong>LoRA</strong> /ˈlɔːrə/</span>
+                <span class="chip"><strong>Low-rank</strong> /loʊ ræŋk/</span>
+                <span class="chip"><strong>Adapter</strong> /əˈæptər/</span>
+              </div>
+            </div>
+            <div class="sources">
+              <h4>来源</h4>
+              原文：<a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="paper-card search-item" id="paper-qlora">
+          <summary>
+            <span>QLoRA（2023）</span>
+            <span class="summary-meta">4-bit finetuning / NF4 / memory saving</span>
+          </summary>
+          <div class="paper-body">
+            <div class="grid two">
+              <div class="card">
+                <h3>一句话理解</h3>
+                <p>QLoRA 是在 LoRA 基础上继续省显存：把底座模型量化到 4-bit，再通过 LoRA 训练增量参数。</p>
+              </div>
+              <div class="card">
+                <h3>为什么它对你重要</h3>
+                <p>官方摘要强调，QLoRA 可以在单张 48GB GPU 上微调 65B 模型，同时保持接近 16-bit 全量微调的任务表现。对于你后面要做的 OpenVLA 或其他大模型实验，这是“算力有限时如何继续往前走”的标准答案。</p>
+              </div>
+            </div>
+            <div class="script">
+              <h4>面试讲稿（中文）</h4>
+              <p>
+                QLoRA 的价值在于，它把参数高效微调再往前推进了一步。
+                它不是简单量化推理，而是在 4-bit 量化底座上继续做可训练适配，因此显著压低显存门槛。
+                如果我要做资源受限下的 VLA 适配，我会优先把 QLoRA 当成实验可行性的底层保障之一。
+              </p>
+            </div>
+            <div class="script en">
+              <h4>Interview Script (English)</h4>
+              <p>
+                QLoRA extends the LoRA idea by combining adapter-based finetuning with 4-bit quantized base models.
+                Its main contribution is memory efficiency without giving up much task performance.
+                For resource-constrained robotics labs, this kind of method can be the difference between a feasible experiment and an impossible one.
+              </p>
+            </div>
+            <div class="terms">
+              <h4>关键词发音</h4>
+              <div class="chips">
+                <span class="chip"><strong>QLoRA</strong> /ˈkjuː ˈlɔːrə/</span>
+                <span class="chip"><strong>Quantized</strong> /ˈkwɑːntaɪzd/</span>
+                <span class="chip"><strong>NF4</strong> /en ef fɔːr/</span>
+              </div>
+            </div>
+            <div class="sources">
+              <h4>来源</h4>
+              原文：<a href="https://arxiv.org/abs/2305.14314">QLoRA: Efficient Finetuning of Quantized LLMs</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="paper-card search-item" id="paper-chinchilla">
+          <summary>
+            <span>Chinchilla（2022）</span>
+            <span class="summary-meta">Compute-optimal scaling / model-data balance</span>
+          </summary>
+          <div class="paper-body">
+            <div class="grid two">
+              <div class="card">
+                <h3>一句话理解</h3>
+                <p>Chinchilla 告诉大家：scale 不等于只加参数，数据量也要跟着一起扩。</p>
+              </div>
+              <div class="card">
+                <h3>为什么它对机器人也重要</h3>
+                <p>官方摘要指出，很多大模型其实是 undertrained，compute-optimal 的做法是模型大小和训练 token 数量同步扩展。对机器人来说，这个思想可以平移成：别只盯着更大的 backbone，还要看演示数据、多样性、动作接口和训练时长是否匹配。</p>
+              </div>
+            </div>
+            <div class="script">
+              <h4>面试讲稿（中文）</h4>
+              <p>
+                Chinchilla 对我最大的启发，是它把 scale 重新定义成“模型和数据的配平问题”。
+                这件事在机器人里更加明显，因为机器人数据比互联网文本贵得多。
+                所以如果我要讲自己的 VLA 升级路线，我不会只说“换更大的模型”，而会同时讲数据混合、场景多样性、动作表示和训练预算。
+              </p>
+            </div>
+            <div class="script en">
+              <h4>Interview Script (English)</h4>
+              <p>
+                Chinchilla changed the way people think about scaling by showing that model size and data size must be balanced under a fixed compute budget.
+                I think this lesson is even more important in robotics, where data is much more expensive than web text.
+                So when I talk about scaling embodied models, I prefer to discuss model size, data diversity, and training budget together rather than treating scale as parameter count alone.
+              </p>
+            </div>
+            <div class="terms">
+              <h4>关键词发音</h4>
+              <div class="chips">
+                <span class="chip"><strong>Compute-optimal</strong> /kəmˈpjuːt ˈɑːptɪməl/</span>
+                <span class="chip"><strong>Scaling law</strong> /ˈskeɪlɪŋ lɔː/</span>
+                <span class="chip"><strong>Undertrained</strong> /ˌʌndərˈtreɪnd/</span>
+              </div>
+            </div>
+            <div class="sources">
+              <h4>来源</h4>
+              原文：<a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models</a>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="closing" class="search-item">
+        <h2>5. 最后怎么串成你的故事</h2>
+        <p class="lead">
+          真正打动面试官的不是“我看过很多论文”，而是“我知道这些论文分别回答了哪一层问题，并且我能把它们落回自己的项目路线里”。
+        </p>
+        <div class="grid three">
+          <div class="card">
+            <h3>如果面试官问 Agent</h3>
+            <p>先说 CoT 和 ReAct，说明你理解显式推理与边想边做；再用 SayCan 落到 grounding 和大小脑分层；最后回到你自己的机械臂 Agent Brain 升级方案。</p>
+          </div>
+          <div class="card">
+            <h3>如果面试官问 VLA</h3>
+            <p>先说 RT-2 和 PaLM-E 是路线起点，再说 ACT / Diffusion 是可复现策略基线，最后重点讲 OpenVLA 和 OFT 如何把开源 VLA 推向可微调与可部署。</p>
+          </div>
+          <div class="card">
+            <h3>如果面试官问工程落地</h3>
+            <p>先说 Open X、DROID 解决数据底座，再说 LoRA、QLoRA、Chinchilla 解决资源与 scale，最后讲 latency、action representation 和 control frequency 才是真部署问题。</p>
+          </div>
+        </div>
+        <div class="note">
+          <strong>最适合你的一句话收束：</strong>
+          我不是把 Agent、模仿学习和 VLA 当成三堆分散知识在背，
+          而是在逐步搭一条从 <strong>高层任务理解 → 中层策略学习 → 低层控制执行 → 真机部署优化</strong> 的连续技术链。
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+const searchBox = document.getElementById("searchBox");
+const searchItems = [...document.querySelectorAll(".search-item")];
+const tocLinks = [...document.querySelectorAll(".toc a[href^='#']")];
+
+searchBox.addEventListener("input", () => {
+  const keyword = searchBox.value.trim().toLowerCase();
+  searchItems.forEach((item) => {
+    const text = item.textContent.toLowerCase();
+    item.classList.toggle("hidden", keyword && !text.includes(keyword));
+  });
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const id = entry.target.id;
+    tocLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+    });
+  });
+}, { rootMargin: "-20% 0px -65% 0px", threshold: 0.01 });
+
+document.querySelectorAll("section[id]").forEach((section) => observer.observe(section));
+</script>
+</body>
+</html>

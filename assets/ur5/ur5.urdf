@@ -1,0 +1,244 @@
+<![CDATA[<?xml version="1.0" ?>
+<robot name="ur5">
+  <!-- ============================================
+  UR5 Collaborative Robot Arm URDF
+  Based on Universal Robots UR5 specifications
+  
+  DH Parameters (Standard, Craig convention):
+  Joint  a(m)      alpha(rad)  d(m)        theta
+  1      0         pi/2        0.089159    q1
+  2      -0.425    0           0           q2
+  3      -0.39225  0           0           q3
+  4      0         pi/2        0.10915     q4
+  5      0         -pi/2       0.09465     q5
+  6      0         0           0.0823      q6
+  ============================================ -->
+
+  <!-- Materials -->
+  <material name="black">
+    <color rgba="0.2 0.2 0.2 1.0"/>
+  </material>
+  <material name="gray">
+    <color rgba="0.6 0.6 0.6 1.0"/>
+  </material>
+  <material name="aluminum">
+    <color rgba="0.75 0.75 0.78 1.0"/>
+  </material>
+  <material name="blue">
+    <color rgba="0.0 0.2 0.8 1.0"/>
+  </material>
+  <material name="red">
+    <color rgba="0.9 0.1 0.1 1.0"/>
+  </material>
+  <material name="green">
+    <color rgba="0.1 0.8 0.1 1.0"/>
+  </material>
+
+  <!-- Base link -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.075" length="0.05"/>
+      </geometry>
+      <origin rpy="0 0 0" xyz="0 0 0.025"/>
+      <material name="gray"/>
+    </visual>
+    <visual>
+      <geometry>
+        <box size="0.15 0.15 0.03"/>
+      </geometry>
+      <origin rpy="0 0 0" xyz="0 0 0.015"/>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.07" length="0.05"/>
+      </geometry>
+      <origin rpy="0 0 0" xyz="0 0 0.025"/>
+    </collision>
+  </link>
+
+  <!-- Joint 1: shoulder_pan (rotation about Z) -->
+  <joint name="shoulder_pan_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="shoulder_link"/>
+    <origin rpy="0 0 0" xyz="0 0 0.089159"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="150" lower="-6.283" upper="6.283" velocity="3.14"/>
+  </joint>
+
+  <link name="shoulder_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.06" length="0.12"/>
+      </geometry>
+      <origin rpy="1.5708 0 0" xyz="0 0.06 0"/>
+      <material name="aluminum"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.055" length="0.12"/>
+      </geometry>
+      <origin rpy="1.5708 0 0" xyz="0 0.06 0"/>
+    </collision>
+  </link>
+
+  <!-- Joint 2: shoulder_lift -->
+  <joint name="shoulder_lift_joint" type="revolute">
+    <parent link="shoulder_link"/>
+    <child link="upper_arm_link"/>
+    <origin rpy="0 0 0" xyz="0 0.12 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="150" lower="-6.283" upper="6.283" velocity="3.14"/>
+  </joint>
+
+  <link name="upper_arm_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.055" length="0.425"/>
+      </geometry>
+      <origin rpy="1.5708 0 0" xyz="-0.2125 0 0"/>
+      <material name="aluminum"/>
+    </visual>
+    <visual>
+      <geometry>
+        <box size="0.07 0.07 0.04"/>
+      </geometry>
+      <origin rpy="0 0 0" xyz="-0.425 0 0"/>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.05" length="0.425"/>
+      </geometry>
+      <origin rpy="1.5708 0 0" xyz="-0.2125 0 0"/>
+    </collision>
+  </link>
+
+  <!-- Joint 3: elbow -->
+  <joint name="elbow_joint" type="revolute">
+    <parent link="upper_arm_link"/>
+    <child link="forearm_link"/>
+    <origin rpy="0 0 0" xyz="-0.425 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="150" lower="-6.283" upper="6.283" velocity="3.14"/>
+  </joint>
+
+  <link name="forearm_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.045" length="0.39225"/>
+      </geometry>
+      <origin rpy="1.5708 0 0" xyz="-0.196125 0 0"/>
+      <material name="aluminum"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.04" length="0.39225"/>
+      </geometry>
+      <origin rpy="1.5708 0 0" xyz="-0.196125 0 0"/>
+    </collision>
+  </link>
+
+  <!-- Joint 4: wrist_1 -->
+  <joint name="wrist_1_joint" type="revolute">
+    <parent link="forearm_link"/>
+    <child link="wrist_1_link"/>
+    <origin rpy="0 0 0" xyz="-0.39225 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit effort="28" lower="-6.283" upper="6.283" velocity="6.28"/>
+  </joint>
+
+  <link name="wrist_1_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.04" length="0.10915"/>
+      </geometry>
+      <origin rpy="0 1.5708 0" xyz="0 0 0.054575"/>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.035" length="0.10915"/>
+      </geometry>
+      <origin rpy="0 1.5708 0" xyz="0 0 0.054575"/>
+    </collision>
+  </link>
+
+  <!-- Joint 5: wrist_2 -->
+  <joint name="wrist_2_joint" type="revolute">
+    <parent link="wrist_1_link"/>
+    <child link="wrist_2_link"/>
+    <origin rpy="0 0 0" xyz="0 0 0.10915"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="28" lower="-6.283" upper="6.283" velocity="6.28"/>
+  </joint>
+
+  <link name="wrist_2_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.035" length="0.09465"/>
+      </geometry>
+      <origin rpy="0 1.5708 0" xyz="0 0 0.047325"/>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.03" length="0.09465"/>
+      </geometry>
+      <origin rpy="0 1.5708 0" xyz="0 0 0.047325"/>
+    </collision>
+  </link>
+
+  <!-- Joint 6: wrist_3 (end-effector rotation) -->
+  <joint name="wrist_3_joint" type="revolute">
+    <parent link="wrist_2_link"/>
+    <child link="ee_link"/>
+    <origin rpy="0 0 0" xyz="0 0 0.09465"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="28" lower="-6.283" upper="6.283" velocity="6.28"/>
+  </joint>
+
+  <!-- End-effector link -->
+  <link name="ee_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.025" length="0.04"/>
+      </geometry>
+      <origin rpy="0 0 0" xyz="0 0 0.02"/>
+      <material name="blue"/>
+    </visual>
+    <visual>
+      <geometry>
+        <sphere radius="0.015"/>
+      </geometry>
+      <origin rpy="0 0 0" xyz="0 0 0.05"/>
+      <material name="red"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.025" length="0.0823"/>
+      </geometry>
+      <origin rpy="0 0 0" xyz="0 0 0.04115"/>
+    </collision>
+  </link>
+
+  <!-- Fixed joint from wrist_3 to tool0 (standard UR5 naming) -->
+  <joint name="ee_fixed_joint" type="fixed">
+    <parent link="ee_link"/>
+    <child link="tool0"/>
+    <origin rpy="0 0 0" xyz="0 0 0.0823"/>
+  </joint>
+
+  <!-- Tool frame (TCP) -->
+  <link name="tool0">
+    <visual>
+      <geometry>
+        <sphere radius="0.008"/>
+      </geometry>
+      <material name="green"/>
+    </visual>
+  </link>
+
+</robot>
+]]>

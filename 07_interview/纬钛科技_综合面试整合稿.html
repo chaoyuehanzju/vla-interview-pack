@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纬钛科技综合面试整合稿｜韩超越</title>
+<style>
+:root {
+  --bg: #f7f4ed;
+  --paper: #fffdf8;
+  --ink: #172433;
+  --muted: #64707d;
+  --line: rgba(23, 36, 51, 0.13);
+  --accent: #0f6c7b;
+  --accent2: #a64f34;
+  --accent3: #5f7b45;
+  --soft: rgba(15, 108, 123, 0.08);
+  --warn: rgba(166, 79, 52, 0.09);
+  --ok: rgba(95, 123, 69, 0.1);
+  --shadow: 0 16px 44px rgba(23, 36, 51, 0.09);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+  line-height: 1.78;
+  background:
+    radial-gradient(circle at 88% 4%, rgba(15, 108, 123, 0.14), transparent 28%),
+    radial-gradient(circle at 8% 16%, rgba(166, 79, 52, 0.10), transparent 25%),
+    linear-gradient(180deg, #fbf8f2 0%, var(--bg) 52%, #fbfaf6 100%);
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, .mono { font-family: Consolas, "JetBrains Mono", monospace; }
+.shell { max-width: 1440px; margin: 0 auto; padding: 26px 18px 72px; }
+.hero, .toc, section, .card {
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.hero { border-radius: 26px; padding: 32px; }
+.eyebrow {
+  display: inline-flex;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(23, 36, 51, 0.06);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+}
+h1 { margin: 14px 0 8px; font-size: clamp(32px, 5vw, 50px); line-height: 1.1; }
+.subline { max-width: 1050px; color: var(--muted); font-size: 17px; }
+.actions, .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.btn, .chip, .tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.btn {
+  justify-content: center;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.75);
+  color: var(--ink);
+}
+.btn.primary { background: var(--accent); border-color: transparent; color: #fff; }
+.chip, .tag { padding: 5px 10px; background: rgba(23,36,51,0.06); color: var(--accent); font-size: 12px; }
+.workspace { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px; margin-top: 22px; }
+.toc { position: sticky; top: 18px; align-self: start; max-height: calc(100vh - 36px); overflow: auto; border-radius: 20px; padding: 16px; }
+.toc h2 { margin: 0 0 8px; font-size: 18px; }
+.toc a { display: block; padding: 8px 10px; margin: 3px 0; border-radius: 10px; color: var(--muted); font-size: 14px; }
+.toc a:hover, .toc a.active { background: var(--soft); color: var(--accent); text-decoration: none; }
+#searchBox {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+section { border-radius: 22px; padding: 24px; margin-bottom: 20px; scroll-margin-top: 18px; }
+h2 { margin: 0 0 10px; font-size: 26px; line-height: 1.32; }
+h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.36; color: #173451; }
+h4 { margin: 16px 0 6px; font-size: 15px; color: #173451; }
+p { margin: 8px 0; }
+.lead { max-width: 1050px; color: var(--muted); }
+.grid { display: grid; gap: 14px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card { border-radius: 16px; padding: 18px; margin-top: 14px; box-shadow: none; }
+.script {
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: var(--soft);
+  margin-top: 12px;
+}
+.warn { border-left-color: var(--accent2); background: var(--warn); }
+.ok { border-left-color: var(--accent3); background: var(--ok); }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+th, td { padding: 11px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+th { background: var(--soft); color: #173451; }
+ol, ul { margin: 8px 0 8px 20px; padding: 0; }
+li + li { margin-top: 5px; }
+details { margin-top: 10px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,0.55); overflow: hidden; }
+summary { cursor: pointer; padding: 12px 14px; font-weight: 800; color: #173451; }
+details > div { padding: 0 14px 14px; }
+.hidden { display: none !important; }
+@media (max-width: 1080px) {
+  .workspace, .grid.two, .grid.three { grid-template-columns: 1fr; }
+  .toc { position: relative; top: auto; max-height: none; }
+}
+@media (max-width: 680px) {
+  .shell { padding: 18px 12px 52px; }
+  .hero, section { padding: 18px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero" id="top">
+    <span class="eyebrow">纬钛科技面试综合版｜技术面 + 老板聊天 + HR反问</span>
+    <h1>纬钛科技综合面试整合稿</h1>
+    <p class="subline">
+      这份稿子把《HR面试终极备战手册》《纬钛科技_老板聊天与触觉具身前沿调研面试稿》《纬钛科技_技术面试备战手册》合并成一版可直接临场使用的面试稿。主线是：你不是泛泛对具身智能感兴趣，而是做过触觉传感、数据采集、标定建模、机械臂执行和系统闭环，能把磁触觉经验迁移到纬钛的视触觉、数据和操控平台。
+    </p>
+    <div class="chips">
+      <span class="chip">主线：触觉状态进入控制闭环</span>
+      <span class="chip">定位：研究型工程师</span>
+      <span class="chip">优势：传感器到机械臂全链路</span>
+      <span class="chip">风险：不要把 Agent 讲太重</span>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="#self-intro">先背自我介绍</a>
+      <a class="btn" href="#reverse">反问模块</a>
+      <a class="btn" href="./纬钛科技_技术面试备战手册.html">原技术手册</a>
+      <a class="btn" href="./纬钛科技_老板聊天与触觉具身前沿调研面试稿.html">原老板聊天稿</a>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="toc">
+      <h2>目录</h2>
+      <a href="#one-line">一页速背</a>
+      <a href="#self-intro">自我介绍</a>
+      <a href="#position">你的定位</a>
+      <a href="#why-vitai">为什么纬钛</a>
+      <a href="#project">核心项目讲法</a>
+      <a href="#tech">技术深挖口径</a>
+      <a href="#founder">老板聊天稿</a>
+      <a href="#hr">HR常问题</a>
+      <a href="#reverse">反问模块</a>
+      <a href="#closing">收尾话术</a>
+      <input id="searchBox" type="text" placeholder="搜索：自我介绍 / 反问 / 触觉 / 薪资">
+    </aside>
+
+    <main>
+      <section id="one-line" class="search-item">
+        <h2>一页速背</h2>
+        <div class="grid three">
+          <div class="card">
+            <h3>一句话定位</h3>
+            <p>我是做过触觉传感器、视觉定位、机械臂控制和整机闭环的机器人感知工程背景，最适合切入纬钛的视触觉状态建模、数据采集和操控闭环。</p>
+          </div>
+          <div class="card">
+            <h3>一句话匹配</h3>
+            <p>我做的是磁触觉，纬钛做的是视触觉，原理不同，但标定、漂移、力估计、滑移检测、状态接口和控制闭环这些核心问题高度相通。</p>
+          </div>
+          <div class="card">
+            <h3>一句话动机</h3>
+            <p>我想做的不是单点传感器或单个模型，而是“接触状态如何真正进入机器人控制和学习系统”，纬钛正好在做这条链。</p>
+          </div>
+        </div>
+        <div class="script ok">
+          <strong>面试总策略：</strong>先讲自己做通过真实闭环，再讲对纬钛视触觉路线的理解，最后落到你能贡献什么。不要把自己讲成“来学习的学生”，要讲成“已有触觉闭环经验、可以快速迁移的人”。
+        </div>
+      </section>
+
+      <section id="self-intro" class="search-item">
+        <h2>自我介绍</h2>
+        <p class="lead">这里给你四个版本。面试现场如果对方没有限定时间，优先用 90 秒版；老板聊天可以用老板版；HR 面用稳重版。</p>
+
+        <div class="card">
+          <h3>30 秒极简版</h3>
+          <div class="script">
+            <p>您好，我叫韩超越，浙江大学机械工程硕士，主线是机器人触觉感知、视觉定位和机械臂闭环。我硕士阶段做过视觉-触觉融合水果分拣系统，从磁触觉传感器、数据采集、标定建模，到 RGB-D 定位、UR5 抓取和整机联调都参与过。这个经历让我最关注的不是单个模型指标，而是接触状态怎么稳定进入机器人控制闭环。纬钛做的视触觉路线和我做的磁触觉原理不同，但底层问题高度相通，所以我希望把这套触觉和系统集成经验迁移到纬钛的产品、数据和灵巧操作方向上。</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>90 秒推荐版</h3>
+          <div class="script">
+            <p>您好，我叫韩超越，目前是浙江大学机械工程硕士，核心方向是机器人感知与控制，尤其关注触觉、视觉和机械臂操作闭环怎么真正结合起来。</p>
+            <p>我硕士阶段最核心的项目，是一套视觉-触觉融合的水果原位感知与自动分拣系统。这个项目里我不是只做一个分类模型，而是完整参与了从软体末端执行器、磁触觉传感器、ESP32/STM32 采集、数据清洗、力和位置标定，到 RGB-D 视觉定位、手眼标定、UR5 抓取控制和整机联调的链路。最终系统实现了水果分类准确率 99.26%、猕猴桃成熟度分级准确率 96.88%、整机分拣成功率 97.77%。</p>
+            <p>我知道纬钛主要是视触觉路线，和我过去做的磁触觉原理不同，但我理解二者真正相通的是：怎么稳定采集，怎么做背景/零点标定，怎么处理漂移和噪声，怎么从原始信号里重建力、滑移、接触位置和物体状态，最后怎么进入抓取、装配和灵巧操作策略。</p>
+            <p>所以我对纬钛感兴趣，不只是因为具身智能很热，而是因为纬钛在做从视触觉传感器、SDK 状态接口、数据采集平台到真实操控任务的一整条链。这和我过去“把传感器状态真正接进机械臂闭环”的经验非常契合。</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>老板聊天版</h3>
+          <div class="script">
+            <p>李总您好，我这两天专门看了纬钛的公开资料、产品线和 SDK，也补了 GelSight、Sparsh、NormalFlow、AnySkin、ViTacFormer 这些触觉具身方向的工作。我的感受是，纬钛做的不是单点传感器，而是在把接触状态做成机器人学习和操控系统能直接使用的数据接口。</p>
+            <p>我自己过去做的是磁触觉，但完整经历过传感器结构、采集、标定、漂移、力估计、时序建模和机械臂部署，所以对“触觉如何从原始信号变成控制可用状态”这个问题特别有共鸣。我今天最想交流的，是视触觉从产品化到大规模数据，再到模仿学习、Diffusion Policy 或 VLA/VTLA 训练这条路径里，哪些问题最关键，以及我这种做过触觉闭环和系统集成的人，最适合从哪里切入。</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>HR稳重版</h3>
+          <div class="script">
+            <p>您好，我叫韩超越，浙江大学硕士。我的经历可以概括成两个关键词：机器人感知闭环和系统落地。我硕士阶段做过视觉-触觉融合水果分拣系统，比较完整地参与了传感器、采集、标定、算法、机械臂控制和整机调试；也做过具身智能机械臂全栈实践和 LLM Agent 系统开发。</p>
+            <p>我选择继续看纬钛这样的机会，是因为我希望第一份工作能更贴近长期想做的方向：触觉、多模态感知和机器人操作。对我来说，薪资和平台都重要，但方向匹配是第一位的。纬钛既有高分辨率视触觉硬件，也在做数据采集和操控平台，我觉得这是一个能让我把过去项目经验继续做深的团队。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="position" class="search-item">
+        <h2>你的定位</h2>
+        <table>
+          <thead><tr><th>维度</th><th>你要表达的口径</th><th>不要踩的坑</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>身份定位</td>
+              <td>研究型工程师：能看论文、做实验，也能把硬件、算法和系统跑通。</td>
+              <td>不要说成纯算法、纯硬件或泛 AI。</td>
+            </tr>
+            <tr>
+              <td>技术主线</td>
+              <td>触觉状态如何从传感器信号变成控制和策略可用变量。</td>
+              <td>不要只讲“我也会大模型/Agent”。</td>
+            </tr>
+            <tr>
+              <td>最强证据</td>
+              <td>磁触觉传感器 + 水果分拣真机闭环，指标和系统链路都有。</td>
+              <td>不要把本科项目或 Agent 项目放到第一位。</td>
+            </tr>
+            <tr>
+              <td>短板处理</td>
+              <td>承认没有直接做过纬钛 GF 系列产品，但已具备触觉、标定、数据和机械臂闭环的可迁移能力。</td>
+              <td>不要装作已经懂内部算法或量产细节。</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="script warn">
+          <strong>核心提醒：</strong>纬钛面试里，Agent/RAG 只能作为系统工程补充。你的主菜永远是触觉传感、状态建模、数据质量和机械臂闭环。
+        </div>
+      </section>
+
+      <section id="why-vitai" class="search-item">
+        <h2>为什么纬钛</h2>
+        <div class="card">
+          <h3>技术面回答</h3>
+          <div class="script">
+            <p>我关注纬钛，是因为它不是停留在“触觉传感器 demo”，而是在做从视触觉指尖、夹爪、灵巧手，到 SDK 状态接口、数采系统和操控场景的完整链路。对机器人来说，触觉真正有价值的地方，不是多一个可视化图像，而是能提供视觉看不到的接触状态，比如力、滑移、接触几何、局部位姿和抓取稳定性。</p>
+            <p>这和我的项目经历很契合。我过去做磁触觉时，真正难的也不是训练一个模型，而是采集是否稳定、标定是否可信、时间戳是否对齐、触觉状态能不能进入机械臂执行闭环。所以我觉得自己和纬钛的匹配点在于，我理解触觉从传感器到控制闭环之间的工程链路。</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>HR回答</h3>
+          <div class="script">
+            <p>我选择纬钛，主要是方向匹配。第一份工作我希望选择一个能长期积累的方向，而不是只看短期 title。纬钛做的是视触觉和灵巧操作，这是机器人从 demo 走向真实任务很关键的一环。我的硕士项目正好是触觉、视觉、机械臂闭环，所以我不是从零转方向，而是在原有积累上继续往更前沿、更产品化的方向走。</p>
+          </div>
+        </div>
+        <details>
+          <summary>如果被问：你为什么不去更成熟的大公司？</summary>
+          <div>
+            <p>我会理性看平台成熟度，但我更看重岗位是否能让我在核心方向上快速成长。成熟公司分工更细，未必能接触到从传感器到数据再到操控策略的完整链路；纬钛处在视触觉产品化和具身数据爆发的早期阶段，我反而更有机会在关键问题上承担责任。当然我也会综合看团队稳定性、岗位职责和薪资回报，但方向匹配是我继续沟通的主要原因。</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="project" class="search-item">
+        <h2>核心项目讲法</h2>
+        <div class="card">
+          <h3>90 秒项目版</h3>
+          <div class="script">
+            <p>我最有代表性的项目是视觉-触觉融合水果原位感知与自动分拣系统。这个项目解决的是水果抓取和分拣中“看得见但抓不稳、抓得住但不知道状态”的问题。视觉可以做接触前定位，但接触后水果是否被稳定夹持、是否容易滑、成熟度和硬度如何，仅靠视觉很难判断，所以我们加入了磁触觉传感。</p>
+            <p>系统可以分成四层：感知层包括自研磁触觉传感器和 RGB-D 视觉；数据层做多通道采集、去噪、零漂校正、时间戳对齐和标注；算法层用 CNN-BiLSTM-Attention 建模抓取过程中的触觉时序，同时结合 YOLOv8 和深度信息生成抓取位姿；执行层由 UR5、软体抓手、PLC 和上位机形成闭环。</p>
+            <p>最终我们实现了水果分类准确率 99.26%、猕猴桃成熟度分级准确率 96.88%、位置识别准确率 99.77%、整机分拣成功率 97.77%。这个项目最能代表我的地方是，我不是只做模型，而是把传感器、数据、算法、机械臂和整机执行真正串成了闭环。</p>
+          </div>
+        </div>
+        <div class="grid two">
+          <div class="card">
+            <h3>对纬钛的价值</h3>
+            <ol>
+              <li>做过触觉采集、标定、漂移处理和数据清洗，能理解触觉状态可信度。</li>
+              <li>做过机械臂和软体抓手闭环，知道触觉不是给人看的，而是给控制器用的。</li>
+              <li>做过多通道时序建模，能迁移到视触觉图像序列、force/slip/pose 下游任务。</li>
+              <li>做过真实失败分析，能从系统层定位问题，而不是只调模型。</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>被追问时的收束句</h3>
+            <p>我最想强调的是，这个项目训练我的不是某一个模型，而是触觉系统从“能采到信号”到“能稳定服务机械臂任务”的完整方法论。这正是我认为可以迁移到纬钛视触觉路线的地方。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tech" class="search-item">
+        <h2>技术深挖口径</h2>
+        <details open>
+          <summary>1. 磁触觉和视触觉怎么对比？</summary>
+          <div>
+            <p>磁触觉通常通过磁弹性体形变引起磁场变化，再由 Hall 阵列读取；视触觉通过弹性体形变引起图像、marker 或光照变化，再由相机读取。磁触觉优势是结构紧凑、封装灵活、成本和耐用性可能更好；视触觉优势是空间分辨率高，能更直接地恢复接触几何、纹理、剪切和局部位姿。</p>
+            <p>我不会说哪条路线绝对更好。产品上要看任务：精细几何和高分辨率状态重建，视触觉优势明显；低成本、大面积、耐用可替换，磁触觉也有价值。我的经验能迁移，是因为两者最终都要解决标定、漂移、力估计、滑移检测和控制闭环。</p>
+          </div>
+        </details>
+        <details>
+          <summary>2. 视触觉到底补了什么缺口？</summary>
+          <div>
+            <p>纯视觉在接触前很强，但接触后会遇到遮挡和力学状态不可见。视触觉补的是接触发生以后的局部信息密度：接触区域、法向/切向形变、微小滑移、边缘几何、表面纹理和抓取稳定性。对插拔、装配、柔性物体整理、脆弱物体抓取来说，这些信息往往比“外部看见物体”更关键。</p>
+          </div>
+        </details>
+        <details>
+          <summary>3. 触觉状态怎么进入 policy？</summary>
+          <div>
+            <p>我理解有两类路线。一类是 state interface：先把触觉图像或磁信号处理成 force、slip、pose、contact map 等状态，再给控制器或策略；另一类是 end-to-end：把触觉图像/序列作为 observation 直接输入 policy。产品化里通常会结合两者，底层状态接口保证稳定和可解释，高层策略利用更多原始信息提升泛化。</p>
+          </div>
+        </details>
+        <details>
+          <summary>4. 你怎么看 Sparsh / NormalFlow / ViTacFormer？</summary>
+          <div>
+            <p>Sparsh 代表触觉自监督表征，核心价值是减少标签依赖，让触觉像视觉一样先学通用表示，再迁移到 force、slip、pose、grasp stability 等任务。NormalFlow 代表把触觉变成接触式 6DoF 位姿跟踪信号，它把触觉从分类推进到控制可用状态估计。ViTacFormer 代表视觉触觉跨模态融合和未来触觉预测，说明触觉不只是反馈当前，还可以帮助模型理解动作会带来什么接触后果。</p>
+          </div>
+        </details>
+        <details>
+          <summary>5. 触觉工程最难的是什么？</summary>
+          <div>
+            <p>我会分成六类：背景/零点标定、时序同步、坐标系对齐、材料耐久性、标签和 ground truth 获取、策略接入的低延迟和稳定性。很多触觉问题表面看是模型不够强，本质可能是标定漂了、时间戳错了、坐标没对齐，或者状态输出不够稳定，控制器不敢用。</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="founder" class="search-item">
+        <h2>老板聊天稿</h2>
+        <div class="card">
+          <h3>开场 1 分钟</h3>
+          <div class="script">
+            <p>李总您好，我非常关注您从 MIT GelSight 路线到纬钛机器人产品化这条路径。我理解纬钛不是突然做触觉，而是把高分辨率视触觉从研究推进到真实机器人产品、数据和操控能力。</p>
+            <p>我自己硕士期间做的是磁触觉和水果分拣闭环，虽然传感原理和视触觉不同，但我完整做过传感器结构、采集、标定、漂移处理、时序建模、机械臂部署和失败分析。所以我很想和您交流：触觉状态怎样从传感器信号真正变成控制和策略可用的状态，以及大规模视触觉数据未来怎么和模仿学习、Diffusion Policy、VLA/VTLA 结合。</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>如果问“你能做什么切入？”</h3>
+          <div class="script">
+            <p>短期我可以从 SDK/ROS2 状态链路、数据采集工具、force/slip/depth/marker 的稳定性测试和 benchmark 切入；中期可以做视触觉下游任务，比如滑移检测、力估计、抓取稳定性、物体位姿跟踪；长期我希望把触觉状态接进 imitation learning、Diffusion Policy 或 VTLA 数据管线，做触觉到操控策略的闭环。</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>如果问“你怎么看纬钛壁垒？”</h3>
+          <div class="script">
+            <p>我理解纬钛的壁垒不是单颗传感器，而是“硬件 + 状态接口 + 数据 + 操控闭环”的组合。硬件决定接触信息质量，SDK 把触觉图像进一步抽象成 force、slip、depth、marker 等可用状态，VTouch/VT-UMI85 这类数据平台又把传感器价值放大到模型训练和真实任务。也就是说，纬钛更像触觉具身基础设施公司，而不是单纯硬件公司。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="hr" class="search-item">
+        <h2>HR常问题</h2>
+        <details open>
+          <summary>1. 你看机会更看重什么，薪资还是方向？</summary>
+          <div>
+            <p>两个都看，但排序是方向优先，薪资不能明显吃亏。第一份工作的方向会影响我后面三到五年的技术积累，所以我希望岗位能贴近机器人感知、触觉和具身操作这条主线。薪资方面，我会结合城市成本、岗位难度和已有机会综合判断，不会只比价，但也希望回报和岗位匹配。</p>
+          </div>
+        </details>
+        <details>
+          <summary>2. 你为什么不继续读博？</summary>
+          <div>
+            <p>我喜欢研究问题，但我更享受把技术落到真实系统里的过程。我的项目经历也说明，我不太满足于只把论文指标做高，更想看传感器、算法、机械臂和真实任务能不能闭环跑起来。所以我现在更倾向进入产业团队，在真实产品和任务里继续做深。</p>
+          </div>
+        </details>
+        <details>
+          <summary>3. 你未来三年怎么规划？</summary>
+          <div>
+            <p>第一年尽快熟悉纬钛的产品、SDK、数据和真实任务，独立负责一个子模块；第二到三年希望把这个模块做深，能从传感器状态、数据质量、算法验证到任务闭环形成完整交付；更长期我希望成为既懂触觉感知、又懂机器人系统和策略接入的骨干工程师。</p>
+          </div>
+        </details>
+        <details>
+          <summary>4. 创业公司会不会让你担心？</summary>
+          <div>
+            <p>我会理性评估，但不会因为创业公司就回避。我主要看三个点：团队是不是在做真问题，技术底层是不是扎实，岗位是不是能让我在核心方向成长。纬钛做的视触觉和灵巧操作，是机器人真实落地非常关键的一环；如果团队和岗位职责匹配，我愿意承担合理的不确定性。</p>
+          </div>
+        </details>
+        <details>
+          <summary>5. 如果工作内容比较琐碎，你能接受吗？</summary>
+          <div>
+            <p>能接受。真实工程里很多高价值工作本来就是标定、采集、联调、排查边界 case、做工具和 benchmark。只要这些工作是在服务完整系统目标，而不是无意义重复，我是有耐心的。触觉系统尤其如此，很多时候不是模型一换就解决，而是要把数据、时序、坐标和接口做扎实。</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="reverse" class="search-item">
+        <h2>反问模块</h2>
+        <p class="lead">优先问“状态怎么被使用、产品怎么落地、数据怎么闭环、我怎么贡献”。少问泛泛融资规模，薪资福利放 HR 后段再问。</p>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>技术路线类</h3>
+            <ol>
+              <li>纬钛现在更希望把视触觉优先做成稳定状态接口，还是更直接地进入端到端策略训练？</li>
+              <li>在 GF225/GF515 的实际客户或内部任务里，最常用、最有价值的状态是 force6d、slip、depth、marker tracking，还是接触区域/位姿类信息？</li>
+              <li>您怎么看 state interface 和 end-to-end policy 的关系？产品化阶段会更偏哪一种？</li>
+              <li>视触觉产品化时，当前最难平衡的是分辨率、耐用性、标定便利性、成本，还是和策略模型的接口？</li>
+              <li>纬钛内部评估一个触觉算法是否可落地时，最看重哪些指标：准确率、延迟、跨传感器泛化、重标定成本，还是任务成功率？</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>数据与模型类</h3>
+            <ol>
+              <li>VTouch 这类数据集后续更偏公开 benchmark、内部训练数据，还是 tactile foundation model / VTLA 的基础设施？</li>
+              <li>视触觉数据采集里，团队目前最头疼的是多模态时间同步、标签获取、任务覆盖度，还是不同传感器之间的域差异？</li>
+              <li>如果要把触觉接进 imitation learning 或 Diffusion Policy，您觉得最关键的 observation 应该是原始触觉图像，还是抽象后的 force/slip/pose 状态？</li>
+              <li>团队是否会关注 Sparsh 这种触觉自监督表征，或者 NormalFlow 这种接触式位姿跟踪作为下游模块？</li>
+              <li>未来纬钛更希望成为触觉硬件平台、触觉数据平台，还是具备完整操控策略能力的平台？</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>岗位贡献类</h3>
+            <ol>
+              <li>像我这种做过磁触觉、机械臂闭环和系统集成的候选人，您觉得最适合从哪个问题切入？</li>
+              <li>如果我加入团队，前 3 个月您最希望我交付的是算法验证、数据采集工具、ROS2/SDK 链路，还是某个真实任务 demo？</li>
+              <li>团队现在更缺传感器算法、数据管线、policy learning，还是客户/内部任务的系统集成和 benchmark？</li>
+              <li>如果我面试后想继续准备，您更建议我深入 NormalFlow/Sparsh 这类算法，还是先把纬钛 SDK、ROS2 和设备链路吃透？</li>
+              <li>这个岗位日常会和硬件、算法、机器人控制、客户项目分别有多少协作？</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>成长与团队类</h3>
+            <ol>
+              <li>团队对新人前 6 个月的成长预期一般是什么？会有明确 mentor 或阶段性 review 吗？</li>
+              <li>纬钛内部更鼓励候选人先在一个模块做深，还是跨传感器、算法、机器人任务多线协作？</li>
+              <li>如果我希望长期成长为既懂触觉算法又懂机器人闭环的人，团队里有没有类似的发展路径？</li>
+              <li>团队现在从研究 idea 到真实设备验证，大概是怎样的节奏？</li>
+              <li>您觉得纬钛未来一年最关键的技术里程碑是什么？我如果加入，最可能参与其中哪一块？</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>HR阶段可以问</h3>
+          <ol>
+            <li>这个岗位最终更偏算法研究、工程落地，还是客户项目支持？考核会更看重哪些产出？</li>
+            <li>校招/应届入职后的培养机制是怎样的？试用期目标会提前明确吗？</li>
+            <li>薪资结构里 base、年终、期权或其他长期激励大概如何构成？后续调薪和晋升节奏通常怎么评估？</li>
+            <li>入职地点、团队协作方式和出差频率大概是什么样？</li>
+          </ol>
+        </div>
+        <div class="script ok">
+          <strong>最推荐现场优先问这三个：</strong><br>
+          1. 像我这种做过磁触觉和机械臂闭环的人，您觉得最适合从哪个问题切入？<br>
+          2. 纬钛现在更希望把视触觉做成稳定状态接口，还是直接进入策略训练？<br>
+          3. 如果我入职前继续准备，您更建议我先补 SDK/ROS2 链路，还是 NormalFlow/Sparsh 这类算法？
+        </div>
+      </section>
+
+      <section id="closing" class="search-item">
+        <h2>收尾话术</h2>
+        <div class="card">
+          <h3>技术面结束</h3>
+          <div class="script">
+            <p>今天交流后，我更确定自己和纬钛的匹配点在于触觉状态建模和机器人闭环。我过去做的是磁触觉，但我真正积累的是采集、标定、漂移处理、时序建模和机械臂任务验证这套方法论。如果后续有机会，我希望能从 SDK/ROS2 状态链路、下游 force/slip/pose 任务或数据采集工具切入，尽快为团队做出可验证的贡献。</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>老板聊天结束</h3>
+          <div class="script">
+            <p>我今天最大的收获是更清楚地理解了纬钛不是只做传感器，而是在做触觉进入机器人操控系统的基础设施。我自己非常愿意在这条方向上长期做深，也希望后续能有机会把我过去触觉闭环和系统集成的经验，用到纬钛的视触觉产品、数据和真实操控任务里。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+const searchBox = document.getElementById("searchBox");
+const searchItems = [...document.querySelectorAll(".search-item")];
+const tocLinks = [...document.querySelectorAll(".toc a[href^='#']")];
+
+searchBox.addEventListener("input", () => {
+  const query = searchBox.value.trim().toLowerCase();
+  searchItems.forEach((item) => {
+    const text = item.textContent.toLowerCase();
+    item.classList.toggle("hidden", query && !text.includes(query));
+  });
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const id = entry.target.id;
+    tocLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+    });
+  });
+}, { rootMargin: "-20% 0px -65% 0px", threshold: 0.01 });
+
+document.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
+</script>
+</body>
+</html>

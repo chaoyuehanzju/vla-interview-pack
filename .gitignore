@@ -1,0 +1,95 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and local browser/auth state
+.env
+.env.*
+*.cookie
+*.cookies
+cookies/
+browser_profiles/
+storage_state*.json
+
+# Large local model/data caches
+checkpoints/
+weights/
+models/
+datasets/
+
+# Local tool state
+.browser-use/
+.agent-reach/
+
+# ===== 隐私文件，禁止推送 =====
+# 身份证、三方协议、解约文件、就业推荐表
+07_interview/三方文件/
+07_interview/三方解约文件/
+07_interview/IMG_3500.jpg
+07_interview/证明材料/毕业证书/
+07_interview/证明材料/浙大硕士研究生成绩表中文名/
+07_interview/证明材料/全国大学生英语竞赛(.jpg
+
+# 聊天截图隐私
+07_interview/寒武纪/面试对话*.jpg
+07_interview/寒武纪/ocr_transcript*.json
+07_interview/寒武纪/ocr_transcript*.md
+07_interview/寒武纪/ocr_blocks_index.txt
+07_interview/寒武纪/ocr_chat_extract.py
+
+# 历史比赛材料（体量大，非面试核心）
+07_interview/2021年比赛材料/
+
+# 笔试题（可能含公司内部题目）
+07_interview/笔试题/
+
+# 公司笔面试经验可能含内部信息
+07_interview/公司笔面试经验和准备/
+
+# 山主机器人含公司内部项目资料
+07_interview/山主机器人/
+
+# 个人照片
+07_interview/之前的内容/*.jpg
+07_interview/之前的内容/*.png
+
+# 其他个人文件
+07_interview/26春招表格.xlsx
+07_interview/春招待投清单_2026-04-16.tsv
+07_interview/已投进度清洗_2026-04-16.tsv
+07_interview/春招投递清单_2026-04-16.md
+07_interview/春招公司投递推荐排序表.md
+
+# 视触觉 github 子目录（可能含submodule或大文件）
+07_interview/视触觉/github/
+
+# 项目相关大文件
+07_interview/项目相关/数字图像处理大作业-韩超越-2019012703-电信1902(1)/
+07_interview/项目相关/慧鱼比赛/
+07_interview/项目相关/大创/
+07_interview/项目相关/小组汇总-基于多普勒效应的声波入侵检测/
+
+# _transfer 解压临时文件
+_transfer/
+ubuntu_transfer_pack_slim/
+
+# DS_Store / Thumbs.db
+.DS_Store
+Thumbs.db
+*.thumb
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# Conda
+*.tar.bz2
+*.tar.gz
+# Third-party repos (too large, clone separately)
+third_party/
+diffusion_policy/

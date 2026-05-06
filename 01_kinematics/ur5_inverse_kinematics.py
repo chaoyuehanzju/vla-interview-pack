@@ -32,7 +32,7 @@ UR5 逆运动学 (Inverse Kinematics) 数值求解器
 
 import numpy as np
 from scipy.spatial.transform import Rotation as R
-from ur5_forward_kinematics import UR5ForwardKinematics, compute_jacobian
+from .ur5_forward_kinematics import UR5ForwardKinematics, compute_jacobian
 
 # ============================================================================
 # 第一节: 逆运动学求解器 (数值法)

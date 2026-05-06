@@ -1,0 +1,89 @@
+%-------------------------
+% 韩超越 — 秋招简历 LaTeX 模板（具身智能与大模型应用方向）
+% 编译方式: XeLaTeX
+%-------------------------
+\documentclass[11pt,a4paper,sans]{moderncv}
+
+\moderncvstyle{classic}
+\moderncvcolor{blue}
+
+\usepackage[utf8]{inputenc}
+\usepackage[scale=0.88]{geometry}
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setlength{\hintscolumnwidth}{2.8cm}
+
+%----- 个人信息 -----
+\name{韩超越}{}
+\title{具身智能 · 大模型应用工程师}
+\phone[mobile]{176-6375-0642}
+\email{22313003@zju.edu.cn}
+\homepage{beyondhan.github.io}
+\social[github]{BeyondHan}
+\extrainfo{中共党员 | 男 | 山东济南}
+
+\begin{document}
+\makecvtitle
+
+%===== 教育背景 =====
+\section{教育背景}
+\cventry{2023.09--2026.06}{农业机械化工程 硕士}{浙江大学（985/C9）}{}{GPA: 3.86/4.0}{导师：平建峰（杰青）\quad 方向：具身智能、机器人多模态感知与自主控制}
+\cventry{2019.09--2023.06}{电子信息工程 学士}{西北农林科技大学（985）}{}{GPA: 3.83/4.0}{专业排名：\textbf{1/61} \quad 加权：91.03/100}
+
+%===== 技能 =====
+\section{技术栈}
+\cvitem{编程语言}{Python (熟练), C++ (熟练, 熟悉 RAII/STL/多线程), MATLAB}
+\cvitem{AI 编程工具}{Cursor/Claude Code 重度用户，擅长 AI 辅助生成复杂前端逻辑及单元测试}
+\cvitem{大模型与 Agent}{LangChain, Ollama, RAG (ChromaDB), ReAct, Function Calling, MCP 协议}
+\cvitem{深度学习框架}{PyTorch, PaddlePaddle, YOLOv8, LeRobot, Diffusion Policy}
+\cvitem{机器人开发}{ROS1, URDF, OpenCV, 运动学正逆解, PID 控制, 手眼标定}
+\cvitem{嵌入式与硬件}{ESP32, STM32, SOP8 MCU, SolidWorks, 3D 打印 (FDM/DIW)}
+\cvitem{工具链}{Linux, Git, Docker, LaTeX, Streamlit, Three.js, WebSocket}
+
+%===== 核心项目经历 =====
+\section{核心项目经历}
+
+\cventry{2024--2025}{具身智能机械臂全栈控制系统}{独立开发者}{GitHub: BeyondHan/Embodied-AI-Robot-Arm}{}{
+针对传统机械臂操作门槛高的问题，设计并实现了一套基于 LLM 的自然语言驱动控制系统。\newline
+-- \textbf{LLM 意图解析引擎：}本地部署 Qwen2.5 (Ollama)，设计 RSTC 提示词结构与三级意图回退机制，意图识别准确率达 95\%+\newline
+-- \textbf{语音闭环交互链路：}集成 Whisper ASR 与 Edge-TTS，实现“语音输入-语义理解-动作执行-语音反馈”的全链路低延迟交互\newline
+-- \textbf{实时 3D 可视化监控：}基于 Three.js + URDF Loader 构建 6-DOF 机械臂渲染引擎，通过 WebSocket 实现毫秒级状态同步\newline
+-- \textbf{性能优化与工程化：}利用 AI 辅助开发高效 WebSocket 桥接层，实现前后端毫秒级状态同步；通过 C++ 优化底层运动学计算，提升指令响应速度
+}
+
+\cventry{2023.09--至今}{视觉-触觉融合的水果原位感知与自动分拣机器人系统}{核心研究员}{国家自然科学基金}{}{
+构建了集软体抓手、磁触觉传感、深度学习感知于一体的自动化分拣平台。\newline
+-- \textbf{多模态感知算法：}提出 CNN-BiLSTM-Attention 模型处理触觉时序数据，水果分类准确率 99.26\%，成熟度分级准确率 96.88\%\newline
+-- \textbf{高精度触觉传感器：}自主研发 1$\times$4 霍尔阵列磁触觉传感器，力预测 R²=0.957，接触位置识别准确率 99.77\%\newline
+-- \textbf{系统集成与优化：}完成 UR5 机械臂 Eye-to-Hand 手眼标定与 YOLOv8 三维位姿生成；整机在 88 次连续测试中成功率达 \textbf{97.77\%}，单周期耗时仅 18.6s
+}
+
+\cventry{2024--2025}{GenkiBot 低成本具身智能学习平台}{核心贡献者}{Gitee: huahuaze/genkiarm}{}{
+基于 Stanford ALOHA 与 HuggingFace LeRobot 开发的开源具身智能教学平台。\newline
+-- \textbf{软硬件协同优化：}负责 Teacher/Student 双端通信协议设计与底层电机控制逻辑优化，显著降低了系统延迟\newline
+-- \textbf{模仿学习 Pipeline：}集成 Diffusion Policy 算法，实现了从人类示教到机器人自主复现的完整流程\newline
+-- \textbf{VLA 模型探索：}研究 Vision-Language-Action 模型在机械臂抓取中的应用，探索 MCP 协议在大模型与真实物理设备间的桥接作用
+}
+
+\cventry{2024--2025}{基于 RAG + ReAct Agent 的智能客服系统}{项目负责人}{GitHub: BeyondHan/SmartSweep-RAG-Agent}{}{
+设计五层架构智能代理系统，解决通用大模型在垂直领域知识缺失与幻觉问题。\newline
+-- \textbf{Agent 决策中枢：}注册 7 个 Function Calling 工具，实现动态任务拆解与工具调度；设计中间件层支持 System Prompt 实时热切换\newline
+-- \textbf{效果量化：}相比原生 LLM，引入 RAG 后垂直领域问答准确率提升约 30\%，有效抑制了模型幻觉问题
+}
+
+%===== 实习经历 =====
+\section{实习经历}
+\cventry{2024.06--至今}{山主机器人}{智能农业机器人研发工程师}{浙江}{}{
+-- \textbf{AI 除杂系统落地：}参与杂交水稻制种场景机器人研发，集成双目深度相机与轻量化 ML 模型\newline
+-- \textbf{性能突破：}实现作物/杂草实时区分（延迟 $<$100ms），识别准确率 $>$95\%，作业效率较人工提升超 20 倍\newline
+-- \textbf{社会影响：}该项目获 \textbf{CCTV 专题采访报道}
+}
+
+%===== 荣誉与成果 =====
+\section{荣誉与成果}
+\cvitem{学术论文}{发表/投递论文 5 篇（其中 Q1/Q2 区 3 篇，第一作者 3 篇）}
+\cvitem{知识产权}{授权发明专利 3 项，实用新型专利 4 项，软件著作权 3 项}
+\cvitem{竞赛获奖}{中国机器人大赛国家级二等奖（队长）、机械创新设计大赛国家级二等奖}
+\cvitem{荣誉称号}{浙江大学优秀毕业生（2026）、国家奖学金（2023）、浙江省优秀毕业生（2023）}
+
+\end{document}

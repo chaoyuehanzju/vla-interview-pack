@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>诺因智能 Agent × VLA 学习与项目升级总纲</title>
+<style>
+:root {
+  --bg: #f6f1e8;
+  --bg-soft: #fbf8f2;
+  --paper: rgba(255, 252, 247, 0.84);
+  --ink: #112238;
+  --muted: #526170;
+  --line: rgba(17, 34, 56, 0.12);
+  --accent: #0f6c7b;
+  --accent-2: #c05a36;
+  --accent-3: #7a8d54;
+  --navy: #173451;
+  --shadow: 0 18px 60px rgba(17, 34, 56, 0.10);
+  --radius: 18px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  line-height: 1.75;
+  background:
+    radial-gradient(circle at top right, rgba(15,108,123,0.14), transparent 28%),
+    radial-gradient(circle at left 20%, rgba(192,90,54,0.10), transparent 26%),
+    linear-gradient(180deg, #f8f4ed 0%, #f2ecdf 48%, #f7f3eb 100%);
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre, .mono {
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+}
+.shell {
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 34px;
+  border: 1px solid rgba(17, 34, 56, 0.08);
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.82), rgba(250,244,234,0.78)),
+    linear-gradient(135deg, rgba(15,108,123,0.08), rgba(192,90,54,0.06));
+  box-shadow: var(--shadow);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -40px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(15,108,123,0.16), transparent 70%);
+  pointer-events: none;
+}
+.eyebrow {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(17,34,56,0.05);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 16px 0 10px;
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.subline {
+  max-width: 980px;
+  font-size: 17px;
+  color: var(--muted);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+  margin-top: 24px;
+}
+.panel {
+  padding: 18px 20px;
+  border: 1px solid rgba(17,34,56,0.08);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.62);
+}
+.panel h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(17,34,56,0.10);
+  background: rgba(255,255,255,0.82);
+  color: var(--ink);
+  font-weight: 700;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(15,108,123,0.35);
+  box-shadow: 0 10px 28px rgba(15,108,123,0.12);
+  text-decoration: none;
+}
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), #135f95);
+  color: #fff;
+  border-color: transparent;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+.toc {
+  position: sticky;
+  top: 22px;
+  align-self: start;
+  padding: 18px;
+  border: 1px solid rgba(17,34,56,0.08);
+  border-radius: 22px;
+  background: rgba(255,255,255,0.72);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+.toc h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+.toc p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.toc a {
+  display: block;
+  padding: 9px 12px;
+  margin: 6px 0;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+.toc a:hover,
+.toc a.active {
+  color: var(--navy);
+  background: rgba(15,108,123,0.10);
+  text-decoration: none;
+  transform: translateX(2px);
+}
+.search-wrap {
+  margin-top: 14px;
+}
+#searchBox {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(17,34,56,0.12);
+  background: rgba(255,255,255,0.92);
+  color: var(--ink);
+  font-size: 14px;
+}
+.content section {
+  margin-bottom: 22px;
+  padding: 26px;
+  border: 1px solid rgba(17,34,56,0.08);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+.content h2 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.content h3 {
+  margin: 26px 0 10px;
+  font-size: 20px;
+}
+.content h4 {
+  margin: 18px 0 8px;
+  font-size: 16px;
+}
+.lead {
+  color: var(--muted);
+  max-width: 980px;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.kpi {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.72);
+  border: 1px solid rgba(17,34,56,0.08);
+}
+.kpi .value {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.kpi .label {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  background: rgba(17,34,56,0.05);
+}
+.grid {
+  display: grid;
+  gap: 16px;
+}
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card {
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(17,34,56,0.08);
+  background: rgba(255,255,255,0.66);
+}
+.card strong { color: var(--navy); }
+.card p:last-child,
+.card ul:last-child {
+  margin-bottom: 0;
+}
+ul, ol {
+  margin: 10px 0 10px 20px;
+}
+li + li {
+  margin-top: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  font-size: 14px;
+}
+th, td {
+  padding: 12px 12px;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(17,34,56,0.10);
+  text-align: left;
+}
+th {
+  color: var(--navy);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+blockquote {
+  margin: 14px 0;
+  padding: 16px 18px;
+  border-left: 4px solid var(--accent-2);
+  border-radius: 0 16px 16px 0;
+  background: linear-gradient(135deg, rgba(192,90,54,0.08), rgba(255,255,255,0.55));
+  color: var(--navy);
+}
+details {
+  margin-top: 14px;
+  border: 1px solid rgba(17,34,56,0.10);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.68);
+  overflow: hidden;
+}
+summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 18px;
+  font-weight: 800;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+summary::-webkit-details-marker { display: none; }
+details .inner {
+  padding: 0 18px 18px;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 16px;
+}
+.note {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(15,108,123,0.08);
+  border: 1px solid rgba(15,108,123,0.12);
+  color: var(--navy);
+}
+.warning {
+  background: rgba(192,90,54,0.08);
+  border-color: rgba(192,90,54,0.14);
+}
+.success {
+  background: rgba(122,141,84,0.10);
+  border-color: rgba(122,141,84,0.16);
+}
+.timeline {
+  position: relative;
+  margin-top: 18px;
+  padding-left: 22px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent), rgba(17,34,56,0.12));
+}
+.step {
+  position: relative;
+  margin-bottom: 18px;
+  padding: 0 0 0 18px;
+}
+.step::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 7px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgba(15,108,123,0.10);
+}
+.step h4 {
+  margin: 0 0 6px;
+}
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.glossary {
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(17,34,56,0.08);
+  background: rgba(255,255,255,0.70);
+}
+.glossary h4 {
+  margin: 0 0 8px;
+}
+.small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.footer-links {
+  columns: 2;
+  column-gap: 24px;
+}
+.footer-links li {
+  break-inside: avoid;
+}
+.muted {
+  color: var(--muted);
+}
+.search-item.hidden {
+  display: none !important;
+}
+@media (max-width: 1180px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .toc {
+    position: relative;
+    top: 0;
+  }
+}
+@media (max-width: 900px) {
+  .hero-grid,
+  .grid.two,
+  .grid.three,
+  .split,
+  .glossary-grid,
+  .kpis {
+    grid-template-columns: 1fr;
+  }
+  .content section {
+    padding: 20px;
+  }
+  .hero {
+    padding: 24px;
+  }
+  .footer-links {
+    columns: 1;
+  }
+}
+</style>
+<style id="interlink-hub-style">
+.interlink-hub{position:fixed;right:18px;bottom:18px;z-index:9999;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 36px);font-family:"Aptos","PingFang SC","Microsoft YaHei",sans-serif}
+.interlink-hub a{display:inline-flex;align-items:center;padding:8px 10px;border-radius:8px;border:1px solid rgba(14,105,113,.28);background:rgba(255,255,255,.94);color:#0e6971!important;text-decoration:none!important;font-size:13px;font-weight:800;box-shadow:0 10px 24px rgba(25,43,54,.12);backdrop-filter:blur(10px)}
+.interlink-hub a:hover{border-color:rgba(14,105,113,.55);background:#f5fbfa}
+@media print{.interlink-hub{display:none!important}}
+</style>
+</head>
+<body>
+<div class="interlink-hub" data-interlink-hub><a href="./面试知识库_互跳总入口.html">知识库总入口</a><a href="./诺因拓竹_VLA大模型_面试知识库/诺因拓竹_VLA大模型_面试备战总手册.html">诺因/拓竹总手册</a></div>
+
+<div class="shell">
+  <header class="hero search-item" id="top">
+    <div class="eyebrow">Knowin AI · Embodied Agent · Updated 2026-04-23</div>
+    <h1>Agent × VLA 学习、复现、工程化与项目升级总纲</h1>
+    <p class="subline">
+      这份手册面向你要走的 <strong>具身 Agent / VLA / 家庭机器人模型开发</strong> 路线，目标不是“看完论文”，而是让你在较短周期内建立
+      <strong>系统认知、可复现能力、可解释工程能力、可写进简历的成果</strong>。内容优先使用官方文档、项目页、原始论文与主流开源工具链，
+      按照“岗位画像 → 学习主线 → 开源复现阶梯 → 大厂核心能力 → 你的项目升级方案”来组织。
+    </p>
+    <div class="tags">
+      <span class="tag">Agent Brain</span>
+      <span class="tag">VLA / IL / RL</span>
+      <span class="tag">LeRobot / OpenVLA</span>
+      <span class="tag">训练 / 微调 / Scale</span>
+      <span class="tag">部署 / Profiling / Quantization</span>
+      <span class="tag">项目技术加码</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn primary" href="#roadmap">先看 12 周学习主线</a>
+      <a class="btn" href="#reproduce">直接看开源复现路径</a>
+      <a class="btn" href="#projects">直接看你项目怎么升级</a>
+      <a class="btn" href="#kb">直接查知识库</a>
+      <a class="btn" href="#papers">直接看论文速通</a>
+      <a class="btn" href="./诺因智能_RAG面试补充手册.html">打开 RAG 面试补充</a>
+      <a class="btn" href="./诺因智能_Agent_VLA知识细节手册.html">打开知识细节手册</a>
+      <a class="btn" href="./诺因智能_Agent_VLA论文精讲与双语面试稿.html">打开论文精讲与双语稿</a>
+      <a class="btn" href="./诺因智能_Agent_VLA_1周逐日打卡版.md">打开 1 周打卡版</a>
+      <a class="btn" href="./诺因智能_项目技术深挖手册.md">打开项目技术深挖手册</a>
+      <a class="btn" href="./嵌入式具身智能机械臂_Agent与大模型升级方案.md">打开机械臂 Agent 升级方案</a>
+      <a class="btn" href="./嵌入式具身智能机械臂_代码重构与网页演示方案.md">打开机械臂代码重构方案</a>
+      <a class="btn" href="./Agent_VLA记忆与大小脑协同补充手册.md">打开记忆与大小脑补充</a>
+      <a class="btn" href="./诺因智能_算法部署与工程坑点手册.md">打开算法部署坑点手册</a>
+      <a class="btn" href="./诺因智能_learn_markdown补充提炼.md">打开 learn_markdown 补充提炼</a>
+      <a class="btn" href="./简历_韩超越_诺因智能_Agent_VLA定向版.md">打开定向简历</a>
+      <a class="btn" href="./诺因智能_自我介绍.md">打开自我介绍</a>
+      <a class="btn" href="./诺因智能_面试讲稿.md">打开面试讲稿</a>
+      <button class="btn" id="expandAll" type="button">展开全部</button>
+      <button class="btn" id="collapseAll" type="button">折叠全部</button>
+    </div>
+    <div class="hero-grid">
+      <div class="panel">
+        <h3>你当前背景的最大优势</h3>
+        <ul>
+          <li>你不是纯算法背景候选人，而是已经具备 <strong>机械臂控制、手眼标定、视觉感知、触觉传感、LLM Agent、LeRobot / Diffusion Policy</strong> 的交叉基础。</li>
+          <li>你的经历天然适合讲“<strong>从单体智能到具身 Agent Brain</strong>”这条线：从规则与工具调用，到模仿学习，再到 VLA 和分层控制。</li>
+          <li>你已经有真实硬件闭环经验，这在家用具身机器人团队里非常值钱，因为很多候选人只做过纯软件或纯仿真。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>你接下来最该补的短板</h3>
+        <ul>
+          <li>缺少一条<strong>系统化 VLA 复现谱系</strong>：ACT → Diffusion Policy → Octo / OpenVLA → Agentic VLA。</li>
+          <li>缺少一套能对外证明的<strong>训练与部署工程栈</strong>：数据标准化、分布式训练、profile、量化、推理服务化。</li>
+          <li>缺少更强的<strong>实验设计语言</strong>：ablation、failure taxonomy、scale strategy、benchmark 对齐、数据飞轮。</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="toc">
+      <h2>目录</h2>
+      <p>建议先读岗位画像和学习主线，再看复现阶梯与项目升级。</p>
+      <a href="#position">1. 岗位画像与能力模型</a>
+      <a href="#roadmap">2. 12 周学习主线</a>
+      <a href="#modules">3. 分模块大纲与资料</a>
+      <a href="#reproduce">4. 开源复现阶梯</a>
+      <a href="#frontier">5. 前沿方向与大小脑</a>
+      <a href="#skills">6. 大厂核心技能地图</a>
+      <a href="#kb">7. 知识库与概念索引</a>
+      <a href="#ragnotes">7.5 RAG 面试补充</a>
+      <a href="#projects">8. 你的项目升级方案</a>
+      <a href="#pptnotes">8.5 机械臂两页 PPT 讲稿与拷打卡</a>
+      <a href="#ragagentprep">8.6 扫地机器人 RAG × Agent 面试准备稿</a>
+      <a href="#resume">9. 可直接写简历的话术</a>
+      <a href="#actionplan">10. 30-60-90 天执行计划</a>
+      <a href="#sources">11. 主要资料来源</a>
+      <a href="#papers">12. 论文速通与复习卡</a>
+      <div class="search-wrap">
+        <input id="searchBox" type="text" placeholder="搜索概念 / 论文 / 工具，如 OpenVLA、ACT、MCP、量化、世界模型">
+      </div>
+    </aside>
+
+    <main class="content">
+      <section id="position" class="search-item">
+        <h2>1. 岗位画像与能力模型</h2>
+        <p class="lead">
+          你目标对齐的是 <strong>Embodied Agent Brain 算法研究员</strong> 与 <strong>Agent 框架开发工程师</strong> 之间的交叉型人才。
+          对这类岗位，团队真正看重的不是“你会多少模型名词”，而是你是否能把 <strong>任务理解、感知、规划、控制、训练、部署、评估</strong> 串成一条闭环。
+        </p>
+        <div class="kpis">
+          <div class="kpi"><span class="value">算法</span><span class="label">模型理解、实验设计、论文复现</span></div>
+          <div class="kpi"><span class="value">系统</span><span class="label">数据链路、训练栈、推理栈、服务化</span></div>
+          <div class="kpi"><span class="value">机器人</span><span class="label">坐标系、标定、控制、时延、安全</span></div>
+          <div class="kpi"><span class="value">表达</span><span class="label">能解释 trade-off、失败原因和改进路径</span></div>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <strong>Embodied Agent Brain 研究员会被问什么</strong>
+            <ul>
+              <li>如何把 LLM / VLM / World Model / Skill Policy 组合成一个可执行的分层系统。</li>
+              <li>为什么家庭机器人不能只靠一个大模型端到端解决，什么时候需要大小脑、什么时候需要技能库。</li>
+              <li>如何采集高质量示教数据，如何做多任务、多视角、长时序训练，如何处理 distribution shift。</li>
+              <li>OpenVLA、Octo、RT-2、ACT、Diffusion Policy 之间各自解决什么问题，适用边界在哪里。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>Agent 框架工程师会被问什么</strong>
+            <ul>
+              <li>如何设计工具调用、状态机、回退机制、记忆、日志、trace 与可观测性。</li>
+              <li>如何把视觉、语音、地图、机器人控制接口抽象成 agent tools / actions。</li>
+              <li>如何做异步执行、超时处理、重试、规划失败恢复和安全约束。</li>
+              <li>如何衡量 agent 是否真的比 workflow 更有价值，而不是“看起来很智能”。</li>
+            </ul>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>能力维度</th>
+              <th>最低要求</th>
+              <th>优秀候选人表现</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>理论理解</td>
+              <td>能解释 Agent、IL、VLA、世界模型、分层控制的基本关系</td>
+              <td>能讲清方法演化脉络、关键假设、数据需求与失败模式</td>
+            </tr>
+            <tr>
+              <td>实验能力</td>
+              <td>能复现一到两个经典方法</td>
+              <td>能自己设计 ablation、对比 baseline、分析误差来源</td>
+            </tr>
+            <tr>
+              <td>机器人工程</td>
+              <td>会标定、控制、采数、调试</td>
+              <td>能处理时钟同步、延迟预算、坐标变换、部署稳定性</td>
+            </tr>
+            <tr>
+              <td>训练与部署</td>
+              <td>能跑通训练、保存 checkpoint、做基本推理</td>
+              <td>能做微调、profile、量化、导出 ONNX / TensorRT、服务化</td>
+            </tr>
+            <tr>
+              <td>研究表达</td>
+              <td>能复述论文和实验结果</td>
+              <td>能讲 trade-off、scale strategy、数据飞轮和工程边界</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note">
+          <strong>你的主叙事建议：</strong>
+          不要把自己包装成“只会调 API 的 Agent 开发者”，也不要只讲“我会机械臂控制”。
+          最稳的叙事是：<strong>我在做从 LLM Agent 到真实机器人闭环的系统搭建，下一步会沿着 VLA、模仿学习、分层控制和训练部署工程持续深化。</strong>
+        </div>
+      </section>
+
+      <section id="roadmap" class="search-item">
+        <h2>2. 12 周学习主线</h2>
+        <p class="lead">
+          下面这条路线是按你当前基础定制的，不从零讲 Python 或深度学习，而是直接从 <strong>“快速建立体系 + 快速出手做复现 + 快速形成可面试表达”</strong> 出发。
+          如果时间更紧，可以优先完成第 1、2、4、6、8、10、12 周的里程碑。
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>周次</th>
+              <th>主题</th>
+              <th>必须完成的输出</th>
+              <th>重点资料</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>第 1 周</td>
+              <td>Agent 与 VLA 总体框架</td>
+              <td>能用一页图讲清 Agent、VLM、Policy、Controller、Safety 的关系</td>
+              <td><a href="https://say-can.github.io/">SayCan</a>、<a href="https://robotics-transformer2.github.io/">RT-2</a>、<a href="https://arxiv.org/abs/2406.09246">OpenVLA</a></td>
+            </tr>
+            <tr>
+              <td>第 2 周</td>
+              <td>机器人学习基础</td>
+              <td>搞懂 BC、ACT、Diffusion Policy、闭环控制与 action chunk</td>
+              <td><a href="https://arxiv.org/abs/2304.13705">ALOHA / ACT</a>、<a href="https://diffusion-policy.cs.columbia.edu/">Diffusion Policy</a></td>
+            </tr>
+            <tr>
+              <td>第 3 周</td>
+              <td>LeRobot 与数据规范</td>
+              <td>本地跑通 LeRobot，能 record / replay / visualize / train 一个任务</td>
+              <td><a href="https://huggingface.co/docs/lerobot/en/index">LeRobot Docs</a></td>
+            </tr>
+            <tr>
+              <td>第 4 周</td>
+              <td>ACT 复现</td>
+              <td>在仿真或真实数据上训练 ACT，记录 loss、成功率、失败视频</td>
+              <td><a href="https://huggingface.co/docs/lerobot/en/index">LeRobot</a>、<a href="https://arxiv.org/abs/2304.13705">ALOHA / ACT</a></td>
+            </tr>
+            <tr>
+              <td>第 5 周</td>
+              <td>Diffusion Policy 复现</td>
+              <td>和 ACT 做同任务对比，写出优缺点与适用场景</td>
+              <td><a href="https://diffusion-policy.cs.columbia.edu/">Diffusion Policy</a></td>
+            </tr>
+            <tr>
+              <td>第 6 周</td>
+              <td>VLA 入门与开源模型理解</td>
+              <td>能讲清 OpenVLA、Octo、RT-2 的差异与数据来源</td>
+              <td><a href="https://arxiv.org/abs/2406.09246">OpenVLA</a>、<a href="https://octo-models.github.io/">Octo</a>、<a href="https://robotics-transformer2.github.io/">RT-2</a></td>
+            </tr>
+            <tr>
+              <td>第 7 周</td>
+              <td>数据与 benchmark</td>
+              <td>整理 OXE / DROID / BridgeData / LIBERO / CALVIN 的差异表</td>
+              <td><a href="https://arxiv.org/abs/2310.08864">Open X-Embodiment</a>、<a href="https://droid-dataset.github.io/">DROID</a>、<a href="https://libero-project.github.io/main">LIBERO</a></td>
+            </tr>
+            <tr>
+              <td>第 8 周</td>
+              <td>OpenVLA 推理与微调</td>
+              <td>至少跑通 inference；最好再完成一次小规模 OFT 或 domain fine-tuning</td>
+              <td><a href="https://arxiv.org/abs/2406.09246">OpenVLA</a>、<a href="https://arxiv.org/abs/2502.19645">OpenVLA-OFT</a></td>
+            </tr>
+            <tr>
+              <td>第 9 周</td>
+              <td>Agent Brain 框架化</td>
+              <td>用 LangChain / LangGraph / MCP 做一个“规划-执行-回退-日志”框架</td>
+              <td><a href="https://docs.langchain.com/oss/python/langchain/agents">LangChain Agents</a>、<a href="https://modelcontextprotocol.io/">MCP</a>、<a href="https://arxiv.org/abs/2210.03629">ReAct</a></td>
+            </tr>
+            <tr>
+              <td>第 10 周</td>
+              <td>大小脑与世界模型</td>
+              <td>能讲清为什么家庭机器人通常需要慢频规划 + 高频控制 + 安全反射</td>
+              <td><a href="https://deepmind.google/discover/blog/gemini-robotics-brings-ai-into-the-physical-world/">Gemini Robotics</a>、<a href="https://www.pi.website/blog/pi07">pi0.7</a></td>
+            </tr>
+            <tr>
+              <td>第 11 周</td>
+              <td>训练与部署工程</td>
+              <td>完成 profiler、导出 ONNX、延迟统计、量化试验</td>
+              <td><a href="https://docs.pytorch.org/docs/stable/profiler.html">PyTorch Profiler</a>、<a href="https://onnx.ai/onnx/intro/">ONNX</a>、<a href="https://onnxruntime.ai/docs/performance/">ONNX Runtime</a>、<a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/quick-start-guide.html">TensorRT</a></td>
+            </tr>
+            <tr>
+              <td>第 12 周</td>
+              <td>对齐岗位与简历重构</td>
+              <td>形成 1 套汇报页、1 套 demo、1 套项目改写版简历</td>
+              <td>本手册后半部分 + 你的真实项目仓库</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <blockquote>
+          <strong>你要牢记的顺序：</strong>
+          先懂系统框架，再复现基础策略，再接 VLA，再做 Agent Brain，最后补训练部署与 scale。<br>
+          如果顺序反过来，最容易变成“记住很多名词，但没有完整闭环”。
+        </blockquote>
+      </section>
+
+      <section id="modules" class="search-item">
+        <h2>3. 分模块大纲与具体学习资料</h2>
+        <p class="lead">
+          每个模块都按四个问题展开：<strong>为什么学、必须掌握什么、必须亲手做什么、应该看哪些资料</strong>。
+          建议你把“必须亲手做”的部分真正落地到仓库，而不是只记在笔记里。
+        </p>
+
+        <details open>
+          <summary>模块 A：具身 Agent 的系统总览与方法演化</summary>
+          <div class="inner split">
+            <div>
+              <h4>必须掌握</h4>
+              <ul>
+                <li>Agent 不是单个模型，而是 <strong>状态、记忆、工具、规划、执行、反馈</strong> 的运行系统。</li>
+                <li>VLA 不是传统聊天 Agent，它要输出动作或动作条件，因此必须考虑时延、频率、连续控制与安全约束。</li>
+                <li>方法演化主线可以概括为：<strong>语言规划 → 技能选择 → 视觉语言动作统一建模 → 分层 Agentic VLA</strong>。</li>
+              </ul>
+              <h4>必须动手</h4>
+              <ul>
+                <li>画一张“家庭机器人大小脑架构图”：语音 / 视觉输入，Planner，Memory，Tool Layer，Policy，Safety Shield，低层 Controller。</li>
+                <li>用你自己的机械臂系统举例说明每一层在当前项目中对应什么模块。</li>
+              </ul>
+            </div>
+            <div>
+              <h4>核心资料</h4>
+              <ul>
+                <li><a href="https://say-can.github.io/">SayCan</a>：经典“语言模型做高层决策 + 技能价值函数做落地”的分层范式。</li>
+                <li><a href="https://arxiv.org/abs/2303.03378">PaLM-E</a>：把语言、视觉、机器人状态统一到同一多模态模型里。</li>
+                <li><a href="https://robotics-transformer2.github.io/">RT-2</a>：从 VLM 到 robot action 的代表性路线。</li>
+                <li><a href="https://arxiv.org/abs/2406.09246">OpenVLA</a>：当前开源 VLA 的重要基线。</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>模块 B：机器人学习基础（BC / ACT / Diffusion Policy / 闭环控制）</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>必须掌握</strong>
+                <ul>
+                  <li>Behavior Cloning 的优势是简单直接，缺点是 covariate shift 明显。</li>
+                  <li>ACT 的关键在于 <strong>action chunking + transformer</strong>，适合高频控制中的长时序依赖建模。</li>
+                  <li>Diffusion Policy 的关键在于把动作序列建模成条件生成问题，通常对多模态动作分布更稳。</li>
+                  <li>理解“开环生成整个轨迹”和“闭环每次只滚动若干动作”之间的差别。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>必须动手</strong>
+                <ul>
+                  <li>在 LeRobot 或你自己的 GenkiBot 数据上分别跑 ACT 与 Diffusion Policy。</li>
+                  <li>记录成功率、轨迹平滑性、推理速度、对摄像头抖动和起始偏移的鲁棒性。</li>
+                  <li>输出一张 baseline 表：模型、数据量、训练时长、成功率、失败类型。</li>
+                </ul>
+              </div>
+            </div>
+            <h4>核心资料</h4>
+            <ul>
+              <li><a href="https://arxiv.org/abs/2304.13705">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</a>：ALOHA + ACT 的基础论文。</li>
+              <li><a href="https://diffusion-policy.cs.columbia.edu/">Diffusion Policy Project</a>：项目页对方法、任务和代码结构解释得很清楚。</li>
+              <li><a href="https://huggingface.co/docs/lerobot/en/index">LeRobot Docs</a>：最适合作为你当前真实机械臂实验的标准训练脚手架。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details open>
+          <summary>模块 C：数据引擎、示教采集与 benchmark</summary>
+          <div class="inner">
+            <div class="grid three">
+              <div class="card">
+                <strong>必须掌握</strong>
+                <p>数据质量决定上限。要理解视角布置、时间同步、动作频率、语言标注、任务成功定义、失败回放、数据集 schema 统一。</p>
+              </div>
+              <div class="card">
+                <strong>必须动手</strong>
+                <p>把你现有 GenkiBot 或机械臂示教数据整理为标准格式，至少包含 observation、action、timestamps、task 指令、episode 元信息。</p>
+              </div>
+              <div class="card">
+                <strong>面试能讲的点</strong>
+                <p>为什么机器人学习不是“越多数据越好”，而是“越干净、越一致、越覆盖关键失败模式越好”。</p>
+              </div>
+            </div>
+            <h4>核心资料</h4>
+            <ul>
+              <li><a href="https://arxiv.org/abs/2310.08864">Open X-Embodiment Dataset and Open X-Embodiment Training</a>：跨机器人数据聚合和大规模策略训练的关键起点。</li>
+              <li><a href="https://droid-dataset.github.io/">DROID</a>：大规模真实机器人交互数据集，适合理解“数据飞轮”的样子。</li>
+              <li><a href="https://libero-project.github.io/main">LIBERO</a>：长时程和多任务泛化 benchmark。</li>
+              <li><a href="https://robomimic.github.io/">RoboMimic</a>：机器人模仿学习数据与 benchmark 的经典工具链。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details open>
+          <summary>模块 D：VLA 基础、开源模型与微调策略</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>必须掌握</strong>
+                <ul>
+                  <li>VLA 的核心是把视觉、语言、状态和动作统一进同一模型或同一训练目标里。</li>
+                  <li>要分清“输入空间统一”和“控制频率落地”不是一回事；前者是表征问题，后者是控制问题。</li>
+                  <li>要能讲清 OpenVLA、Octo、RT-2 各自的数据来源、开源程度、部署可行性与适用场景。</li>
+                  <li>要理解微调不只是一句 LoRA，重点在于任务域、相机布局、语言指令分布、动作接口、机器人本体差异。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>必须动手</strong>
+                <ul>
+                  <li>至少跑通一次 OpenVLA inference 或官方 demo。</li>
+                  <li>如果算力有限，做一次小范围 domain adaptation：你的抓取数据 + 简单语言模板。</li>
+                  <li>整理一页总结：输入输出格式、action head、tokenization、资源消耗、推理 latency。</li>
+                </ul>
+              </div>
+            </div>
+            <h4>核心资料</h4>
+            <ul>
+              <li><a href="https://arxiv.org/abs/2406.09246">OpenVLA</a></li>
+              <li><a href="https://arxiv.org/abs/2502.19645">OpenVLA-OFT</a></li>
+              <li><a href="https://octo-models.github.io/">Octo</a></li>
+              <li><a href="https://robotics-transformer2.github.io/">RT-2</a></li>
+            </ul>
+            <div class="note success">
+              <strong>你的最佳切入点：</strong>
+              不是一上来就追最重的 foundation model，而是先把 <strong>LeRobot + ACT / Diffusion Policy + 真实机械臂数据链路</strong> 打通，再逐渐替换高层模型为 OpenVLA 或分层 Agent Brain。
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>模块 E：Agent Brain、MCP、工具调用与执行框架</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>必须掌握</strong>
+                <ul>
+                  <li>什么时候用 workflow，什么时候用 agent；什么时候需要 planner，什么时候直接 policy 即可。</li>
+                  <li>工具调用的三个关键问题：工具 schema、执行语义、失败恢复。</li>
+                  <li>记忆不只是聊天历史，而是世界状态、任务进度、对象属性、失败经验和安全约束。</li>
+                  <li>MCP 的价值是标准化 tool interface，而不是替代整个机器人系统。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>必须动手</strong>
+                <ul>
+                  <li>把你的机械臂控制、相机读数、语音交互、文件检索都包装成显式工具。</li>
+                  <li>做一个 planner trace：用户指令 → 子任务 → tool call → 状态更新 → 回退。</li>
+                  <li>为每一次执行保留结构化日志，便于后续做 agent trajectory 数据集。</li>
+                </ul>
+              </div>
+            </div>
+            <h4>核心资料</h4>
+            <ul>
+              <li><a href="https://arxiv.org/abs/2210.03629">ReAct</a></li>
+              <li><a href="https://docs.langchain.com/oss/python/langchain/agents">LangChain Agents</a></li>
+              <li><a href="https://modelcontextprotocol.io/">Model Context Protocol</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <details open>
+          <summary>模块 F：训练、微调与 scale strategy</summary>
+          <div class="inner">
+            <div class="split">
+              <div>
+                <h4>必须掌握</h4>
+                <ul>
+                  <li><strong>Scale 不只是加参数。</strong> 你要从数据规模、任务多样性、相机视角、动作 horizon、语言模板、机器人本体、训练步数和推理频率几个维度看。</li>
+                  <li>LoRA / QLoRA 适合快速 domain adaptation，但如果动作空间和观测接口差异很大，光做低秩适配通常不够。</li>
+                  <li>Compute-optimal 的思想来自 <a href="https://arxiv.org/abs/2203.15556">Chinchilla</a>，但机器人领域受数据采集成本和 embodiment gap 影响更大，不能机械照搬 LLM 经验。</li>
+                </ul>
+              </div>
+              <div>
+                <h4>建议你实践的 scale 维度</h4>
+                <ul>
+                  <li>语言 scale：同任务多种自然语言改写与口语化指令。</li>
+                  <li>视觉 scale：多机位、不同光照、不同背景、不同目标摆放。</li>
+                  <li>动作 scale：动作 chunk 长度、控制频率、执行窗口。</li>
+                  <li>数据 scale：失败数据回流、hard negative、再采样与 curriculum。</li>
+                  <li>模型 scale：从 ACT / Diffusion 到 OpenVLA，再到分层 Agent Brain。</li>
+                </ul>
+              </div>
+            </div>
+            <h4>核心资料</h4>
+            <ul>
+              <li><a href="https://arxiv.org/abs/2106.09685">LoRA</a></li>
+              <li><a href="https://arxiv.org/abs/2305.14314">QLoRA</a></li>
+              <li><a href="https://arxiv.org/abs/2203.15556">Chinchilla</a></li>
+              <li><a href="https://arxiv.org/abs/2502.19645">OpenVLA-OFT</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <details open>
+          <summary>模块 G：部署、Profiling、推理优化与边缘落地</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>必须掌握</strong>
+                <ul>
+                  <li>家庭机器人系统不能只看成功率，还要看 <strong>端到端延迟、动作抖动、丢帧、内存占用、容错和恢复时间</strong>。</li>
+                  <li>训练跑通只是第一步，真正落地要会 profiler、导出、图优化、量化、runtime 选择、服务化封装。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>必须动手</strong>
+                <ul>
+                  <li>用 PyTorch Profiler 找出训练或推理瓶颈。</li>
+                  <li>至少完成一次 ONNX 导出与 ONNX Runtime 基准测试。</li>
+                  <li>在条件允许时测试 INT8 / FP16 推理差异，记录延迟与精度变化。</li>
+                </ul>
+              </div>
+            </div>
+            <h4>核心资料</h4>
+            <ul>
+              <li><a href="https://docs.pytorch.org/docs/stable/profiler.html">PyTorch Profiler</a></li>
+              <li><a href="https://docs.pytorch.org/docs/stable/onnx.html">PyTorch ONNX Export</a></li>
+              <li><a href="https://onnx.ai/onnx/intro/">ONNX Intro</a></li>
+              <li><a href="https://onnxruntime.ai/docs/performance/">ONNX Runtime Performance</a></li>
+              <li><a href="https://docs.pytorch.org/docs/stable/quantization.html">PyTorch Quantization</a></li>
+              <li><a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/quick-start-guide.html">TensorRT Quick Start</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <details open>
+          <summary>模块 H：机器人系统基础设施（ROS2 / MoveIt / Isaac Lab / Drake）</summary>
+          <div class="inner">
+            <p>
+              这部分不一定要在第一时间全部吃透，但如果你要向“研究员 + 工程”交叉方向走，它会成为你的长期护城河。
+            </p>
+            <ul>
+              <li><a href="https://docs.ros.org/en/rolling/">ROS 2 Docs</a>：通信、节点、topic、service、action、bag、QoS。</li>
+              <li><a href="https://moveit.picknik.ai/main/index.html">MoveIt 2</a>：运动规划、IK、碰撞检测和操作流程编排。</li>
+              <li><a href="https://isaac-sim.github.io/IsaacLab/main/">Isaac Lab</a>：仿真、强化学习、机器人训练基座。</li>
+              <li><a href="https://drake.mit.edu/">Drake</a>：动力学、控制、规划与更严格的系统建模。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section id="reproduce" class="search-item">
+        <h2>4. 开源复现阶梯</h2>
+        <p class="lead">
+          这部分最重要。你的目标不是“看懂很多论文”，而是建立一条能不断堆成果的实验流水线。推荐按 <strong>从轻到重、从单任务到多任务、从策略到分层 Agent Brain</strong> 的顺序推进。
+        </p>
+
+        <div class="timeline">
+          <div class="step">
+            <h4>阶梯 0：实验脚手架标准化</h4>
+            <p>把相机、机械臂状态、控制命令、任务文本、日志保存统一起来。先把你现有 GenkiBot / 机械臂项目整理成标准训练输入输出，这是后续一切复现的前提。</p>
+            <div class="small">验收标准：能够稳定录制数据、回放动作、查看 episode，并保留成功 / 失败标签。</div>
+          </div>
+          <div class="step">
+            <h4>阶梯 1：ACT 基线复现</h4>
+            <p>优先在 LeRobot 支持较好的数据格式上跑通 ACT。你已经有低成本机械臂和示教基础，这一步非常契合。</p>
+            <div class="small">验收标准：能给出训练曲线、成功率和失败 case；能解释 action chunk 的作用。</div>
+          </div>
+          <div class="step">
+            <h4>阶梯 2：Diffusion Policy 对比实验</h4>
+            <p>在同一数据和同一任务上与 ACT 做对比。重点不是追求绝对 SOTA，而是形成你自己的理解：哪个方法对你当前数据和机器人更稳。</p>
+            <div class="small">验收标准：形成一张表，比较鲁棒性、平滑性、推理速度、数据效率。</div>
+          </div>
+          <div class="step">
+            <h4>阶梯 3：多任务与多视角数据扩展</h4>
+            <p>做多指令、多背景、多摆放条件的数据采集，建立最初的数据飞轮。你可以先从 pick / place / push / sort 四类任务起步。</p>
+            <div class="small">验收标准：不同任务共享同一 schema，支持按 task 筛选训练。</div>
+          </div>
+          <div class="step">
+            <h4>阶梯 4：OpenVLA / Octo 推理接入</h4>
+            <p>先不急着完全换掉底层控制。把开源 VLA 模型接进来做 inference，对照自己的模仿学习基线观察泛化和响应情况。</p>
+            <div class="small">验收标准：能跑一到两个真实任务 demo，并分析相对 ACT / Diffusion 的差异。</div>
+          </div>
+          <div class="step">
+            <h4>阶梯 5：Domain Fine-Tuning / OFT</h4>
+            <p>使用你自己的小规模真实数据做 domain fine-tuning。重点关注语言模板、机位、动作接口和标定一致性。</p>
+            <div class="small">验收标准：至少有一个任务上，微调后明显优于零样本或原始基础模型。</div>
+          </div>
+          <div class="step">
+            <h4>阶梯 6：Agent Brain + VLA 分层系统</h4>
+            <p>让高层 planner 负责分解任务、调用感知与记忆，小脑 VLA 或 policy 负责执行短期动作序列。加入失败回退和安全约束。</p>
+            <div class="small">验收标准：支持长指令任务，例如“找到成熟的猕猴桃并放到指定盒子里，然后返回初始位姿”。</div>
+          </div>
+          <div class="step">
+            <h4>阶梯 7：推理优化与部署</h4>
+            <p>把关键模型做 profile、ONNX 导出、runtime 优化，测真实控制闭环中的延迟抖动与吞吐。</p>
+            <div class="small">验收标准：提交一份 deployment report，包含 FPS、latency、内存、成功率变化。</div>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <strong>复现时最容易踩的坑</strong>
+            <ul>
+              <li>只关注模型结构，不关注数据同步、标定精度和控制接口一致性。</li>
+              <li>复现只报告成功视频，不记录失败视频和失败类别。</li>
+              <li>把 VLA 当作一个“大一点的图像分类器”，忽略它和控制频率、动作空间之间的耦合。</li>
+              <li>直接比较不同论文数字，却不对齐任务定义、数据规模和机器人本体。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>你最应该形成的产物</strong>
+            <ul>
+              <li>每个阶段一个短 demo 视频。</li>
+              <li>一份实验记录表：配置、数据量、训练时间、成功率、失败类型。</li>
+              <li>一页方法对比总结图。</li>
+              <li>一个可以现场讲清楚的架构图和一条可复述的技术路线。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="frontier" class="search-item">
+        <h2>5. 前沿方向与“大小脑”</h2>
+        <p class="lead">
+          截至 <strong>2026-04-21</strong>，家庭具身机器人最值得关注的公开方向，不是简单地“把 LLM 装上机器人”，而是让
+          <strong>慢频决策的大脑</strong> 和 <strong>中高频执行的小脑</strong> 形成稳定分工，并让系统具备更强的泛化、记忆和安全性。
+        </p>
+
+        <div class="grid two">
+          <div class="card">
+            <strong>推荐你在面试里这样解释大小脑</strong>
+            <ul>
+              <li><strong>大脑：</strong> 负责任务理解、子任务规划、工具调用、记忆检索、重规划，频率通常较低。</li>
+              <li><strong>小脑：</strong> 负责根据当前观测和子任务目标输出连续动作或 action chunk，频率通常更高。</li>
+              <li><strong>反射层：</strong> 负责安全约束、碰撞急停、限速、力矩保护和控制器底层稳定性。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>为什么家用机器人特别需要大小脑</strong>
+            <ul>
+              <li>任务长、环境开放、对象多变、用户表达不稳定，纯端到端模型很难直接稳定覆盖。</li>
+              <li>语义推理与物理执行所需频率不同，混在一个控制循环里既不经济，也不安全。</li>
+              <li>系统需要显式记忆和状态，不能每一步都重新“猜”世界当前是什么样子。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>当前值得跟踪的前沿主题</h3>
+        <div class="grid two">
+          <div class="card">
+            <strong>1. Agentic VLA</strong>
+            <p>不是把 VLA 当成单独小脑，而是让它与规划器、检索、检测器、地图和记忆联动，形成可回退、可审计的执行链路。</p>
+          </div>
+          <div class="card">
+            <strong>2. 语言子任务 + 视觉子目标</strong>
+            <p>高层给出下一步子任务或目标图像，小脑只负责短视距、短时间窗口内的稳定动作生成。</p>
+          </div>
+          <div class="card">
+            <strong>3. 多本体与跨场景泛化</strong>
+            <p>越来越强调跨机器人、跨相机布局、跨控制接口的数据统一与策略迁移。</p>
+          </div>
+          <div class="card">
+            <strong>4. 更强的数据飞轮</strong>
+            <p>从人工示教走向自动回流失败轨迹、生成合成指令、主动采样困难场景。</p>
+          </div>
+          <div class="card">
+            <strong>5. 轻量部署与边缘推理</strong>
+            <p>家用机器人非常在意功耗、延迟、成本与隐私，因此推理优化和端侧部署会越来越重要。</p>
+          </div>
+          <div class="card">
+            <strong>6. 安全、可解释与恢复</strong>
+            <p>真实家庭环境中，失败恢复往往比单次漂亮 demo 更关键，系统需要知道何时停止、何时求助、何时重新规划。</p>
+          </div>
+        </div>
+
+        <h3>值得持续跟踪的公开代表资料</h3>
+        <ul>
+          <li><a href="https://say-can.github.io/">SayCan</a>：经典分层决策范式。</li>
+          <li><a href="https://robotics-transformer2.github.io/">RT-2</a>：语言-视觉到动作的统一路线。</li>
+          <li><a href="https://arxiv.org/abs/2406.09246">OpenVLA</a> 与 <a href="https://arxiv.org/abs/2502.19645">OpenVLA-OFT</a>：当前最值得你亲手实践的开源路线。</li>
+          <li><a href="https://octo-models.github.io/">Octo</a>：多任务、多机器人策略代表。</li>
+          <li><a href="https://www.pi.website/blog/pi07">pi0.7</a>：Physical Intelligence 官方公开的前沿方向，强调更强的泛化和上层策略整合。</li>
+          <li><a href="https://deepmind.google/discover/blog/gemini-robotics-brings-ai-into-the-physical-world/">Gemini Robotics</a>：Google DeepMind 面向现实机器人操作的最新公开方向。</li>
+        </ul>
+      </section>
+
+      <section id="skills" class="search-item">
+        <h2>6. 大厂最关注的核心技能地图</h2>
+        <p class="lead">
+          大厂和头部创业公司对 VLA / Agent 候选人的评价，往往不是单点能力，而是看你能否把研究问题和工程问题同时讲明白。
+          下面这张表可以直接当成你的面试准备 checklist。
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>模块</th>
+              <th>必须会的知识</th>
+              <th>最好有的实操</th>
+              <th>面试常见追问</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>机器人基础</td>
+              <td>坐标系、FK / IK、手眼标定、控制频率、闭环与开环</td>
+              <td>真实机械臂标定与抓取闭环</td>
+              <td>误差从哪里来，如何定位是视觉问题还是控制问题</td>
+            </tr>
+            <tr>
+              <td>机器人学习</td>
+              <td>BC、ACT、Diffusion、RL、offline / online</td>
+              <td>跑通至少两个策略并做对比</td>
+              <td>为什么这个任务 ACT 比 diffusion 更好或更差</td>
+            </tr>
+            <tr>
+              <td>VLA</td>
+              <td>多模态输入、动作表示、tokenization、数据来源</td>
+              <td>OpenVLA / Octo inference 或小规模微调</td>
+              <td>VLA 真正的瓶颈是模型、数据还是控制接口</td>
+            </tr>
+            <tr>
+              <td>Agent 框架</td>
+              <td>ReAct、工具调用、状态机、记忆、日志、MCP</td>
+              <td>真实工具链 agent demo</td>
+              <td>什么时候 agent 比 workflow 更有价值</td>
+            </tr>
+            <tr>
+              <td>数据工程</td>
+              <td>示教、schema、质量控制、hard negative、失败回流</td>
+              <td>自己的 episode 数据集与标注脚本</td>
+              <td>如何定义成功，如何做数据清洗与采样</td>
+            </tr>
+            <tr>
+              <td>训练工程</td>
+              <td>LoRA / QLoRA、checkpoint、wandb、ablation</td>
+              <td>微调 + 实验报告</td>
+              <td>如何做 scale，如何避免只是在堆数据</td>
+            </tr>
+            <tr>
+              <td>推理部署</td>
+              <td>profile、ONNX、量化、runtime、延迟预算</td>
+              <td>导出和基准测试</td>
+              <td>为什么实验室里能跑，机器人上不稳定</td>
+            </tr>
+            <tr>
+              <td>研究表达</td>
+              <td>baseline、ablation、failure taxonomy、trade-off</td>
+              <td>自己的实验页或汇报页</td>
+              <td>为什么选择这个方法，而不是另一个</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note warning">
+          <strong>真正拉开差距的不是“会不会说名词”，而是这些句子：</strong>
+          我做过什么、遇到什么失败、如何定位、为什么这样改、改完带来了什么可量化收益、还有哪些边界没有解决。
+        </div>
+      </section>
+
+      <section id="kb" class="search-item">
+        <h2>7. 知识库与概念索引</h2>
+        <p class="lead">
+          这里不是纯 glossary，而是给你准备成 <strong>可记忆、可检索、可复习、可面试回答</strong> 的版本。每个概念都尽量压缩成“定义 + 为什么重要 + 面试怎么讲 + 对应资料”。
+        </p>
+
+        <h3>Agent 相关</h3>
+        <div class="glossary-grid">
+          <article class="glossary search-item">
+            <h4>Agent</h4>
+            <p>Agent 是一个围绕模型运行的执行系统，包含状态、记忆、规划、工具调用、反馈与回退，而不是单纯的大模型 API 调用。</p>
+            <p class="small">面试讲法：Agent 的本质是“能基于环境反馈持续做决策的运行闭环”。</p>
+            <p class="small">资料：<a href="https://arxiv.org/abs/2210.03629">ReAct</a>、<a href="https://docs.langchain.com/oss/python/langchain/agents">LangChain Agents</a></p>
+          </article>
+          <article class="glossary search-item">
+            <h4>Workflow vs Agent</h4>
+            <p>Workflow 是预定义流程，Agent 更强调根据环境状态动态选择下一步动作。工程上，稳定业务往往先 workflow，开放任务再逐渐引入 agent。</p>
+            <p class="small">面试讲法：能确定的地方尽量 workflow，不确定的地方再用 agent，避免把简单问题复杂化。</p>
+          </article>
+          <article class="glossary search-item">
+            <h4>ReAct</h4>
+            <p>ReAct 把推理和行动交替起来，让模型在执行工具后利用观察结果继续思考，成为现代 agent 设计的重要起点。</p>
+            <p class="small">资料：<a href="https://arxiv.org/abs/2210.03629">ReAct</a></p>
+          </article>
+          <article class="glossary search-item">
+            <h4>MCP</h4>
+            <p>MCP 提供了一种标准化的模型上下文与工具访问方式。对机器人场景，它很适合抽象设备接口和外部能力，但不是控制系统本身。</p>
+            <p class="small">资料：<a href="https://modelcontextprotocol.io/">Model Context Protocol</a></p>
+          </article>
+          <article class="glossary search-item">
+            <h4>Memory</h4>
+            <p>具身 agent 的 memory 不只是聊天历史，还包括场景状态、已完成子任务、物体位置、失败经验和用户偏好。</p>
+          </article>
+          <article class="glossary search-item">
+            <h4>Tool Calling</h4>
+            <p>工具调用要解决 schema、参数约束、执行语义、超时与失败回退。真实机器人场景里，工具调用必须带安全约束和日志。</p>
+          </article>
+        </div>
+
+        <h3>VLA / 机器人学习相关</h3>
+        <div class="glossary-grid">
+          <article class="glossary search-item">
+            <h4>Behavior Cloning</h4>
+            <p>最基础的模仿学习方法，直接学习从观测到动作的映射。优点是简单高效，缺点是容易受分布偏移影响。</p>
+          </article>
+          <article class="glossary search-item">
+            <h4>ACT</h4>
+            <p>Action Chunking with Transformers，通过预测一段动作块而不是单步动作，改善长时序控制和高频动作生成。</p>
+            <p class="small">资料：<a href="https://arxiv.org/abs/2304.13705">ALOHA / ACT</a></p>
+          </article>
+          <article class="glossary search-item">
+            <h4>Diffusion Policy</h4>
+            <p>把动作序列生成建模为扩散去噪过程，适合多峰、多模态动作分布，对复杂 manipulation 任务常有更好表现。</p>
+            <p class="small">资料：<a href="https://diffusion-policy.cs.columbia.edu/">Diffusion Policy</a></p>
+          </article>
+          <article class="glossary search-item">
+            <h4>VLA</h4>
+            <p>Vision-Language-Action 模型把视觉和语言条件直接映射到机器人动作表示，是具身基础模型的重要方向。</p>
+          </article>
+          <article class="glossary search-item">
+            <h4>Action Chunk</h4>
+            <p>一次预测多步动作，然后按滑动窗口执行。它能降低单步噪声，但也会影响闭环响应速度和恢复能力。</p>
+          </article>
+          <article class="glossary search-item">
+            <h4>Embodiment Gap</h4>
+            <p>不同机器人本体、相机位姿、夹爪结构、控制接口带来的迁移鸿沟。很多 foundation model 的难点都在这里，而不只是模型规模。</p>
+          </article>
+          <article class="glossary search-item">
+            <h4>OpenVLA</h4>
+            <p>当前开源 VLA 的关键基线之一，强调开放权重、开放训练路径与现实机器人应用潜力。</p>
+            <p class="small">资料：<a href="https://arxiv.org/abs/2406.09246">OpenVLA</a>、<a href="https://arxiv.org/abs/2502.19645">OpenVLA-OFT</a></p>
+          </article>
+          <article class="glossary search-item">
+            <h4>Octo</h4>
+            <p>强调跨机器人、跨任务、多任务策略训练，适合理解“大规模数据预训练策略”与“具体平台落地”之间的关系。</p>
+            <p class="small">资料：<a href="https://octo-models.github.io/">Octo</a></p>
+          </article>
+          <article class="glossary search-item">
+            <h4>OXE / DROID</h4>
+            <p>前者更像大规模多来源数据聚合，后者强调真实交互规模和数据飞轮。二者都很适合帮助你建立“数据工程”视角。</p>
+            <p class="small">资料：<a href="https://arxiv.org/abs/2310.08864">Open X-Embodiment</a>、<a href="https://droid-dataset.github.io/">DROID</a></p>
+          </article>
+          <article class="glossary search-item">
+            <h4>SIM2REAL</h4>
+            <p>仿真到现实的迁移问题。机器人中常见挑战包括视觉差异、动力学误差、接触建模误差和观测延迟。</p>
+          </article>
+        </div>
+
+        <h3>机器人与控制相关</h3>
+        <div class="glossary-grid">
+          <article class="glossary search-item">
+            <h4>手眼标定</h4>
+            <p>建立相机坐标系与机器人坐标系之间的变换关系。对抓取系统而言，它直接决定像素级感知能否变成厘米甚至毫米级动作。</p>
+          </article>
+          <article class="glossary search-item">
+            <h4>闭环控制</h4>
+            <p>根据执行中的观测不断修正动作，而不是一次性规划完整轨迹。现实机器人场景几乎都需要某种闭环。</p>
+          </article>
+          <article class="glossary search-item">
+            <h4>安全反射层</h4>
+            <p>位于规划与低层控制之间，负责限速、限位、碰撞检查、急停和力矩保护，是大小脑系统里最容易被忽视但最关键的一层。</p>
+          </article>
+          <article class="glossary search-item">
+            <h4>Latency Budget</h4>
+            <p>指一次执行闭环中各模块能够消耗的时间预算，包括感知、网络通信、模型推理、控制下发和执行反馈。</p>
+          </article>
+        </div>
+
+        <h3>训练、微调与部署相关</h3>
+        <div class="glossary-grid">
+          <article class="glossary search-item">
+            <h4>LoRA / QLoRA</h4>
+            <p>低秩适配方法，用较小代价对大模型进行任务域微调。对具身任务，适合快速适配语言风格、部分表征，但不总能解决动作接口差异。</p>
+            <p class="small">资料：<a href="https://arxiv.org/abs/2106.09685">LoRA</a>、<a href="https://arxiv.org/abs/2305.14314">QLoRA</a></p>
+          </article>
+          <article class="glossary search-item">
+            <h4>Scale Strategy</h4>
+            <p>是指你如何有计划地扩展数据、任务、视角、机器人本体、语言模板和训练资源，而不是笼统地“多训一点”。</p>
+          </article>
+          <article class="glossary search-item">
+            <h4>Profiler</h4>
+            <p>用于定位训练或推理瓶颈。没有 profiler 的优化通常只是猜测。</p>
+            <p class="small">资料：<a href="https://docs.pytorch.org/docs/stable/profiler.html">PyTorch Profiler</a></p>
+          </article>
+          <article class="glossary search-item">
+            <h4>ONNX / TensorRT</h4>
+            <p>用于把训练框架中的模型导出并部署到更高效的推理 runtime。是边缘部署和工业落地中非常关键的一环。</p>
+            <p class="small">资料：<a href="https://onnx.ai/onnx/intro/">ONNX</a>、<a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/quick-start-guide.html">TensorRT</a></p>
+          </article>
+          <article class="glossary search-item">
+            <h4>Failure Taxonomy</h4>
+            <p>把失败按类别拆开，例如识别错误、位姿偏移、抓取滑脱、动作超调、规划错误、工具调用错误。没有失败分类，就没有有效优化。</p>
+          </article>
+          <article class="glossary search-item">
+            <h4>Ablation</h4>
+            <p>消融实验，目的是证明系统中哪些设计真正起作用，而不是只报告最终效果。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="ragnotes" class="search-item">
+        <h2>7.5 RAG 面试补充：把“向量库 demo”讲成可深挖的信息系统</h2>
+        <p class="lead">
+          这部分基于你提供的微信文章做了定向吸收。我保留了它最适合面试的讲法，
+          也补上了更标准的工程术语和知识链路，让你在讲 RAG 项目时不只停留在
+          “Milvus + LangChain 跑通了”，而是能讲清楚完整信息链路、关键 trade-off 和工程细节。
+        </p>
+
+        <div class="note">
+          <strong>这篇文章最值得吸收的不是某个单点知识，而是叙事方式：</strong>
+          面试官真正想听的是你能不能把 <strong>文档处理 -> chunking -> embedding -> 检索 -> rerank -> 生成 -> 幻觉治理</strong>
+          讲成一条有因果关系的系统链路。
+          建议你先看
+          <a href="./诺因智能_RAG面试补充手册.html">本地补充页</a>，
+          再回来看项目 4 的 RAG + ReAct 讲法。
+          原文链接：
+          <a href="https://mp.weixin.qq.com/s/JAGdtT8ODMwqMqysl8yhDw">微信文章</a>。
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <strong>你最该吸收的 5 个点</strong>
+            <ul>
+              <li>RAG 不是“向量数据库 + 大模型”，而是一条完整的信息系统链路。</li>
+              <li>每一步都要能回答：为什么这样选、解决什么问题、代价是什么、效果怎么验证。</li>
+              <li>Chunk 不是随便切，核心是语义边界、overlap、结构感知和召回粒度。</li>
+              <li>只做稠密检索往往不够，很多真实问题要靠 BM25 或混合检索补精确关键词。</li>
+              <li>Rerank 和 Agentic RAG 都是“在召回不够稳时再往前走一步”的工程增强，而不是默认必开。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>面试时最稳的讲法</strong>
+            <ul>
+              <li>先说目标：RAG 的本质是给 LLM 提供外部、可更新、可引用的事实依据。</li>
+              <li>再说链路：文档解析、chunking、embedding、dense or hybrid retrieval、rerank、generation、faithfulness。</li>
+              <li>再说 trade-off：召回率、准确率、延迟、成本、可维护性之间怎么平衡。</li>
+              <li>最后说项目：你自己的系统是怎么选 chunk、怎么做混合检索、怎么做 rerank、怎么防幻觉的。</li>
+              <li>如果对方继续追问，再顺着“混合检索为什么有效、Cross-Encoder 为什么更准、Agentic RAG 为什么更贵”往下讲。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <strong>图 1：完整链路视角</strong>
+            <img
+              src="./assets/knowin_rag_wechat/rag_wechat_01.png"
+              alt="RAG 完整链路：文档处理、Chunking、Embedding、检索、Rerank、生成、幻觉处理"
+              style="width:100%; margin-top:12px; border-radius:16px; border:1px solid rgba(17,34,56,0.10);"
+            />
+            <p class="small">
+              这张图最适合你用来背“面试主线”。关键不在于记住顺序，而在于每一环都能讲清楚输入、输出和关键决策。
+            </p>
+          </div>
+          <div class="card">
+            <strong>图 2：混合检索与 Rerank</strong>
+            <img
+              src="./assets/knowin_rag_wechat/rag_wechat_02.png"
+              alt="混合检索：向量检索加 BM25，并用 RRF 融合"
+              style="width:100%; margin-top:12px; border-radius:16px; border:1px solid rgba(17,34,56,0.10);"
+            />
+            <p class="small">
+              混合检索最适合用来解释“语义相关”和“精确关键词命中”为什么要同时保留。
+              完整的 4 张图和更系统的讲解，已经整理到
+              <a href="./诺因智能_RAG面试补充手册.html">RAG 面试补充手册</a>。
+            </p>
+          </div>
+        </div>
+
+        <div class="note success">
+          <strong>你项目里的直接落点：</strong>
+          你原来的 RAG + ReAct 项目，后面不要再只讲“做了向量检索和工具调用”，
+          而要讲成“我把它当作 Agent Brain 的软件先修课，核心不是搭了一个问答 demo，
+          而是把知识获取、查询改写、混合检索、重排、引用约束和失败回退做成了可持续优化的信息系统”。
+        </div>
+      </section>
+
+      <section id="projects" class="search-item">
+        <h2>8. 基于你当前简历项目的技术加码与升级方案</h2>
+        <p class="lead">
+          下面的升级方案按一个原则来写：<strong>既能真实做出来，又能显著提升你在 Agent / VLA / 家用机器人方向上的岗位匹配度。</strong>
+          每个项目都给出“为什么值得升级、升级成什么样、具体怎么做、可以写成什么成果”。
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>现有项目</th>
+              <th>当前价值</th>
+              <th>建议升级方向</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>具身智能机械臂全栈控制系统</td>
+              <td>你已经有 LLM + 语音 + 机械臂闭环</td>
+              <td>升级为分层 Embodied Agent Brain + 小脑策略系统</td>
+            </tr>
+            <tr>
+              <td>视觉-触觉融合水果分拣机器人</td>
+              <td>你已经有真实农业场景、多模态传感与机械臂抓取</td>
+              <td>升级为视触语言动作抓取与成熟度决策系统</td>
+            </tr>
+            <tr>
+              <td>GenkiBot 学习平台</td>
+              <td>你已经有 LeRobot / Diffusion Policy / 示教平台</td>
+              <td>升级为标准化 VLA 复现实验台</td>
+            </tr>
+            <tr>
+              <td>RAG + ReAct Agent 智能客服</td>
+              <td>你已经有工具调用和 agent 框架经验</td>
+              <td>升级为机器人 Agent Brain 原型框架</td>
+            </tr>
+            <tr>
+              <td>山主机器人实习</td>
+              <td>你已经有真实环境 edge AI 落地</td>
+              <td>升级为“田间智能体 / 具身部署工程”证据链</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <details open>
+          <summary>项目 1：具身智能机械臂全栈控制系统 → 升级为分层 Embodied Agent Brain</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>为什么这个项目最值得升级</strong>
+                <ul>
+                  <li>它已经具备“自然语言 → 机械臂执行”的雏形，是最容易向 Agent Brain 演进的项目。</li>
+                  <li>它天然能承接 MCP、工具调用、规划回退、记忆、视觉 grounding 和低层控制。</li>
+                  <li>这个项目很适合回答“Agent 与 VLA 如何结合”的问题。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>升级后的目标形态</strong>
+                <ul>
+                  <li>高层 Planner：负责拆解任务、调用 perception / memory / control tools。</li>
+                  <li>中层 Skill Router：决定是走规则技能、模仿学习策略还是 VLA。</li>
+                  <li>低层 Controller / Policy：输出 action chunk，并受安全层约束。</li>
+                  <li>Memory：保存对象状态、已完成步骤和失败轨迹。</li>
+                </ul>
+              </div>
+            </div>
+            <h4>具体技术加码</h4>
+            <ul>
+              <li><strong>加入结构化世界状态：</strong> 不再只做自然语言解析，而是维护 object table、workspace status、task progress。</li>
+              <li><strong>加入 LangGraph 或显式状态机：</strong> 让 planner 的每一步都有 trace，便于调试与复用。</li>
+              <li><strong>加入小规模规划轨迹微调：</strong> 采集“指令 → 子任务 → 工具调用序列”的轨迹，用 LoRA / QLoRA 做规划器 SFT。</li>
+              <li><strong>加入视觉 grounding：</strong> 用视觉模块返回对象位置、可抓取区域或检测置信度，planner 不直接臆测世界。</li>
+              <li><strong>加入回退机制：</strong> 对失败动作做 retries、换抓取姿态、重新定位、回原点等。</li>
+              <li><strong>加入 latency 报告：</strong> 记录 ASR、planner、tool call、motion execute 各段延迟。</li>
+            </ul>
+            <h4>推荐的 scale strategy</h4>
+            <ul>
+              <li>语言 scale：同一任务用 30-50 条不同口语表达。</li>
+              <li>任务 scale：从单步抓取扩展到“找-拿-放-复位”多步任务。</li>
+              <li>失败 scale：保留识别失败、夹取失败、越界失败、回退成功的轨迹。</li>
+              <li>工具 scale：从控制工具扩展到视觉、文件、日志、相机校验、安全检查工具。</li>
+            </ul>
+            <h4>可形成的新成果</h4>
+            <ul>
+              <li>一个真正像“家庭机器人 Agent Brain”的 demo 页面。</li>
+              <li>一套 planner trace 数据集和日志回放系统。</li>
+              <li>一份“Agent + Policy 分层系统”项目汇报页。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details open>
+          <summary>项目 2：视觉-触觉融合水果分拣机器人 → 升级为视触语言动作系统</summary>
+          <div class="inner">
+            <p>
+              这是你简历里最独特、最有研究味道的项目。它最大的潜力不只是“识别水果”，而是升级成
+              <strong>视觉 + 触觉 + 语言条件下的机器人抓取与决策系统</strong>，这和具身智能团队非常贴。
+            </p>
+            <h4>具体升级路径</h4>
+            <ul>
+              <li><strong>从分类走向决策：</strong> 把成熟度预测和抓取策略结合起来，让系统根据成熟度和果实状态选择抓取方式、力度或放置位置。</li>
+              <li><strong>触觉从后验感知走向在线反馈：</strong> 不只在训练后做分类，而是在抓取过程中实时用触觉判断滑移、接触质量和是否需要二次调整。</li>
+              <li><strong>做跨模态融合：</strong> 让视觉给出候选目标，触觉在接触后进行再判定和抓取修正，形成视触闭环。</li>
+              <li><strong>语言条件化：</strong> 加入自然语言任务，如“优先挑成熟度更高且无明显机械损伤的果实”。</li>
+            </ul>
+            <h4>训练和 scale 方向</h4>
+            <ul>
+              <li>收集不同成熟度、不同光照、不同朝向、不同接触姿态的多模态轨迹。</li>
+              <li>把水果任务转成标准 episode 数据，包含视觉帧、触觉序列、动作、结果标签。</li>
+              <li>对触觉时序做自监督预训练或表征学习，再接下游分类 / 抓取决策。</li>
+              <li>建立失败分类：识别错、碰撞、夹持滑脱、姿态估计偏移、成熟度误判。</li>
+            </ul>
+            <h4>你能在面试里强调的研究亮点</h4>
+            <ul>
+              <li>多模态感知不是简单拼接，而是让不同模态在不同阶段承担不同职责。</li>
+              <li>真实场景机器人系统里，最终价值不只是分类精度，而是整机成功率、周期时长、恢复能力和鲁棒性。</li>
+              <li>触觉数据在 open-world 抓取里很关键，因为仅靠视觉经常无法准确估计接触状态。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details open>
+          <summary>项目 3：GenkiBot 平台 → 升级为你的 VLA 复现实验台</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>升级目标</strong>
+                <p>把 GenkiBot 从“一个教学平台”升级为“一个能持续复现、比较和展示 VLA / IL 算法的标准实验台”。</p>
+              </div>
+              <div class="card">
+                <strong>为什么很关键</strong>
+                <p>它会成为你后续所有项目的训练、推理和 benchmark 基础设施，相当于你自己的 mini embodied lab。</p>
+              </div>
+            </div>
+            <h4>建议补的功能</h4>
+            <ul>
+              <li>统一数据格式为 LeRobot 兼容 schema。</li>
+              <li>多相机同步、状态时间戳统一、动作回放验证。</li>
+              <li>内置 ACT、Diffusion Policy、OpenVLA inference 的标准实验脚本。</li>
+              <li>加入 evaluation harness：成功率、平均完成时间、失败类别、推理延迟。</li>
+              <li>加入 deployment benchmark：CPU / GPU、FP16 / INT8、不同 runtime 对比。</li>
+            </ul>
+            <h4>建议做的对外展示</h4>
+            <ul>
+              <li>一页对比报告：ACT vs Diffusion vs OpenVLA，在同一任务上的表现。</li>
+              <li>一段录屏：示教、训练、回放、真实执行。</li>
+              <li>一套“如何复现”的操作文档，展示工程化与可复用性。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details open>
+          <summary>项目 4：RAG + ReAct Agent → 升级为机器人 Agent Brain 原型框架</summary>
+          <div class="inner">
+            <p>
+              这个项目不要只当成客服案例，而要把它升级成 <strong>机器人系统的上层规划和工具调度框架雏形</strong>。这样你可以自然地把互联网 Agent 经验迁移到 embodied agent。
+            </p>
+            <ul>
+              <li>把原来的 FAQ / 文档工具替换或扩展为机器人工具：视觉检测、物体定位、控制执行、状态查询、日志回放、安全校验。</li>
+              <li>把中间件热切换能力升级为“策略切换能力”：规则技能、BC policy、VLA policy、人工接管。</li>
+              <li>加入结构化 trace 存储，为后续做 planner SFT 或 preference data 做准备。</li>
+              <li>加入 evaluator 角色：判断一步执行是否成功，若失败则走回退路径。</li>
+            </ul>
+            <div class="note">
+              <strong>这会让你的叙事更完整：</strong>
+              我不仅做过 Agent，也做过机器人，因此我知道工具调用在现实物理系统里要面对状态不确定、延迟和安全约束。
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>项目 5：山主机器人实习 → 升级为“现实部署能力”证据链</summary>
+          <div class="inner">
+            <ul>
+              <li>强调你理解 <strong>边缘部署、实时性、成本约束、环境变化</strong>，这正是家庭机器人和农业机器人共享的难题。</li>
+              <li>补充模型部署链路：轻量化、推理加速、设备端稳定性、异常恢复。</li>
+              <li>加入一段“现实场景 deployment checklist”：摄像头参数、网络带宽、光照变化、遮挡、灰尘、设备维护。</li>
+              <li>如果可以，补一份部署对比：实验室场景 vs 田间场景的性能差异与解决方案。</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section id="pptnotes" class="search-item">
+        <h2>8.5 机械臂两页 PPT 讲稿与拷打卡</h2>
+        <p class="lead">
+          这一节专门服务于你当前最能打的两页机械臂 PPT。目标不是再堆新概念，而是把
+          <strong>第一页的自然语言闭环演示</strong>和<strong>第二页的 ACT 真机复现</strong>
+          组织成一套可口播、可追问、可回忆的面试稿，方便你后面反复复习。
+        </p>
+
+        <div class="note">
+          <strong>两页统一主线：</strong>
+          第一页回答“普通人怎样用自然语言控制机械臂”，强调高层语义理解、动作拆解和可视化执行闭环；
+          第二页回答“低层连续控制怎样真正落到机械臂上”，强调 LeRobot 数据链路、ACT 训练部署和真实抓取稳定性。
+          两页连起来，才是“从语言到动作，再到实体执行”的完整故事。
+        </div>
+
+        <details open>
+          <summary>第一页：自然语言驱动的机械臂交互闭环</summary>
+          <div class="inner">
+            <blockquote>
+              这一页展示的是项目最核心的能力，也就是让普通用户直接通过自然语言控制机械臂，而不是依赖传统的硬编码指令、按钮操作或者示教器。
+              在这个演示里，用户输入的是一条复合指令：“请你先跳个舞，再回位，然后挥手，然后随机生成动作，然后回位。”
+              系统接收到这条指令后，首先进入语言理解层；如果是语音输入，就先通过 Whisper 做语音转文本，如果是文本输入，就直接进入大模型解析流程。
+              当前系统同时支持本地部署的 Ollama 和云端 OpenAI 兼容 API。大模型在这里不是直接输出底层关节角，而是完成高层语义理解，
+              生成诸如 <code>[ACTION:dance]</code>、<code>[ACTION:wave]</code>、<code>[ACTION:random_show]</code>、<code>[ACTION:home]</code> 这样的结构化动作标签。
+              随后，系统会把自然语言里的“先、再、然后”这些顺序关系展开成 hybrid multi-action plan，形成一个明确的多步执行链。
+              执行过程中，页面会实时显示当前 step 和子步骤，而不是像普通聊天机器人那样回复一句话就结束。
+              底层通过 WebSocket 把动作指令发送到 Three.js + URDF 的 3D 数字孪生机械臂，并在执行层对关节角做限位约束、插值和平滑曲线控制。
+              所以这一页真正想表达的不是“模型会聊天”，而是我们已经把自然语言理解、结构化动作解析、多步执行调度和 3D 仿真闭环真正打通了。
+            </blockquote>
+
+            <div class="grid two">
+              <div class="card">
+                <strong>这一页必须讲到的四个点</strong>
+                <ul>
+                  <li><strong>核心定位：</strong> 基于大模型的自然语言指令集与 3D 仿真闭环系统。</li>
+                  <li><strong>LLM 职责：</strong> 做高层语义解析、动作标签提取和复合指令拆解，而不是直接输出底层关节角。</li>
+                  <li><strong>多动作规划：</strong> 把“先、再、然后”展开成可执行 plan，并显示 step / 子步骤 / 完成状态。</li>
+                  <li><strong>系统闭环：</strong> Streamlit 交互、Python 调度、WebSocket Bridge、Three.js + URDF 仿真和安全执行层全部打通。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>这一页不要说过头的地方</strong>
+                <ul>
+                  <li>不要说“大模型直接控制机械臂每个关节”，正确说法是“LLM 负责高层语义理解，底层执行交给技能库与调度器”。</li>
+                  <li>不要说“完全实现了标准 ReAct 论文范式”，更稳的说法是“工程化、可视化的 ReAct 风格执行闭环”。</li>
+                  <li>不要把 Web 演示说成“真机闭环”，这一页重点是“语言到动作到仿真的闭环验证”。</li>
+                  <li>不要把标签方案说成“标准 tool calling”，更准确是“轻量级 Action Calling / Function Calling 风格设计”。</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4>建议你背下来的技术链路</h4>
+            <ul>
+              <li><strong>输入层：</strong> 文本直接进入语言解析；语音先经 Whisper 转写，再进入大模型。</li>
+              <li><strong>模型层：</strong> 支持本地 Ollama 与云端 OpenAI 兼容 API，统一承担意图理解和标签生成。</li>
+              <li><strong>解析层：</strong> 优先提取 <code>[ACTION:xxx]</code>，其次做文本动作分解，再走关键词 fallback。</li>
+              <li><strong>计划层：</strong> 根据自然语言中的顺序词构建 hybrid multi-action plan，形成多步执行序列。</li>
+              <li><strong>执行层：</strong> 先落到技能库和动作调度器，再做关节限位、插值和平滑曲线控制。</li>
+              <li><strong>通信层：</strong> 通过 WebSocket 全双工连接 Python 后端与 3D 仿真器，适合连续动作和状态回传。</li>
+              <li><strong>仿真层：</strong> 基于 URDF 加载机械臂结构，Three.js 做可视化，保证动作不是随意动画而是带关节约束的数字孪生。</li>
+              <li><strong>稳定性设计：</strong> 在 <code>ws_bridge.py</code> 里做 Bridge 单例，避免 Streamlit rerun 时反复重建通信层。</li>
+            </ul>
+
+            <h4>第一页高频拷打问答</h4>
+            <div class="grid two">
+              <div class="card">
+                <strong>Q1：和普通聊天机器人最大区别是什么？</strong>
+                <p>普通聊天机器人在自然语言层结束，这个系统会继续把语言结果转成结构化 plan，并真正驱动机械臂按步骤执行，所以它从“会说”进一步走到了“会做”。</p>
+              </div>
+              <div class="card">
+                <strong>Q2：为什么不用按钮控制，非要上 LLM？</strong>
+                <p>按钮控制只能覆盖预定义功能，但普通用户不会机械臂控制，却会说自然语言。LLM 的价值是把非结构化用户意图翻译成结构化可执行动作。</p>
+              </div>
+              <div class="card">
+                <strong>Q3：为什么用 <code>[ACTION:xxx]</code>，而不是标准 function calling？</strong>
+                <p>因为项目同时兼容本地模型和云端 API，标签方案更轻量、更容易跨模型迁移，也更适合小模型和原型系统。</p>
+              </div>
+              <div class="card">
+                <strong>Q4：如果模型输出错了，会不会乱执行？</strong>
+                <p>不会直接执行任意底层关节角。LLM 只能输出高层动作标签，真正执行还是落到技能库、关节限位、平滑插值和调度器上，语义层和控制层是解耦的。</p>
+              </div>
+              <div class="card">
+                <strong>Q5：为什么说这是多动作规划，不只是关键词匹配？</strong>
+                <p>因为系统不仅识别动作，还维护动作顺序、step 状态、子步骤和完成标志。它是一个带执行过程的 plan，而不是几个动作词的平铺识别。</p>
+              </div>
+              <div class="card">
+                <strong>Q6：为什么一定要用 WebSocket？</strong>
+                <p>这里是连续动作执行与状态更新场景，不是一次请求一次响应。WebSocket 全双工、低延迟，更适合实时控制和页面回显。</p>
+              </div>
+              <div class="card">
+                <strong>Q7：为什么专门强调 Bridge 单例？</strong>
+                <p>因为 Streamlit 会频繁 rerun，如果通信层跟着不断重建，WebSocket 很容易不稳定。Bridge 单例是典型但非常关键的工程稳定性设计。</p>
+              </div>
+              <div class="card">
+                <strong>Q8：为什么不是“纯前端动画”？</strong>
+                <p>因为仿真器是基于 URDF 的真实机器人结构和关节约束来驱动的，动作也经过限位和插值控制，所以它更像数字孪生，而不是随意播放动画。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>第二页：ACT 真机复现，把小轮胎放进胶带圈里</summary>
+          <div class="inner">
+            <blockquote>
+              这一页展示的是我把 ACT 策略真正复现到低成本机械臂上的结果。视频里的任务不是简单地“抓起来再放下”，
+              而是把一个小轮胎状物体抓起后，准确放进另一个圆形物体，也就是胶带圈内部。这个任务比普通 pick-and-place 更难，
+              因为它不仅要求抓取成功，还要求末端姿态、水平位置和下放时机都比较准确，已经带有一定接触式装配的特点。
+              我这部分采用的是 LeRobot 框架下的原版 ACT。整个数据采集和训练流程是按 LeRobotDataset 的时序多模态范式来的：
+              每一个时间步同步记录腕部相机图像、机械臂当前关节角状态以及遥操作产生的专家动作，再整理成 episode 数据。
+              ACT 的核心不是每次只预测一步动作，而是一次预测未来一段动作 chunk，例如设置 <code>policy.chunk_size=100</code>。
+              这样可以减轻单步行为克隆里的误差累积。同时 ACT 在设计上带有 temporal ensemble 思想，因此在真实机械臂上通常比粗暴的长段执行更丝滑。
+              在复现过程中，我重点遇到了三类问题：第一是采集延迟，开启 <code>--control.display_data=true</code> 时可视化有帮助，但会带来 CPU 和 IO 压力，
+              因此调试时常把 <code>--control.fps</code> 从 30 降到 20 来改善跟手性；第二是单一相机视角对抓取和对准都不够稳，所以我更认同“顶部全局视角 + 腕部局部视角”的组合；
+              第三是抖动问题，它既来自示教数据噪声，也来自 chunk 边界不连续和低成本机械臂硬件本身的不稳定。针对这个问题，我把优化拆成数据平滑、训练时关注动作连续性、
+              以及部署时做 chunk 首尾插值和平滑三层。参数上，一个很关键的经验是保留 <code>chunk_size=100</code> 的规划窗口，但把 <code>policy.n_action_steps</code> 从 100 调到 50，
+              让系统更频繁地重新观测和纠偏。最终，这页真正想说明的不是“loss 下降了”，而是我已经把 LeRobotDataset、ACT 训练、真机部署和带精度要求的实体操作打通了。
+            </blockquote>
+
+            <div class="grid two">
+              <div class="card">
+                <strong>第二页必须讲到的故事主线</strong>
+                <ul>
+                  <li><strong>任务难度：</strong> 不是简单抓放，而是把小轮胎准确放进胶带圈内部，带有接触式装配特征。</li>
+                  <li><strong>数据链路：</strong> 遥操作示教，记录腕部相机、关节状态和专家动作，整理成 LeRobotDataset episode。</li>
+                  <li><strong>策略原因：</strong> ACT 训练快、对小数据友好、action chunking 更适合先做真实硬件 baseline。</li>
+                  <li><strong>工程难点：</strong> 延迟、相机视角、抖动、chunk 拼接和低成本硬件不稳定。</li>
+                  <li><strong>最终结论：</strong> 不只是把训练跑通，而是把真实机械臂上的连续控制链路做到了可演示、可复现。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>你要记住的关键技术细节</strong>
+                <ul>
+                  <li><strong>输入：</strong> 视觉图像 + 当前机器人关节状态，训练时还有通过 CVAE 编码的潜变量 <code>z</code>。</li>
+                  <li><strong>输出：</strong> 一段未来动作 chunk，而不是单步动作。</li>
+                  <li><strong>部署经验：</strong> 保留 <code>chunk_size=100</code> 的长视野，但把 <code>n_action_steps</code> 降到 50，提升纠偏频率。</li>
+                  <li><strong>相机经验：</strong> 单腕部视角更适合最后接触阶段，但更稳的方案通常是“全局视角 + 腕部视角”。</li>
+                  <li><strong>平滑经验：</strong> 均值滤波解决高频噪声，平滑损失关注序列内部连续性，线性插值解决 chunk 边界跳变。</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4>ACT 这一页最容易被追问的知识点</h4>
+            <table>
+              <thead>
+                <tr>
+                  <th>知识点</th>
+                  <th>你应该怎么说</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>LeRobotDataset 是什么</td>
+                  <td>它是机器人策略学习的统一多模态时序数据格式，包含图像、关节状态、动作、时间戳、episode 边界和任务元数据，不是普通图像分类数据集。</td>
+                </tr>
+                <tr>
+                  <td>ACT 的核心原理</td>
+                  <td>用 Transformer 一次预测未来一段动作 chunk，减轻逐步回归误差累积；再结合 temporal ensemble，让真实执行更平滑。</td>
+                </tr>
+                <tr>
+                  <td>CVAE 和隐变量 z 的作用</td>
+                  <td>训练时用 CVAE 编码示教轨迹的风格差异，测试时通常把 z 设到先验均值附近，因此小数据和多模态动作分布下容易表现得更保守。</td>
+                </tr>
+                <tr>
+                  <td>为什么容易出现“平均轨迹”</td>
+                  <td>这是小数据、示教不一致和推理时固定 z 共同作用的结果。模型往往会输出更保守、更接近条件均值的轨迹，所以看起来比较死板。</td>
+                </tr>
+                <tr>
+                  <td>为什么用关节角做动作</td>
+                  <td>SO-100 这类低成本机械臂直接在关节空间控制更稳定，也更符合 LeRobot 的数据定义；如果改成末端位姿，还要额外处理逆运动学误差。</td>
+                </tr>
+                <tr>
+                  <td>为什么 display_data 会带来延迟</td>
+                  <td>因为显示、编码和控制循环会同时吃 CPU 与 IO。LeRobot 官方文档也明确提到高吞吐下会导致卡顿、掉帧和动作发抖。</td>
+                </tr>
+                <tr>
+                  <td>为什么 100 / 50 这个参数组合更稳</td>
+                  <td>本质上是让模型“看得远，但不要一次走太远”。规划窗口仍然够长，但执行器会更频繁地重新观测和纠偏。</td>
+                </tr>
+                <tr>
+                  <td>为什么只用 20 组左右也能做出来</td>
+                  <td>因为这是一个桌面固定、动作模式较单一的结构化任务，ACT 在这种任务上数据效率较高；但这不代表泛化能力已经很强。</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h4>第二页高频拷打问答</h4>
+            <div class="grid two">
+              <div class="card">
+                <strong>Q1：为什么这个任务比普通抓取更能说明问题？</strong>
+                <p>因为它不只是抓起来，还要求精确放入目标区域，已经考验了末端姿态、位置控制和下放时机，更接近接触式装配而不是简单 pick-and-place。</p>
+              </div>
+              <div class="card">
+                <strong>Q2：为什么选 ACT，不直接上 Diffusion Policy？</strong>
+                <p>因为目标是先在低成本机械臂上做出稳定 baseline。ACT 训练更快、部署更轻、对小数据更友好；Diffusion/DiT 上限更高，但代价也更高。</p>
+              </div>
+              <div class="card">
+                <strong>Q3：抖动的根因是什么？</strong>
+                <p>通常不是单点问题，而是示教噪声、硬件摩擦与回差、控制与视觉链路延迟，以及 chunk 边界不连续共同作用的结果。</p>
+              </div>
+              <div class="card">
+                <strong>Q4：你怎么解决抖动？</strong>
+                <p>我把优化拆成三层：先对示教轨迹做均值滤波，再在训练时关注动作连续性，最后在部署时对 chunk 首尾做插值和平滑。</p>
+              </div>
+              <div class="card">
+                <strong>Q5：这个结果是不是只是记住了一条固定轨迹？</strong>
+                <p>不能简单这么说。它不是硬编码脚本，而是根据当前视觉和状态输入在线输出动作 chunk；但它确实受限于示教分布，所以泛化能力仍有限。</p>
+              </div>
+              <div class="card">
+                <strong>Q6：你怎么证明问题不是硬件导致的？</strong>
+                <p>标准做法是先检查 replay 是否稳定、关节活动范围是否正常、腕部关节是否异常抖动、相机是否稳定出帧。如果这些底层链路不稳，训练再好也会被执行误差盖掉。</p>
+              </div>
+              <div class="card">
+                <strong>Q7：为什么后面会更强调双相机？</strong>
+                <p>因为单腕部视角更偏局部，只适合最后接触阶段；如果要提升对目标的全局定位和鲁棒性，顶部全局视角几乎是必须的。</p>
+              </div>
+              <div class="card">
+                <strong>Q8：这一页最大的局限性是什么？</strong>
+                <p>目前更像是在受控桌面场景下学会了一类固定操作，泛化能力还有限。后续要提升鲁棒性，关键还是双相机、更高质量示教和更强视觉闭环。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>两页合起来时，你要怎么讲成一条完整故事线</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>推荐的统一表达</strong>
+                <p>
+                  第一页解决“用户怎么把自然语言任务交给机械臂”，重点是语言理解、动作标签化、多步执行计划和仿真闭环；
+                  第二页解决“机械臂怎样把一个连续操作真正做出来”，重点是 LeRobotDataset、ACT、相机布局、动作平滑和真机部署。
+                  两页共同回答的是同一个问题：如何把高层任务理解和低层连续控制真正接到一起。
+                </p>
+              </div>
+              <div class="card">
+                <strong>一句压轴总结</strong>
+                <p>
+                  我这个项目不是单独做了一个聊天网页，也不是只跑通了一次策略训练，而是把
+                  “自然语言理解 → 动作结构化 → 执行调度 → 3D 仿真 → LeRobot 数据采集 → ACT 真机部署”
+                  这条链路逐步打通了。
+                </p>
+              </div>
+            </div>
+
+            <h4>两页共同涉及的高频知识点索引</h4>
+            <ul>
+              <li><strong>Action Calling：</strong> 用 <code>[ACTION:xxx]</code> 这类轻量级标签承载结构化动作语义。</li>
+              <li><strong>Hybrid Multi-Action Plan：</strong> 把自然语言中的顺序关系展开成显式执行计划。</li>
+              <li><strong>ReAct 风格闭环：</strong> 先规划、再执行、再观察状态更新，重点是工程上的可解释执行。</li>
+              <li><strong>LeRobotDataset：</strong> 视觉、状态、动作统一到一个时序多模态数据格式里。</li>
+              <li><strong>ACT：</strong> action chunking + temporal ensemble，是低成本真实机械臂上非常好的 baseline。</li>
+              <li><strong>Diffusion/DiT：</strong> 表达能力通常更强，但训练和部署成本更高，适合作为对比而非第一步 baseline。</li>
+              <li><strong>Bridge / 单例通信层：</strong> 解决 Streamlit rerun 与长期 WebSocket 连接的工程冲突。</li>
+              <li><strong>平滑与安全：</strong> 包括关节限位、插值、ease-in-out、滤波、chunk 边界修正和失败回退。</li>
+            </ul>
+
+            <div class="note">
+              <strong>复习建议：</strong>
+              先背第一页“系统怎么理解并执行复合自然语言指令”，再背第二页“ACT 怎样在真机上做出稳定抓取放置”，
+              最后用上面这段统一表达把两页串成一条主线。这样老师无论从 Agent、VLA、机器人学习还是工程落地角度追问，你都能顺着回答。
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="ragagentprep" class="search-item">
+        <h2>8.6 扫地机器人 RAG × Agent 面试准备稿（可直接讲）</h2>
+        <p class="lead">
+          这部分把你当前升级后的智能客服项目整理成一套“<strong>一页视频演示可讲清</strong>”的面试材料。
+          核心目标不是背概念，而是把系统能力讲成闭环：<strong>RAG 检索证据、ReAct 决策调度、中间件治理、动态提示词切换、分层记忆、可观测性</strong>。
+        </p>
+
+        <div class="grid two">
+          <div class="card">
+            <strong>2 分钟正式版（答辩口径）</strong>
+            <blockquote>
+              这一页展示的是我项目的完整演示视频。项目定位不是普通聊天机器人，而是面向扫地机器人场景的可治理 Agent 系统。
+              它把 RAG、ReAct、LangGraph 状态管理、中间件治理和长期记忆整合到了同一实例里。<br><br>
+              底层用 ChromaDB 做领域知识库，文档切分后向量化入库；检索不是简单 Top-K，而是 MMR（k=3，fetch_k=6），减少重复片段后再让 LLM 总结。
+              决策层基于 LangGraph ReAct 循环，让模型按“思考-行动-观察-再规划”自主决定是否调工具、调几次、何时停止。<br><br>
+              中间件层负责工具监控、Guard Rail 和动态提示词切换。报告场景通过 fill_context_for_report 注入 runtime context，
+              同一个 Agent 直接从客服模式切到报告写手模式，不需要重建图。<br><br>
+              记忆层除了线程短期记忆，还做了 semantic、episodic、procedural 长期记忆，并加了 ttl、decay、evaluator 和反思模型，避免记忆无边界堆积。
+              前端还有 Agent Brain 面板，能看到意图、工具轨迹、状态快照和 trace。<br><br>
+              所以这个项目的价值不是“接了一个模型”，而是把检索、决策、执行、记忆和治理做成了可解释、可扩展的工程闭环。
+            </blockquote>
+          </div>
+          <div class="card">
+            <strong>80 秒口语版（面试高频口径）</strong>
+            <blockquote>
+              这不是一个纯 RAG FAQ，而是 RAG + ReAct Agent 的完整系统。它能在多轮里自己决定要不要查知识库、要不要调工具、是否切换到报告模式。<br><br>
+              RAG 层是 ChromaDB + MMR 检索；Agent 层是 LangGraph ReAct；中间件层负责 Guard Rail、工具监控和 prompt 热切换；
+              记忆层做了短期线程记忆和长期三类记忆。<br><br>
+              一句话总结：我把“检索、Agent、工具调用、记忆、治理”做成了统一系统，而不是分散 demo。
+            </blockquote>
+            <div class="note success">
+              <strong>极简防忘词 5 句：</strong>
+              1）这是 RAG + ReAct + LangGraph 的客服 Agent。2）同一实例可做问答和报告。3）检索是 MMR，不是单纯 Top-K。
+              4）中间件做安全、监控、动态提示词。5）记忆是短期 + 三类长期，并且可观测。
+            </div>
+          </div>
+        </div>
+
+        <h3>技术拆解（口语化，按“七层”讲）</h3>
+        <div class="grid three">
+          <div class="card">
+            <strong>展示层</strong>
+            <p>Streamlit 流式聊天 + Runtime Controls。可在线切换后端、模型、温度、超时、reasoning，不改业务代码。</p>
+          </div>
+          <div class="card">
+            <strong>Agent 编排层</strong>
+            <p>LangGraph ReAct。模型根据意图与信息缺口自主决定工具调用链，不是固定 workflow。</p>
+          </div>
+          <div class="card">
+            <strong>中间件层</strong>
+            <p>log_before_model + monitor_tool + dynamic_prompt。做安全检查、工具观测、上下文注入与模式切换。</p>
+          </div>
+          <div class="card">
+            <strong>工具层</strong>
+            <p>共 10 个工具，覆盖知识检索、报告链路、长期记忆读写与摘要。Agent 通过 Function Calling 调度。</p>
+          </div>
+          <div class="card">
+            <strong>记忆层</strong>
+            <p>短期线程记忆 + semantic / episodic / procedural 长期记忆，配合 ttl、decay、evaluator、reflection。</p>
+          </div>
+          <div class="card">
+            <strong>RAG 数据层</strong>
+            <p>文档加载、分块（200/20）、embedding、Chroma 持久化、MMR 检索（k=3，fetch_k=6）、LLM 总结。</p>
+          </div>
+        </div>
+
+        <h3>你必须统一更新的口径（旧版 → 新版）</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>旧版常见讲法</th>
+              <th>当前应讲口径</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>工具数量</td>
+              <td>7 个工具</td>
+              <td>10 个工具（含长期记忆工具）</td>
+            </tr>
+            <tr>
+              <td>检索策略</td>
+              <td>Top-3 相似度</td>
+              <td>MMR 检索（k=3，fetch_k=6）</td>
+            </tr>
+            <tr>
+              <td>记忆能力</td>
+              <td>多轮上下文为主</td>
+              <td>LangGraph 线程记忆 + 三类长期记忆</td>
+            </tr>
+            <tr>
+              <td>记忆治理</td>
+              <td>弱治理或无治理</td>
+              <td>ttl + decay + evaluator + reflection</td>
+            </tr>
+            <tr>
+              <td>可观测性</td>
+              <td>看最终回答</td>
+              <td>Agent Brain：意图、轨迹、状态、trace</td>
+            </tr>
+            <tr>
+              <td>模型治理</td>
+              <td>改配置文件切换</td>
+              <td>前端 Runtime Controls 动态切换</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>高频追问短答（直接背）</h3>
+        <div class="grid two">
+          <div class="card">
+            <strong>Q：为什么不是纯 RAG？</strong>
+            <p>因为用户请求包含问答、报告、记忆协同等多任务，RAG 只解决“找知识”，Agent 解决“下一步做什么”。</p>
+            <strong>Q：为什么用 LangGraph？</strong>
+            <p>它天然支持状态图、线程隔离、checkpointer 与可恢复执行，适合多轮有状态任务。</p>
+            <strong>Q：MMR 比 Top-K 强在哪？</strong>
+            <p>在相关性之外引入多样性，减少重复片段，回答更稳。</p>
+          </div>
+          <div class="card">
+            <strong>Q：为什么记忆不直接拼聊天历史？</strong>
+            <p>会越拼越乱、越长越贵。分层记忆可区分稳定画像、事件快照和可复用流程，还能做生命周期治理。</p>
+            <strong>Q：Guard Rail 怎么做？</strong>
+            <p>前置规则检测 + 提示词约束双层防护；既保留审计日志，也减少误杀。</p>
+            <strong>Q：最诚实的不足？</strong>
+            <p>部分工具仍是 mock；多模态主要是占位输入；报告外部数据是样例集，不等于生产数据源。</p>
+          </div>
+        </div>
+
+        <div class="note warning">
+          <strong>演示时建议主动说明：</strong>
+          当前演示日期是 <code>2026-04-24</code>，报告样例数据覆盖 <code>2025-01 ~ 2025-12</code>。
+          重点展示 Agent 编排与治理能力，而不是业务数据时效本身。
+        </div>
+      </section>
+
+      <section id="resume" class="search-item">
+        <h2>9. 可直接写进简历和面试汇报的话术</h2>
+        <p class="lead">
+          下面这些句子不是要你原样照搬，而是给你一个更像研究员 / 工程师双栈候选人的表达方式。
+        </p>
+
+        <div class="grid two">
+          <div class="card">
+            <strong>项目总叙事</strong>
+            <blockquote>
+              我目前的工作主线是把大模型 Agent、机器人感知与模仿学习策略结合起来，形成一个从任务理解、规划决策到真实机械臂执行的闭环系统。
+            </blockquote>
+          </div>
+          <div class="card">
+            <strong>关于 Agent 与 VLA 结合</strong>
+            <blockquote>
+              我更倾向于分层系统：上层 Agent Brain 负责任务分解、工具调用和记忆管理，下层用模仿学习策略或 VLA 负责短时域动作执行，中间再加安全反射层保证稳定性。
+            </blockquote>
+          </div>
+          <div class="card">
+            <strong>关于 scale strategy</strong>
+            <blockquote>
+              我理解的 scale 不只是模型参数增加，而是数据质量、任务多样性、语言表达、机位设置、动作 horizon 和机器人本体统一扩展的组合优化。
+            </blockquote>
+          </div>
+          <div class="card">
+            <strong>关于工程落地</strong>
+            <blockquote>
+              我比较重视训练之外的工程问题，比如数据同步、标定、延迟预算、失败回退、日志 trace 和推理优化，因为真实机器人系统的稳定性往往死在这些细节上。
+            </blockquote>
+          </div>
+        </div>
+
+        <h3>可以替换你现有简历 bullet 的增强版表达</h3>
+        <div class="grid two">
+          <div class="card">
+            <strong>机械臂全栈系统增强版</strong>
+            <ul>
+              <li>设计并实现基于 LLM / Agent 的自然语言机械臂系统，构建“语音输入-任务规划-工具调用-动作执行-语音反馈”闭环链路。</li>
+              <li>将控制、感知、状态查询与日志回放抽象为工具接口，支持 Planner trace、失败回退与人工接管，形成具身 Agent Brain 原型。</li>
+              <li>在真实机械臂上完成自然语言抓取与放置任务，建立延迟统计与执行日志，为后续 VLA / policy 微调提供轨迹数据。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>水果分拣系统增强版</strong>
+            <ul>
+              <li>构建视触融合机器人分拣平台，自研触觉传感器并完成 UR5、视觉感知、触觉序列建模与抓取闭环集成。</li>
+              <li>提出触觉时序模型与成熟度感知方案，并将视觉检测、成熟度判断与机器人抓取流程打通，在真实测试中获得高成功率与稳定周期。</li>
+              <li>进一步探索将视觉、触觉和语言条件结合，用于抓取策略选择、接触质量评估与失败恢复。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>GenkiBot 增强版</strong>
+            <ul>
+              <li>基于 LeRobot 构建低成本具身学习平台，完成示教采集、数据回放、策略训练与真实执行的标准实验链路。</li>
+              <li>复现并对比 ACT、Diffusion Policy 等模仿学习方法，探索 OpenVLA 等 VLA 模型在真实机械臂任务中的迁移与微调。</li>
+              <li>建设统一数据 schema、评测脚本与推理 benchmark，使平台具备持续复现和对比新算法的能力。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>Agent 项目增强版</strong>
+            <ul>
+              <li>设计五层 Agent 架构，支持多工具调用、动态任务拆解、可热切换系统提示与结构化日志跟踪。</li>
+              <li>将工具调度与执行 trace 设计迁移到机器人场景，为具身 Agent Brain 中的规划、记忆与回退机制提供工程基础。</li>
+              <li>通过 RAG 与 ReAct 提升垂直领域决策准确性，并沉淀可扩展的多工具执行框架。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="actionplan" class="search-item">
+        <h2>10. 30-60-90 天执行计划</h2>
+        <p class="lead">
+          如果你想尽快把这份总纲变成实际竞争力，建议用下面这条节奏推进。它兼顾了学习、复现、项目升级和面试准备。
+        </p>
+
+        <div class="grid three">
+          <div class="card">
+            <strong>30 天</strong>
+            <ul>
+              <li>完成 Agent / VLA 方法谱系梳理。</li>
+              <li>在 GenkiBot 或本地机械臂上跑通 LeRobot 数据录制与 ACT 训练。</li>
+              <li>把机械臂全栈系统改造成结构化工具接口。</li>
+              <li>形成第一版“Agent + VLA + 大小脑”讲稿。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>60 天</strong>
+            <ul>
+              <li>补完 Diffusion Policy 对比实验。</li>
+              <li>跑通 OpenVLA 或 Octo inference，并整理对比报告。</li>
+              <li>给水果分拣项目加入在线触觉反馈或语言条件化模块。</li>
+              <li>输出一份带图表的项目升级汇报页。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>90 天</strong>
+            <ul>
+              <li>做一次 domain fine-tuning 或 OFT 实验。</li>
+              <li>完成 planner trace、失败回退和安全层的真实演示。</li>
+              <li>补一轮 profile、ONNX、量化或部署优化。</li>
+              <li>形成可投递研究员 / 工程岗位的完整作品集。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note success">
+          <strong>最重要的执行原则：</strong>
+          每两周至少产出一个“可以被别人看见的成果”。
+          最好的成果形式依次是：真实视频 > 实验对比表 > 结构化日志 > 清晰汇报页 > 长篇笔记。
+        </div>
+      </section>
+
+      <section id="sources" class="search-item">
+        <h2>11. 主要资料来源</h2>
+        <p class="lead">
+          以下链接优先选择官方文档、官方项目页、原始论文与高可信工具链资料。阅读顺序建议按 “文档 / 项目页 → 论文 → 代码 → 实验复现”。
+        </p>
+
+        <h3>公司与方向</h3>
+        <ul class="footer-links">
+          <li><a href="https://knowinai.com/">Knowin AI 官方网站</a></li>
+        </ul>
+
+        <h3>RAG / Retrieval / Rerank</h3>
+        <ul class="footer-links">
+          <li><a href="./诺因智能_RAG面试补充手册.html">本地补充页：RAG 面试补充手册</a></li>
+          <li><a href="https://mp.weixin.qq.com/s/JAGdtT8ODMwqMqysl8yhDw">微信文章：围绕 RAG 面试深挖的结构化讲法</a></li>
+          <li><a href="https://docs.langchain.com/oss/python/integrations/splitters/index">LangChain Text Splitters</a></li>
+          <li><a href="https://qdrant.tech/documentation/concepts/hybrid-queries/">Qdrant Hybrid Queries</a></li>
+          <li><a href="https://www.sbert.net/examples/applications/cross-encoder/README.html">Sentence Transformers Cross-Encoder / Reranking</a></li>
+          <li><a href="https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview">Azure AI Search RAG Overview</a></li>
+        </ul>
+
+        <h3>Agent / Planner / Embodied Reasoning</h3>
+        <ul class="footer-links">
+          <li><a href="https://arxiv.org/abs/2210.03629">ReAct</a></li>
+          <li><a href="https://docs.langchain.com/oss/python/langchain/agents">LangChain Agents Docs</a></li>
+          <li><a href="https://modelcontextprotocol.io/">Model Context Protocol</a></li>
+          <li><a href="https://say-can.github.io/">SayCan</a></li>
+          <li><a href="https://arxiv.org/abs/2303.03378">PaLM-E</a></li>
+          <li><a href="https://robotics-transformer2.github.io/">RT-2</a></li>
+        </ul>
+
+        <h3>机器人学习 / VLA / 数据</h3>
+        <ul class="footer-links">
+          <li><a href="https://huggingface.co/docs/lerobot/en/index">LeRobot Docs</a></li>
+          <li><a href="https://arxiv.org/abs/2304.13705">ALOHA / ACT</a></li>
+          <li><a href="https://diffusion-policy.cs.columbia.edu/">Diffusion Policy</a></li>
+          <li><a href="https://arxiv.org/abs/2310.08864">Open X-Embodiment</a></li>
+          <li><a href="https://droid-dataset.github.io/">DROID</a></li>
+          <li><a href="https://libero-project.github.io/main">LIBERO</a></li>
+          <li><a href="https://robomimic.github.io/">RoboMimic</a></li>
+          <li><a href="https://octo-models.github.io/">Octo</a></li>
+          <li><a href="https://arxiv.org/abs/2406.09246">OpenVLA</a></li>
+          <li><a href="https://arxiv.org/abs/2502.19645">OpenVLA-OFT</a></li>
+        </ul>
+
+        <h3>前沿公开方向</h3>
+        <ul class="footer-links">
+          <li><a href="https://deepmind.google/discover/blog/gemini-robotics-brings-ai-into-the-physical-world/">Gemini Robotics</a></li>
+          <li><a href="https://www.pi.website/blog/pi07">Physical Intelligence pi0.7</a></li>
+        </ul>
+
+        <h3>训练 / 微调 / 部署</h3>
+        <ul class="footer-links">
+          <li><a href="https://arxiv.org/abs/2106.09685">LoRA</a></li>
+          <li><a href="https://arxiv.org/abs/2305.14314">QLoRA</a></li>
+          <li><a href="https://arxiv.org/abs/2203.15556">Chinchilla</a></li>
+          <li><a href="https://docs.pytorch.org/docs/stable/profiler.html">PyTorch Profiler</a></li>
+          <li><a href="https://docs.pytorch.org/docs/stable/onnx.html">PyTorch ONNX</a></li>
+          <li><a href="https://docs.pytorch.org/docs/stable/quantization.html">PyTorch Quantization</a></li>
+          <li><a href="https://onnx.ai/onnx/intro/">ONNX Intro</a></li>
+          <li><a href="https://onnxruntime.ai/docs/performance/">ONNX Runtime Performance</a></li>
+          <li><a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/quick-start-guide.html">TensorRT Quick Start</a></li>
+        </ul>
+
+        <h3>机器人基础设施</h3>
+        <ul class="footer-links">
+          <li><a href="https://docs.ros.org/en/rolling/">ROS 2 Docs</a></li>
+          <li><a href="https://moveit.picknik.ai/main/index.html">MoveIt 2</a></li>
+          <li><a href="https://isaac-sim.github.io/IsaacLab/main/">Isaac Lab</a></li>
+          <li><a href="https://drake.mit.edu/">Drake</a></li>
+        </ul>
+
+        <h3>补充参考仓库</h3>
+        <ul class="footer-links">
+          <li><a href="https://github.com/WWWzzzjy/learn_markdown">learn_markdown</a>：适合补 Agent、MCP、Function Calling、RAG、训练八股、Code Agent 面试表达。</li>
+          <li><a href="./诺因智能_learn_markdown补充提炼.md">已整理为定向补充版</a>：只保留和你当前项目、岗位、面试最相关的内容。</li>
+          <li><a href="./嵌入式具身智能机械臂_Agent与大模型升级方案.md">机械臂 Agent 升级方案</a>：聚焦你最核心的机械臂项目，补 Agent 架构、参数化技能、MCP、ACT / VLA 接法和面试讲法。</li>
+          <li><a href="./嵌入式具身智能机械臂_代码重构与网页演示方案.md">机械臂代码重构与网页演示方案</a>：聚焦本次已经落地的 `planner / policy_router / tools / memory / safety` 重构，以及网页录屏时怎么讲技术。</li>
+          <li><a href="./Agent_VLA记忆与大小脑协同补充手册.md">Agent / VLA 记忆与大小脑协同补充手册</a>：聚焦 memory 设计、state freshness、大小脑接口、失败模式与面试口径。</li>
+        </ul>
+      </section>
+
+      <section id="papers" class="search-item">
+        <h2>12. 论文速通与复习卡</h2>
+        <p class="lead">
+          这部分不是替代你读原文，而是把总纲里最关键的论文与项目报告整理成一套“<strong>问题是什么、方法怎么做、贡献在哪里、局限是什么、面试时怎么讲</strong>”的复习卡。
+          目标是让你能在较短时间内恢复对整条技术谱系的结构化理解。
+        </p>
+        <div class="note">
+          <strong>这部分保留为总纲里的速通版。</strong>
+          如果你要看更细的概念解释、项目映射、逐篇论文精讲、中文英文面试讲稿和术语发音，
+          建议直接跳到
+          <a href="./诺因智能_Agent_VLA知识细节手册.html">《知识细节手册》</a>
+          和
+          <a href="./诺因智能_Agent_VLA论文精讲与双语面试稿.html">《论文精讲与双语面试稿》</a>。
+        </div>
+
+        <div class="note success">
+          <strong>建议用法：</strong>
+          先看下面这张“论文主线图”，再按你的面试方向重点复习。
+          如果是偏 Agent Brain，就优先看 SayCan / ReAct / PaLM-E / RT-2；
+          如果是偏 VLA 与机器人学习，就优先看 ACT / Diffusion / OXE / Octo / OpenVLA / OpenVLA-OFT；
+          如果是偏训练与工程落地，就把 LoRA / QLoRA / Chinchilla 一起吃透。
+        </div>
+
+        <div class="grid three">
+          <div class="card">
+            <strong>主线 A：Agent 与具身推理</strong>
+            <ul>
+              <li>SayCan：LLM 给高层语义，技能价值函数做现实 grounding。</li>
+              <li>ReAct：让模型在执行中思考、在思考后行动。</li>
+              <li>PaLM-E：把视觉和机器人状态直接塞进语言模型。</li>
+              <li>RT-2：把动作 token 化，做早期代表性 VLA。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>主线 B：策略、数据与 VLA</strong>
+            <ul>
+              <li>ACT：action chunk + temporal ensemble，解决高频精细操作。</li>
+              <li>Diffusion Policy：用扩散过程建模多峰动作分布。</li>
+              <li>Open X / DROID：回答“数据从哪来、如何 scale”。</li>
+              <li>Octo / OpenVLA / OFT：走向开源 generalist policy 与开源 VLA。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>主线 C：微调与 scale</strong>
+            <ul>
+              <li>LoRA：低秩适配，解决“全量微调太贵”。</li>
+              <li>QLoRA：4-bit 量化 + LoRA，进一步压缩显存。</li>
+              <li>Chinchilla：算力固定时，模型规模和数据量要一起扩。</li>
+              <li>这条线决定你怎么解释 OpenVLA 在消费级 GPU 上的微调。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>12.1 Agent / Embodied Reasoning</h3>
+
+        <details>
+          <summary>SayCan（2022）：LLM 负责“想做什么”，技能价值函数负责“能不能做”</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>论文在解决什么问题</strong>
+                <ul>
+                  <li>LLM 有语义知识，但不知道当前机器人在当前环境里到底能做什么。</li>
+                  <li>如果直接让语言模型规划，容易给出“语义上合理、执行上不现实”的步骤。</li>
+                  <li>SayCan 的核心就是把语言模型的“有用性”与技能价值函数的“可执行性”结合起来。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>你要记住的方法与面试讲法</strong>
+                <ul>
+                  <li>方法本质：高层由 LLM 选择技能，低层由已有 skill policy 执行，value function 做 grounding。</li>
+                  <li>贡献：它不是端到端 VLA，而是大小脑思路的经典起点。</li>
+                  <li>局限：依赖现成技能库，能力上限受 skill coverage 限制。</li>
+                  <li>面试可讲：这是最容易解释“Agent Brain + 技能执行层”分层架构的论文。</li>
+                  <li>记忆句：<strong>LLM 负责语义选择，affordance 负责现实约束。</strong></li>
+                </ul>
+              </div>
+            </div>
+            <p class="small">原文：<a href="https://arxiv.org/abs/2204.01691">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances</a>，项目页：<a href="https://say-can.github.io/">SayCan</a></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>ReAct（ICLR 2023）：让模型边想边做，而不是一次性想完</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>论文在解决什么问题</strong>
+                <ul>
+                  <li>早期 prompt 方法常把“推理”和“行动”分开，导致行动后拿不到新信息，推理也无法更新。</li>
+                  <li>ReAct 提出交替生成 reasoning trace 和 action，让模型能根据环境反馈动态修正计划。</li>
+                  <li>它在 QA 和交互式决策里都验证了这种“边推理边行动”的价值。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>你要记住的方法与面试讲法</strong>
+                <ul>
+                  <li>方法本质：`Thought -> Action -> Observation -> Thought` 的循环。</li>
+                  <li>贡献：提升可解释性、减轻纯 CoT 的幻觉和错误传播。</li>
+                  <li>局限：它主要处理离散工具与环境交互，不直接解决连续机器人控制。</li>
+                  <li>面试可讲：ReAct 是具身 Agent Brain 在软件层的先修课，后续可以把 action 换成工具、API、技能调用。</li>
+                  <li>记忆句：<strong>不是先想完再做，而是做一点、看结果、再想下一步。</strong></li>
+                </ul>
+              </div>
+            </div>
+            <p class="small">原文：<a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>PaLM-E（2023）：把视觉和机器人状态直接并入语言模型</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>论文在解决什么问题</strong>
+                <ul>
+                  <li>LLM 擅长语言推理，但不天然接地气，不知道真实传感器和机器人状态意味着什么。</li>
+                  <li>PaLM-E 提出 embodied language model，把视觉、连续状态估计和文本拼成多模态句子输入给大模型。</li>
+                  <li>它想回答的是：能不能让一个大模型同时做具身推理、VQA、caption 等多任务。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>你要记住的方法与面试讲法</strong>
+                <ul>
+                  <li>方法本质：把连续传感器信息编码成 token，与文本一起进入预训练 LLM。</li>
+                  <li>贡献：展示了 robotics、vision-language、language 之间的 positive transfer。</li>
+                  <li>局限：模型非常大，更偏“具身多模态推理平台”，不是最适合你短期复现的控制基线。</li>
+                  <li>面试可讲：PaLM-E 重要在于“grounded multimodal LLM”这条思想，不一定在于你亲手复现它。</li>
+                  <li>记忆句：<strong>把机器人感知变成语言模型能读懂的句子。</strong></li>
+                </ul>
+              </div>
+            </div>
+            <p class="small">原文：<a href="https://arxiv.org/abs/2303.03378">PaLM-E: An Embodied Multimodal Language Model</a></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>RT-2（2023）：早期代表性 VLA，把动作当文本 token 来学</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>论文在解决什么问题</strong>
+                <ul>
+                  <li>如何把互联网规模的视觉语言知识直接迁移到机器人控制里，而不是只做 perception 或 planning。</li>
+                  <li>RT-2 的目标是让同一个模型既能理解语言和视觉语义，又能输出机器人动作。</li>
+                  <li>它回答了“web knowledge 能不能帮助机器人做更强的语义泛化”。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>你要记住的方法与面试讲法</strong>
+                <ul>
+                  <li>方法本质：把机器人动作离散成文本 token，与自然语言 token 统一到同一训练框架。</li>
+                  <li>贡献：正式把 VLA 这条路线推到台前，展示 emergent semantic reasoning。</li>
+                  <li>局限：体量大、闭源色彩强，对普通候选人更像要理解的路线而非短期可完整复现的路线。</li>
+                  <li>面试可讲：RT-2 是理解 VLA 历史位置的关键里程碑，OpenVLA 则是更可实践的开源延续。</li>
+                  <li>记忆句：<strong>把视觉语言模型直接拉到动作空间里。</strong></li>
+                </ul>
+              </div>
+            </div>
+            <p class="small">原文：<a href="https://arxiv.org/abs/2307.15818">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</a>，项目页：<a href="https://robotics-transformer2.github.io/">RT-2</a></p>
+          </div>
+        </details>
+
+        <h3>12.2 Policy / Data / VLA</h3>
+
+        <details>
+          <summary>ALOHA / ACT（RSS 2023）：低成本双臂平台上的 action chunking 代表作</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>论文在解决什么问题</strong>
+                <ul>
+                  <li>传统 BC 在精细、长时序、高频控制上容易不稳定，尤其是双臂精细操作。</li>
+                  <li>ACT 试图让策略一次预测未来一段动作，减轻逐步回归时的短视问题。</li>
+                  <li>ALOHA 则提供了低成本双臂硬件与示教平台，证明这套方法能在真实系统里起作用。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>你要记住的方法与面试讲法</strong>
+                <ul>
+                  <li>方法本质：action chunking transformer，加 temporal ensembling 平滑跨 chunk 行为。</li>
+                  <li>贡献：把低成本示教平台、双臂精细操作和 chunked imitation 结合起来。</li>
+                  <li>局限：chunk 边界不连续、temporal ensemble 会带来平滑与反应性的 trade-off。</li>
+                  <li>面试可讲：ACT 是你从经典模仿学习过渡到 VLA 之前最该亲手跑通的基线。</li>
+                  <li>记忆句：<strong>不是一步一步出动作，而是一口气出一段未来动作。</strong></li>
+                </ul>
+              </div>
+            </div>
+            <p class="small">原文：<a href="https://arxiv.org/abs/2304.13705">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</a></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Diffusion Policy（RSS 2023）：用扩散过程建模动作分布</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>论文在解决什么问题</strong>
+                <ul>
+                  <li>机器人动作常常是多峰的，同一观测下可能有多种合理动作，普通回归很容易学成平均动作。</li>
+                  <li>Diffusion Policy 把策略学习变成条件扩散生成问题，更擅长处理多模态动作分布。</li>
+                  <li>它还强调 receding horizon control，让模型每次生成一段动作再滚动执行。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>你要记住的方法与面试讲法</strong>
+                <ul>
+                  <li>方法本质：条件去噪扩散 + 动作序列生成 + receding horizon。</li>
+                  <li>贡献：在 12 个任务上表现强，特别适合复杂、多模态动作分布。</li>
+                  <li>局限：推理开销大，真实部署容易碰到 latency、queue underflow、stale actions。</li>
+                  <li>面试可讲：Diffusion 比 ACT 更像强表达策略，但工程部署难度通常也更高。</li>
+                  <li>记忆句：<strong>不是回归一个动作，而是逐步去噪出一串动作。</strong></li>
+                </ul>
+              </div>
+            </div>
+            <p class="small">原文：<a href="https://arxiv.org/abs/2303.04137">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</a>，项目页：<a href="https://diffusion-policy.cs.columbia.edu/">Diffusion Policy</a></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Open X-Embodiment（2023）：跨机器人 generalist policy 的数据底座</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>论文在解决什么问题</strong>
+                <ul>
+                  <li>机器人学习数据长期碎片化，每个实验室、每个本体、每个任务都像孤岛。</li>
+                  <li>Open X-Embodiment 试图统一数据格式并汇聚跨机构、跨机器人、跨技能的数据。</li>
+                  <li>它关心的不是某一个模型，而是 generalist robot policy 是否可能像 NLP/CV 那样出现统一底座。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>你要记住的方法与面试讲法</strong>
+                <ul>
+                  <li>关键信息：22 种机器人、21 家机构、527 个技能、160266 个任务。</li>
+                  <li>贡献：提出标准化数据与 RT-X 系列，验证跨 embodiment 的 positive transfer。</li>
+                  <li>局限：异构数据质量差异很大，统一格式不等于统一质量。</li>
+                  <li>面试可讲：OXE 是 Octo、OpenVLA 这类 generalist/open VLA 的上游数据根基。</li>
+                  <li>记忆句：<strong>先把跨机器人数据拼起来，才有 generalist policy 的可能。</strong></li>
+                </ul>
+              </div>
+            </div>
+            <p class="small">原文：<a href="https://arxiv.org/abs/2310.08864">Open X-Embodiment: Robotic Learning Datasets and RT-X Models</a></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>DROID（2024）：更贴近现实世界分布的大规模“野外”操作数据</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>论文在解决什么问题</strong>
+                <ul>
+                  <li>很多机器人数据都来自少量实验台和单一环境，难以支撑家庭场景泛化。</li>
+                  <li>DROID 关注的是更大场景多样性、更真实的人类操作差异和跨地域分布。</li>
+                  <li>它在数据层面强调“真实环境复杂性”而不只是单实验室的干净演示。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>你要记住的方法与面试讲法</strong>
+                <ul>
+                  <li>关键信息：76k 轨迹、350 小时、564 个场景、84 个任务、50 位采集者。</li>
+                  <li>贡献：让数据飞轮更像真实世界，而不是高度受控实验室。</li>
+                  <li>局限：采集者差异、标定与质量波动也会更明显，数据治理难度更高。</li>
+                  <li>面试可讲：家庭机器人一定离不开这类“场景分布更野”的数据，而不是只靠干净实验台数据。</li>
+                  <li>记忆句：<strong>从实验室数据走向真实世界分布的数据。</strong></li>
+                </ul>
+              </div>
+            </div>
+            <p class="small">原文：<a href="https://arxiv.org/abs/2403.12945">DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset</a>，项目页：<a href="https://droid-dataset.github.io/">DROID</a></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Octo（RSS 2024）：开源 generalist policy，而不是闭门大模型</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>论文在解决什么问题</strong>
+                <ul>
+                  <li>很多 generalist robot policy 不够开放，或者只能绑定特定传感器和动作空间。</li>
+                  <li>Octo 希望提供一个开源、可复现、支持新 observation 与新 action space 微调的通用策略。</li>
+                  <li>它更像“开源通用策略底座”，而不是巨型闭源语义模型。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>你要记住的方法与面试讲法</strong>
+                <ul>
+                  <li>关键信息：基于 transformer 的 diffusion policy，使用 OXE 中 800k 轨迹预训练。</li>
+                  <li>支持语言和 goal image 条件，也强调对新 observation / action space 的高效 finetune。</li>
+                  <li>贡献：fully open-source，且工程复现友好，是通向 VLA 前的重要桥梁。</li>
+                  <li>局限：虽然通用，但语义能力不等于大型 VLM 级别；更偏 policy foundation。</li>
+                  <li>记忆句：<strong>开源、可微调、跨本体的 generalist robot policy。</strong></li>
+                </ul>
+              </div>
+            </div>
+            <p class="small">原文：<a href="https://arxiv.org/abs/2405.12213">Octo: An Open-Source Generalist Robot Policy</a>，项目页：<a href="https://octo-models.github.io/">Octo</a></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>OpenVLA（2024）：当前最值得你亲手实践的开源 VLA 基线</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>论文在解决什么问题</strong>
+                <ul>
+                  <li>早期 VLA 路线很强，但常常闭源、难复现、难微调。</li>
+                  <li>OpenVLA 试图提供一个真正开放、可微调、可部署的 VLA 基线。</li>
+                  <li>它不是只做研究展示，而是把模型、微调脚本和代码链路一起开放。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>你要记住的方法与面试讲法</strong>
+                <ul>
+                  <li>关键信息：7B 参数，基于 Llama 2 + DINOv2 + SigLIP，训练于 970k 真实机器人演示。</li>
+                  <li>贡献：在 abstract 中报告跨 29 个任务优于 RT-2-X，也优于从头训练的 Diffusion Policy。</li>
+                  <li>还能在消费级 GPU 上结合 LoRA 与量化做微调和部署，是工程实践友好的关键点。</li>
+                  <li>局限：真实部署对 normalization、crop、control frequency、target-domain data 很敏感。</li>
+                  <li>记忆句：<strong>不是理解 VLA，而是开始真正做开源 VLA 实验。</strong></li>
+                </ul>
+              </div>
+            </div>
+            <p class="small">原文：<a href="https://arxiv.org/abs/2406.09246">OpenVLA: An Open-Source Vision-Language-Action Model</a>，项目页：<a href="https://github.com/openvla/openvla">OpenVLA GitHub</a></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>OpenVLA-OFT（RSS 2025）：让 VLA 真正更快、更稳、更适合部署</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>论文在解决什么问题</strong>
+                <ul>
+                  <li>VLA 能力强，但默认 fine-tuning recipe 未必最适合新机器人与高频控制任务。</li>
+                  <li>OpenVLA-OFT 关注的不是换一个更大的 base model，而是把微调 recipe 做对。</li>
+                  <li>它本质上回答“VLA 怎样调，才能又快又成功”。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>你要记住的方法与面试讲法</strong>
+                <ul>
+                  <li>关键 recipe：parallel decoding、action chunking、continuous action representation、L1 objective。</li>
+                  <li>贡献：论文 abstract 报告 LIBERO 平均成功率从 76.5% 提到 97.1%，动作吞吐提升 26 倍。</li>
+                  <li>还在真实 ALOHA 双臂上验证了高频精细控制能力，这对家庭机器人部署很关键。</li>
+                  <li>局限：它增加了更多系统设计选择，工程调参复杂度也会上来。</li>
+                  <li>记忆句：<strong>不是只调模型参数，而是把 VLA 的解码与动作表示都一起调优。</strong></li>
+                </ul>
+              </div>
+            </div>
+            <p class="small">原文：<a href="https://arxiv.org/abs/2502.19645">Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success</a>，项目页：<a href="https://openvla-oft.github.io/">OpenVLA-OFT</a></p>
+          </div>
+        </details>
+
+        <h3>12.3 微调 / Scale / 工程资源</h3>
+
+        <details>
+          <summary>LoRA（2021）：为什么现在很多大模型微调都不做全量更新</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>论文在解决什么问题</strong>
+                <ul>
+                  <li>模型越大，全量微调越贵，存储和部署多个任务版本也非常不现实。</li>
+                  <li>LoRA 的问题意识非常直接：能不能不改大模型全部参数，只学一个小的低秩增量。</li>
+                  <li>它瞄准的是“把适配成本降下来，但尽量不牺牲效果”。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>你要记住的方法与面试讲法</strong>
+                <ul>
+                  <li>方法本质：冻结预训练权重，只在若干层注入可训练的低秩矩阵。</li>
+                  <li>贡献：显著降低可训练参数和显存，占用小，而且不引入额外推理延迟。</li>
+                  <li>局限：秩、插入层位和任务差异都会影响最终上限。</li>
+                  <li>面试可讲：OpenVLA 这类 VLA 能在消费级 GPU 微调，很大程度就靠这条线。</li>
+                  <li>记忆句：<strong>不重写整个模型，只补一层低秩“适配器”。</strong></li>
+                </ul>
+              </div>
+            </div>
+            <p class="small">原文：<a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>QLoRA（2023）：当 LoRA 还不够省显存时怎么办</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>论文在解决什么问题</strong>
+                <ul>
+                  <li>LoRA 已经比全量微调省很多，但对更大的模型来说，底座仍然很占显存。</li>
+                  <li>QLoRA 继续压缩，把冻结底座量化到 4-bit，再在其上挂 LoRA。</li>
+                  <li>它要回答的是：能不能在更普通的硬件上微调更大的模型。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>你要记住的方法与面试讲法</strong>
+                <ul>
+                  <li>关键点：4-bit quantized base + LoRA，配套 NF4、double quantization、paged optimizer。</li>
+                  <li>贡献：论文中展示了单张 48GB GPU 微调 65B 模型的可行性。</li>
+                  <li>局限：量化和优化器细节更多，稳定性与实现细节也更敏感。</li>
+                  <li>面试可讲：如果团队算力有限，QLoRA 是现实可行的 first choice。</li>
+                  <li>记忆句：<strong>LoRA 再叠 4-bit 量化，把大模型微调搬到更小显存上。</strong></li>
+                </ul>
+              </div>
+            </div>
+            <p class="small">原文：<a href="https://arxiv.org/abs/2305.14314">QLoRA: Efficient Finetuning of Quantized LLMs</a></p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Chinchilla（2022）：scale 不是只加参数，还要配足数据</summary>
+          <div class="inner">
+            <div class="grid two">
+              <div class="card">
+                <strong>论文在解决什么问题</strong>
+                <ul>
+                  <li>当算力固定时，模型做大和数据做多之间怎么分配才更合理。</li>
+                  <li>Chinchilla 指出很多大模型其实是“参数大了，但数据没跟上”，因此处于 undertrained 状态。</li>
+                  <li>它讨论的是 compute-optimal scaling，而不是单纯追更大参数。</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>你要记住的方法与面试讲法</strong>
+                <ul>
+                  <li>关键结论：在固定算力预算下，模型规模和训练 token 数应近似同步增长。</li>
+                  <li>贡献：纠正了“只堆参数”的直觉，强调数据量同样是 scale 的一半。</li>
+                  <li>局限：这是语言模型结论，机器人领域还会受数据采集成本、噪声和 embodiment gap 影响。</li>
+                  <li>面试可讲：我理解的 scale strategy 不是只上更大模型，而是数据、任务、机位和动作定义一起 scale。</li>
+                  <li>记忆句：<strong>算力固定时，参数和数据要一起长，不能只长一边。</strong></li>
+                </ul>
+              </div>
+            </div>
+            <p class="small">原文：<a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models</a></p>
+          </div>
+        </details>
+
+        <div class="note warning">
+          <strong>最后提醒：</strong>
+          面试时不要把这些论文讲成“背摘要”。
+          更好的讲法是把它们连成一条路线：
+          <strong>SayCan / ReAct 解决上层 Agent 问题，ACT / Diffusion 解决低层策略问题，Open X / DROID 解决数据问题，Octo / OpenVLA / OFT 解决 generalist policy 和开源 VLA 问题，LoRA / QLoRA / Chinchilla 解决训练与资源配置问题。</strong>
+          这样你的表达会更像真正做研究与工程的人，而不是只记住几个模型名字。
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+const detailsNodes = Array.from(document.querySelectorAll("details"));
+const searchBox = document.getElementById("searchBox");
+const searchItems = Array.from(document.querySelectorAll(".search-item"));
+const tocLinks = Array.from(document.querySelectorAll(".toc a[href^='#']"));
+
+document.getElementById("expandAll").addEventListener("click", () => {
+  detailsNodes.forEach((node) => { node.open = true; });
+});
+
+document.getElementById("collapseAll").addEventListener("click", () => {
+  detailsNodes.forEach((node) => { node.open = false; });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+searchBox.addEventListener("input", (event) => {
+  const query = event.target.value.trim().toLowerCase();
+  searchItems.forEach((item) => {
+    const text = item.innerText.toLowerCase();
+    item.classList.toggle("hidden", query && !text.includes(query));
+  });
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const id = entry.target.id;
+    tocLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+    });
+  });
+}, { rootMargin: "-20% 0px -65% 0px", threshold: 0.01 });
+
+document.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
+</script>
+</body>
+</html>

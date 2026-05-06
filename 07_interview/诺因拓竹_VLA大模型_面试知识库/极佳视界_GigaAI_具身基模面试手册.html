@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>极佳视界 GigaAI 具身基模面试手册</title>
+  <style>
+    :root {
+      --bg: #f3f6f5;
+      --paper: #ffffff;
+      --soft: #f8faf9;
+      --ink: #14212b;
+      --muted: #5a6872;
+      --line: #d8e1df;
+      --teal: #0e6971;
+      --blue: #1d4f86;
+      --orange: #bd5b2f;
+      --green: #40733f;
+      --red: #9c3f3f;
+      --shadow: 0 14px 34px rgba(25, 43, 54, 0.08);
+      --radius: 8px;
+      --content: 1480px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(180deg, #eef4f3, #f8f8f4);
+      font-family: "Aptos", "Bahnschrift", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.72;
+      font-size: 15px;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre { font-family: "Cascadia Code", Consolas, monospace; }
+    code { background: rgba(20, 33, 43, 0.08); border-radius: 5px; padding: 1px 5px; }
+    pre {
+      white-space: pre-wrap;
+      background: #17202a;
+      color: #eef5f2;
+      border-radius: var(--radius);
+      padding: 14px;
+      overflow: auto;
+    }
+    .shell { max-width: var(--content); margin: 0 auto; padding: 28px 22px 72px; }
+    .hero, .block {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin: 16px 0;
+    }
+    h1, h2, h3, h4 { line-height: 1.28; letter-spacing: 0; }
+    h1 { margin: 8px 0 12px; font-size: clamp(28px, 4vw, 46px); }
+    h2 { margin: 0 0 14px; font-size: 25px; }
+    h3 { margin: 20px 0 8px; font-size: 19px; }
+    h4 { margin: 16px 0 6px; font-size: 16px; }
+    .lead { color: #3c4d58; max-width: 1000px; font-size: 17px; }
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(246, 249, 248, 0.94);
+      backdrop-filter: blur(12px);
+      margin: 14px 0;
+    }
+    .pill, .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 6px;
+      border: 1px solid rgba(14, 105, 113, 0.25);
+      background: #fff;
+      color: var(--teal);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .pill { padding: 7px 10px; font-size: 13px; }
+    .tag { padding: 2px 7px; font-size: 12px; margin: 2px 4px 2px 0; }
+    .tag.blue { color: var(--blue); border-color: rgba(29, 79, 134, 0.25); }
+    .tag.orange { color: var(--orange); border-color: rgba(189, 91, 47, 0.25); }
+    .tag.green { color: var(--green); border-color: rgba(64, 115, 63, 0.25); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--soft);
+      padding: 14px;
+      min-height: 120px;
+    }
+    .card p { margin: 6px 0 10px; color: var(--muted); }
+    .quote {
+      border-left: 4px solid var(--teal);
+      background: #f5faf9;
+      padding: 12px 14px;
+      margin: 12px 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .flow div {
+      min-height: 72px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      font-weight: 900;
+      padding: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; background: #fff; margin: 12px 0; }
+    th, td { border: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
+    th { background: #edf4f2; }
+    details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+    summary {
+      cursor: pointer;
+      padding: 12px 14px;
+      background: #f5f8f8;
+      font-weight: 900;
+    }
+    .details-body { padding: 14px; }
+    .small { color: var(--muted); font-size: 13px; }
+    @media (max-width: 1000px) {
+      .grid, .grid-2, .flow { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero" id="top">
+      <div>
+        <span class="tag blue">GigaWorld</span>
+        <span class="tag orange">GigaBrain</span>
+        <span class="tag green">Benchmark / Data Loop</span>
+      </div>
+      <h1>极佳视界 GigaAI 具身基模面试手册</h1>
+      <p class="lead">
+        面向具身基模预训练、后训练、数据闭环和 benchmark 岗位。本页把极佳视界公开技术线、核心论文、源码阅读、面试问答和背诵稿合成一份可跳转的准备稿。公司介绍部分以你提供的信息和官网为背景，技术细节以公开论文、开源仓库和项目页为依据。
+      </p>
+      <div>
+        <a class="pill" href="../面试知识库_互跳总入口.html">互跳总入口</a>
+        <a class="pill" href="./14_极佳视界_GigaAI_具身基模专项知识库.md">专项知识库</a>
+        <a class="pill" href="./15_极佳视界_GigaAI_面试问答与背诵稿.md">问答背诵稿</a>
+        <a class="pill" href="../../_external_refs/github_interview_repos/giga-brain-0/README.md">GigaBrain-0 源码</a>
+      </div>
+    </section>
+
+    <nav class="topnav">
+      <a class="pill" href="#map">岗位版图</a>
+      <a class="pill" href="#framework">知识框架</a>
+      <a class="pill" href="#papers">论文精讲</a>
+      <a class="pill" href="#source">源码路线</a>
+      <a class="pill" href="#benchmark">Benchmark</a>
+      <a class="pill" href="#qa">面试问答</a>
+      <a class="pill" href="#script">背诵稿</a>
+      <a class="pill" href="#sources">来源</a>
+    </nav>
+
+    <section class="block" id="map">
+      <h2>1. 岗位版图：按“基模 - 本体 - 场景”准备</h2>
+      <div class="quote">
+        面试主线：GigaWorld 解决数据效率，GigaBrain 承接 VLA 执行，本体和场景提供真实约束，benchmark 把失败样本变成下一轮数据闭环。
+      </div>
+      <div class="flow">
+        <div>场景任务</div>
+        <div>真实/生成数据</div>
+        <div>预训练与后训练</div>
+        <div>Benchmark 切片</div>
+        <div>失败回灌</div>
+      </div>
+      <table>
+        <thead><tr><th>岗位方向</th><th>需要证明</th><th>准备重点</th><th>面试落点</th></tr></thead>
+        <tbody>
+          <tr><td>具身基模预训练</td><td>懂跨本体、多模态、动作数据如何进入大模型</td><td>Open X-Embodiment、OpenVLA、Octo、GigaBrain</td><td>数据 schema、动作表示、训练目标、scale 与泛化</td></tr>
+          <tr><td>后训练</td><td>懂 base model 如何变成目标机器人可执行 policy</td><td>SFT、LoRA、world-model RL、失败样本回灌</td><td>动作归一化、delta mask、控制频率、真机回归测试</td></tr>
+          <tr><td>数据闭环</td><td>懂失败样本如何驱动下一轮训练</td><td>采集、清洗、生成、标注、切片评测</td><td>从 benchmark 失败定位到补数据策略</td></tr>
+          <tr><td>Benchmark</td><td>懂评测不只是排行榜</td><td>RoboTwin、RoboChallenge、LIBERO、真机任务切片</td><td>按任务、物体、视角、语言、动作阶段分析</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="block" id="framework">
+      <h2>2. 知识框架：四个核心概念</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>世界模型是数据引擎</h3>
+          <p>它的价值不是生成漂亮视频，而是扩充机器人难以采集的场景、视角、物体外观和动作过程，最终服务 VLA 训练。</p>
+        </div>
+        <div class="card">
+          <h3>VLA 是执行模型</h3>
+          <p>输入图像、语言和状态，输出动作或 action chunk。难点在动作空间、本体适配、控制频率和安全边界。</p>
+        </div>
+        <div class="card">
+          <h3>后训练是落地层</h3>
+          <p>把通用基模适配到当前机器人、相机、任务和控制器。不能只看 loss，必须看真机成功率和失败切片。</p>
+        </div>
+        <div class="card">
+          <h3>Benchmark 是诊断器</h3>
+          <p>一个好 benchmark 应该告诉你模型为什么失败：视觉、语言、动作、长程状态、接触控制还是数据分布。</p>
+        </div>
+        <div class="card">
+          <h3>数据闭环是飞轮</h3>
+          <p>采集不是越多越好，而是从失败出发，有针对性地补真实数据、生成数据或仿真数据。</p>
+        </div>
+        <div class="card">
+          <h3>源码复现是可信度</h3>
+          <p>面试时能讲 `compute_norm_stats`、LeRobot 格式、server/client，比单纯复述论文摘要更有工程可信度。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="papers">
+      <h2>3. 论文精讲：从 GigaAI 主线到行业底座</h2>
+
+      <details open>
+        <summary>GigaWorld-0：世界模型如何成为数据引擎</summary>
+        <div class="details-body">
+          <p><b>论文问题：</b>真实机器人数据太贵，VLA 泛化又高度依赖数据覆盖。GigaWorld-0 的切入点是把世界模型设计成 VLA 数据引擎。</p>
+          <p><b>方法结构：</b>GigaWorld-0 可以拆成 Video 和 3D 两条线。Video 线负责生成具身交互序列，强调外观、视角、动作语义和时序一致；3D 线负责几何和物理一致性，让数据不只是像视频，而是尽量接近可执行的物理过程。</p>
+          <p><b>为什么重要：</b>如果世界模型能稳定生成多样、可控、物理更可信的数据，那么 VLA 的训练就不必完全依赖昂贵真机采集。它能支持 real2real、view transfer、sim2real、动作语义变化等数据增强。</p>
+          <p><b>面试讲法：</b>“我理解 GigaWorld-0 的价值，是把世界模型从展示型生成模型变成机器人学习的数据基础设施。它真正要被验证的不是视频主观质量，而是加入生成数据后，VLA 在真实任务和 OOD 切片上的成功率是否提升。”</p>
+          <p><b>局限意识：</b>生成数据可能在接触、摩擦、遮挡和动力学上偏离真实世界，所以必须通过真实 benchmark 和失败样本回灌校准。</p>
+          <p class="small">来源：<a href="https://arxiv.org/abs/2511.19861">arXiv:2511.19861</a>，<a href="https://github.com/open-gigaai/giga-world-0">GitHub: open-gigaai/giga-world-0</a></p>
+        </div>
+      </details>
+
+      <details open>
+        <summary>GigaBrain-0：世界模型增强的 VLA 基模</summary>
+        <div class="details-body">
+          <p><b>论文问题：</b>通用 VLA 需要大量真实机器人数据，但真实采集成本高，任务覆盖有限。GigaBrain-0 的核心是使用世界模型生成数据增强 VLA 泛化。</p>
+          <p><b>关键机制：</b>它把世界模型生成的数据、真实机器人数据、RGBD 输入和 embodied CoT 结合起来。RGBD 提供几何线索，embodied CoT 显式表达空间关系、物体状态和长程依赖。</p>
+          <p><b>训练理解：</b>可以把 GigaBrain-0 看成“预训练基模 + 世界模型数据增强 + 目标机器人后训练”的组合。预训练负责通用能力，后训练负责本体适配，benchmark 负责暴露短板。</p>
+          <p><b>源码抓手：</b>本地 repo 给了 `convert_from_hdf5.py`、`compute_norm_stats.py`、`train.py`、`inference_server.py`。面试时可以从 LeRobot 数据格式、动作归一化和 server/client 部署链路讲起。</p>
+          <p><b>面试讲法：</b>“GigaBrain-0 对我最大的启发是：VLA 不能只靠模型结构，需要数据引擎、几何输入、任务推理监督和真实 benchmark 一起工作。”</p>
+          <p class="small">来源：<a href="https://arxiv.org/abs/2510.19430">arXiv:2510.19430</a>，<a href="https://github.com/open-gigaai/giga-brain-0">GitHub: open-gigaai/giga-brain-0</a></p>
+        </div>
+      </details>
+
+      <details open>
+        <summary>GigaWorld-Policy：action-centered World-Action Model</summary>
+        <div class="details-body">
+          <p><b>论文问题：</b>很多世界-动作模型同时预测未来视频和动作，推理开销大，而且动作质量容易依赖未来视频质量。</p>
+          <p><b>方法结构：</b>GigaWorld-Policy 把动作预测放在中心位置：训练时预测未来动作，同时用视频生成提供视觉动态约束；推理时可以选择不生成未来视频，只输出动作。</p>
+          <p><b>部署意义：</b>机器人控制关心延迟和稳定性。action-centered 设计让世界模型的物理动态知识服务动作预测，而不是让部署链路被视频生成拖慢。</p>
+          <p><b>和 pi0 对比：</b>pi0 代表 VLM + flow matching 的动作生成路线，GigaWorld-Policy 更强调从预训练视频生成 backbone 迁移到 action-centered WAM，并把视频动态作为训练约束。</p>
+          <p><b>面试讲法：</b>“这篇论文适合回答世界模型怎么走向 policy。它不是把视频生成和动作生成硬绑在一起，而是训练时借用未来视觉动态，推理时优先满足动作部署效率。”</p>
+          <p class="small">来源：<a href="https://arxiv.org/abs/2603.17240">arXiv:2603.17240</a>，<a href="https://github.com/open-gigaai/giga-world-policy">GitHub: open-gigaai/giga-world-policy</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Open X-Embodiment / RT-X：跨机器人数据和泛化 policy 的底座</summary>
+        <div class="details-body">
+          <p><b>为什么要读：</b>极佳视界岗位会关心跨本体数据，Open X-Embodiment 正是机器人数据标准化和 X-robot policy 的代表。</p>
+          <p><b>核心理解：</b>机器人基模需要多机器人、多任务、多环境数据，但不同机器人动作空间和传感器差异巨大。因此数据格式、动作语义和任务标签比模型名更重要。</p>
+          <p><b>面试讲法：</b>“跨本体学习不能简单拼数据。要先解决 observation schema、action schema、控制频率、动作单位和任务标签对齐，否则模型学到的是混乱分布。”</p>
+          <p class="small">来源：<a href="https://arxiv.org/abs/2310.08864">arXiv:2310.08864</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>OpenVLA：开源 VLA 的标准参照</summary>
+        <div class="details-body">
+          <p><b>为什么要读：</b>OpenVLA 是开源 VLA 代表，适合准备预训练、微调、动作反归一化和部署问题。</p>
+          <p><b>核心理解：</b>VLA 的能力来自互联网视觉语言知识与机器人示教数据的结合，但落到新机器人时，图像预处理、action unnormalization 和目标域微调同样关键。</p>
+          <p><b>面试讲法：</b>“OpenVLA 说明 VLA 可以开源化和可微调，但真机落地不是直接 zero-shot 完事。动作空间和数据分布适配才是工程成败点。”</p>
+          <p class="small">来源：<a href="https://arxiv.org/abs/2406.09246">arXiv:2406.09246</a>，<a href="https://openvla.github.io/">OpenVLA 项目页</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Octo：通用 robot policy 的接口设计</summary>
+        <div class="details-body">
+          <p><b>为什么要读：</b>Octo 强调通用 policy 要适配不同传感器、动作空间和机器人平台，适合回答“基模如何泛化到新本体”。</p>
+          <p><b>核心理解：</b>通用 robot policy 不只是大模型参数量，而是输入、任务条件、动作接口和微调流程都要可迁移。</p>
+          <p><b>面试讲法：</b>“我读 Octo 会重点看 observation/action/task 接口，而不是只背 transformer。因为岗位里本体适配和数据闭环，最终都要落到这些接口。”</p>
+          <p class="small">来源：<a href="https://arxiv.org/abs/2405.12213">arXiv:2405.12213</a>，<a href="https://octo-models.github.io/">Octo 项目页</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>pi0：VLA flow model 与动作分布建模</summary>
+        <div class="details-body">
+          <p><b>为什么要读：</b>pi0 是通用机器人控制的强代表，使用 flow matching 生成连续动作，适合和 GigaWorld-Policy 的 action-centered WAM 对照。</p>
+          <p><b>核心理解：</b>复杂操作往往存在多峰动作分布，flow / diffusion 路线比单点回归更适合表达多个合理动作。但部署时要关注推理延迟、控制频率和动作平滑。</p>
+          <p><b>面试讲法：</b>“pi0 给我的启发是，大模型 policy 不只是分类下一个 token，也可以把连续动作分布作为生成对象。和 GigaWorld-Policy 对比，一个更强调 flow action generation，一个更强调世界模型动态约束下的动作中心预测。”</p>
+          <p class="small">来源：<a href="https://arxiv.org/abs/2410.24164">arXiv:2410.24164</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>RoboTwin 2.0：数据生成和 benchmark 如何服务双臂操作</summary>
+        <div class="details-body">
+          <p><b>为什么要读：</b>极佳视界招聘中提到 benchmark，RoboTwin 2.0 是理解数据生成、domain randomization、双臂评测的好材料。</p>
+          <p><b>核心理解：</b>它把对象库、任务代码生成、仿真闭环修正和多维 domain randomization 组合起来，目标是提高双臂操作的数据规模和鲁棒性。</p>
+          <p><b>面试讲法：</b>“benchmark 不能只给一个平均成功率。RoboTwin 这种数据生成和评测体系提醒我，要按 clutter、lighting、background、tabletop、language 等维度切片，才能知道模型到底怕什么。”</p>
+          <p class="small">来源：<a href="https://arxiv.org/abs/2506.18088">arXiv:2506.18088</a>，<a href="https://robotwin-platform.github.io/">RoboTwin 项目页</a></p>
+        </div>
+      </details>
+    </section>
+
+    <section class="block" id="source">
+      <h2>4. 本地源码阅读路线</h2>
+      <table>
+        <thead><tr><th>仓库</th><th>本地路径</th><th>优先阅读</th><th>面试表达</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>GigaWorld-0</td>
+            <td><a href="../../_external_refs/github_interview_repos/giga-world-0/README.md">giga-world-0</a></td>
+            <td>`README.md`、`scripts/pack_data.py`、`scripts/inference.py`、`configs/giga_world_0_video.py`</td>
+            <td>从数据打包、prompt embedding、训练配置到生成可视化，讲世界模型数据引擎。</td>
+          </tr>
+          <tr>
+            <td>GigaBrain-0</td>
+            <td><a href="../../_external_refs/github_interview_repos/giga-brain-0/README.md">giga-brain-0</a></td>
+            <td>`convert_from_hdf5.py`、`compute_norm_stats.py`、`train.py`、`inference_server.py`</td>
+            <td>从 LeRobot 格式、动作归一化、delta mask、server/client 讲 VLA 落地。</td>
+          </tr>
+          <tr>
+            <td>GigaWorld-Policy</td>
+            <td><a href="../../_external_refs/github_interview_repos/giga-world-policy/Readme.md">giga-world-policy</a></td>
+            <td>`compute_norm_stats.py`、`compute_t5_embedding.py`、`wa_pipeline.py`、`transformer_wa.py`</td>
+            <td>讲 action-centered WAM 如何降低部署推理开销。</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="quote">
+        复现目标不要定成“一天训出 SOTA”。更稳的是跑通最小链路：准备一小段数据，生成 norm stats，检查输入输出维度，跑 inference，记录失败点和下一步计划。
+      </div>
+    </section>
+
+    <section class="block" id="benchmark">
+      <h2>5. Benchmark 和数据闭环怎么讲</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Benchmark 设计模板</h3>
+          <p>任务：pick/place、fold、open/close、tool use、mobile manipulation。</p>
+          <p>泛化：物体、材质、光照、相机、桌面高度、语言表达。</p>
+          <p>指标：success、time、collision、retry、action smoothness、human intervention。</p>
+        </div>
+        <div class="card">
+          <h3>失败回灌模板</h3>
+          <p>失败切片 -> 原因归类 -> 补数据策略 -> 训练/后训练 -> 回归测试。</p>
+          <p>补数据可以是真实示教、世界模型生成、仿真 domain randomization 或偏好标签。</p>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>失败现象</th><th>可能原因</th><th>优先排查</th><th>补强方式</th></tr></thead>
+        <tbody>
+          <tr><td>新视角失败</td><td>感知分布不足</td><td>相机外参、crop、训练视角覆盖</td><td>view transfer、真实多相机数据、domain randomization</td></tr>
+          <tr><td>接触阶段失败</td><td>动作表示或控制问题</td><td>delta/absolute、夹爪语义、控制频率、延迟</td><td>短程接触示教、动作平滑、力/触觉信号</td></tr>
+          <tr><td>长程任务失败</td><td>状态维护和子目标问题</td><td>是否丢失已完成步骤、是否需要 task planning</td><td>embodied CoT、subgoal supervision、失败恢复策略</td></tr>
+          <tr><td>只在仿真好</td><td>sim-to-real gap</td><td>材质、光照、动力学、执行器延迟</td><td>真实校准数据、domain randomization、真机回归测试</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="block" id="qa">
+      <h2>6. 高频面试问答</h2>
+      <details open>
+        <summary>为什么你想来极佳视界？</summary>
+        <div class="details-body">
+          <p>我最关注的是它把世界模型、VLA 基模、本体和场景放到同一个闭环里。具身智能如果只做 policy，会卡在真实数据稀缺；如果只做生成或仿真，又可能离真实控制太远。GigaWorld 到 GigaBrain 这条线正好在解决“如何用世界模型提高数据效率，再用真实 benchmark 约束落地效果”。我之前做过机器人闭环，也做过 Agent/RAG 工程，所以希望把这两类经验用在基模训练、数据闭环和评测体系上。</p>
+        </div>
+      </details>
+      <details>
+        <summary>世界模型和 VLA 的关系是什么？</summary>
+        <div class="details-body">
+          <p>VLA 是执行模型，目标是从观测和指令输出动作；世界模型更像环境和数据引擎，目标是预测或生成物理交互过程。世界模型可以给 VLA 生成训练数据，也可以在后训练中提供低风险试错环境，还可以在规划时预测动作后果。但它必须被真实评测约束，否则生成数据可能污染 policy。</p>
+        </div>
+      </details>
+      <details>
+        <summary>预训练和后训练如何分工？</summary>
+        <div class="details-body">
+          <p>预训练解决通用性，让模型见过足够多任务、物体、视角和动作模式；后训练解决可执行性，让模型适配当前机器人动作空间、控制频率、相机位置和安全约束。具身模型后训练不能只看 loss，还要看真机成功率、碰撞、重试和动作平滑。</p>
+        </div>
+      </details>
+      <details>
+        <summary>如果 benchmark 成功率低，你怎么排查？</summary>
+        <div class="details-body">
+          <p>先做切片分析，按任务、物体、视角、语言、动作阶段看失败集中在哪里。然后做三类 sanity check：数据 schema 是否错，包括 joint order、delta/absolute、归一化；观测是否错，包括 crop、相机外参、深度质量；控制是否错，包括频率、延迟、限速、action queue。最后再判断是不是模型能力问题。</p>
+        </div>
+      </details>
+      <details>
+        <summary>你会怎么做一个最小复现？</summary>
+        <div class="details-body">
+          <p>我会选 GigaBrain-0 的最小链路：准备一小段 LeRobot 格式数据，跑 `compute_norm_stats.py`，检查 action dim、delta mask、embodiment id，再跑一次 inference 或 server/client。复现目标不是马上训出好模型，而是确认数据到动作的工程路径可解释、可记录、可复盘。</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="block" id="script">
+      <h2>7. 最后背诵稿</h2>
+      <h3>30 秒版</h3>
+      <div class="quote">
+        我关注极佳视界，是因为它的路线把世界模型、VLA 和机器人本体放在同一个闭环里。具身智能的难点不是单点模型，而是数据怎么扩、policy 怎么落地、benchmark 怎么发现短板。我之前既做过机器人闭环，也做过大模型 Agent，所以希望把这两类经验用在具身基模的数据、训练和评测体系上。
+      </div>
+      <h3>2 分钟版</h3>
+      <div class="quote">
+        我的背景可以分成三块。第一块是真实机器人闭环，我做过触觉分拣、机械臂控制和传感器相关项目，比较熟悉数据采集、标定、模型输出接控制器以及真机失败复盘。第二块是大模型和 Agent 工程，我做过 RAG、工具调用、任务拆解和状态维护，理解 LLM 从“会回答”到“能执行”的工程差距。第三块是最近我系统补了具身基模方向，重点读了 Open X-Embodiment、OpenVLA、Octo、pi0，以及极佳视界的 GigaWorld-0、GigaBrain-0、GigaWorld-Policy。
+        <br /><br />
+        我对极佳视界最感兴趣的是它不是只做 VLA policy，而是把世界模型、具身大脑、本体和场景放进同一个闭环。我的理解是，GigaWorld 解决数据效率和泛化覆盖，GigaBrain 把这些数据转成可执行 policy，benchmark 和真实机器人再反向暴露失败模式。这个闭环非常适合我这种同时有机器人系统和大模型工程经验的人。我希望参与数据 schema、训练/后训练、评测切片、失败样本挖掘和部署链路这些真正决定模型落地效果的工作。
+      </div>
+      <h3>反问</h3>
+      <ol>
+        <li>团队现在更缺预训练、后训练、数据闭环还是 benchmark 的人？</li>
+        <li>GigaWorld 生成数据进入 GigaBrain 训练前，会做哪些数据质量过滤？</li>
+        <li>后训练阶段是否会使用世界模型做 RL 或失败样本扩增？</li>
+        <li>真实机器人 benchmark 的任务切片和指标是如何设计的？</li>
+        <li>杭州团队和北京团队在数据、训练平台、机器人本体、场景落地上的协作方式是什么？</li>
+      </ol>
+    </section>
+
+    <section class="block" id="sources">
+      <h2>8. 资料来源</h2>
+      <ul>
+        <li>极佳视界官网：<a href="https://gigaai.cc/about">https://gigaai.cc/about</a></li>
+        <li>GigaWorld-0 论文：<a href="https://arxiv.org/abs/2511.19861">https://arxiv.org/abs/2511.19861</a>；源码：<a href="https://github.com/open-gigaai/giga-world-0">open-gigaai/giga-world-0</a></li>
+        <li>GigaBrain-0 论文：<a href="https://arxiv.org/abs/2510.19430">https://arxiv.org/abs/2510.19430</a>；源码：<a href="https://github.com/open-gigaai/giga-brain-0">open-gigaai/giga-brain-0</a></li>
+        <li>GigaWorld-Policy 论文：<a href="https://arxiv.org/abs/2603.17240">https://arxiv.org/abs/2603.17240</a>；源码：<a href="https://github.com/open-gigaai/giga-world-policy">open-gigaai/giga-world-policy</a></li>
+        <li>Open X-Embodiment / RT-X：<a href="https://arxiv.org/abs/2310.08864">https://arxiv.org/abs/2310.08864</a></li>
+        <li>OpenVLA：<a href="https://arxiv.org/abs/2406.09246">https://arxiv.org/abs/2406.09246</a>；项目页：<a href="https://openvla.github.io/">https://openvla.github.io/</a></li>
+        <li>Octo：<a href="https://arxiv.org/abs/2405.12213">https://arxiv.org/abs/2405.12213</a>；项目页：<a href="https://octo-models.github.io/">https://octo-models.github.io/</a></li>
+        <li>pi0：<a href="https://arxiv.org/abs/2410.24164">https://arxiv.org/abs/2410.24164</a></li>
+        <li>RoboTwin 2.0：<a href="https://arxiv.org/abs/2506.18088">https://arxiv.org/abs/2506.18088</a>；项目页：<a href="https://robotwin-platform.github.io/">https://robotwin-platform.github.io/</a></li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

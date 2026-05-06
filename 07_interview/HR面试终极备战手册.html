@@ -1,0 +1,3441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR面试终极备战手册 — 韩超越 | 哈啰·西湖·地瓜</title>
+<style>
+:root {
+  --bg: #0f0f0f;
+  --card: #1a1a2e;
+  --card2: #16213e;
+  --accent: #00d2ff;
+  --accent2: #7b2ff7;
+  --accent3: #ff6b6b;
+  --text: #e0e0e0;
+  --text2: #a0a0a0;
+  --green: #00e676;
+  --orange: #ffab40;
+  --border: #2a2a4a;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  font-size: 15px;
+}
+/* 顶部导航 */
+.topnav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(15,15,15,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 20px; height: 52px;
+  overflow-x: auto;
+}
+.topnav a {
+  color: var(--text2); text-decoration: none; font-size: 13px;
+  padding: 8px 14px; white-space: nowrap; border-radius: 6px;
+  transition: all 0.2s;
+}
+.topnav a:hover, .topnav a.active {
+  color: var(--accent); background: rgba(0,210,255,0.1);
+}
+.topnav .brand {
+  color: var(--accent); font-weight: 700; font-size: 15px;
+  margin-right: 16px;
+}
+/* 侧边目录 */
+.sidebar {
+  position: fixed; left: 0; top: 52px; bottom: 0; width: 240px;
+  background: var(--card); border-right: 1px solid var(--border);
+  overflow-y: auto; padding: 16px 0; z-index: 50;
+  transition: transform 0.3s;
+}
+.sidebar.hidden { transform: translateX(-240px); }
+.sidebar a {
+  display: block; padding: 8px 20px; color: var(--text2);
+  text-decoration: none; font-size: 13px; border-left: 3px solid transparent;
+  transition: all 0.2s;
+}
+.sidebar a:hover, .sidebar a.active {
+  color: var(--accent); background: rgba(0,210,255,0.05);
+  border-left-color: var(--accent);
+}
+.sidebar .section-title {
+  padding: 12px 20px 4px; color: var(--accent2); font-size: 11px;
+  text-transform: uppercase; letter-spacing: 1px; font-weight: 700;
+}
+/* 切换按钮 */
+.sidebar-toggle {
+  background: none; border: 1px solid var(--border); color: var(--text2);
+  width: 32px; height: 32px; border-radius: 6px; cursor: pointer;
+  font-size: 16px; margin-right: 12px; flex-shrink: 0;
+  transition: all 0.2s; line-height: 1;
+}
+.sidebar-toggle:hover { color: var(--accent); border-color: var(--accent); }
+/* 主内容 */
+.main {
+  margin-left: 240px; margin-top: 52px; padding: 30px 40px 80px;
+  width: calc(100% - 240px); max-width: 960px;
+  transition: margin-left 0.3s, width 0.3s;
+  box-sizing: border-box;
+}
+.main.expanded {
+  margin-left: 0; width: 100%;
+}
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-240px); }
+  .main { margin-left: 0; width: 100%; padding: 20px 16px 60px; }
+}
+/* 通用卡片 */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.card-accent { border-left: 4px solid var(--accent); }
+.card-warn { border-left: 4px solid var(--orange); }
+.card-danger { border-left: 4px solid var(--accent3); }
+.card-success { border-left: 4px solid var(--green); }
+/* 标题 */
+h1 { font-size: 28px; color: #fff; margin-bottom: 8px; }
+h2 { font-size: 22px; color: var(--accent); margin: 40px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+h3 { font-size: 17px; color: #fff; margin: 24px 0 12px; }
+h4 { font-size: 15px; color: var(--accent2); margin: 16px 0 8px; }
+/* 表格 */
+table {
+  width: 100%; border-collapse: collapse; margin: 12px 0;
+  font-size: 14px;
+}
+th { background: var(--card2); color: var(--accent); text-align: left; padding: 10px 14px; }
+td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+tr:hover td { background: rgba(0,210,255,0.03); }
+/* 引用块=讲稿 */
+blockquote {
+  background: linear-gradient(135deg, rgba(0,210,255,0.08), rgba(123,47,247,0.05));
+  border-left: 4px solid var(--accent);
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  margin: 12px 0;
+  font-size: 15px;
+  line-height: 2;
+}
+blockquote strong { color: var(--accent); }
+blockquote em { color: var(--orange); font-style: normal; }
+/* 标签 */
+.tag {
+  display: inline-block; padding: 2px 10px; border-radius: 12px;
+  font-size: 12px; margin: 2px 4px 2px 0;
+}
+.tag-blue { background: rgba(0,210,255,0.15); color: var(--accent); }
+.tag-purple { background: rgba(123,47,247,0.15); color: var(--accent2); }
+.tag-green { background: rgba(0,230,118,0.15); color: var(--green); }
+.tag-orange { background: rgba(255,171,64,0.15); color: var(--orange); }
+.tag-red { background: rgba(255,107,107,0.15); color: var(--accent3); }
+/* 折叠 */
+details {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+details summary {
+  padding: 12px 16px;
+  cursor: pointer; font-weight: 600;
+  color: #fff;
+  user-select: none;
+}
+details summary:hover { color: var(--accent); }
+details[open] summary { border-bottom: 1px solid var(--border); }
+details .inner { padding: 16px; }
+pre {
+  background: #0b1220;
+  color: #d9e7ff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 12px 0;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.65;
+}
+code {
+  font-family: Consolas, Monaco, 'Courier New', monospace;
+}
+/* 链接 */
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a[target="_blank"]::after { content: " ↗"; font-size: 11px; }
+/* 进度条 */
+.progress-bar {
+  height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;
+  margin: 8px 0;
+}
+.progress-fill {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+/* 对比表 */
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0; }
+@media (max-width: 600px) { .vs { grid-template-columns: 1fr; } }
+/* 工具提示 */
+.tip {
+  position: relative; border-bottom: 1px dashed var(--accent);
+  cursor: help;
+}
+.tip:hover::after {
+  content: attr(data-tip);
+  position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+  background: var(--card2); color: var(--text); font-size: 12px;
+  padding: 6px 10px; border-radius: 6px; white-space: nowrap;
+  border: 1px solid var(--border); z-index: 10;
+}
+/* 快查表 */
+.quick-ref {
+  display: grid; grid-template-columns: 200px 1fr; gap: 0;
+  border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  margin: 12px 0; font-size: 14px;
+}
+.quick-ref .label {
+  background: var(--card2); padding: 8px 14px; font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+.quick-ref .value {
+  padding: 8px 14px; border-bottom: 1px solid var(--border);
+}
+/* 搜索 */
+.search-box {
+  width: 100%; padding: 10px 16px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--text); font-size: 14px; margin-bottom: 20px;
+}
+.search-box:focus { outline: none; border-color: var(--accent); }
+.hidden-by-search { display: none !important; }
+/* 打印 */
+@media print {
+  .topnav, .sidebar { display: none !important; }
+  .main { margin: 0; max-width: 100%; }
+  body { background: #fff; color: #000; font-size: 12px; }
+  .card { border: 1px solid #ddd; break-inside: avoid; }
+  blockquote { background: #f5f5f5; border-left-color: #333; }
+}
+</style>
+<style id="interlink-hub-style">
+.interlink-hub{position:fixed;right:18px;bottom:18px;z-index:9999;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 36px);font-family:"Aptos","PingFang SC","Microsoft YaHei",sans-serif}
+.interlink-hub a{display:inline-flex;align-items:center;padding:8px 10px;border-radius:8px;border:1px solid rgba(14,105,113,.28);background:rgba(255,255,255,.94);color:#0e6971!important;text-decoration:none!important;font-size:13px;font-weight:800;box-shadow:0 10px 24px rgba(25,43,54,.12);backdrop-filter:blur(10px)}
+.interlink-hub a:hover{border-color:rgba(14,105,113,.55);background:#f5fbfa}
+@media print{.interlink-hub{display:none!important}}
+</style>
+</head>
+<body>
+<div class="interlink-hub" data-interlink-hub><a href="./面试知识库_互跳总入口.html">知识库总入口</a><a href="./诺因拓竹_VLA大模型_面试知识库/诺因拓竹_VLA大模型_面试备战总手册.html">诺因/拓竹总手册</a></div>
+
+
+<!-- 顶部导航 -->
+<nav class="topnav">
+  <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" title="切换侧边栏 (S)">☰</button>
+  <span class="brand">🎯 HR面试备战</span>
+  <a href="#company">公司速查</a>
+  <a href="#self-intro">自我介绍</a>
+  <a href="#projects">项目故事</a>
+  <a href="#hr-qa">HR问答48题</a>
+  <a href="#stress">压力面</a>
+  <a href="#salary">谈薪攻略</a>
+  <a href="#vla">VLA前沿</a>
+  <a href="#target-role">西湖岗位</a>
+  <a href="#target-role-digua">地瓜岗位</a>
+  <a href="#digua-tech">地瓜技术面</a>
+  <a href="#slam-appendix">SLAM补充</a>
+  <a href="#embodied-frontier">具身前沿</a>
+  <a href="#checklist">Checklist</a>
+</nav>
+
+<!-- 侧边目录 -->
+<aside class="sidebar" id="sidebar">
+  <div class="section-title">公司背景</div>
+  <a href="#company-hello">哈啰出行</a>
+  <a href="#company-westlake">西湖机器人</a>
+  <a href="#company-milab">MiLAB实验室</a>
+  <a href="#company-digua">地瓜机器人</a>
+  <a href="#company-compare">多线对比</a>
+  <div class="section-title">讲稿</div>
+  <a href="#self-intro">自我介绍×5版</a>
+  <a href="#project-1">项目①磁触觉传感器</a>
+  <a href="#project-2">项目②具身智能机械臂</a>
+  <a href="#project-3">项目③RAG Agent</a>
+  <a href="#project-4">项目④无人机麦田</a>
+  <a href="#project-5">项目⑤SLAM机器人</a>
+  <a href="#slam-appendix">SLAM技术补充</a>
+  <a href="#embodied-frontier">具身前沿补充</a>
+  <a href="#project-intern">实习·山主机器人</a>
+  <div class="section-title">HR问答</div>
+  <a href="#hr-qa">48题完整题库</a>
+  <a href="#stress">压力面应对</a>
+  <a href="#reverse-qa">反问环节</a>
+  <div class="section-title">谈薪</div>
+  <a href="#salary">策略与话术</a>
+  <a href="#salary-numbers">数字填写区</a>
+  <div class="section-title">技术储备</div>
+  <a href="#vla">VLA模型前沿</a>
+  <a href="#milab-papers">MiLAB论文速读</a>
+  <a href="#target-role">西湖岗位分析</a>
+  <a href="#target-role-digua">地瓜岗位分析</a>
+  <a href="#digua-tech-urgent">紧急补充</a>
+  <a href="#digua-tech-detail">细节扩展</a>
+  <a href="#digua-tech-stories">项目故事映射</a>
+  <a href="#digua-jd-real">真实JD拆解</a>
+  <a href="#digua-soft">软素质考点</a>
+  <a href="#digua-foundation">基础复习清单</a>
+  <a href="#digua-tech">地瓜技术面模块</a>
+  <a href="#digua-tech-match">岗位匹配映射</a>
+  <a href="#digua-tech-questions">项目深挖题库</a>
+  <a href="#digua-tech-knowledge">知识地图</a>
+  <a href="#digua-tech-opensource">开源生态速查</a>
+  <a href="#glossary">专业术语速查</a>
+  <div class="section-title">工具</div>
+  <a href="#checklist">面试前Checklist</a>
+  <a href="#quick-card">关键话术速查</a>
+</aside>
+
+<!-- 主内容 -->
+<div class="main">
+
+<h1>HR面试终极备战手册</h1>
+<p style="color:var(--text2);margin-bottom:30px;">哈啰出行 · 智驾系统工程师 &nbsp;|&nbsp; 西湖机器人 · 具身智能算法工程师 &nbsp;|&nbsp; 地瓜机器人 · 具身智能 / 端到端智驾<br>
+<span style="color:var(--accent);">韩超越</span> · 浙江大学2026届硕士 · 机械工程 · 导师：平建峰教授（杰青）<br>
+更新日期：2026年4月14日</p>
+
+<input type="text" class="search-box" id="searchBox" placeholder="🔍 输入关键词搜索（如：薪资、职业规划、触觉、VLA…）" oninput="doSearch(this.value)">
+
+<!-- ========== 第一章：公司背景速查 ========== -->
+<h2 id="company">第一章：公司背景速查</h2>
+
+<!-- 哈啰出行 -->
+<h3 id="company-hello">🚲 哈啰出行（Hello Inc.）</h3>
+<div class="card card-accent">
+<div class="quick-ref">
+  <div class="label">全称</div><div class="value">上海哈啰普惠科技有限公司</div>
+  <div class="label">总部</div><div class="value"><strong>上海</strong></div>
+  <div class="label">成立</div><div class="value">2016年（原哈啰单车）</div>
+  <div class="label">员工</div><div class="value">5000+人</div>
+  <div class="label">融资</div><div class="value">15轮融资：蚂蚁集团、宁德时代、春华资本等</div>
+  <div class="label">主营</div><div class="value">共享单车/电动车、顺风车、四轮出行、小哈换电、Robotaxi（2025年入局）</div>
+  <div class="label">上市</div><div class="value">2021年曾提交纳斯达克招股书后撤回，IPO持续推进中</div>
+  <div class="label">智驾业务</div><div class="value">2025年6月正式入局Robotaxi，蚂蚁+宁德时代联合加持；两轮IoT智能化持续迭代</div>
+  <div class="label">技术标签</div><div class="value">
+    <span class="tag tag-blue">IoT</span>
+    <span class="tag tag-blue">AI感知</span>
+    <span class="tag tag-purple">Robotaxi</span>
+    <span class="tag tag-green">智能硬件</span>
+    <span class="tag tag-orange">出行大数据</span>
+  </div>
+  <div class="label">你要知道</div><div class="value" style="color:var(--orange);">智驾是<strong>新业务线</strong>，早期参与者成长空间大但有业务调整风险。智驾系统工程师偏全栈，涉及感知集成+系统联调+数据Pipeline。</div>
+  <div class="label">官网</div><div class="value"><a href="https://www.hello-inc.com" target="_blank">hello-inc.com</a> &nbsp; <a href="https://www.helloglobal.com" target="_blank">helloglobal.com</a></div>
+</div>
+
+<h4>面试必背加分句（哈啰版）</h4>
+<blockquote>
+"我关注到哈啰去年正式入局Robotaxi赛道，蚂蚁和宁德时代的加持说明公司对这条线是认真的。我硕士做的是<strong>传感器融合+AI感知+闭环控制</strong>的全链路，和智驾系统里<strong>感知→融合→决策→执行</strong>的Pipeline高度一致。加入一个从两轮IoT跨越到四轮自动驾驶的团队，我觉得是最能发挥我全栈能力的地方。"
+</blockquote>
+</div>
+
+<!-- 西湖机器人 -->
+<h3 id="company-westlake">🤖 西湖机器人（Westlake Robotics）</h3>
+<div class="card card-accent">
+<div class="quick-ref">
+  <div class="label">全称</div><div class="value">西湖机器人科技（杭州）有限公司</div>
+  <div class="label">总部</div><div class="value"><strong>杭州</strong></div>
+  <div class="label">成立</div><div class="value">2023年12月</div>
+  <div class="label">员工</div><div class="value">50-150人（快速扩张中）</div>
+  <div class="label">融资</div><div class="value">天使+轮共计<strong>近亿元</strong>（2025.1）：晶科CVC金能基金、犇驰资本领投，天使湾创投跟投</div>
+  <div class="label">创始人</div><div class="value"><strong>王东林</strong>教授 — 西湖大学AI系副主任，<a href="https://milab.westlake.edu.cn" target="_blank">MiLAB实验室</a>主任，国家科技创新2030重大项目首席科学家，134+论文（ICML/ICLR/NeurIPS/CVPR/RSS...）</div>
+  <div class="label">CEO</div><div class="value"><strong>杜海涛</strong>（释空）— 原阿里巴巴AI Lab总经理，<a href="https://baike.baidu.com/item/%E5%A4%A9%E7%8C%AB%E7%B2%BE%E7%81%B5" target="_blank">天猫精灵</a>核心创始人，连续创业孵化2家独角兽</div>
+  <div class="label">首席科学家</div><div class="value"><strong>张岳</strong>教授 — 西湖大学工学院副院长，牛津博士，NLP领域大牛，ACL/EMNLP程序委员会主席</div>
+  <div class="label">主营</div><div class="value">端到端大小脑具身大模型、四足机器人、人形机器人、通用机器人AGI</div>
+  <div class="label">核心技术</div><div class="value">
+    <span class="tag tag-blue">端到端VLA</span>
+    <span class="tag tag-blue">深度强化学习</span>
+    <span class="tag tag-purple">GAE身外化身系统</span>
+    <span class="tag tag-green">柔性物体操作</span>
+    <span class="tag tag-orange">全身运动轨迹数据库</span>
+  </div>
+  <div class="label">代表成果</div><div class="value"><strong>GAE身外化身系统</strong>（全球领先）、<strong>长程丝滑泛化的柔性物体操作</strong> — 引起海内外广泛关注</div>
+  <div class="label">落地场景</div><div class="value">科研、新能源、地产物业、物流、畜牧养殖、汽车等</div>
+  <div class="label">资质荣誉</div><div class="value">国家高新技术企业、浙江省专精特新、2025杭州领军型创业团队、中国最具成长潜力机器人TOP30、福布斯中国AI新锐Top50、服务杭州亚运会获CCTV/人民日报报道</div>
+  <div class="label">团队来源</div><div class="value">华为、阿里巴巴、清华、<strong>浙大</strong>、北理工、西湖大学</div>
+  <div class="label">官网/实验室</div><div class="value"><a href="https://milab.westlake.edu.cn" target="_blank">MiLAB主页</a> &nbsp; <a href="https://github.com/OpenHelix-Team" target="_blank">OpenHelix (GitHub)</a></div>
+  <div class="label">招聘岗位</div><div class="value">具身智能算法工程师、具身智能数据工程师、深度强化学习算法工程师、C++嵌软工程师、虚幻引擎开发等</div>
+</div>
+
+<h4>面试必背加分句（西湖机器人版）</h4>
+<blockquote>
+"我非常认同西湖机器人'<strong>一个大模型+全感知理解+适配多形态本体</strong>'的技术路线。我仔细看了MiLAB近两年的工作——从<strong>QUAR-VLA</strong>（ECCV 2024）到<strong>Long-VLA</strong>（CoRL 2025）再到<strong>HiF-VLA</strong>（CVPR 2026），VLA模型体系已经非常成熟了。我硕士做的是<strong>触觉感知这个具体模态上的全链路闭环</strong>，但我希望跳到更大的系统层面——从单一传感器扩展到<strong>全身多模态感知</strong>，从单一任务到<strong>长程泛化操作</strong>。同时我的强化学习基础和工程部署能力可以直接衔接贵司的技术栈。"
+</blockquote>
+</div>
+
+<!-- MiLAB实验室 -->
+<h3 id="company-milab">🧠 MiLAB · 西湖大学机器智能实验室</h3>
+<div class="card">
+<p>理解MiLAB = 理解西湖机器人的技术底座。面试时展示对实验室的了解会<strong>大幅加分</strong>。</p>
+<table>
+<tr><th>维度</th><th>详情</th></tr>
+<tr><td>全称</td><td>Machine Intelligence Laboratory (MiLAB)</td></tr>
+<tr><td>PI（首席研究员）</td><td><strong>王东林</strong> — 西安交大本硕 → 卡尔加里大学PhD → 纽约理工副教授 → 2017年加入西湖大学（工学院首位全职教师）</td></tr>
+<tr><td>研究方向</td><td>① 深度强化学习理论<br>② 深度元学习理论<br>③ 机器人行为智能（VLA / 具身智能）</td></tr>
+<tr><td>论文产出</td><td><strong>134+篇</strong>论文（含MiLAB期间），覆盖ICML×8, ICLR×5, NeurIPS×4, CVPR×7, AAAI×12, CoRL, RSS, ECCV, ICCV...</td></tr>
+<tr><td>授权专利</td><td>12项国家发明专利（含类脑RL自动驾驶、四足机器人RL控制等）</td></tr>
+<tr><td>VLA论文线</td><td>QUAR-VLA→GeRM→VLAS→Long-VLA→VLA-Adapter→ReconVLA→HiF-VLA→CUBic→OpenHelix→Fast-dVLA→MMaDA-VLA... <strong>共计20+篇VLA相关</strong></td></tr>
+<tr><td>核心成员</td><td>丁鹏翔（VLA方向核心）、赵涵、宋文轩、吕尚可（四足控制）、张洪银（RL+VLA）等</td></tr>
+<tr><td>主页</td><td><a href="https://milab.westlake.edu.cn" target="_blank">milab.westlake.edu.cn</a></td></tr>
+</table>
+</div>
+
+<!-- 地瓜机器人 -->
+<h3 id="company-digua">🍠 地瓜机器人（D-Robotics / Horizon Robotics子公司）</h3>
+<div class="card card-accent">
+<div class="quick-ref">
+  <div class="label">全称</div><div class="value">深圳地瓜机器人有限公司（地平线全资子公司）</div>
+  <div class="label">母公司</div><div class="value"><strong>地平线（Horizon Robotics）</strong> — 港交所上市（HK:9660，2024年10月IPO）</div>
+  <div class="label">总部</div><div class="value"><strong>深圳</strong>（母公司北京）</div>
+  <div class="label">成立</div><div class="value">2024年1月（地平线分拆AIoT团队独立运营）</div>
+  <div class="label">注册资本</div><div class="value"><strong>2亿美元</strong></div>
+  <div class="label">CEO</div><div class="value"><strong>王丛</strong></div>
+  <div class="label">创始人/母公司</div><div class="value"><strong>余凯</strong> — 前百度IDL（深度学习实验室）创始人，NeurIPS/ICML领域专家；2015年创立地平线，率先提出AI芯片+自动驾驶路线</div>
+  <div class="label">员工</div><div class="value">地平线集团4000+人，70%硕博，1500+智驾研发</div>
+  <div class="label">主营</div><div class="value">机器人智能计算平台：旭日系列芯片（机器人）+ 征程系列芯片（智驾）；RDK开发者套件；具身智能全场景方案</div>
+  <div class="label">核心技术</div><div class="value">
+    <span class="tag tag-blue">BPU智能计算架构</span>
+    <span class="tag tag-blue">端到端自动驾驶</span>
+    <span class="tag tag-purple">征程6/SuperDrive</span>
+    <span class="tag tag-green">旭日5/RDK S100</span>
+    <span class="tag tag-orange">软硬协同量化部署</span>
+  </div>
+  <div class="label">芯片产品线</div><div class="value">
+    <strong>征程系列（智驾）</strong>：征程2(J2)→征程3(J3)→征程5(J5)→<strong>征程6(J6)</strong>，搭载BPU Nash架构，专为端到端设计<br>
+    <strong>旭日系列（机器人）</strong>：旭日5芯片 + RDK X3(5TOPS) / RDK X5(10TOPS) / RDK Ultra(96TOPS) / <strong>RDK S100(80-128TOPS)</strong>
+  </div>
+  <div class="label">量产成绩</div><div class="value">累计交付<strong>600万+</strong>颗车载智能芯片，覆盖理想、比亚迪、长安、大众等30+车企</div>
+  <div class="label">学术积累</div><div class="value">
+    <strong>CVPR 2023最佳论文</strong> — UniAD（端到端自动驾驶大模型）<br>
+    <strong>Waymo挑战赛5项世界冠军</strong>；Sparse4D在nuScenes公开榜第一<br>
+    大量端到端、感知、VLA方向论文产出
+  </div>
+  <div class="label">融资/上市</div><div class="value">地平线2024年10月港交所IPO（股票代码<strong>9660.HK</strong>）；此前累计融资超30亿美元，投资方包括英特尔、SK海力士、星宇股份、比亚迪等</div>
+  <div class="label">开发者生态</div><div class="value">地瓜机器人开发者社区（developer.d-robotics.cc）、GitHub开源仓库、TogetheROS™机器人操作系统、NodeHub应用中心</div>
+  <div class="label">你要知道</div><div class="value" style="color:var(--orange);">
+    地瓜机器人 = 地平线的<strong>机器人+IoT芯片业务线</strong>，独立团队独立品牌。岗位分两条线：<br>
+    ① <strong>应用算法部（深圳）</strong>— 偏具身智能落地，做机器人端的感知/规划/VLA部署<br>
+    ② <strong>数据驱动部（上海）</strong>— 偏智驾端到端大模型，做VLA/Diffusion/数据闭环<br>
+    核心优势是<strong>自研芯片+自研算法+量产落地</strong>三位一体，算法最终要跑在自家BPU上。
+  </div>
+  <div class="label">官网</div><div class="value"><a href="https://www.d-robotics.cc" target="_blank">d-robotics.cc（地瓜）</a> &nbsp; <a href="https://d-robotics.cc/aboutDg" target="_blank">About 地瓜</a> &nbsp; <a href="https://www.horizon.auto" target="_blank">horizon.auto（地平线）</a> &nbsp; <a href="https://developer.d-robotics.cc" target="_blank">开发者社区</a></div>
+</div>
+
+<h4>面试必背加分句（地瓜机器人·具身智能版）</h4>
+<blockquote>
+"我非常认同地瓜机器人'<strong>不造整机造大脑</strong>'的定位——做机器人最核心的智能计算底座。我在做具身智能机械臂项目时就体会到，算法能力和硬件约束必须同步考虑——从模型精度到推理延迟到真机稳定性，每一步都受限于计算平台。地瓜围绕旭日5和 RDK S100 / S100P 提供 <strong>80 / 128 TOPS</strong> 的具身计算平台，并把 BPU、TogetheROS.Bot、NodeHub 和开发工具链一起打包出来，这是真正让<strong>具身智能从demo走向量产</strong>的关键一环。我希望在这个平台上，把我的<strong>多模态感知+机器人系统部署</strong>能力和芯片性能做深度结合。"
+</blockquote>
+
+<h4>面试必背加分句（地瓜机器人·端到端智驾版）</h4>
+<blockquote>
+"地平线的技术路线让我最敬佩的是<strong>从第一天就坚定走软硬结合</strong>——从BPU Bernoulli到Bayes到Nash，每一代架构都在追赶算法前沿的需求。UniAD拿到CVPR 2023最佳论文说明团队在端到端上有世界级的认知和执行力。而现在征程6搭载BPU Nash，专为端到端全场景驾驶设计，这意味着<strong>算法和芯片在同一个公司内闭环迭代</strong>——这是其他纯算法公司做不到的。我做过从数据采集、模型训练到嵌入式部署的全流程，理解<strong>真实硬件约束下的算法优化</strong>，希望能在这条端到端路线上贡献力量。"
+</blockquote>
+</div>
+
+<!-- 多线对比 -->
+<h3 id="company-compare">⚡ 多线对比决策矩阵</h3>
+<div class="vs">
+<div class="card" style="border-top:3px solid var(--accent);">
+  <h4 style="margin-top:0;">哈啰 · 智驾系统工程师</h4>
+  <table>
+    <tr><td>城市</td><td>上海</td></tr>
+    <tr><td>公司阶段</td><td>成熟期（但智驾是新业务线）</td></tr>
+    <tr><td>薪资竞争力</td><td>⭐⭐⭐⭐ 大厂体系</td></tr>
+    <tr><td>技术深度</td><td>⭐⭐⭐ 系统集成为主</td></tr>
+    <tr><td>跳槽出路</td><td>⭐⭐⭐⭐⭐ 智驾赛道通用</td></tr>
+    <tr><td>稳定性</td><td>⭐⭐⭐ 新业务有调整风险</td></tr>
+    <tr><td>生活成本</td><td>🔴 上海高</td></tr>
+    <tr><td>你的底线</td><td style="color:var(--accent3);font-weight:700;">≥55W年包（纯base，不含绩效）</td></tr>
+  </table>
+</div>
+<div class="card" style="border-top:3px solid var(--accent2);">
+  <h4 style="margin-top:0;">西湖机器人 · 具身智能算法工程师</h4>
+  <table>
+    <tr><td>城市</td><td>杭州</td></tr>
+    <tr><td>公司阶段</td><td>早期（天使+轮，快速扩张）</td></tr>
+    <tr><td>薪资竞争力</td><td>⭐⭐⭐ 初创可能有期权</td></tr>
+    <tr><td>技术深度</td><td>⭐⭐⭐⭐⭐ VLA/RL前沿</td></tr>
+    <tr><td>跳槽出路</td><td>⭐⭐⭐⭐ 具身智能稀缺人才</td></tr>
+    <tr><td>稳定性</td><td>⭐⭐ 早期公司天然风险</td></tr>
+    <tr><td>生活成本</td><td>🟡 杭州中等</td></tr>
+    <tr><td>你的底线</td><td style="color:var(--accent3);font-weight:700;">≥50W年包（纯base，不含绩效）</td></tr>
+  </table>
+</div>
+</div>
+<div class="card" style="border-top:3px solid var(--green);">
+  <h4 style="margin-top:0;">地瓜机器人 · 具身智能高级算法工程师</h4>
+  <table>
+    <tr><td>城市</td><td>深圳（应用算法部）</td></tr>
+    <tr><td>公司阶段</td><td>成熟母体（港股上市）+ 独立新品牌</td></tr>
+    <tr><td>薪资竞争力</td><td>⭐⭐⭐⭐ 地平线体系，高于多数初创</td></tr>
+    <tr><td>技术深度</td><td>⭐⭐⭐⭐⭐ 自研芯片+VLA+机器人全栈</td></tr>
+    <tr><td>跳槽出路</td><td>⭐⭐⭐⭐⭐ 具身智能+芯片部署经验稀缺</td></tr>
+    <tr><td>稳定性</td><td>⭐⭐⭐⭐ 港股上市背书，独立运营有一定试错空间</td></tr>
+    <tr><td>生活成本</td><td>🔴 深圳高</td></tr>
+    <tr><td>你的底线</td><td style="color:var(--accent3);font-weight:700;">≥50W年包（地平线校招框架参考）</td></tr>
+    <tr><td>状态</td><td><span class="tag tag-green">处理中</span> 第1志愿</td></tr>
+  </table>
+</div>
+<div class="card" style="border-top:3px solid var(--orange);">
+  <h4 style="margin-top:0;">地瓜机器人 · 端到端智驾算法工程师（生成式/VLA）</h4>
+  <table>
+    <tr><td>城市</td><td>上海（数据驱动部）</td></tr>
+    <tr><td>公司阶段</td><td>成熟母体 + 端到端是核心战略方向</td></tr>
+    <tr><td>薪资竞争力</td><td>⭐⭐⭐⭐⭐ 专项人才计划，薪资上限高</td></tr>
+    <tr><td>技术深度</td><td>⭐⭐⭐⭐⭐ UniAD级别团队，VLA/Diffusion前沿</td></tr>
+    <tr><td>跳槽出路</td><td>⭐⭐⭐⭐⭐ 端到端+芯片部署=智驾最热方向</td></tr>
+    <tr><td>稳定性</td><td>⭐⭐⭐⭐ 核心业务线，战略级投入</td></tr>
+    <tr><td>生活成本</td><td>🔴 上海高</td></tr>
+    <tr><td>你的底线</td><td style="color:var(--accent3);font-weight:700;">≥55W年包（专项人才+上海成本）</td></tr>
+    <tr><td>状态</td><td><span class="tag tag-red">流程结束</span> 但知识体系仍要准备</td></tr>
+  </table>
+</div>
+</div>
+<div class="card card-warn">
+<strong>⚠️ 你的已签offer基准</strong>
+<table>
+<tr><td>公司</td><td><strong>东成机电（DCK）</strong> — 苏州 — 机器人与智能导航底盘（除草机器人为主）</td></tr>
+<tr><td>月base</td><td>3.35W/月</td></tr>
+<tr><td>年包</td><td><strong>48W+</strong></td></tr>
+<tr><td>违约金</td><td>3000元（极低）</td></tr>
+<tr><td>谈判策略</td><td>48W是你的<strong>锚定价</strong>。哈啰上海多15%→55W；西湖杭州至少平→50W</td></tr>
+</table>
+</div>
+
+
+<!-- ========== 第二章：自我介绍讲稿 ========== -->
+<h2 id="self-intro">第二章：自我介绍讲稿（5个版本）</h2>
+
+<details open>
+<summary>🅰️ 版本A：通用HR面（1.5分钟）</summary>
+<div class="inner">
+<blockquote>
+面试官您好，我是韩超越，浙江大学2026届硕士，机械工程专业，师从平建峰教授——<strong>国家杰青</strong>获得者。<br><br>
+我的研究方向是<strong>触觉传感与具身智能</strong>。硕士三年，我最核心的工作是<strong>从零开始独立设计了一款磁触觉传感器</strong>。这里面没有任何参考方案——从电路板设计、材料配比、磁化处理、数据采集软件开发、信号处理标定，到深度学习模型训练、最终部署到UR5机械臂上做闭环控制——<strong>全部是我一个人走通的</strong>。最终系统在88次连续抓取测试中达到97.77%的成功率，这套工作发表了<strong>8篇SCI论文</strong>。<br><br>
+学术之外，我也很注重工程落地。我在GitHub上<strong>独立开源了一套具身智能机械臂控制系统</strong>——用自然语言对它说话，它就能完成抓取任务。集成了大语言模型、语音识别、视觉检测、三维可视化。另外还做了RAG Agent智能客服系统，体现了我的系统架构能力。<br><br>
+本科期间我排名<strong>年级第一</strong>，获<strong>国家奖学金</strong>，主持了国家级和省级大创项目——无人机视觉检测和SLAM导航机器人。在山主机器人有研发实习经验，做的杂交水稻AI除杂机器人上了<strong>CCTV</strong>。<br><br>
+总结一下我的核心能力：<strong>从传感器硬件→数据处理→AI算法→机械臂部署→系统工程</strong>，是一个真正的全链路全栈选手。谢谢！
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>🅱️ 版本B：哈啰智驾定制版（1.5分钟）</summary>
+<div class="inner">
+<blockquote>
+面试官好，我叫韩超越，浙大2026届硕士。<br><br>
+我的研究核心是<strong>多传感器融合与AI感知部署</strong>。硕士课题是磁触觉传感器——我从<strong>电路板设计、磁性材料制备、ESP32数据采集、信号处理到深度学习模型训练部署</strong>全流程独立完成。有一个细节可以说明这个过程的复杂度：前三个月因为数据质量差，模型精度只有92%；后来我系统地设计了一套<strong>信号去噪→零漂校正→半自动标注</strong>的Pipeline，精度直接飙升到99.26%。这让我深刻理解了<em>"数据质量决定模型上限"</em>。<br><br>
+工程方面，我做过<strong>SLAM导航机器人</strong>，涉及激光雷达+IMU+轮式里程计的多源数据融合；做过<strong>无人机视觉检测</strong>，涉及图像采集、标注、目标检测模型训练到实际部署的完整数据闭环。这些经验和智能驾驶中的<strong>感知融合、数据闭环、系统集成</strong>是直接相通的。<br><br>
+选择哈啰，是因为公司在两轮IoT基础上向Robotaxi发力——从传感器阵列到整车系统联调，正好是我<strong>多传感器融合+AI部署+系统集成</strong>能力的最佳舞台。我希望成为早期参与者。谢谢！
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>🅲 版本C：西湖机器人定制版（1.5分钟）</summary>
+<div class="inner">
+<blockquote>
+面试官好，我是韩超越，浙大2026届硕士，师从平建峰教授。<br><br>
+我的方向是<strong>具身智能——从传感到感知到控制的全链路</strong>。硕士期间最核心的工作是<strong>完全自主设计了一款磁触觉传感器</strong>——从搭建三维标定平台、制备磁性电子皮肤材料、到PCB电路设计和焊接调试、ESP32采集程序开发、再到CNN-BiLSTM-Attention深度学习模型训练和UR5机械臂闭环部署——<strong>整个链条我一个人走了18个月</strong>。最终88次连续测试成功率97.77%，发了8篇SCI。<br><br>
+我还独立开源了一个<strong>具身智能机械臂全栈控制系统</strong>——大语言模型+视觉检测+语音交互驱动的自然语言抓取。这两个项目说明我不仅能做算法，<strong>也能做硬件，也能做系统</strong>。<br><br>
+我非常认同西湖机器人"<strong>端到端大模型+强化学习</strong>"的路线。我仔细看了MiLAB的VLA论文线——从QUAR-VLA到Long-VLA再到HiF-VLA，这是目前全球最完整的VLA研究脉络之一。我的工作是在<strong>触觉感知这个模态上做到了全链路闭环</strong>，但我希望跳到更大系统——从单一传感器到<strong>全身多模态感知</strong>、从单任务到<strong>长程泛化</strong>。西湖机器人正是做这件事的最好平台。谢谢！
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>🅳 版本D：地瓜机器人·具身智能定制版（1.5分钟）</summary>
+<div class="inner">
+<blockquote>
+面试官好，我叫韩超越，浙大2026届硕士，机械工程学院，师从平建峰教授（国家杰青）。<br><br>
+我的核心方向是<strong>具身智能——从传感器到感知到机器人执行的全链路</strong>。硕士最核心的项目是<strong>独立设计了一款磁触觉传感器系统</strong>。这不是只做算法——我从PCB电路设计、磁性材料制备、ESP32嵌入式采集开发、全部走到深度学习模型训练和UR5机械臂的闭环部署,整个链条走了18个月。最终88次连续分拣成功率97.77%，产出8篇SCI。<br><br>
+工程方面，我在GitHub上<strong>独立开源了一套具身智能机械臂系统</strong>——大语言模型驱动、语音+视觉+三维可视化全栈。这让我对<strong>多模态输入→机器人动作输出</strong>这条链有完整理解。另外做过无人机视觉检测、SLAM导航机器人，也有山主机器人的研发实习经验。<br><br>
+选择地瓜机器人，是因为贵司定位非常明确——<strong>不造整机造大脑</strong>。做具身智能不可能脱离硬件约束，而地瓜在旭日5+RDK S100上提供的高算力平台，加上BPU针对神经网络的专项优化，正是让算法<strong>从实验室走向量产</strong>的关键。我希望在这里把我的多模态感知和系统部署能力，和真实芯片平台做深度结合。谢谢！
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>🅴 版本E：地瓜机器人·端到端智驾定制版（1.5分钟）</summary>
+<div class="inner">
+<blockquote>
+面试官好，我叫韩超越，浙大2026届硕士。<br><br>
+我的研究方向是<strong>多传感器融合与AI感知部署</strong>。硕士课题是磁触觉传感器——从硬件设计到数据采集到深度学习到机械臂部署全链路独立完成。这个过程让我深刻理解一件事：<strong>算法的性能上限，往往不是模型结构决定的，而是数据质量和部署约束决定的</strong>。<br><br>
+在工程项目中，我做过无人机视觉检测，完整走了从<strong>多传感器数据采集→标注→模型训练→嵌入式部署</strong>的闭环；做过SLAM导航机器人，涉及激光雷达+IMU+轮式里程计的多源融合；还做了RAG Agent系统和具身机械臂系统，体现了我在软件架构和系统集成上的能力。<br><br>
+选择地平线的端到端岗位，因为我认为<strong>软硬结合是端到端真正落地的唯一路径</strong>。UniAD拿了CVPR最佳论文说明团队在算法上是世界级的；征程6搭载BPU Nash架构专为端到端设计，说明硬件也在同步进化。算法和芯片在同一家公司内闭环迭代——这是其他公司很难复制的优势。我的全链路工程经验——尤其是<strong>理解真实硬件约束下如何优化算法</strong>——能帮我快速融入这条技术路线。谢谢！
+</blockquote>
+</div>
+</details>
+
+<!-- ========== 第三章：项目故事 ========== -->
+<h2 id="projects">第三章：项目故事（每个项目完整STAR故事）</h2>
+<p style="color:var(--text2);">每个项目都有5层版本：<span class="tag tag-green">15秒速览</span> <span class="tag tag-blue">HR故事版（1分钟）</span> <span class="tag tag-purple">技术深度版（被追问用）</span> <span class="tag tag-orange">公司定制问法</span> <span class="tag tag-red">二层追问</span></p>
+
+<!-- 项目一 -->
+<h3 id="project-1">项目①：磁触觉传感器与自动分拣系统 <span class="tag tag-red">核心项目</span></h3>
+
+<details open>
+<summary>📖 HR故事版：「从零开始做机器人触觉皮肤」（1分钟）</summary>
+<div class="inner">
+<blockquote>
+<strong>【背景】</strong>人用手抓水果，能感觉到软硬、力度、位置。但机器人没有这种触觉——这就是我硕士要解决的问题：<strong>让机器人也有触觉</strong>。<br><br>
+<strong>【挑战】</strong>说实话，这件事比我预想的难太多了。市面上几乎没有磁触觉传感器的现成方案。我得自己<strong>设计电路板</strong>、自己焊接调试、自己<strong>配制磁性电子皮肤材料</strong>（调配比、测性能、做磁化处理），还得自己<strong>搭三维标定平台</strong>、自己写ESP32采集程序和Python上位机——每一步都是未知的。<br><br>
+最痛苦的是前三个月：传感器做出来了，数据采回来了，但模型精度只有92%。<strong>我不知道问题出在硬件、数据还是模型。</strong>那段时间每天泡实验室到很晚，反复排查。后来我意识到问题在<strong>数据质量</strong>——磁信号只有毫特斯拉级别，环境干扰、通道零漂都会污染数据。于是我系统地设计了一套信号处理流程：<em>滑窗去异常→低通滤波→通道间零漂校正→半自动标注</em>。数据质量提升之后，模型精度一下子从92%飙升到<strong>99.26%</strong>。<br><br>
+<strong>【结果】</strong>最终系统88次连续抓取测试成功率<strong>97.77%</strong>，单周期18.6秒。这套工作我发了<strong>8篇SCI论文</strong>，从硬件到算法到系统集成，全部是我一个人闭环完成的。<br><br>
+<strong>【收获】</strong>这段经历教会我两件事：第一，<em>"数据质量决定模型上限"</em>——这个在工业界同样适用；第二，遇到从零到一的问题不要慌，<strong>系统地拆解、逐个攻破</strong>就好。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>⚡ 工程拆解版（系统链路 / 开发过程 / 关键瓶颈）</summary>
+<div class="inner">
+<blockquote>
+这个项目如果只讲“我做了一个磁触觉传感器”，其实会把真正的难度讲浅。对我来说，它本质上是一个<strong>从材料、结构、电子、数据到机器人部署</strong>的完整工程系统。我一开始先把问题拆成五层：第一层是软体执行器和传感器怎么一体化集成；第二层是磁性弹性体怎么做得既能打印又有稳定磁响应；第三层是霍尔阵列电路和采集链路怎么搭起来；第四层是三维标定和数据标注怎么做成高质量监督数据；第五层才是模型和机械臂闭环部署。正是因为先这样拆，后面每一步出了问题，我都能定位到是结构问题、材料问题还是数据问题。<br><br>
+结构上，我采用的是<strong>1×4 霍尔阵列线性布局</strong>，芯片中心间距约 1.5mm，并把 PCB 嵌入到 TPU 限制层中，再通过 <a href="https://en.wikipedia.org/wiki/Fused_filament_fabrication" target="_blank">FDM</a> 打印软体手主体、通过 <a href="https://en.wikipedia.org/wiki/Direct_ink_writing" target="_blank">DIW</a> 直写沉积磁性弹性体，做成磁触觉层和气动软体手的一体化结构。这里的核心难点不是“把几个东西装在一起”，而是<strong>装在一起之后还能保持重复性</strong>。如果传感层和软指只是后贴装，接触位置、形变量和磁场响应之间的关系很难稳定复现；所以我最后选择了嵌入式结构，把传感器做进限制层里，让形变路径和传感位置关系固定下来。<br><br>
+材料和制造层面，真正花时间的是<strong>磁性墨水和工艺窗口</strong>。我需要在磁粉、PDMS、二氧化硅等组分之间找平衡，既保证足够的磁化能力，又保证打印时有合适的流变性和剪切变稀特性，否则打印线条会塌、敏感层厚度也不稳定。这个阶段做了很多材料配比和表征，目标不是追求某一个材料参数最好看，而是让后面批量打印出的传感层在机械性能和磁响应上都足够一致。<br><br>
+电子与数据层是第二个大坑。硬件上我自己设计 PCB，用 <a href="https://www.kicad.org/" target="_blank">KiCad</a> 画板，用 <a href="https://www.espressif.com/en/products/socs/esp32" target="_blank">ESP32</a> 做多通道采集，再写 Python 上位机做实时显示和记录。随后我搭了三维标定平台，把接触位置、法向力和霍尔阵列时序信号对齐起来。前期模型精度只有 92% 时，我最开始以为是网络结构不够复杂，后来做受控实验才确认根因在数据：磁信号只有毫特斯拉级别，环境干扰和通道零漂会直接淹没特征。所以我把链路改成<strong>滑窗去异常 + 低通滤波 + 通道间零漂校正 + 半自动标注</strong>，让 Ground Truth 先变干净，结果模型才从 92% 抬到 99.26%。<br><br>
+建模阶段我没有强行追求“一个模型包打天下”，而是按任务目标拆开做：分类任务用 <a href="https://arxiv.org/abs/1801.04381" target="_blank">CNN</a>-<a href="https://arxiv.org/abs/1508.01991" target="_blank">BiLSTM</a>-<a href="https://arxiv.org/abs/1706.03762" target="_blank">Attention</a>，力预测用 <a href="https://scikit-learn.org/stable/modules/ensemble.html#random-forests" target="_blank">Random Forest</a>，位置识别用 <a href="https://scikit-learn.org/stable/modules/neighbors.html" target="_blank">k-NN</a>。这是一个很工程化的取舍：不同任务的数据规模、可解释性需求和实时性要求都不一样，拆开以后更容易调试，也更方便定位问题。<br><br>
+最后才是系统集成。我把整个分拣系统做成了三层：感知层是 D435i + 磁触觉阵列，控制层是上位机 + PLC + ESP32 + UR 控制器，执行层是 UR5 + 软体手。运行流程是先检测目标，再生成抓取位姿，然后执行抓取并做触觉判别，最后分箱放置和复位。也就是说，这个项目最能说明我的，不是“我会某个传感原理”，而是我能把一个没有成熟方案的研究问题，拆成多个可以落地的工程子问题，最后再闭成一套能稳定跑通的系统。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>🏷 公司定制问法（哈啰版 / 西湖版）</summary>
+<div class="inner">
+<p><strong>哈啰更可能这样问：你做的是触觉，不是摄像头或雷达，这个项目为什么对智驾岗位有价值？</strong></p>
+<blockquote>
+我不会把它讲成“模态一样”，而是讲成<strong>工程方法一样</strong>。这个项目里我处理的是弱信号采集、通道漂移、标定、半自动标注、模型训练、实时部署和闭环控制，这些问题和智驾感知链路非常相似。区别只是在传感器类型不同，但“数据质量决定模型上限”“先校准再调模型”“系统成功率不等于单点模型精度”这些方法论是一致的。对哈啰这种更看重系统落地和工程闭环的团队，我会强调自己已经有把一条复杂感知链路做扎实的经验。
+</blockquote>
+
+<p><strong>西湖更可能这样问：如果把你这段经历放到具身智能或 VLA 真机落地里，最有价值的迁移点是什么？</strong></p>
+<blockquote>
+我会强调<strong>接触模态和真实操作的最后一公里</strong>。视觉和语言可以帮助机器人“看见”和“理解”，但一旦进入抓取、按压、接触判断这些真实操作，触觉和接触状态就是非常关键的补充信号。我的价值不只是做出了一个传感器，而是把触觉从材料制备、结构集成、标定、建模一直做到 UR5 真机闭环，这正好对应 VLA 落地里最难的那段物理世界接口。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>🧭 二层追问（继续深挖时）</summary>
+<div class="inner">
+<p><strong>Q1：为什么单模块模型精度 99.26%，整机连续测试成功率却是 97.77%？差距主要来自哪里？</strong></p>
+<blockquote>
+因为整机成功率考验的是整条链路，不只是分类模型。模型之外还会损失在抓取位姿误差、目标姿态变化、软指接触位置偏移、机械臂节拍和分箱动作这些环节。所以我会把 99.26% 看成“触觉判别模块上限”，把 97.77% 看成“系统级真实表现”。这两个指标不冲突，反而说明我能区分单点算法能力和系统闭环能力。
+</blockquote>
+
+<p><strong>Q2：为什么不直接做一个端到端网络，从原始磁信号直接输出所有任务结果？</strong></p>
+<blockquote>
+理论上可以，但在我的项目阶段那样做并不划算。因为力预测、位置识别和分类判别对应的监督信号、误差形式和数据规模都不同，强行统一会增加调试难度，而且一旦结果不好很难知道问题到底出在传感器、数据还是模型。我当时更看重的是<strong>可解释、可调试、可部署</strong>，所以按任务拆模型是更稳妥的工程选择。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>❓ 常见追问与回答</summary>
+<div class="inner">
+<p><strong>Q：最大的困难是什么？</strong></p>
+<blockquote>
+前三个月最痛苦——传感器做出来了，数据采回来了，但模型精度卡在92%上不去。<strong>我不知道问题出在哪里</strong>。是传感器灵敏度不够？是采集噪声太大？还是模型不对？我花了两周专门做受控实验排查，最终定位到是<strong>数据预处理</strong>不到位——磁信号毫特斯拉级别，一个通道的零漂就能把特征淹没。解决这个问题后，一切都通了。
+</blockquote>
+
+<p><strong>Q：为什么选择霍尔阵列方案而不是电容/压阻式？</strong></p>
+<blockquote>
+导师一开始其实更倾向让我做<strong>摩擦电纳米发电机（TENG）和水凝胶材料</strong>——那个方向出文章快，但纯材料向，<strong>我觉得没有任何应用落地意义</strong>。我坚持要做磁触觉方案的原因是：第一，磁场能穿透弹性体，<strong>不受表面接触面积影响</strong>；第二，霍尔阵列可以做空间分布感知，天然适合力+位置双任务。我花了一个月查文献、做对比分析，拿着数据去说服导师。最终导师被我的方案说服了，这件事让我学到了：<strong>用数据说话永远比争论有效</strong>。
+</blockquote>
+
+<p><strong>Q：跟公司业务有什么关联？</strong></p>
+<blockquote>
+<em>（哈啰版）</em>智能驾驶的本质是<strong>感知→融合→决策→执行</strong>的闭环。我的项目载体虽然是触觉传感器和机械臂，但闭环逻辑完全一样——多传感器数据采集、融合处理、AI推理、实时控制。尤其是<strong>数据质量→模型精度</strong>这条关键链路，在智驾的感知模块中同样核心。<br><br>
+<em>（西湖版）</em>具身智能的终极目标是让机器人在物理世界中<strong>感知和操作</strong>。触觉是最基础的操作模态之一。当VLA模型统一了视觉和语言，<strong>触觉就是下一个要整合的模态</strong>。我从传感器到部署的全链路经验，正好对应端到端大模型在真机落地时的"最后一公里"。
+</blockquote>
+</div>
+</details>
+
+<!-- 项目二 -->
+<h3 id="project-2">项目②：具身智能机械臂全栈控制系统 <span class="tag tag-blue">独立开源</span></h3>
+
+<details>
+<summary>📖 HR故事版（45秒）</summary>
+<div class="inner">
+<blockquote>
+<strong>【一句话】</strong>你对着机械臂说"帮我把红色方块放到左边"，它就能做到。<br><br>
+<strong>【动机】</strong>硕士做触觉传感器让我意识到，<strong>单一模态解决不了真实世界的问题</strong>。我想做一个把语言、视觉、控制全部打通的系统。于是利用业余时间独立开发了这套全栈系统。<br><br>
+<strong>【技术】</strong>核心链路是：语音输入 → <a href="https://github.com/openai/whisper" target="_blank">Whisper ASR</a>转文字 → <a href="https://ollama.com/" target="_blank">Ollama本地LLM</a>（Qwen2.5）意图解析 → 生成关节控制指令 → 机械臂执行。我设计了一个三级意图回退机制——先解析ACTION标签，解析不了就尝试关节角指令，再不行用90多个中文关键词兜底。<br><br>
+可视化方面用<a href="https://threejs.org/" target="_blank">Three.js</a>做了6-DOF实时3D渲染，通过<a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API" target="_blank">WebSocket</a>同步关节状态。整个系统<a href="https://streamlit.io/" target="_blank">Streamlit</a>+WebSocket+Three.js三端分离、一键启动。<br><br>
+<strong>【意义】</strong>这个项目全部开源在<a href="https://github.com/BeyondHan" target="_blank">GitHub</a>上，展示了我<strong>从底层运动学到上层AI推理到前端可视化</strong>的全栈能力。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>⚡ 技术深度版（系统架构 / 开发过程 / 关键难点）</summary>
+<div class="inner">
+<blockquote>
+这个项目我不是从“让大模型直接输出关节角”开始的，而是先做了一层<strong>数字孪生底座</strong>。第一步用<a href="https://threejs.org/" target="_blank">Three.js</a>和<a href="https://github.com/gkjohnson/urdf-loaders" target="_blank">URDF Loader</a>把6-DOF机械臂的结构、关节名和限位关系完整可视化，因为只有先把运动学对象表达清楚，后面的语音控制和动作生成才有可靠落点。随后我加了键盘控制、速度滑条和手动调节界面，先验证模型是否能稳定跟随关节状态变化，再往上接自然语言接口。<br><br>
+第二步才是<strong>多模态指令理解层</strong>：语音先经过<a href="https://github.com/openai/whisper" target="_blank">Whisper</a>转写，再交给本地<a href="https://ollama.com/" target="_blank">Ollama</a>上的 Qwen2.5 做意图解析。这里最大的工程难点不是“让模型听懂一句话”，而是<strong>让它输出可执行、可回退、可约束的动作表示</strong>。我做了三级兜底：先识别 ACTION 或 skill 标签；解析失败时退到关节级指令；再失败就由中文关键词映射到预定义动作库。这样做的原因很直接：自由文本生成能力再强，真实控制系统也不能把连续动作完全交给大模型裸输出。<br><br>
+第三步是<strong>通信桥接层</strong>。<a href="https://streamlit.io/" target="_blank">Streamlit</a> 的脚本会频繁 rerun，如果把 WebSocket 服务直接写在页面逻辑里，浏览器端连接和状态都会被刷掉。所以我把 WebSocket 独立成单独模块，做成模块级单例状态，维护 client 集合、广播逻辑和端口复用 relay 模式；8080 端口被占用时还能退化为复用现有服务。这一层解决的是一个很典型的系统问题：<strong>AI 页面层是重执行的，实时控制通道必须是长生命周期的</strong>。<br><br>
+最后一层是<strong>执行安全层</strong>。前端控制代码会先读取 URDF 里的 joint limits，超限动作直接拦截；如果接真实舵机，则用串口命令队列串行发送，记录每个舵机的通信状态和 last safe position，出现过载、过热或通信失败时不更新虚拟关节，并尝试回退到上一个安全位姿。也就是说，这个项目真正想证明的不是“我做了个炫酷 demo”，而是我已经在用工程化方法处理<strong>意图理解、状态同步、动作约束和硬件安全</strong>这四个具身系统里最核心的问题。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>🏷 公司定制问法（哈啰版 / 西湖版）</summary>
+<div class="inner">
+<p><strong>哈啰更可能这样问：这个项目和智能驾驶系统工程有什么共性？</strong></p>
+<blockquote>
+我会把重点放在<strong>状态同步、约束控制和人机交互桥接</strong>上。这个项目里，自然语言输入不是直接变成自由动作，而是先过意图解析、动作约束、通信桥接，再落到真实或虚拟执行端；中间还要处理界面层重执行和实时控制通道长生命周期之间的矛盾。这和智能驾驶里上层交互、规划约束、底层控制之间的关系非常像，本质上都是把“不稳定的人类输入”变成“可执行、可监管、可回退的机器动作”。
+</blockquote>
+
+<p><strong>西湖更可能这样问：如果放在具身智能算法岗，你希望面试官从这个项目看到什么？</strong></p>
+<blockquote>
+我希望他们看到两点。第一，我已经在主动做<strong>语言到动作</strong>的映射，只是规模还不是 VLA 那么大；第二，我不是把它当成一个演示界面，而是用数字孪生、动作技能库、约束和安全回退去处理真实控制问题。也就是说，我知道具身系统不只是“能说会动”，而是要把动作表示、通信链路和硬件安全全部组织起来。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>🧭 二层追问（继续深挖时）</summary>
+<div class="inner">
+<p><strong>Q1：为什么你不让大模型直接输出连续关节角，而要做技能库和多级兜底？</strong></p>
+<blockquote>
+因为一旦接近真实机械臂控制，安全性和可解释性比“表达自由度”更重要。大模型直接输出连续关节角很灵活，但也更难约束、难回退、难排错。我做技能库和多级兜底，本质上是在给 LLM 加控制边界，让它更像一个高层决策器，而不是直接越权到执行层。
+</blockquote>
+
+<p><strong>Q2：这个项目里最像真实工程事故的一次问题是什么？</strong></p>
+<blockquote>
+最典型的是 Streamlit rerun 导致的 WebSocket 状态丢失问题。表面上看像“3D 模型偶尔不动”，但根因其实是页面层脚本会重执行，而通信层必须持续在线。这个问题让我意识到，做具身系统时一定要把展示层和实时通信层拆开，不然很多问题会伪装成模型问题，其实是系统生命周期设计问题。
+</blockquote>
+</div>
+</details>
+
+<!-- 项目三 -->
+<h3 id="project-3">项目③：RAG Agent 智能客服系统 <span class="tag tag-blue">独立开源</span></h3>
+
+<details>
+<summary>📖 HR故事版（30秒）</summary>
+<div class="inner">
+<blockquote>
+这是一个<strong><a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation" target="_blank">RAG</a> + <a href="https://arxiv.org/abs/2210.03629" target="_blank">ReAct Agent</a></strong>项目——把公司文档灌进向量数据库，AI就能自动回答客户问题。<br><br>
+我把它做成了解耦结构：交互层→代理编排层→工具层→RAG数据层。Agent通过<a href="https://platform.openai.com/docs/guides/function-calling" target="_blank">Function Calling</a>调用文件、系统和知识库工具，模型后端支持Ollama和OpenAI兼容API切换。<br><br>
+<a href="https://www.trychroma.com/" target="_blank">ChromaDB</a>做向量存储，文档支持 PDF、Word、TXT 等多格式入库，整个系统强调的是<strong>本地可运行、可扩展、可维护</strong>，而不是只做一个问答页面。<br><br>
+<strong>意义</strong>：这个项目证明了我的<strong>软件工程和系统架构能力</strong>——不是只会跑模型，还能设计可维护、可扩展的工程系统。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>⚡ 技术深度版（架构拆解 / RAG链路 / 工程化处理）</summary>
+<div class="inner">
+<blockquote>
+我做这个项目时，目标不是“做个能聊天的页面”，而是做一个<strong>能在本地真实执行任务的 Agent</strong>。所以架构上我刻意拆成四层：Gradio 交互层、WinAssistant 代理编排层、文件/系统/知识库工具层，以及 Chroma 持久化数据层。UI 层只负责收消息和展示；真正的决策逻辑都放在 agent.core 里，由 LLM 通过 Function Calling 选择工具、执行工具、再读回工具结果继续推理。<br><br>
+核心循环是一个典型的<strong>ReAct 风格工具闭环</strong>：模型先基于 System Prompt 和最近历史对话生成 tool_calls；如果有工具调用，就在 tools_map 里找到对应工具执行，再把结果封装成 ToolMessage 回灌给模型；最多迭代10轮，避免死循环。这里我比较看重的是<strong>可控性</strong>，而不是让模型“想多久都行”，因为一旦进入真实文件操作和系统指令场景，没有上限的工具循环本身就是风险。<br><br>
+RAG 部分我做成了完整的入库与检索管线。文档侧支持 PDF、DOCX、TXT、Markdown 等多格式加载；文本文件先做编码探测，再统一转成文本；之后用 <a href="https://python.langchain.com/docs/how_to/recursive_text_splitter/" target="_blank">RecursiveCharacterTextSplitter</a> 按 chunk_size=1000、overlap=200 分块，并把 source 和 chunk_index 作为 metadata 写入 <a href="https://www.trychroma.com/" target="_blank">Chroma</a>。这样后面检索结果不仅能返回内容，还能回溯到文件来源和块编号，方便定位、排错和清库。<br><br>
+另一个重点是<strong>本地化与可切换性</strong>。对话模型和 embedding 都支持本地 Ollama，也支持 OpenAI 兼容 API 一键切换；知识库目录持久化在本地 data/chromadb；文件工具层会主动跳过 .git、node_modules、venv 等无关目录，系统侧也配置了危险命令黑名单。也就是说，这个项目的价值不在于“用了 RAG 和 Agent 这些热词”，而在于我把<strong>模型、工具、数据和权限边界</strong>真正组织成了一个可以持续运行的本地系统。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>🏷 公司定制问法（哈啰版 / 西湖版）</summary>
+<div class="inner">
+<p><strong>哈啰更可能这样问：RAG/Agent 项目看起来和车不直接相关，为什么值得放到系统岗里？</strong></p>
+<blockquote>
+因为这个项目最重要的不是“问答”本身，而是我把模型、工具、数据和权限边界做成了一个<strong>可控的系统</strong>。在哈啰这类偏系统和落地的团队里，这种能力是通用的：一边要让模型有能力调用外部工具，一边又要限制它不能无限迭代、不能乱操作文件、不能越过权限边界。这种系统设计思维和车端智能体、车机交互甚至运营工具链的设计逻辑是相通的。
+</blockquote>
+
+<p><strong>西湖更可能这样问：一个本地 Agent 项目，对具身智能算法岗的价值在哪里？</strong></p>
+<blockquote>
+我会把它解释成<strong>具身 Agent 的软件先修课</strong>。具身系统最终也要面对长程任务分解、记忆管理、工具调用和外部反馈回灌这些问题。这个项目虽然不是机械臂或双足机器人，但我已经在处理“模型如何调用外部能力、如何读回环境反馈、如何在多轮循环里保持可控”这些具身 Agent 的共性问题。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>🧭 二层追问（继续深挖时）</summary>
+<div class="inner">
+<p><strong>Q1：你怎么尽量降低 Agent 幻觉或乱调用工具的风险？</strong></p>
+<blockquote>
+我主要靠三层控制。第一，System Prompt 明确工具边界；第二，工具调用是白名单映射，不在 tools_map 里的工具根本执行不了；第三，工具循环有最大轮数限制，避免模型一直空转。另外知识库结果都带 source 和 chunk metadata，方便回溯，这样即使结果不理想，也比较容易定位是检索问题还是推理问题。
+</blockquote>
+
+<p><strong>Q2：这个项目里你最坚持的一条架构原则是什么？</strong></p>
+<blockquote>
+是<strong>本地优先、边界清晰</strong>。UI 不负责决策，Agent 不直接操作未知能力，工具层只做确定性动作，数据层持久化且可回溯。这样后面要换模型、加工具、调知识库都不会把整个系统缠在一起。我觉得这比堆新功能更能体现工程能力。
+</blockquote>
+</div>
+</details>
+
+<!-- 项目四 -->
+<h3 id="project-4">项目④：基于超低空UAV的育种麦田实时产量评估 <span class="tag tag-green">国家级大创</span></h3>
+
+<details>
+<summary>📖 HR故事版（30秒）</summary>
+<div class="inner">
+<blockquote>
+本科的国家级大创项目，我是<strong>第二负责人</strong>（核心骨干）。农业育种需要数麦穗估产量，传统人工一块田要2小时。<br><br>
+我们用<a href="https://www.dji.com/" target="_blank">无人机</a>超低空拍摄，我负责<strong>目标检测模型的训练和部署</strong>：基于<a href="https://www.paddlepaddle.org.cn/" target="_blank">PaddlePaddle</a>改进PP-YOLO V2，自建了2000+张数据集（标注了上万个麦穗），最终mAP达到<strong>94%</strong>。另外还参与了<a href="https://docs.px4.io/main/en/flight_controller/pixhawk4.html" target="_blank">Pixhawk4飞控</a>集成和GPS航线规划。<br><br>
+<strong>结果</strong>：产量评估效率提升<strong>40倍</strong>（2小时→3分钟）。<br><br>
+<strong>故事</strong>：这是我第一次接触<a href="https://pytorch.org/" target="_blank">深度学习</a>和<a href="https://en.wikipedia.org/wiki/Object_detection" target="_blank">目标检测</a>，从此打开了AI落地的大门。当时标注2000张图花了我两个暑假的周末——枯燥但有效，让我很早就理解了<em>高质量数据的重要性</em>。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>⚡ 技术深度版（数据闭环 / 检测优化 / 系统链路）</summary>
+<div class="inner">
+<blockquote>
+这个项目我通常按<strong>“飞行平台 + 图像采集 + 重复区域处理 + 麦穗检测 + 产量估计”</strong>五段来讲。我的主责是中间最关键的检测训练、优化和部署，同时参与了基于 <a href="https://docs.px4.io/main/en/flight_controller/pixhawk4.html" target="_blank">Pixhawk4</a> 的飞控集成与采集流程设计。我们之所以坚持超低空拍摄，不是为了“炫无人机”，而是因为育种小区尺度很小，真正难的是在保证覆盖率的同时，把麦穗拍得足够清楚，给后面的计数模型留下可学特征。<br><br>
+技术上最大的困难有两个：第一，<strong>麦穗属于密集小目标</strong>，背景里还有叶片、土壤、光照变化和风吹摆动；第二，航线拍摄天然会产生<strong>相邻帧重叠</strong>，如果直接逐帧计数，最终产量会被重复累计。我主线负责的数据工作是参与制定标注规范、清洗约2000张自建数据，基于 <a href="https://github.com/PaddlePaddle/PaddleDetection" target="_blank">PaddleDetection</a> 复现并改进 PP-YOLO V2，把模型往轻量化和小目标识别方向调；而在系统层面，团队还设计了重叠区域剔除流程，核心思路类似视觉 SLAM 里的重复帧匹配，先避免重复计数，再做总量估计。<br><br>
+我从这个项目里真正学到的是<strong>数据闭环</strong>。不是训练完模型就结束，而是要反过来影响采集策略：飞行高度、拍摄角度、重叠率、标注一致性，都会直接影响 mAP 和最终估产误差。后来我把这种认识带到了硕士阶段的触觉项目里，所以我一直强调一句话：<em>模型上限往往不是网络结构决定的，而是采集和标注质量决定的</em>。<br><br>
+如果面试官继续追问“这个项目和智驾/具身有什么关系”，我会说它本质上也是一个真实世界感知系统：前端是带约束的采集平台，中间是小目标检测与重复观测消歧，后端是面向业务指标的估计输出。这和智能驾驶里的多帧融合、数据闭环、感知部署逻辑是高度相通的。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>🏷 公司定制问法（哈啰版 / 西湖版）</summary>
+<div class="inner">
+<p><strong>哈啰更可能这样问：这个无人机项目和智驾感知最接近的地方是什么？</strong></p>
+<blockquote>
+最接近的是<strong>运动平台上的真实感知闭环</strong>。不是单纯拿静态图片训一个检测器，而是要同时考虑采集平台、拍摄视角、帧间重叠、小目标检测和最终业务指标。尤其是重叠区域剔除这件事，本质上就是在做多帧重复观测消歧，这和智驾里多帧融合、去重和稳定感知结果的逻辑非常接近。
+</blockquote>
+
+<p><strong>西湖更可能这样问：这个项目不是机械臂操作，为什么你还把它放在具身面试里讲？</strong></p>
+<blockquote>
+因为它训练的是我在<strong>动态平台约束下做感知系统</strong>的能力。具身不一定只有手部操作，任何“机体 + 传感器 + 环境”耦合的系统都在考验这种能力。这个项目让我很早就接触到平台运动、采集策略、感知模型和最终任务指标之间的联动关系，这对后面做机器人系统很有帮助。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>🧭 二层追问（继续深挖时）</summary>
+<div class="inner">
+<p><strong>Q1：这个项目最棘手的技术点是什么？</strong></p>
+<blockquote>
+不是单纯把 mAP 做高，而是<strong>避免重复计数</strong>。因为航线拍摄天然有重叠，如果只按单帧检测结果相加，估产一定会偏高。所以系统上必须先处理重复区域，再谈最终产量估计。这也是为什么我一直把它讲成“平台 + 采集 + 检测 + 估计”的链路，而不是只讲模型。
+</blockquote>
+
+<p><strong>Q2：如果面试官问你和团队整体方案的边界，你怎么回答？</strong></p>
+<blockquote>
+我会很明确地区分：我主线负责的是目标检测训练、优化和部署，以及采集流程设计中的参与部分；团队整体还包括飞控、航线、重叠区域处理和整机联调。这样讲既不会把团队成果全揽到自己身上，也能把我真正负责的核心价值讲清楚。
+</blockquote>
+</div>
+</details>
+
+<!-- 项目五 -->
+<h3 id="project-5">项目⑤：基于SLAM技术的智能导航喷药机器人 <span class="tag tag-green">省级大创</span></h3>
+
+<details>
+<summary>📖 HR故事版（30秒）</summary>
+<div class="inner">
+<blockquote>
+省级大创项目，我同样是<strong>第二负责人</strong>。要做一个能自主建图、导航、喷药的农田机器人。<br><br>
+硬件上是上位机 + <a href="https://en.wikipedia.org/wiki/Lidar" target="_blank">激光雷达</a> + <a href="https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html" target="_blank">STM32</a>底盘 + <a href="https://en.wikipedia.org/wiki/Inertial_measurement_unit" target="_blank">IMU</a> 的移动机器人方案。我负责<strong>多传感器集成和SLAM算法部署</strong>——核心是把激光雷达、里程计和惯导数据接入<a href="https://www.ros.org/" target="_blank">ROS</a>导航链路，完成实时建图、定位和自主路径规划。<br><br>
+最大挑战是<strong>非理想地面和传感器漂移</strong>——地面不平、轮胎打滑、枝叶和杂草会干扰激光数据。我通过校准里程计参数、补充IMU姿态信息、统一 tf 坐标关系和串口通信链路，先把底层误差压下去，再去调建图和规划参数。<br><br>
+这个项目是我<strong>嵌入式+<a href="https://www.ros.org/" target="_blank">ROS</a>+多传感器融合</strong>能力的来源。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>⚡ 技术深度版（ROS移动机器人链路 / 难点 / 解决方法）</summary>
+<div class="inner">
+<blockquote>
+这个项目我更愿意把它定义成一个<strong>ROS 移动机器人系统集成项目</strong>，而不是“我自己发明了某个新 SLAM 算法”。开发路线很清楚：底层先把移动平台、编码器/里程计、IMU、激光雷达和喷药执行机构接起来；中层通过串口把上位机导航结果下发到 STM32 底盘控制；上层再用 ROS 的建图、定位和导航链路把感知和执行闭起来。项目里真正锻炼我的是把这些模块<strong>稳定联调</strong>。<br><br>
+算法层面，核心实践是 2D 激光雷达 + 里程计 / IMU 的二维建图与导航流程。建图部分我重点接触的是 <a href="https://wiki.ros.org/gmapping" target="_blank">Gmapping</a> 这类基于粒子滤波的二维栅格方案：先读入 scan 和 odom，再做 base_laser 到 base_link 的 tf 坐标转换，利用扫描匹配和重采样不断更新地图；导航部分则采用 <a href="https://en.wikipedia.org/wiki/A*_search_algorithm" target="_blank">A*</a> 做全局规划、<a href="https://docs.ros.org/en/noetic/api/dwa_local_planner/html/" target="_blank">DWA</a> 做局部避障。这套开源栈本身并不神秘，难的是把它放到果园/农田这种非理想环境里还能跑稳。<br><br>
+最大的瓶颈是<strong>里程计误差和场景扰动</strong>。地面不平、轮胎打滑、激光被枝叶和杂草干扰时，地图就会抖，定位也会漂。我当时的处理思路不是一味“换算法”，而是先回到底层做校准和拆解：校准轮速和里程计参数，加入 IMU 做姿态补偿，检查串口协议和 tf 关系是否一致，再去调规划参数。这个顺序很重要，因为很多看起来像 SLAM 算法的问题，最后根因其实在传感器时间同步、标定和底盘执行误差。<br><br>
+这个项目还有一个很工程化但容易被忽略的部分是<strong>喷药执行机构</strong>。为了让喷头在移动过程中尽量保持稳定喷洒，方案里设计了平行四边形四杆机构来保持喷头竖直；同时还考虑了药液余量监测和自动返航补给。也就是说，这不是单纯的“导航小车”，而是一个把移动、感知、规划和农业作业机构绑在一起的完整系统。这段经历让我第一次真正理解了：移动机器人落地的难点，往往不在单个算法，而在于整条链路每个环节都不能掉链子。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>🏷 公司定制问法（哈啰版 / 西湖版）</summary>
+<div class="inner">
+<p><strong>哈啰更可能这样问：这个项目放到智能驾驶语境里，你觉得最像哪一层能力？</strong></p>
+<blockquote>
+最像的是<strong>定位-规划-控制链路的系统集成</strong>。我不把它吹成“自动驾驶小车”，但它确实让我第一次完整接触了传感器接入、tf 坐标统一、上位机导航、下位机执行和误差校正这些事情。对偏系统的岗位来说，这种从感知到执行的联调经验是非常有价值的。
+</blockquote>
+
+<p><strong>西湖更可能这样问：这个项目对具身机器人理解的帮助是什么？</strong></p>
+<blockquote>
+它让我更早理解了<strong>机体和环境是强耦合的</strong>。机械臂很多时候是在相对受控环境里操作，但移动机器人会受到地面、打滑、遮挡、传感漂移这些因素影响。做完这个项目以后，我对“真实机器人为什么难”有了非常具体的理解，不会把问题想象成只换一个更强的算法就能解决。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>🧭 二层追问（继续深挖时）</summary>
+<div class="inner">
+<p><strong>Q1：如果面试官继续追问你具体用了哪套 SLAM 算法，你怎么回答最稳？</strong></p>
+<blockquote>
+我会把重点放在自己真正负责的部分：ROS 导航链路接入、多传感器集成、tf 关系、串口通信和系统联调，而不是把自己包装成“发明了新 SLAM 算法的人”。因为这个项目对我最核心的价值本来就不是算法原创，而是把移动机器人链路跑通并调稳。
+</blockquote>
+
+<p><strong>Q2：这个项目里最像现场调试噩梦的问题是什么？</strong></p>
+<blockquote>
+是里程计漂移和地图抖动叠在一起的时候。表面看像 SLAM 算法不稳定，但实际上往往是轮速参数、底盘打滑、IMU 姿态补偿和 tf 关系同时在出问题。所以我后来形成了一个习惯：先查传感器和执行误差，再查算法参数，不然很容易在错误层级上浪费大量时间。
+</blockquote>
+</div>
+</details>
+
+<!-- 项目六：实习 -->
+<h3 id="project-intern">实习：山主机器人 · 杂交水稻AI除杂 <span class="tag tag-orange">研发实习</span></h3>
+
+<details>
+<summary>📖 HR故事版（45秒）</summary>
+<div class="inner">
+<blockquote>
+2024年我在<strong>山主机器人</strong>做研发实习，参与的是<strong>杂交水稻制种AI除杂机器人</strong>项目。<br><br>
+杂交水稻制种时需要去除父本杂株，传统人工方式效率很低且容易遗漏。我做的工作是把<strong>双目深度相机</strong>集成到农机平台上，训练轻量级目标检测模型识别田间杂株，识别准确率<strong>>95%</strong>，推理延迟<strong>&lt;100ms</strong>。配合机械执行器实现了自动化除杂。<br><br>
+<strong>效率提升超过20倍</strong>，这个项目后来获<strong>CCTV采访报道</strong>——这对一个实习生来说是很大的认可。<br><br>
+<strong>我的角色</strong>：视觉感知模块负责人——从相机选型、标定、数据采集标注、模型训练优化到边缘端部署，整条Pipeline我一个人走通的。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>⚡ 技术深度版（真实田间部署 / 视觉到执行闭环）</summary>
+<div class="inner">
+<blockquote>
+这段实习对我最有价值的地方，在于它不是实验室里的静态数据集任务，而是<strong>田间真实部署</strong>。杂交水稻制种场景里，“错杀”正常植株的代价很高，“漏检”父本杂株的代价也很高，所以系统目标不是单纯追求一个高 mAP，而是要在精度、延迟和执行稳定性之间找平衡。我负责的是视觉感知这条主链：双目深度相机选型与安装、相机标定、田间数据采集与标注、轻量级识别模型训练、边缘端部署，再把识别结果送给执行机构做物理清除。<br><br>
+这里最难的是<strong>非标环境</strong>。田里光照变化大、叶片遮挡严重、植株姿态不稳定，平台本身还有振动；如果只盯着离线指标，很容易一上车就掉性能。所以我当时更关注三件事：第一，利用双目深度信息补强纯 RGB 下容易混淆的空间线索；第二，用轻量化模型和阈值、输入分辨率调优把时延压到 <strong>&lt;100ms</strong>；第三，采集不同时间段、不同田块、不同密度的样本，尽量让模型在真实场景里不过拟合。<br><br>
+从系统角度看，这个项目其实也是一个小型的“感知-定位-执行”闭环：相机输出目标类别和相对位置，控制系统根据置信度和几何位置判断是否触发执行器，再由机械端完成除杂动作。最后能把识别准确率做到 <strong>&gt;95%</strong>、效率提升超过 20 倍，我认为不是因为用了多复杂的模型，而是因为把<strong>相机、数据、模型、执行窗口</strong>这四件事一起对齐了。<br><br>
+所以这段实习最能说明的一点是：我不是只会在论文或 Demo 里做 AI，我能接受脏数据、硬件震动、现场约束这些真实问题，并且愿意把系统调到可用。这对任何做机器人、具身智能或者智驾落地的团队，都是非常核心的能力。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>🏷 公司定制问法（哈啰版 / 西湖版）</summary>
+<div class="inner">
+<p><strong>哈啰更可能这样问：农业视觉项目，为什么对车端或智能系统岗位有说服力？</strong></p>
+<blockquote>
+因为它是在<strong>非标场景下做实时感知到执行</strong>。田间场景的光照、遮挡、平台振动都很重，系统还要把延迟压到 &lt;100ms 并触发后续执行机构。对哈啰这类重落地的团队来说，这说明我不是只能在干净数据集上做模型，而是能处理复杂现场条件下的实时系统问题。
+</blockquote>
+
+<p><strong>西湖更可能这样问：这段实习对具身智能岗位最能证明什么？</strong></p>
+<blockquote>
+最能证明的是我已经做过<strong>真实感知-执行闭环</strong>。虽然对象不是通用机械臂，但逻辑一样：先感知，再判断，再触发执行，并且要对误检、漏检和动作窗口负责。对西湖这种做真机具身系统的团队来说，这种现场部署意识比单纯会训模型更重要。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>🧭 二层追问（继续深挖时）</summary>
+<div class="inner">
+<p><strong>Q1：这段实习里你怎么平衡识别精度和错杀风险？</strong></p>
+<blockquote>
+我不会只看一个总准确率，而是更关注触发执行前的阈值、置信度和几何位置条件。因为一旦执行器动作，代价就是真实植株被误伤。所以现场系统里，宁可在某些边界样本上更保守一些，也不能把离线指标漂亮当成唯一目标。这也是产品系统和论文系统很不一样的一点。
+</blockquote>
+
+<p><strong>Q2：公司项目和学校项目最大的差别是什么？</strong></p>
+<blockquote>
+学校里很多时候看的是“这个思路新不新、结果能不能发”；公司里更关心“今天能不能稳定跑、明天能不能复现、出了问题谁能最快定位”。山主这段经历让我把评价标准从“模型是否聪明”转向“系统是否可靠”，这个转变对我后面找机器人和具身岗位非常重要。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>💡 这段实习对面试的价值</summary>
+<div class="inner">
+<div class="card card-success">
+<strong>对HR展示的亮点：</strong>
+<ul>
+<li>不是只在实验室做paper，<strong>有真实产业落地经验</strong></li>
+<li>在创业公司做过，<strong>适应力强、动手能力强</strong></li>
+<li>成果被CCTV报道——<strong>社会影响力证明</strong></li>
+<li>农业AI场景的经验→ 说明能做非标环境下的AI部署（和智驾/具身都相通）</li>
+</ul>
+</div>
+</div>
+</details>
+
+<!-- 中国机器人大赛故事 -->
+<h3 id="project-robot-competition">🏆 补充经历：中国机器人大赛</h3>
+<details>
+<summary>📖 团队协作故事（HR常问的"冲突经历"可用这个）</summary>
+<div class="inner">
+<blockquote>
+我参加过中国机器人大赛。当时我作为电子信息工程专业背景，<strong>更熟悉算法和YOLO部署</strong>。但队长想自己做YOLO，让我去做机器人控制和舞蹈动作编写。<br><br>
+说实话我一开始不太同意这个分工——因为我觉得<strong>让擅长的人做擅长的事才是效率最高的</strong>。但我没有和队长争，而是：第一，<strong>先把自己负责的部分做到最好</strong>；第二，队长那边遇到YOLO部署问题卡住的时候，<strong>我主动帮他解决了</strong>。<br><br>
+最后我的角色变成了团队的<strong>"兜底者"</strong>——我自己那块做得好，队友卡住了我也能补位。<br><br>
+<strong>这段经历教会我：在团队中，先做好自己的事，再帮助别人。分工不一定完美，但态度和执行力决定结果。</strong>
+</blockquote>
+</div>
+</details>
+
+
+<!-- ========== 第四章：HR问答题库 ========== -->
+<h2 id="hr-qa">第四章：HR高频问答题库（48题）</h2>
+<div class="card card-warn">
+<strong>使用方式：</strong><br>
+① 先通读所有问题，看提问逻辑；<br>
+② 第二遍只看问题，自己口答；<br>
+③ 第三遍重点背红色标签题；<br>
+④ 回答原则：<strong>不装懂、不吹过头、把经历讲成故事</strong>。
+</div>
+
+<!-- 项目追问地图 -->
+<h3>📌 项目追问地图：每个项目都可能被问到什么</h3>
+
+<details>
+<summary>项目① 磁触觉传感器：HR最可能追问的4个点</summary>
+<div class="inner">
+<p><strong>Q1：为什么你坚持做磁触觉，而不是导师更希望你做的材料方向？</strong></p>
+<blockquote>
+因为我很早就想清楚了，我希望自己做的是<strong>能走向真实机器人应用</strong>的东西，而不是为了发文章去做一个“更容易发”的方向。导师当时更倾向摩擦电和水凝胶材料，那条线确实文章更快，但我觉得应用链条太短。磁触觉虽然难，但它能真正装到机械手上、连到控制系统里、做闭环抓取。后来我查了大量文献、做了路线对比，最后说服导师支持我。这说明我不是被动执行的人，而是能对技术路线做判断的人。
+</blockquote>
+
+<p><strong>Q2：你一个人做这么多，会不会其实做得都不深？</strong></p>
+<blockquote>
+这是个好问题。我的理解是，<strong>“全链路”不等于“每一块都浅”</strong>。我核心最深的部分是传感器和数据建模，这是我论文和实验结果最直接的证据；同时因为是从零做系统，我也不得不把采集、标定、机械臂部署走通。我的优势不是某一块无限深，而是<strong>既有核心深度，又知道整条链路怎么闭环</strong>。这在工业界其实很重要。
+</blockquote>
+
+<p><strong>Q3：这个项目给你最大的性格变化是什么？</strong></p>
+<blockquote>
+让我从“看到问题着急”变成了“先拆问题”。以前遇到问题会本能地怀疑自己做错了；但这个项目基本每一步都是未知的，着急没有用。后来我学会先排查硬件、再看数据、再看模型，把大问题拆成小问题去验证。这种处理复杂问题的方式，到现在已经成了我的工作习惯。
+</blockquote>
+
+<p><strong>Q4：如果让你再做一次，你会怎么优化？</strong></p>
+<blockquote>
+我会更早把<strong>数据质量监控</strong>做进去。比如从第一周就记录零漂、噪声基线、通道间一致性，而不是等模型效果差了再反推数据问题。第二是会更早做模块化，把传感器、采集、标定、部署分成更清楚的阶段。这样能节省很多试错时间。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>项目② 具身智能机械臂：HR最可能追问的3个点</summary>
+<div class="inner">
+<p><strong>Q：你为什么会做这个项目？</strong></p>
+<blockquote>
+因为我不满足于只做一个“传感器”或者“模型”。我想验证自己能不能把语言、视觉、控制系统真正连起来，做一个更完整的具身智能Demo。这个项目本质上是我对自己系统能力的一次主动训练。
+</blockquote>
+
+<p><strong>Q：开源有什么意义？</strong></p>
+<blockquote>
+开源对我来说有两个意义。第一，它逼着我把代码写得更规范，不然别人根本看不懂；第二，它让我从“能跑通”升级到“能复现、能维护、能给别人用”。这对工程师成长很有价值。
+</blockquote>
+
+<p><strong>Q：这个项目和西湖机器人有什么关系？</strong></p>
+<blockquote>
+它不是西湖机器人那种大模型级别的系统，但它说明我已经在做同一件事：<strong>把语言理解、感知输入和机器人动作连起来</strong>。差别只是在规模和数据量上。我的经验可以很自然地迁移到更高等级的VLA体系里。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>项目③ RAG Agent：HR最可能追问的2个点</summary>
+<div class="inner">
+<p><strong>Q：这个项目跟机器人/智驾有什么关系？</strong></p>
+<blockquote>
+它不是直接做机器人，但它训练了我一个很重要的能力：<strong>复杂系统架构设计</strong>。机器人和智驾系统其实也是多模块解耦、消息交互、工具链协作，只不过载体不同。这个项目让我在软件架构上更成熟。
+</blockquote>
+<p><strong>Q：为什么HR会在意这个项目？</strong></p>
+<blockquote>
+因为它说明我不是只会做实验室里的单点研究，我还知道如何把功能做成一个可维护、可扩展的工程系统。这对任何团队都重要。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>项目④⑤ 本科大创：HR最可能追问的3个点</summary>
+<div class="inner">
+<p><strong>Q：本科项目离现在这么久了，为什么还值得讲？</strong></p>
+<blockquote>
+因为它们不是“旧经历”，而是我今天能力结构的起点。无人机项目让我第一次理解了数据采集、检测模型和部署约束之间的关系；SLAM机器人让我第一次完整接触移动平台从感知到执行的闭环。今天我做触觉和具身智能，底层方法论还是从那时建立起来的。
+</blockquote>
+<p><strong>Q：你在团队里到底负责什么？</strong></p>
+<blockquote>
+我一般都不是名义上的第一负责人，但通常是最能把事情落地的人。比如无人机项目里，我主线是检测训练和部署；SLAM项目里我负责多传感器集成和联调。这种“核心骨干+落地执行”的角色，其实很像真实工作场景。
+</blockquote>
+<p><strong>Q：这些项目最打动你的地方是什么？</strong></p>
+<blockquote>
+是第一次感受到“技术真的能解决现实问题”。比如人工数麦穗两个小时的活，模型三分钟就做完了；人工喷药辛苦危险，机器人可以替代。这种现实反馈让我越来越坚定要去做具身智能和自动化。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>实习：山主机器人最可能追问的3个点</summary>
+<div class="inner">
+<p><strong>Q：这段实习为什么对你重要？</strong></p>
+<blockquote>
+因为它让我第一次从“实验室项目”走进“创业公司产品”。在学校里，很多时候目标是论文或demo；在公司里，目标是稳定、可部署、能交付。这个视角变化很重要。
+</blockquote>
+<p><strong>Q：CCTV采访和你本人有什么关系？</strong></p>
+<blockquote>
+我不会把它讲成“我上了央视”，那样太虚。我更愿意说：我参与的项目因为确实解决了农业生产中的痛点，被主流媒体关注。这说明这个方向是有真实社会价值的，我也很高兴自己的技术工作是有用的。
+</blockquote>
+<p><strong>Q：创业公司节奏快，你适应吗？</strong></p>
+<blockquote>
+适应。山主这段经历让我明白，在创业公司里很多事情没有标准答案，更多是边做边试、边调边改。我反而喜欢这种需要快速迭代和快速落地的环境。
+</blockquote>
+</div>
+</details>
+
+<!-- 通用HR问答 -->
+<h3>🧭 通用HR问答（1-24）</h3>
+
+<details open><summary>1. 先做个自我介绍 <span class="tag tag-red">必背</span></summary><div class="inner"><blockquote>
+您好，我是韩超越，浙江大学2026届硕士，机械工程专业。我的核心特点是<strong>从传感器硬件、数据处理、AI模型到机器人部署的全链路能力</strong>。硕士最核心的工作是从零设计磁触觉传感器，最终做成机械臂闭环分拣系统，88次连续测试成功率97.77%，相关成果发了8篇SCI。除此之外，我还独立开源了具身智能机械臂控制系统和RAG Agent系统，本科阶段做过无人机视觉检测、SLAM导航机器人，也在山主机器人做过农业AI实习。我希望下一步去一个真正做具身智能或智驾系统的团队，把这些能力放到更大的平台上。
+</blockquote></div></details>
+
+<details><summary>2. 为什么已经签了苏州公司，还继续看机会？ <span class="tag tag-red">高频</span></summary><div class="inner"><blockquote>
+东成机电给我的offer其实不差，48W+，而且违约金也不高。但我签完之后一直在想一个问题：<strong>我到底想在毕业后的前五年把时间投入到什么方向？</strong> 最终我发现，对我吸引力最大的还是具身智能和智驾，而不是相对传统的机器人底盘方向。既然我已经想清楚了长期方向，那我宁愿在毕业前更慎重一点，而不是为了“已经签了”就将就。
+</blockquote></div></details>
+
+<details><summary>3. 你看机会更看重什么，薪资还是方向？</summary><div class="inner"><blockquote>
+两个都看，但排序是<strong>方向优先，薪资不能太吃亏</strong>。因为第一份工作的方向会影响我后面三到五年的技术积累，所以不能只看钱。但如果城市成本、岗位难度、个人投入都更高，那薪资也应该体现这种差异。所以我不是只比价，而是在找一个方向和回报都合理的机会。
+</blockquote></div></details>
+
+<details><summary>4. 你为什么想做具身智能/智驾，而不是继续做学术？</summary><div class="inner"><blockquote>
+因为我最大的成就感不是论文录用，而是系统真的跑起来。比如机械臂连续88次抓取成功的那一刻，我会比收到论文接收邮件更兴奋。我觉得自己更适合做“<strong>让技术真正落地的人</strong>”。
+</blockquote></div></details>
+
+<details><summary>5. 为什么不继续读博？</summary><div class="inner"><blockquote>
+我并不是没有读博能力，8篇SCI已经说明了这一点。但我现在更明确地知道，自己想解决的是<strong>产品和场景中的真实问题</strong>，而不是继续待在学术体系里延长训练周期。产业界更适合我当前阶段。
+</blockquote></div></details>
+
+<details><summary>6. 你最大的优点是什么？ <span class="tag tag-red">必背</span></summary><div class="inner"><blockquote>
+我的最大优点是<strong>从零到一把事情走通</strong>。给我一个没有现成答案的问题，我会先把它拆开，再一点点做出来。磁触觉项目就是最好的证明：电路、材料、标定、采集、建模、机械臂部署，全是从零开始。我还有一个优点是执行力强——我不太喜欢停留在“觉得应该做”，我更喜欢直接开始做。
+</blockquote></div></details>
+
+<details><summary>7. 你最大的缺点是什么？ <span class="tag tag-red">高频</span></summary><div class="inner"><blockquote>
+我以前有点太想把一件事做“完整”了，这在学术里是优点，但在工程里有时候会让节奏变慢。比如做传感器时，我在精度从99%优化到99.26%上花了不少时间。后来做开源项目时我开始刻意练习MVP思维：先跑通主链路，再做优化。所以这个问题我已经在主动调整。
+</blockquote></div></details>
+
+<details><summary>8. 你最大的短板是什么？</summary><div class="inner"><blockquote>
+如果实话实说，我最大的短板是<strong>大规模真实工业系统经验还不够</strong>。比如没有做过量产级智驾数据管线，也没有做过大型人形机器人真机强化学习闭环。这些是我明确想补齐的地方。但我已经具备了底层方法论：多传感器、数据建模、系统闭环、部署联调，所以迁移会比较快。
+</blockquote></div></details>
+
+<details><summary>9. 你的技术短板怎么讲更稳？</summary><div class="inner"><blockquote>
+我会坦诚三点：第一，大型C++工程经验不如Python深；第二，缺少真实大规模自动驾驶数据的训练经验；第三，人形机器人和强化学习实战相对少一些。但我不会把这讲成“不会”，而是讲成<strong>我已经有相邻能力，缺的是在真实工业体系中的放大训练</strong>。
+</blockquote></div></details>
+
+<details><summary>10. 遇到压力大的项目节点，你怎么扛？</summary><div class="inner"><blockquote>
+我一般不靠“硬扛情绪”，而是靠<strong>拆任务和排优先级</strong>。压力最大的阶段反而更要把问题变得具体。比如我做传感器精度上不去时，没有陷在焦虑里，而是按硬件、数据、模型三条线分别排查。只要问题被拆开，压力就会变成工作清单。
+</blockquote></div></details>
+
+<details><summary>11. 你如何看待加班？</summary><div class="inner"><blockquote>
+我可以接受关键节点的高强度投入，硕士阶段熬实验室是常态。但我更认可的是<strong>有产出的高效加班</strong>，而不是低效内耗。如果事情有价值、目标明确，我愿意冲；如果只是因为流程混乱导致重复劳动，我会更希望优化方式。
+</blockquote></div></details>
+
+<details><summary>12. 你更适合独立做事还是团队协作？</summary><div class="inner"><blockquote>
+我两种都能做，但特点不一样。独立做事时，我适合攻坚一个没有现成答案的子系统；团队协作时，我通常会成为那个<strong>把事情兜住的人</strong>。比如机器人比赛里，分工我一开始不完全认同，但最后我把自己负责的部分做好，也补了队友卡住的地方。
+</blockquote></div></details>
+
+<details><summary>13. 说一个你和导师/上级意见不一致的经历 <span class="tag tag-red">高频</span></summary><div class="inner"><blockquote>
+磁触觉项目就是最典型的例子。导师更倾向材料方向，因为那个方向更容易发文章；但我判断磁触觉更有应用前景。我没有情绪化地顶撞，而是自己查文献、做路线对比、准备充分后再去沟通。最后用数据和可行性说服了导师。这件事让我更确认：<strong>有不同意见时，最好的沟通方式不是争，而是拿证据</strong>。
+</blockquote></div></details>
+
+<details><summary>14. 说一个团队冲突经历</summary><div class="inner"><blockquote>
+中国机器人大赛时，我觉得自己更擅长YOLO训练和部署，但队长坚持自己做那块，把我分去做控制和舞蹈动作。我一开始确实觉得分工不够高效。但后来我没有在这个点上消耗太多，而是先把自己负责的部分做到位，队长遇到问题时我也去帮。最后我更像团队里的“兜底者”。这段经历让我知道，<strong>协作不是一定按最优分工开始，而是要把结果做出来</strong>。
+</blockquote></div></details>
+
+<details><summary>15. 你失败过吗？</summary><div class="inner"><blockquote>
+当然有。磁触觉项目刚开始时，做出来的传感器信号很不稳定，模型效果也很差，那段时间我怀疑过自己是不是路线选错了。但后来我发现，很多“失败”并不是方向错，而是<strong>系统还没被拆清楚</strong>。这个项目让我学会和失败共处，而不是一失败就换方向。
+</blockquote></div></details>
+
+<details><summary>16. 你会不会比较难管理？毕竟你有自己的判断</summary><div class="inner"><blockquote>
+我有自己的判断，但不等于难管理。相反，我觉得一个成熟的工程师应该对技术路线有判断力。区别在于，我会不会把判断变成情绪对抗。我的做法一直是：先执行、再验证、再沟通。只要目标一致，我不是那种为了证明自己而跟团队对着干的人。
+</blockquote></div></details>
+
+<details><summary>17. 你怎么看待创业公司和大厂的区别？</summary><div class="inner"><blockquote>
+我理解大厂适合在成熟体系里深挖一个方向，创业公司更适合快速承担更大的责任。我个人不排斥任何一种，但我更喜欢<strong>技术和业务变化都快、自己能看到明显成长曲线</strong>的环境。
+</blockquote></div></details>
+
+<details><summary>18. 你会不会很快跳槽？</summary><div class="inner"><blockquote>
+我不是那种频繁横跳的人。恰恰相反，我是因为对第一份工作很看重，才会在已经签约的情况下还慎重看机会。如果方向选对了、团队能让我持续成长，我希望至少用三年时间把一个方向做深，而不是一年一跳。
+</blockquote></div></details>
+
+<details><summary>19. 家里人支持你去上海/杭州吗？</summary><div class="inner"><blockquote>
+家里更关心的是我能不能在一个长期有前景的方向上发展，而不是单纯哪个城市更近。只要工作方向好、团队靠谱，他们是支持的。对我来说，杭州和上海也都是我能接受的城市。
+</blockquote></div></details>
+
+<details><summary>20. 你未来三年怎么规划？</summary><div class="inner"><blockquote>
+第一年，快速融入团队，尽快独立负责一个子模块；第二到三年，把这个子模块做深，成长为能够带一个完整功能链路的人；三年以后，我希望自己不只是执行需求，而是能参与定义技术方案，成为具身智能/智驾方向真正的骨干。
+</blockquote></div></details>
+
+<details><summary>21. 如果工作内容比你想象中更琐碎，你能接受吗？</summary><div class="inner"><blockquote>
+能接受。因为我知道真正的工程工作很多时候不是“每天都在做很酷的算法”，而是大量联调、清洗问题、处理边角case。我不排斥琐碎工作，只要这些工作是在朝着完整系统的目标前进。
+</blockquote></div></details>
+
+<details><summary>22. 如果入职后发现和预期不完全一致怎么办？</summary><div class="inner"><blockquote>
+我会先看“不一致”发生在什么层面。如果只是具体任务和预期不同，但大的技术方向一致，我完全能接受调整；如果是大方向完全偏离，那我会先和leader沟通、确认是否是阶段性安排。我的原则是先适应、先理解，再做判断。
+</blockquote></div></details>
+
+<details><summary>23. 你觉得自己是更像研究员还是工程师？</summary><div class="inner"><blockquote>
+我更像<strong>研究型工程师</strong>，或者说工程感很强的研究人员。因为我既能看论文和做模型，也很享受把东西真正部署跑起来的过程。我不是只停留在paper idea的人。
+</blockquote></div></details>
+
+<details><summary>24. 用一句话概括你为什么值得这个offer</summary><div class="inner"><blockquote>
+因为我不是只会某一个点，我是能把<strong>硬件、数据、算法、系统、部署</strong>完整串起来的人，而且这些经历都已经有真实结果证明过。
+</blockquote></div></details>
+
+<!-- 公司和岗位定制 -->
+<h3>🎯 公司 / 岗位定制问答（25-48）</h3>
+
+<details><summary>25. 为什么选哈啰，而不是更纯的自动驾驶公司？</summary><div class="inner"><blockquote>
+因为哈啰的吸引力不只是“做自动驾驶”，而是它处在<strong>两轮IoT到四轮Robotaxi的跨越期</strong>。这种阶段对系统工程师很友好，很多能力迁移是直接的，而且早期参与者能看到业务和技术一起成长。我更看重的是参与这个跨越过程。
+</blockquote></div></details>
+
+<details><summary>26. 哈啰这个岗位偏系统集成，不是纯算法，你接受吗？ <span class="tag tag-red">哈啰高频</span></summary><div class="inner"><blockquote>
+接受，而且这正是我匹配这个岗位的原因。我的优势从来不是只做单点算法，而是<strong>把模块接起来并稳定跑通</strong>。无论是SLAM机器人、无人机采集系统还是触觉分拣系统，我做的都是系统级工作。所以系统集成不是退而求其次，反而是我的主场。
+</blockquote></div></details>
+
+<details><summary>27. 哈啰可能会有很多联调和琐碎问题，你会不会觉得不够“高大上”？</summary><div class="inner"><blockquote>
+不会。真正高水平的系统工程，往往就体现在这些看似琐碎的问题里。一个模型分数高不代表系统能稳定运行，真正拉开差距的是谁能把接口、时序、异常处理、日志回放这些东西做扎实。我对这类工作是有耐心的。
+</blockquote></div></details>
+
+<details><summary>28. 为什么选西湖机器人，而不是更成熟的人形机器人公司？ <span class="tag tag-red">西湖高频</span></summary><div class="inner"><blockquote>
+因为我不仅看公司成熟度，也看<strong>技术底层是不是足够强</strong>。西湖机器人背后是MiLAB非常完整的VLA/RL研究体系，王东林教授团队近两年在VLA上的连续产出是行业顶级的。对我来说，进入一个技术路线足够前沿、自己又能快速成长的团队，比单纯追逐更有名的公司更重要。
+</blockquote></div></details>
+
+<details><summary>29. 你更想做具身智能算法工程师还是深度强化学习算法工程师？ <span class="tag tag-red">关键岗位定位</span></summary><div class="inner"><blockquote>
+如果只能二选一，我会更坚定选<strong>具身智能算法工程师</strong>。因为它更贴合我现有能力结构——我已经有视觉、触觉、系统集成、机械臂部署、语言交互这些跨模态经验，能更自然地接到VLA和端到端策略学习上。强化学习我很感兴趣，也愿意深入学，但如果今天让我做一个最真实、最能快速产出的选择，具身智能算法工程师会更匹配。
+</blockquote></div></details>
+
+<details><summary>30. 你强化学习经验不算强，为什么还想来西湖机器人？</summary><div class="inner"><blockquote>
+我承认自己在大规模RL实战上不如纯RL背景的人，但我认为具身智能不是只靠RL。它需要感知、多模态建模、系统部署、数据质量和策略学习一起工作。我的优势在于<strong>把模态和系统做通</strong>，这正好能和团队的RL能力形成互补。并且MiLAB本身就是学习RL最好的环境，我愿意在这里把这块补齐。
+</blockquote></div></details>
+
+<details><summary>31. 你怎么理解VLA？ <span class="tag tag-red">西湖算法岗高频</span></summary><div class="inner"><blockquote>
+我的理解，VLA就是把<strong>视觉、语言和动作</strong>统一到一个端到端策略里。传统机器人系统会把感知、规划、控制拆开；VLA希望直接从图像和指令映射到动作，让模型在更大数据上学到跨任务泛化能力。它的难点在于三个地方：第一，动作空间和语言空间差异很大；第二，长程任务容易误差累积；第三，真机数据昂贵。所以我很关注像QUAR-VLA、Long-VLA、VLA-Adapter这类工作，看它们是怎么处理多模态对齐、长程规划和训练成本的。
+</blockquote></div></details>
+
+<details><summary>32. 你怎么看具身智能行业的泡沫？</summary><div class="inner"><blockquote>
+我觉得短期肯定有泡沫，因为概念太热，很多公司会先讲故事。但泡沫不代表方向错。真正长期有价值的还是三件事：<strong>数据质量、真机能力、任务闭环</strong>。我判断西湖机器人和MiLAB体系不是只讲概念，而是真的在做VLA、长程任务、真实机器人平台，这就是我愿意投入的原因。
+</blockquote></div></details>
+
+<details><summary>33. 你怎么理解智驾系统工程师这个岗位？</summary><div class="inner"><blockquote>
+我理解它不是“会一点自动驾驶算法”就够了，而是要对整个系统的模块边界、接口逻辑、调试方法、问题定位有完整理解。这个岗位最核心的是：<strong>让系统真的稳定跑起来</strong>。这和我过去做自主系统项目的方法论非常一致。
+</blockquote></div></details>
+
+<details><summary>34. 为什么说你适合做系统工程而不是纯算法？</summary><div class="inner"><blockquote>
+因为我过去所有最拿得出手的成果，都是<strong>靠系统闭环做出来的</strong>。传感器如果没有采集和部署，就是一个器件；无人机模型如果没有采集链路，就是一个demo；SLAM如果没有底盘执行，就是一套软件。我最擅长的是把它们闭起来。
+</blockquote></div></details>
+
+<details><summary>35. 你会担心创业公司不稳定吗？</summary><div class="inner"><blockquote>
+会理性评估，但不会因此回避。任何早期公司都有风险，关键看团队是不是在做真问题，技术底层是不是扎实。我看重的是西湖机器人的技术根基和团队背景，这比“完全没有风险”更重要。
+</blockquote></div></details>
+
+<details><summary>36. 如果哈啰和西湖都给你offer，你怎么选？</summary><div class="inner"><blockquote>
+我会看三个维度：<strong>方向匹配、成长速度、薪资回报</strong>。如果从技术方向上说，西湖机器人和我的长期兴趣更贴；如果从平台和智驾通用性上说，哈啰也很有吸引力。最终我会结合岗位职责和薪资包做理性判断，而不是只看公司名字。
+</blockquote></div></details>
+
+<details><summary>37. 你为什么选地瓜机器人，而不是直接去地平线母公司做智驾？ <span class="tag tag-red">地瓜高频</span></summary><div class="inner"><blockquote>
+因为地瓜机器人的具身智能方向更贴合我的核心能力。地平线母公司的智驾业务已经非常成熟，团队分工也更细。而地瓜作为独立品牌，正处在<strong>从芯片平台走向机器人生态</strong>的关键期——这和我的全链路能力更匹配。同时地瓜和地平线共享BPU架构和技术栈，技术根基完全一致。
+</blockquote></div></details>
+
+<details><summary>38. 你怎么理解"不造整机造大脑"？ <span class="tag tag-red">地瓜高频</span></summary><div class="inner"><blockquote>
+这意味着地瓜的核心竞争力不是某一款机器人产品，而是<strong>通用机器人的智能计算底座</strong>——芯片、开发工具链、操作系统和算法方案。这个定位类似于英伟达做GPU生态，而不是造机器人本体。好处是不受单一硬件形态限制，可以赋能无人机、机械臂、四足、人形等多种形态。这也是我选择这个平台的原因——做<strong>底层算力+算法</strong>的公司，技术护城河更深。
+</blockquote></div></details>
+
+<details><summary>39. 你对BPU架构了解多少？ <span class="tag tag-red">技术加分</span></summary><div class="inner"><blockquote>
+BPU是地平线自研的智能计算架构，全称Brain Processing Unit。它的核心思路是<strong>为深度神经网络做专项硬件优化</strong>，不是通用GPU路线。进化了三代：Bernoulli主打物体检测和语义分割；Bayes支持3D视觉和轨迹预测；最新的<strong>Nash架构专为端到端全场景驾驶设计</strong>，支持环境时序预测和交互式博弈推理。我的理解是，BPU追求的不是TOPS数字大，而是<strong>FPS/TOPS</strong>——也就是在同等算力下实际推理帧率更高，这对实时性要求极高的机器人和智驾场景非常关键。
+</blockquote></div></details>
+
+<details><summary>40. 为什么地瓜的具身智能岗位适合你？</summary><div class="inner"><blockquote>
+三个原因。第一，我做过从传感器到机械臂部署的<strong>全链路闭环</strong>，理解算法在真实硬件上的约束——这和地瓜把算法部署到BPU上的需求直接对齐。第二，我有<strong>多模态感知经验</strong>（触觉、视觉、语言），这对具身智能里的感知-决策融合是核心能力。第三，我做过<strong>嵌入式开发</strong>（ESP32、Pixhawk），理解资源受限平台下的工程优化。
+</blockquote></div></details>
+
+<details><summary>41. 你怎么看端到端自动驾驶和传统模块化方案的区别？ <span class="tag tag-red">端到端岗高频</span></summary><div class="inner"><blockquote>
+传统模块化把驾驶拆成感知→预测→规划→控制，每个模块独立优化。好处是可解释、可调试，但<strong>模块间的信息损失和级联误差</strong>是天花板。端到端的思路是用一个统一大模型从传感器直接映射到控制指令，减少中间信息丢失。<br><br>
+地平线的UniAD是非常有代表性的工作——它不是简单地把模块串联起来训练，而是在一个统一框架里<strong>同时学感知、预测和规划</strong>。我认为端到端不是要完全抛弃模块化思维，而是<strong>在模型内部保留可解释的子任务结构，同时用端到端训练来联合优化</strong>。这也是UniAD的精髓。
+</blockquote></div></details>
+
+<details><summary>42. 你对VLA在驾驶场景的应用怎么看？</summary><div class="inner"><blockquote>
+VLA在机器人领域已经证明了多模态统一建模的价值。在驾驶场景，VLA的核心价值是<strong>让驾驶系统具备语言理解和推理能力</strong>——不仅看到红灯停，还能理解"前方施工，请绕行"这类语义信息。<br><br>
+但驾驶场景和桌面操作有本质区别：<strong>实时性要求毫秒级、安全性要求极高、输入是多传感器(camera/lidar/radar)而非单摄</strong>。所以VLA在驾驶场景的迁移不是直接搬过来，需要解决推理延迟、多传感器融合、安全保障机制等问题。Diffusion/Flow Matching这类生成式方法在动作空间的连续性建模上有天然优势，但也需要和BPU这类专用硬件做深度适配。
+</blockquote></div></details>
+
+<details><summary>43. 你了解Diffusion Policy / Flow Matching吗？ <span class="tag tag-red">端到端岗技术题</span></summary><div class="inner"><blockquote>
+Diffusion Policy把机器人动作生成建模为<strong>去噪扩散过程</strong>——从噪声逐步生成动作序列。它的优势是能很好地处理多模态动作分布（同一场景下可能有多种合理动作），这比行为克隆的均值回归问题好很多。<br><br>
+Flow Matching是Diffusion的一个变体，用<strong>确定性ODE</strong>替代随机SDE，训练更稳定、推理更快。在驾驶场景里，这类方法可以生成<strong>连续、平滑的轨迹分布</strong>，而不是离散的规划waypoint。<br><br>
+我虽然没有直接用过这些方法，但我的触觉传感器项目中做过<strong>CNN-BiLSTM-Attention的时序建模</strong>，对时序数据生成和序列到序列的映射有实践经验。迁移到Diffusion框架，核心思路是类似的——不同的是生成的目标从传感器信号变成了动作/轨迹。
+</blockquote></div></details>
+
+<details><summary>44. 你怎么理解数据闭环？ <span class="tag tag-red">端到端岗核心</span></summary><div class="inner"><blockquote>
+数据闭环是指<strong>从真实行驶中采集数据→自动筛选长尾场景→标注/自标注→喂入模型训练→模型上车→再次采集</strong>的持续迭代循环。它不只是"数据很多"，而是数据能<strong>有针对性地驱动模型在弱点上进化</strong>。<br><br>
+我在无人机项目里做过类似的闭环：实际飞行→发现检测模型在特定光照条件下漏检→针对性补充数据→重新训练→再次部署验证。虽然规模比不上智驾场景，但方法论是一致的——<strong>让数据采集和模型迭代形成正反馈</strong>。
+</blockquote></div></details>
+
+<details><summary>45. 你怎么看模型量化和蒸馏在芯片部署中的作用？ <span class="tag tag-red">软硬协同题</span></summary><div class="inner"><blockquote>
+量化是把浮点计算变成定点（INT8/INT4），减少存储和计算量。蒸馏是用大模型教小模型，在精度损失可控的前提下压缩模型规模。两者都是<strong>让模型在有限算力预算下跑起来</strong>的关键技术。<br><br>
+在BPU这类专用架构上，量化策略需要和硬件的计算单元对齐——不是简单地全模型INT8，而是<strong>逐层分析敏感度，对关键层保留更高精度</strong>。地平线的工具链（如天工开物Horizon OpenExplorer）就提供了量化感知训练和自动量化的支持。我在嵌入式开发中有资源受限下的优化经验（ESP32上做实时信号处理），理解<strong>"算力预算倒逼算法设计"</strong>的思路。
+</blockquote></div></details>
+
+<details><summary>46. 如果让你在地瓜做一个具身智能项目，你会怎么规划？</summary><div class="inner"><blockquote>
+我会按三个阶段来。<br>
+<strong>第一阶段（1-2月）</strong>：先跑通RDK S100上的基础Pipeline——把一个现有的视觉感知模型部署上去，理解BPU工具链和推理框架的能力边界。<br>
+<strong>第二阶段（3-4月）</strong>：在通的基础上加入具身智能要素——比如VLA模型的动作生成模块，重点解决推理延迟和动作平滑性。<br>
+<strong>第三阶段（5-6月）</strong>：真机验证，在实际机器人平台上做端到端任务测试，建立评估指标和数据回收机制。<br><br>
+核心原则是<strong>先通后优</strong>——先让系统闭环跑起来，再逐步优化各环节。
+</blockquote></div></details>
+
+<details><summary>47. 你没有智驾量产经验，怎么补？</summary><div class="inner"><blockquote>
+量产经验确实是我的短板。但我有两个可迁移的能力：一是我做过<strong>从原型到真实部署的完整闭环</strong>，理解"能跑通demo"和"稳定量产"之间的巨大差距；二是我在嵌入式平台上有工程经验，理解<strong>资源约束、功耗约束和实时性要求</strong>。<br><br>
+具体补齐路径：入职后尽快参与一个量产项目的联调和测试环节，从真实工程问题中学习量产标准和流程。我的学习速度很快，硕士期间从零搭建了整个触觉传感系统，技术栈横跨硬件、嵌入式、AI和机械臂控制。
+</blockquote></div></details>
+
+<details><summary>48. 如果地瓜和西湖都给你offer，你怎么选？</summary><div class="inner"><blockquote>
+两家公司的方向都很好但路径不同。西湖机器人更偏<strong>VLA基础模型研究</strong>，地瓜机器人更偏<strong>芯片平台上的算法落地</strong>。<br><br>
+如果我更看重技术前沿性和学术氛围，会倾向西湖；如果更看重<strong>产品化落地、芯片生态和量产经验</strong>，会倾向地瓜。我现在的判断是，能把算法跑在自研芯片上、同时有量产落地闭环的经验，长期竞争力更强。但最终会看具体岗位内容、团队氛围和薪资包综合决定。
+</blockquote></div></details>
+
+<!-- 压力面 -->
+<h2 id="stress">第五章：压力面 / 刁钻问题应对</h2>
+
+<details open><summary>“你这些经历太散了，是不是没有主线？” <span class="tag tag-red">高危</span></summary><div class="inner"><blockquote>
+表面上看项目很多，实际上主线一直很清楚：<strong>自主系统中的感知、决策与执行闭环</strong>。本科是移动平台和无人机，硕士是机械臂和触觉，本质上都在解决“机器怎么理解环境、怎么做动作、怎么稳定执行”的问题。只是载体从轮式平台变成了机械臂和具身系统。
+</blockquote></div></details>
+
+<details><summary>“你论文这么多，会不会太学术、不接地气？”</summary><div class="inner"><blockquote>
+如果我的工作只是停留在仿真或纯理论上，这个担心是合理的。但我的论文几乎都建立在真实硬件、真实数据和真实机械臂测试上。传感器要自己做、电路要自己焊、系统要自己部署，这其实比很多工程项目还接地气。
+</blockquote></div></details>
+
+<details><summary>“浙大硕士来我们这里是不是屈才？”</summary><div class="inner"><blockquote>
+我不太用“屈不屈才”看工作。我更看重的是，这份工作能不能让我在未来三年真正把一个方向做深。只要方向对、团队强、成长快，就不存在屈才。
+</blockquote></div></details>
+
+<details><summary>“你是不是太有主见了，不好带？”</summary><div class="inner"><blockquote>
+我有主见，但我更看重结果。只要目标一致，我会先执行、先验证、再沟通。我不是为了证明自己而对抗管理的人。
+</blockquote></div></details>
+
+<details><summary>“你没有大厂/车企背景，我们为什么要给你高薪？”</summary><div class="inner"><blockquote>
+我理解高薪不是给背景，而是给<strong>潜在价值和稀缺能力</strong>。我的优势不在某一家公司的经历，而在于我确实具备比较少见的全链路能力：硬件、数据、AI、系统、部署。对需要从0到1或快速补位的团队，这种能力是有价值的。
+</blockquote></div></details>
+
+<!-- 反问 -->
+<h2 id="reverse-qa">第六章：反问环节（分公司定制）</h2>
+<div class="vs">
+<div class="card">
+<h4 style="margin-top:0;">哈啰可问</h4>
+<ol>
+<li>这个岗位在团队里更偏系统集成、链路联调，还是会参与部分方案定义？</li>
+<li>目前智驾业务线处于什么阶段？是验证期、扩张期还是相对稳定期？</li>
+<li>前6个月最希望新人先解决哪一类问题？</li>
+<li>团队现在的协作方式是偏模块化还是偏项目制？</li>
+<li>如果表现不错，大概多久会开始承担更完整的子系统责任？</li>
+</ol>
+</div>
+<div class="card">
+<h4 style="margin-top:0;">西湖机器人可问</h4>
+<ol>
+<li>这个岗位更偏VLA模型、策略学习，还是偏真实机器人任务落地？</li>
+<li>团队目前在真机数据、仿真数据和人类演示数据上的比例大概是什么样？</li>
+<li>入职后更可能先接哪条任务线：VLA、数据、RL还是任务落地？</li>
+<li>团队评价一个新人是否成长得快，最看重哪些指标？</li>
+<li>公司接下来半年最核心的技术目标是什么？是模型能力、长程任务还是产品化？</li>
+</ol>
+</div>
+</div>
+<div class="card">
+<h4 style="margin-top:0;">地瓜机器人·具身智能可问</h4>
+<ol>
+<li>应用算法部目前在具身智能上最核心的产品落地方向是什么——机械臂、四足、还是人形？</li>
+<li>算法最终部署在RDK S100还是旭日5平台上？团队日常和芯片/工具链团队的协作节奏是什么样的？</li>
+<li>这个岗位入职后更可能先做感知、规划还是端到端VLA部署？</li>
+<li>团队现在在数据上的策略是更偏仿真还是真机？真机数据的采集和回标流程有多成熟？</li>
+<li>新人在前6个月会有mentor带吗？团队怎么评估新人的成长速度？</li>
+</ol>
+</div>
+<div class="card">
+<h4 style="margin-top:0;">地瓜机器人·端到端智驾可问</h4>
+<ol>
+<li>数据驱动部在端到端上目前走到了什么阶段——还在验证期，还是已经有量产车型的集成计划？</li>
+<li>端到端模型最终是跑在征程6+BPU Nash上吗？部署团队和算法团队怎么协作？</li>
+<li>团队目前在VLA和Diffusion两条技术路线上是并行探索还是已经收敛到一条主线？</li>
+<li>模型迭代的评测体系怎么做——仿真闭环占多大比重，路测数据回灌的延迟大概是多少？</li>
+<li>专项人才计划和普通校招在编制、薪酬框架上有什么不同？</li>
+</ol>
+</div>
+
+<!-- ========== 新增：寒武纪完整模块（董事长面） ========== -->
+<h2 id="cambricon-complete">寒武纪 AI 现场应用工程师·终面完整模块</h2>
+<div class="card card-accent">
+<p style="color:var(--orange);font-weight:700;">📌 这一章是寒武纪董事长面的完整作战地图。包含公司背景、岗位深度理解、5个自我介绍版本、4个现场场景应答、反问建议与收尾。可按顺序逐段背诵，也可按需挑选。</p>
+<p style="color:var(--text2);">⏱️ 面试时间规划：开场30秒 + 岗位理解1分钟 + 技术细节与场景3–5分钟 + 问题应答3分钟 + 反问2分钟 + 结尾30秒 = 15分钟</p>
+</div>
+
+<!-- 第一部分：公司背景速查 -->
+<h3 id="cambricon-company-bg">第一部分：寒武纪公司背景（可直接念）</h3>
+<div class="card">
+<blockquote>
+<strong>【成立与融资】</strong><br>
+寒武纪是国内AI芯片领域的领先企业。公司成立于2016年，总部在北京，已完成多轮融资。投资方包括蚂蚁集团、国开金融、商汤等知名机构，这说明公司有产业背景和国家级基金的支持。<br><br>
+<strong>【产品与技术】</strong><br>
+寒武纪的核心产品线是思元系列芯片。思元370是最新的第三代云端AI芯片，采用7纳米工艺和chiplet技术，搭载MLUarch03架构。公司自研的推理加速引擎叫MagicMind，可以适配PyTorch、TensorFlow、ONNX等主流深度学习框架。除此之外，寒武纪还有Neuware工具链来支持模型编译和部署。<br><br>
+<strong>【应用场景】</strong><br>
+公司的芯片产品主要面向两个方向：一是数据中心和云计算（云端推理服务），二是行业应用（医疗影像、自动驾驶、安防等）。寒武纪的竞争力来自三个方面：自研指令集和架构、完整的工具链生态、以及深厚的产业化落地经验。<br><br>
+<strong>【对现场应用工程师的意义】</strong><br>
+作为现场应用工程师，你代表的是寒武纪把芯片和工具的能力通过人来传递给客户。这个角色的重要性很高——你既是技术顾问，也是质量保证，还是客户成功的推动者。
+</blockquote>
+</div>
+
+<!-- 第二部分：岗位完整理解 -->
+<h3 id="cambricon-position-deep">第二部分：岗位完整理解（可直接念）</h3>
+<div class="card">
+<blockquote>
+<strong>【岗位定义】</strong><br>
+寰武纪 AI现场应用工程师不是纯算法研究岗，也不是传统技术支持。它的核心定位是在客户真实业务和寒武纪软硬件平台之间做技术桥接。工作涉及四个维度：<br><br>
+<strong>维度1：模型部署与迁移</strong><br>
+客户有在GPU或CPU上跑通的PyTorch/TensorFlow模型，我们要帮客户把这个模型迁移到寒武纪MLU平台。这不只是"换推理框架"，而是处理算子适配、精度对齐、性能优化这些工程问题。<br><br>
+<strong>维度2：技术问题定位与闭环</strong><br>
+模型上板后可能会出现精度下降、推理延迟超期、内存溢出、或某些算子不支持等问题。现场应用工程师要能快速定位问题根源，判断是预处理、量化、算子实现，还是客户代码本身问题，然后推动解决。<br><br>
+<strong>维度3：现场交付与客户沟通</strong><br>
+这个岗位会和客户直接接触。要向客户解释技术方案、沟通时间表、设置合理期望。处理现场突发情况时，给客户临时回退方案并保证信息透明。<br><br>
+<strong>维度4：内部协同与推动</strong><br>
+如果遇到底层bug或新算子实现需求，要能和编译器、驱动、硬件团队协同，提供清晰的复现步骤和最小用例，并推动优先级解决。<br><br>
+<strong>【核心能力要求】</strong><br>
+懂模型、懂芯片、能写代码、会项目管理、有客户服务意识。不要求某一块无限深，但要求整体视野清晰和系统思维能力强。
+</blockquote>
+</div>
+
+<!-- 第三部分：5个版本自我介绍 -->
+<h3 id="cambricon-intro-5">第三部分：自我介绍（5个版本，按场景选用）</h3>
+
+<details open>
+<summary>✅ 版本A：标准开场版（30秒，必背）</summary>
+<div class="inner">
+<blockquote>
+董事长您好，我是韩超越，浙江大学机械工程硕士，导师是平建峰教授——国家杰青获得者。<br><br>
+我的核心特点是全链路工程能力：从硬件传感器、数据采集、信号处理、深度学习建模，一直到真实机器人平台的闭环部署。硕士的主要工作是从零设计磁触觉传感器，并把它部署在UR5机械臂上实现自动分拣。88次连续测试的成功率达到97.77%，系统单周期18.6秒。这套工作经历了18个月，产出8篇SCI论文。<br><br>
+我选择寒武纪这个岗位，是因为我理解现场应用工程师的工作本质：不是只做离线模型效果，而是把客户的模型真正跑到MLU平台上，并完成交付、测试和闭环。这正好是我最擅长的——从实验室系统走向产业落地。感谢。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>✅ 版本B：技术深度版（45秒，突出工程系统能力）</summary>
+<div class="inner">
+<blockquote>
+董事长好，我是韩超越。我在这个岗位的价值体现在三个方面。<br><br>
+<strong>第一，多传感器融合与系统集成经验。</strong> 我做过SLAM导航机器人，涉及激光雷达、IMU、轮式里程计的多源数据同步与融合；也做过无人机视觉系统，从采集到标注到模型训练到嵌入式部署。<br><br>
+<strong>第二，从真实约束反推算法设计。</strong> 我的触觉分拣项目不只是技术验证，而是在面对硬件限制、采集成本、部署延迟等真实问题时的工程决策。<br><br>
+<strong>第三，产业落地与客户沟通意识。</strong> 我在山主机器人的实习做真实产品，知道"能跑通demo"和"能稳定交付"是两回事。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>✅ 版本C：客户视角版（45秒，强调价值交付）</summary>
+<div class="inner">
+<blockquote>
+董事长好。用客户的角度来说我的价值：客户给我一个PyTorch模型和真实业务，最关心三件事——能不能跑、跑得快不快、稳不稳定。<br><br>
+我能做到：<strong>第一，快速复现与对齐</strong>——帮客户把模型迁到MLU上，精度和性能达预期；<strong>第二，问题定位与回滚</strong>——出现偏差时快速排查，提供临时方案；<strong>第三，长期支撑</strong>——交付runbook、smoke test和性能基线，让客户自主运维。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>✅ 版本D：对标竞争版（45秒，为什么选寒武纪）</summary>
+<div class="inner">
+<blockquote>
+董事长好。我为什么选寒武纪？<br><br>
+<strong>第一，完整的自研体系</strong>——从MLU芯片、MagicMind工具链、驱动到运行库都是自主研发，对问题定位和修复能力更强。<br><br>
+<strong>第二，云端领域积累最深</strong>——思元系列在数据中心得到充分验证，工具链也相对成熟。<br><br>
+<strong>第三，现场应用岗位是核心岗位</strong>——不是边缘部门，说明公司对"把产品落地给客户"这件事认真。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>✅ 版本E：系统思维版（45秒，强调全链路意识）</summary>
+<div class="inner">
+<blockquote>
+董事长好。我从系统角度讲为什么适合这个岗位。现场应用工程师的工作，本质上是把系统从"研发完成"变成"客户可用"。这个过程涉及五个环节：模型导入、算法适配、性能优化、问题定位、技术交付。<br><br>
+我在磁触觉和农业机器人项目里走过类似完整流程。关键在于每个环节的输出都要成为下个环节的输入——我做事的习惯正好是系统化、可复现、有追踪的，这是落地工程需要的。
+</blockquote>
+</div>
+</details>
+
+<!-- 第四部分：现场核心问答 -->
+<h3 id="cambricon-qa">第四部分：现场核心问答（4个场景，可逐一背）</h3>
+
+<div class="card card-warn">
+<h4 style="margin-top:0;">场景1：模型部署流程（必背的五步）</h4>
+<blockquote>
+<strong>Q：客户给你一个PyTorch模型，怎么把它跑在我们的MLU上？</strong><br><br>
+<strong>A（分五步讲）：</strong><br>
+<strong>第一步是复现。</strong> 我先在GPU或CPU上用客户真实数据复现原始模型精度和性能，同时保存输入数据、模型权重、运行环境。目的是建立可追溯的baseline。<br><br>
+<strong>第二步是导出与兼容检查。</strong> 我把模型导成ONNX，逐个检查每个算子是否被MagicMind支持，标记出不支持或行为差异的算子。<br><br>
+<strong>第三步是转换与量化。</strong> 使用我们工具链做模型转换，选择合适的量化策略（PTQ或QAT），用代表性数据做校准。<br><br>
+<strong>第四步是对比与定位。</strong> 这一步很关键。我逐层保存中间张量，比对CPU/GPU和MLU的输出，定位差异所在层。判断根因：是预处理不一致，算子实现差异，还是量化掉了关键特征。<br><br>
+<strong>第五步是性能调优与闭环。</strong> 做profile找瓶颈，调整batch、线程、内存布局或算子融合。遇到bug提供最小可复现case，同时给客户临时方案。最后交付smoke test、runbook和性能基线。
+</blockquote>
+</div>
+
+<div class="card card-warn">
+<h4 style="margin-top:0;">场景2：精度下降问题定位（四级排查）</h4>
+<blockquote>
+<strong>Q：模型上板后精度掉了，怎么定位？</strong><br><br>
+<strong>A（按优先级排查）：</strong><br>
+<strong>优先级1：检查预处理。</strong> 最常见的是预处理不一样——图像格式（RGB vs BGR）、归一化参数、大小和padding。这类问题通常占30%精度差异。<br><br>
+<strong>优先级2：对比中间张量。</strong> 保存关键层中间输出，比较原始和MLU版本。如果中间已经差异大，问题在前几层；如果中间一样后面差，问题在后面。<br><br>
+<strong>优先级3：检查量化敏感层。</strong> 有些层对量化特别敏感，比如softmax前的logit。试试把关键层保留为FP32，看精度是否恢复。<br><br>
+<strong>优先级4：检查算子实现。</strong> 比较ONNX和硬件算子的参数定义，某些算子在padding、stride或rounding mode上可能有细微差异。
+</blockquote>
+</div>
+
+<div class="card card-warn">
+<h4 style="margin-top:0;">场景3：算子不支持（三个回退方案）</h4>
+<blockquote>
+<strong>Q：某个算子我们不支持怎么办？</strong><br><br>
+<strong>A（三个方案）：</strong><br>
+<strong>方案1：图级分解。</strong> 看能不能把这个算子拆成若干我们支持的基础算子。这样改动最小，风险最低。<br><br>
+<strong>方案2：数值等价近似。</strong> 如果精确分解不了，用近似算法实现同样功能，精度损失控制在可接受范围。<br><br>
+<strong>方案3：自定义算子。</strong> 如果前两个都不行，提供清晰的算子定义和最小复现case给内核团队。同时告诉客户时间成本和风险，客户可以用CPU/GPU版本临时提供服务。<br><br>
+<strong>原则：</strong> 不会因为一个算子就卡死，总有回退方案。
+</blockquote>
+</div>
+
+<div class="card card-warn">
+<h4 style="margin-top:0;">场景4：现场突发问题与客户沟通（最重要的四步）</h4>
+<blockquote>
+<strong>Q：客户现场发现推理结果不对或者特别慢，怎么处理？</strong><br><br>
+<strong>A（四步沟通与闭环）：</strong><br>
+<strong>第一步：现场triage。</strong> 先跑smoke test验证硬件和基础环境，再用客户简化数据本地复现。问清楚现象、环境、期望，记录完整问题信息。<br><br>
+<strong>第二步：临时规避。</strong> 不会说"需要时间调查"就没下文。立刻提出临时方案：回退到上一版本、切到CPU/GPU临时服务、或降低batch size换取稳定性。目的是让客户服务不中断。<br><br>
+<strong>第三步：并行复现。</strong> 把样本带回团队，构建最小可复现case，同时做数据预处理、中间张量、量化效果排查。定期更新客户进展。<br><br>
+<strong>第四步：闭环交付。</strong> 问题解决后交付：完整runbook、smoke test更新、性能基线、监控建议、我的反馈机制。<br><br>
+<strong>核心：</strong> 先稳定后优化，信息总是透明的。
+</blockquote>
+</div>
+
+<!-- 第五部分：反问与收尾 -->
+<h3 id="cambricon-qa-close">第五部分：反问与收尾（最后3分钟）</h3>
+
+<div class="card card-success">
+<h4 style="margin-top:0;">建议的三个反问（必问）</h4>
+<blockquote>
+<strong>反问1（岗位聚焦）：</strong><br>
+"这个岗位在日常里，客户现场交付和内部工具链优化的时间比例大概是怎样的？"<br>
+→ 目的：确认岗位实际工作内容<br><br>
+<strong>反问2（技术方向）：</strong><br>
+"团队目前在大模型/LLM类复杂模型部署上，最常见的瓶颈是算子支持、多卡通信，还是工具链的其他部分？"<br>
+→ 目的：展示你对行业的思考，了解团队技术重点<br><br>
+<strong>反问3（个人发展）：</strong><br>
+"新人入职后在前三个月会参与多少次真实客户交付或远程联调？是否有mentor配备？"<br>
+→ 目的：了解成长路径，传达学习态度
+</blockquote>
+</div>
+
+<div class="card card-success">
+<h4 style="margin-top:0;">结尾一句话（务必讲，加分）</h4>
+<blockquote>
+<strong>当董事长问"好，谢谢，你还有什么最后想说的吗？"</strong><br><br>
+"感谢董事长和团队的时间。我想最后说一句：我之前做的所有项目——从传感器设计到机器人部署、从数据采集到现场交付——本质上都在做一件事，就是把技术从实验室变成客户能用的系统。我相信这正是寒武纪现场应用工程师最需要的能力。我非常期待加入这个团队，把我的工程能力贡献到芯片平台的真实落地中。谢谢。"
+</blockquote>
+</div>
+
+</div>
+
+<!-- ========== 新增：寒武纪终面逐字稿 ========== -->
+<h2 id="cambricon-final">寒武纪终面逐字稿（董事长面 10–15 分钟，可背）</h2>
+<div class="card card-accent">
+<h4 style="margin-top:0;">使用说明</h4>
+<p>下面是一段为董事长面准备的逐字对话稿，包含开场、岗位理解、技术细节、现场交付与客户沟通场景，以及结尾与反问。建议整段背诵并在关键点插入你自己的项目细节（尤其是项目①：磁触觉传感器的关键数据与流程）。</p>
+<h4>逐字对话（建议按顺序背诵）</h4>
+<blockquote>
+<strong>董事长：</strong> 韩超越，你好，简单自我介绍一下，为什么想来寒武纪？
+<br><strong>韩超越：</strong> 董事长您好，我是韩超越，浙江大学机械工程硕士，导师平建峰教授。我过去三年走的是“从传感器到部署”的全链路路线：从自己设计磁触觉传感器、做数据采集与预处理，到训练模型并把系统部署在UR5机械臂上实现闭环分拣。这个项目在88次连续抓取中成功率达到97.77%，并产出多篇论文与开源代码。对寒武纪这个岗位，我理解为把客户的模型和业务真正跑到MLU平台上——既要会模型迁移与优化，也要懂芯片、驱动和客户现场交付。我希望把我的全链路工程能力带到贵司，帮助客户把模型在思元/MLU平台上稳定落地。
+
+<br><strong>董事长：</strong> 我们想听你更具体的落地流程。客户给你一个PyTorch模型，你会怎么把它跑在我们的MLU上？
+<br><strong>韩超越：</strong> 我的标准流程分为五步：
+1) 复现：先在 CPU/GPU 上用客户数据复现原始精度和性能，确认baseline并保存模型、输入样例与环境信息；
+2) 导出与兼容检查：把模型导成ONNX，检查op兼容与opset版本，记录不支持或行为差异的算子；
+3) 转换与量化：使用寒武纪的工具链（例如 MagicMind / Neuware）做模型转换与量化感知训练（或PTQ），并用代表性校准集做校准；
+4) 对比与剖析：逐层对比中间张量（或关键层）在原始框架与MLU上的输出差异，定位是预处理、数值精度、算子实现还是量化导致；
+5) 性能调优与联调：做profile，调整batch、线程、内存布局、算子融合或替代实现；若遇到底层实现问题，提供最小可复现样例并与编译器/驱动团队并行跟进，最终提交 smoke test 和 runbook 给客户。
+我在磁触觉项目里实践过类似流程：当时系统早期性能不稳，经过把问题拆成“传感→标注→建模→部署”几个层级，发现关键在数据预处理和通道零漂校正；同样的方法论可以迁移到芯片部署上，先把数据和预处理对齐，再去追求量化和融合。
+
+<br><strong>董事长：</strong> 如果模型迁移后精度下降，你第一时间怎么定位？
+<br><strong>韩超越：</strong> 我会按优先级这么做：首先对比输入预处理（归一化、量纲、padding、顺序）是否完全一致；其次对比中间层输出（按若干关键层保存张量）以定位出现偏差的层；第三判断是否量化敏感层导致的误差（尝试把关键层保留为浮点再测试）；第四检查算子实现差异（使用更小的合成case做单算子验证）。整个过程我会并行准备回滚计划（例如先跑FP32版本再做INT8），并产出可复现最小用例供编译器团队定位。
+
+<br><strong>董事长：</strong> 遇到算子不支持怎么办？大多数客户都会碰到。
+<br><strong>韩超越：</strong> 常见策略有三条：一是把该算子图分解为等价的基础算子组合；二是用客户可接受的近似替代或数值重写；三是编写自定义算子或请求内核团队实现。我会优先选择最可复现且最小改动的方式：先图级重写或拆分，如果性能或精度不能接受，再与内核团队协同做高优先级实现。同时我会把风险和时间成本向客户透明沟通并提供可行的回退方案。
+
+<br><strong>董事长：</strong> 我们有些客户是大模型/LLM类的，像vLLM/DeepSpeed那类堆内存和并行的框架，你会怎么处理？
+<br><strong>韩超越：</strong> LLM 的落地有两个维度：模型并行/内存管理和推理吞吐。对于大模型我首先评估能否在单卡上做蒸馏或切分为更小成分（例如分段推理）；如果必须跨卡，会结合工具（模型并行、流水线并行）和硬件的多卡互联特性做分布式部署。同时要关注微批/batch-size与延迟的权衡。具体到寒武纪平台，我们要确认对应的推理库（是否支持KV cache、attention优化）、多卡通信实现（ring/para）和内存分配策略，然后做端到端延迟与吞吐的基准测试。
+
+<br><strong>董事长：</strong> 客户现场突发问题你如何沟通与闭环？
+<br><strong>韩超越：</strong> 现场我遵循四步沟通流程：
+1) 现场快速 triage：先跑 smoke tests 验证硬件连通性和基本推理能力；
+2) 记录并告知客户：把可见影响和临时规避方案先反馈，例如回退到上一版或切到CPU/GPU临时服务；
+3) 复现与定位：把现场样本带回或在远端构建最小复现case并并行调试；
+4) 闭环交付：修复完成后我会交付 runbook、回滚步骤、性能基线与监控建议，确保客户可以自检并覆盖常见异常。磁触觉项目里我也做过类似的交付—给客户一套 smoke tests 和 runbook，现场问题能在 24–72 小时内复现并定位。
+
+<br><strong>董事长：</strong> 你怎么评价自己相对于这个岗位的最大优势？
+<br><strong>韩超越：</strong> 三点：第一，我有端到端的工程经验—从硬件、采集、数据到模型和真机部署；第二，我有强的问题拆解与复现能力，能把现场问题快速变成可复现工单并推动解决；第三，我有客户沟通意识，知道如何把技术细节用可执行的交付物向客户交代。结合项目①的数据和交付（88次/97.77%），这些都能直接迁移到 MLU 平台的现场交付岗位上。
+
+<br><strong>董事长：</strong> 如果我们录用你，入职前三个月你的工作计划是什么？
+<br><strong>韩超越：</strong> 我会分三阶段展开：第一个月熟悉寒武纪工具链（Neuware/MagicMind）、内部流程与现有demo；第二个月在内部跑通1–2个典型模型迁移（从PyTorch到板端），并输出 smoke test 与 runbook；第三个月参与客户现场交付或远程联调，确保有一套可复制的标准流程和性能基线供团队复用。
+
+<br><strong>董事长：</strong> 好，你有什么要问我们的？（示范三问）
+<br><strong>韩超越：</strong> 感谢。我想问三点：
+1) 这个岗位在日常里，客户现场交付和内部工具链优化的时间比例大概是多少？
+2) 团队在大模型/LLM类部署上，目前最短板的环节是哪里？算子支持？多卡通信？还是工具链成熟度？
+3) 新人入职后在前三个月通常能参与到多少次客户交付？是否有mentor配备？
+
+<br><strong>董事长：</strong> 好的，谢谢你。最后一句话总结一下，为什么我们要选你？
+<br><strong>韩超越：</strong> 因为我能把“算法”的价值真正变成“客户能用的服务”。我既能做模型，也能做部署、写runbook、带客户验收并推动问题闭环；更重要的是，我喜欢这种从0到1把系统跑通的工作。我相信加入寒武纪后，我能把客户的模型更快、更稳定地迁移到MLU平台上，为公司的产品落地带来直接价值。谢谢。
+</blockquote>
+
+<h4>面试速记卡（便于背诵）</h4>
+<ul>
+  <li><strong>自我开场：</strong> 全链路工程＋现场交付经验，项目① 88次/97.77%。</li>
+  <li><strong>迁移流程关键词：</strong> 复现 → 导出/兼容 → 转换/量化 → 对比定位 → 性能调优。</li>
+  <li><strong>精度下降定位：</strong> 先检查预处理 → 中间张量对比 → 量化敏感层 → 算子实现差异。</li>
+  <li><strong>现场沟通句式：</strong> "先给客户临时回退/规避方案，然后并行复现并闭环处理"。</li>
+  <li><strong>反问三条：</strong> 岗位偏向？主流模型类型？入职前三个月期望任务？</li>
+</ul>
+</div>
+
+<!-- ========== 新增：逐句逐字稿（便于逐句记忆） ========== -->
+<h3 id="cambricon-phrases">逐句逐字稿（逐句记忆版）</h3>
+<div class="card">
+<ol>
+  <li>董事长您好，我是韩超越，浙江大学机械工程硕士，导师平建峰教授。</li>
+  <li>我过去三年做的是从传感器到真机部署的全链路工程。</li>
+  <li>我做过磁触觉传感器并把它部署在UR5上，88次连续抓取成功率97.77%。</li>
+  <li>我理解寒武纪现场应用工程师是把客户模型和业务跑到MLU平台上，并完成交付与闭环。</li>
+  <li>如果客户给我PyTorch模型，第一步我会在GPU/CPU上复现baseline并保存输入样例与环境信息。</li>
+  <li>第二步我会导出ONNX并做算子兼容检查，记录不支持或行为差异的算子。</li>
+  <li>第三步用公司工具链做转换与量化感知训练，并用校准集做验证。</li>
+  <li>第四步我会逐层对比中间输出，定位是预处理、量化还是算子实现差异。</li>
+  <li>第五步做profile并调整batch/线程/内存布局或替换算子实现，必要时协同内核团队实现补丁。</li>
+  <li>如果模型上板后精度下降，我先核对预处理一致性，再对比关键层张量，最后检验量化敏感层。</li>
+  <li>遇到算子不支持时，我优先做图级分解或近似替代，若不可行再请求自定义算子实现。</li>
+  <li>现场突发问题我先给客户临时回退或规避方案，同时并行复现并定位最小可复现用例。</li>
+  <li>复现后我会产出runbook、smoke test与性能基线，确保客户能自检与回退。</li>
+  <li>我的最大优势是端到端工程能力、问题拆解与客户沟通能力。</li>
+  <li>入职前三个月我的计划是：熟悉工具链、跑通1-2个迁移案例并输出交付物。</li>
+  <li>我想请问三个问题：1) 岗位在现场交付与工具链优化的时间比例？2) 团队在LLM部署上最短板是哪儿？3) 新人入职前三个月的典型任务是什么？</li>
+  <li>最后一句：我能把算法的价值变成客户能用的服务，愿意把这个能力带到寒武纪。</li>
+</ol>
+</div>
+
+<!-- ========== 第七章：谈薪 ========== -->
+<h2 id="salary">第七章：谈薪策略（按你的真实情况定制）</h2>
+
+<div class="card card-danger">
+<strong>先说结论：</strong><br>
+你现在的要求是：<strong>哈啰至少55W、 西湖机器人至少50W</strong>，而且你希望这是<strong>纯base，不含绩效和年终</strong>。<br><br>
+这个目标<strong>不低</strong>，已经明显高于普通校招中位数。不是不能争，但必须建立在三件事上：<br>
+1. 你手上已签的苏州offer足够能打：<strong>48W+</strong><br>
+2. 你的背景有稀缺性：<strong>浙大硕 + 8篇SCI + 全链路系统能力</strong><br>
+3. 你能接受公司最后给你的是<strong>总包接近、base略低、配合签字费/期权/半年review</strong>的结构<br><br>
+<strong>严格说：</strong> 如果你坚持“纯base必须55W/50W”，那你要准备好一部分公司会直接觉得超框架。更稳的打法是：<strong>锚定总包，争取base尽量高，再把签字费/期权/住房/半年调薪写进谈判</strong>。
+</div>
+
+<table>
+<tr><th>公司</th><th>你的理想目标</th><th>建议对外首报</th><th>心理底线</th><th>谈判重点</th></tr>
+<tr><td>哈啰（上海）</td><td>纯base 55W+</td><td>总包 60-68W，强调上海成本和已签48W基准</td><td>总包低于55W基本不建议去</td><td>base、月数、签字费、半年review</td></tr>
+<tr><td>西湖机器人（杭州）</td><td>纯base 50W+</td><td>总包 55-62W，强调方向匹配和稀缺能力</td><td>总包低于50W要谨慎</td><td>base、期权、技术级别、半年晋级</td></tr>
+<tr><td>地瓜·具身智能（深圳）</td><td>纯base 50W+</td><td>总包 55-65W，强调全链路+芯片部署稀缺性</td><td>总包低于50W不匹配上市公司体量</td><td>base、月数、股票/RSU、技术级别</td></tr>
+<tr><td>地瓜·端到端智驾（上海）</td><td>纯base 55W+</td><td>总包 60-72W，专项人才计划有额外空间</td><td>总包低于55W不值得切换</td><td>base、专项津贴、RSU、签字费</td></tr>
+</table>
+
+<details open>
+<summary>💬 谈薪标准话术（首轮）</summary>
+<div class="inner">
+<blockquote>
+我目前已经有一个苏州的签约offer，综合年包在<strong>48W+</strong>这个水平。继续看机会，不是因为对原offer不满意，而是因为我希望毕业后的方向更贴近<strong>具身智能 / 智驾系统</strong>。<br><br>
+结合岗位方向、城市成本和我自己的能力匹配度，我这边期望的范围大概是：<br>
+<em>（哈啰）</em> 希望能在<strong>55W以上</strong>；<br>
+<em>（西湖）</em> 希望能在<strong>50W以上</strong>。<br><br>
+当然，我也理解不同公司的薪酬结构不一样。如果在<strong>base、月数、签字费、期权、半年review机制</strong>上能有比较好的设计，我是愿意综合看整体package的。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>💬 被压价时怎么回</summary>
+<div class="inner">
+<p><strong>场景1：HR说“这个数字太高了，我们校招一般给不到”</strong></p>
+<blockquote>
+我理解校招会有统一框架。我的出发点也不是单纯抬价，而是基于两个事实：第一，我目前已有48W+的签约offer；第二，我的背景和岗位是比较匹配的，尤其是传感器、系统集成、模型和部署的全链路能力。如果base上确实有限制，我们也可以聊聊整体package，比如月数、签字费、期权或者入职后的review机制。
+</blockquote>
+<p><strong>场景2：HR说“西湖是创业公司，没法和成熟公司比”</strong></p>
+<blockquote>
+我理解不同阶段公司的薪酬结构会不一样，所以我也不是只盯着现金。如果技术方向、成长空间和岗位内容非常契合，我可以综合考虑<strong>期权、岗位级别、半年后的调薪机制</strong>。但至少希望现金部分不要明显低于我现有机会，不然对我来说切换成本比较高。
+</blockquote>
+<p><strong>场景3：HR说“哈啰平台更大，你应该看长期价值”</strong></p>
+<blockquote>
+我认可平台价值，所以我并不是只看短期数字。但上海生活成本更高，而且我已经有48W+的签约offer在手，如果要做切换，我希望这个决定在长期和短期上都合理。只要package合理、岗位内容清晰，我会认真考虑。
+</blockquote>
+</div>
+</details>
+
+<h3 id="salary-numbers">✍️ 你的数字填写区</h3>
+<div class="card card-success">
+<table>
+<tr><th>项目</th><th>当前已知</th><th>你面试前要确认</th></tr>
+<tr><td>已签公司</td><td>东成机电（DCK）</td><td>完整薪资结构：月数、年终、补贴</td></tr>
+<tr><td>已签年包</td><td>48W+</td><td>对外统一口径：说48还是50，看你最终怎么算</td></tr>
+<tr><td>违约金</td><td>3000元</td><td>是否还有三方流程时间限制</td></tr>
+<tr><td>哈啰目标</td><td>55W+</td><td>是否接受总包达标、base略低</td></tr>
+<tr><td>西湖目标</td><td>50W+</td><td>是否接受期权占一部分</td></tr>
+</table>
+</div>
+
+<!-- ========== 第八章：西湖机器人目标岗位 ========== -->
+<h2 id="target-role">第八章：西湖机器人目标岗位判断</h2>
+
+<div class="card card-accent">
+<h3 style="margin-top:0;">结论：你最应该主打的岗位是 <span class="tag tag-red">具身智能算法工程师</span></h3>
+<p><strong>不是深度强化学习算法工程师，不是数据工程师，也不是C++嵌软。</strong></p>
+</div>
+
+<table>
+<tr><th>岗位</th><th>薪资天花板</th><th>未来跳槽通用性</th><th>与你背景匹配度</th><th>建议</th></tr>
+<tr><td>具身智能算法工程师</td><td>⭐⭐⭐⭐⭐</td><td>⭐⭐⭐⭐⭐</td><td>⭐⭐⭐⭐⭐</td><td><strong>主打</strong></td></tr>
+<tr><td>深度强化学习算法工程师</td><td>⭐⭐⭐⭐⭐</td><td>⭐⭐⭐⭐</td><td>⭐⭐⭐</td><td>作为兴趣方向补充</td></tr>
+<tr><td>具身智能数据工程师</td><td>⭐⭐⭐</td><td>⭐⭐⭐</td><td>⭐⭐⭐</td><td>不主打</td></tr>
+<tr><td>C++嵌软工程师</td><td>⭐⭐⭐⭐</td><td>⭐⭐⭐⭐</td><td>⭐⭐</td><td>不建议主打</td></tr>
+</table>
+
+<details open>
+<summary>为什么是“具身智能算法工程师”而不是“深度强化学习算法工程师”？</summary>
+<div class="inner">
+<blockquote>
+因为你的真实优势不在“纯RL理论背景”，而在<strong>多模态感知 + 机器人系统 + 真实部署</strong>。<br><br>
+如果你去面“深度强化学习算法工程师”，面试官更容易追问：<br>
+• 大规模RL训练框架用过哪些？<br>
+• 做过哪些offline RL / online RL / sim2real实验？<br>
+• 人形或四足真机强化学习经验有多少？<br><br>
+这些你能学，但不是你今天最强的证据。<br><br>
+而“具身智能算法工程师”更看重的是：<br>
+• 视觉/语言/触觉等多模态理解<br>
+• 机器人任务建模和动作生成<br>
+• VLA/策略模型的泛化与部署<br>
+• 数据质量、系统闭环、任务落地<br><br>
+这正好是你的主场。<br><br>
+所以最好的口径是：<strong>我主投具身智能算法工程师，同时对强化学习方向保持强兴趣，希望在项目中继续补齐。</strong>
+</blockquote>
+</div>
+</details>
+
+<h3>这个岗位你要准备的“知识地图”</h3>
+<div class="card">
+<span class="tag tag-blue">行为克隆 / Imitation Learning</span>
+<span class="tag tag-blue">Vision-Language-Action</span>
+<span class="tag tag-blue">Action Tokenization</span>
+<span class="tag tag-blue">Long-Horizon Manipulation</span>
+<span class="tag tag-blue">Offline RL</span>
+<span class="tag tag-blue">Diffusion Policy</span>
+<span class="tag tag-purple">LIBERO / CALVIN Benchmark</span>
+<span class="tag tag-green">OpenVLA / OpenHelix / VLA-Adapter</span>
+<span class="tag tag-orange">数据质量与真机部署</span>
+</div>
+
+<details>
+<summary>西湖机器人·具身智能算法岗专属HR问答（额外8题）</summary>
+<div class="inner">
+<p><strong>Q1：你为什么认为自己适合具身智能算法岗？</strong></p>
+<blockquote>
+因为我已经在做这条链上的关键环节了。触觉传感器项目让我做过从传感器到动作执行的闭环；开源机械臂项目让我做过语言、视觉和控制的结合；山主实习让我接触过真实场景部署。虽然规模还不是VLA大模型级别，但方法论已经非常接近。
+</blockquote>
+
+<p><strong>Q2：你对这个岗位最感兴趣的是哪部分？</strong></p>
+<blockquote>
+我最感兴趣的是<strong>多模态感知如何真正变成动作</strong>。也就是视觉、语言、甚至触觉这些输入，最后怎样转化为稳定、泛化的机器人行为。这是我最想深挖的地方。
+</blockquote>
+
+<p><strong>Q3：你没有大量RL经验，会不会拖后腿？</strong></p>
+<blockquote>
+我觉得不会，因为团队需要的不是所有人都从同一个模板出来。我的优势是模态理解、系统闭环和真实部署，这些和RL是互补的。只要方向一致，我补RL会很快。
+</blockquote>
+
+<p><strong>Q4：如果让你在VLA和真实机器人落地之间选一个先做，你选哪个？</strong></p>
+<blockquote>
+我会选<strong>先做真实任务落地</strong>，因为只有真实任务会暴露模型的短板。反过来，这些问题也会指导模型设计。我的思路一直是用真实系统反推算法需求。
+</blockquote>
+
+<p><strong>Q5：你最欣赏MiLAB哪条论文线？</strong></p>
+<blockquote>
+我最欣赏的是两条。一条是<strong>Long-VLA</strong>，因为它解决了长程任务这个VLA真正痛的点；另一条是<strong>VLA-Adapter</strong>，因为它把训练成本降了很多，说明团队不只是追求大模型，也在思考怎么把VLA做得更轻、更实用。
+</blockquote>
+
+<p><strong>Q6：你觉得具身智能现在最缺什么？</strong></p>
+<blockquote>
+我觉得最缺的是<strong>高质量真机数据和稳定的任务闭环</strong>。模型结构已经很多了，但真正能在真实世界持续稳定工作的系统还不够多。
+</blockquote>
+
+<p><strong>Q7：如果你入职西湖，前6个月想做到什么？</strong></p>
+<blockquote>
+我希望尽快接入一条真实任务线，哪怕只是一个子任务，先把数据、模型、评估和真机闭环跑通。我的目标不是只看论文，而是尽快成为团队里能把一个任务链路落地的人。
+</blockquote>
+
+<p><strong>Q8：你希望leader怎么用你？</strong></p>
+<blockquote>
+我最适合被放在<strong>跨模态、跨模块、需要从0到1拉通</strong>的任务上。给我一个需要同时理解感知、数据和机器人执行的问题，我能比较快进入状态。
+</blockquote>
+</div>
+</details>
+
+<!-- ========== 第八章B：地瓜机器人目标岗位分析 ========== -->
+<h2 id="target-role-digua">第八章B：地瓜机器人目标岗位分析</h2>
+
+<div class="card card-accent">
+<h3 style="margin-top:0;">你投的两个岗位定位对比</h3>
+<table>
+<tr><th>维度</th><th>具身智能高级算法工程师<br><span class="tag tag-green">处理中</span></th><th>端到端智驾算法工程师（生成式/VLA）<br><span class="tag tag-red">流程结束</span></th></tr>
+<tr><td>部门</td><td><strong>应用算法部</strong>（深圳）</td><td><strong>数据驱动部</strong>（上海）</td></tr>
+<tr><td>核心任务</td><td>机器人端：感知-决策融合、运动规划、VLA部署到旭日/RDK平台</td><td>智驾端：端到端大模型（VLM/VLA/Diffusion）、数据闭环、仿真评测、征程6部署</td></tr>
+<tr><td>JD关键词</td><td>运动规划、感知与决策融合、VLM/VLA、硬件平台部署、系统架构</td><td>端到端、VLA、Diffusion/Flow Matching、数据闭环、模型量化蒸馏、软硬协同</td></tr>
+<tr><td>你的匹配度</td><td>⭐⭐⭐⭐⭐<br>全链路感知→决策→执行、多模态、真机部署、嵌入式</td><td>⭐⭐⭐⭐<br>数据闭环思维、模型训练到部署、传感器融合；但缺智驾专项和大规模训练经验</td></tr>
+<tr><td>你的短板</td><td>没有VLM/VLA大模型训练经验；没有3年工作经验（校招可酌情）</td><td>无智驾量产经验；无Diffusion/Flow Matching实操；未接触征程芯片工具链</td></tr>
+<tr><td>建议</td><td><strong>全力准备，主打这个岗位</strong></td><td>虽已流程结束，但技术知识和地瓜具身岗高度重叠，作为知识储备</td></tr>
+</table>
+</div>
+
+<details open>
+<summary>为什么具身智能岗比端到端智驾岗更适合你？</summary>
+<div class="inner">
+<blockquote>
+你的核心经验是<strong>触觉传感器全链路 + 机械臂部署 + 多模态系统集成</strong>。这些和具身智能岗的JD直接对齐：<br><br>
+<strong>JD要"机器人运动规划"</strong> → 你做过UR5机械臂的自动抓取控制<br>
+<strong>JD要"感知与决策融合"</strong> → 你的触觉传感器+视觉+深度学习→抓取决策就是感知决策融合<br>
+<strong>JD要"在实际硬件平台上的部署与验证"</strong> → 你在ESP32、UR5、Pixhawk上都做过真实部署<br>
+<strong>JD"VLM/VLA经验优先"</strong> → 你的开源机械臂项目集成了LLM+视觉+动作执行，方法论接近VLA<br><br>
+端到端智驾岗更看重的是：<strong>大规模训练框架、智驾数据闭环、仿真体系、芯片量产部署</strong>——你在这些方面缺少直接经验。<br><br>
+所以口径是：<strong>我主打具身智能，同时对端到端技术路线有深入了解，希望在地瓜的跨部门技术氛围中持续学习。</strong>
+</blockquote>
+</div>
+</details>
+
+<h3>具身智能岗你要准备的"知识地图"</h3>
+<div class="card">
+<p><strong>直接来源于JD的关键技术领域：</strong></p>
+<span class="tag tag-blue">机器人运动规划</span>
+<span class="tag tag-blue">感知与决策融合</span>
+<span class="tag tag-blue">VLM / VLA</span>
+<span class="tag tag-blue">系统架构设计</span>
+<span class="tag tag-purple">BPU架构 / 旭日芯片</span>
+<span class="tag tag-purple">RDK S100 / X5</span>
+<span class="tag tag-green">模型量化与嵌入式部署</span>
+<span class="tag tag-green">PyTorch → ONNX → BPU推理</span>
+<span class="tag tag-orange">Python / C++</span>
+<span class="tag tag-orange">线性代数 / 概率论 / 最优化</span>
+</div>
+
+<h3>端到端智驾岗知识地图（作为补充储备）</h3>
+<div class="card">
+<p><strong>直接来源于JD的关键技术领域：</strong></p>
+<span class="tag tag-blue">端到端自动驾驶</span>
+<span class="tag tag-blue">VLM / VLA in Driving</span>
+<span class="tag tag-blue">Diffusion Policy / Flow Matching</span>
+<span class="tag tag-purple">数据闭环 / 长尾场景挖掘</span>
+<span class="tag tag-purple">仿真评测体系</span>
+<span class="tag tag-green">模型量化 / 蒸馏 / 芯片部署</span>
+<span class="tag tag-green">征程6 / BPU Nash</span>
+<span class="tag tag-orange">UniAD / Sparse4D</span>
+<span class="tag tag-orange">开源智驾算法（nuScenes / Waymo）</span>
+</div>
+
+<details>
+<summary>地瓜机器人·具身智能算法岗专属HR问答（额外8题）</summary>
+<div class="inner">
+<p><strong>Q1：你为什么认为自己适合地瓜的具身智能岗？</strong></p>
+<blockquote>
+地瓜这个岗位要求三件事我都有基础：第一，<strong>感知与决策融合</strong>——我的触觉传感器项目就是从传感信号到抓取决策的闭环；第二，<strong>在实际硬件上部署</strong>——我做过ESP32嵌入式开发、UR5机械臂控制、Pixhawk飞控平台；第三，<strong>系统架构</strong>——我独立搭建过包含LLM、视觉、语音、控制的机械臂全栈系统。虽然我还没在BPU上部署过，但从PyTorch到嵌入式推理的经验可以快速迁移。
+</blockquote>
+
+<p><strong>Q2：你觉得地瓜和其他做具身智能的公司有什么不同？</strong></p>
+<blockquote>
+最大的不同在于地瓜<strong>自己做芯片</strong>。多数具身智能公司是在英伟达GPU上做算法，不太关心推理硬件，而地瓜需要把算法部署到自研BPU上。这意味着这里的算法工程师不能只关心训练精度，还必须理解<strong>模型和硬件之间的协同优化</strong>——量化策略、推理延迟、内存占用都要考虑。这正是我感兴趣的方向。
+</blockquote>
+
+<p><strong>Q3：你怎么理解感知与决策融合？</strong></p>
+<blockquote>
+传统做法是感知模块输出一组检测结果，传给决策模块做规划——中间有信息损失和延迟。感知决策融合的思路是<strong>在模型内部就把感知特征和决策过程联合学习</strong>，减少中间表征的信息瓶颈。我在触觉传感器项目里做的就是这个——传感器信号不是先分类再决定抓不抓，而是直接从原始信号预测抓取力度和位置，端到端地训练。
+</blockquote>
+
+<p><strong>Q4：JD提到"指导初级工程师"，你有带人经验吗？</strong></p>
+<blockquote>
+硕士期间我指导过2名本科生参与触觉传感器的数据采集和标注工作，也在开源项目中和社区贡献者协作。我的经验是：给新人一个<strong>范围清晰、可独立完成、有明确验收标准</strong>的子任务，而不是笼统地说"去看论文"。这和好的项目管理方法是一致的。
+</blockquote>
+
+<p><strong>Q5：JD要求3年算法开发经验，你是校招怎么应对？</strong></p>
+<blockquote>
+我理解这个要求是社招标准，校招通常会酌情调整。我的硕士三年实际上<strong>高度集中在算法开发上</strong>——不是做课题综述或理论推导，而是真实地在做传感器设计、数据Pipeline开发、模型训练和部署。如果按有效开发时长算，强度不低于3年工程经验。8篇SCI也说明这些工作的质量和产出是经得起验证的。
+</blockquote>
+
+<p><strong>Q6：你对RDK S100了解多少？</strong></p>
+<blockquote>
+RDK S100是地瓜面向具身智能推出的全场景计算核心，算力80-128TOPS，搭载旭日5芯片。从开发者社区的信息来看，它支持<strong>多路相机输入、TogetheROS™机器人操作系统、NodeHub应用中心</strong>。相比RDK X5（10TOPS），S100的算力足以支撑VLA等大模型在端侧的实时推理。我虽然还没有使用过这个硬件，但我用过ROS、做过嵌入式开发，上手不会太慢。
+</blockquote>
+
+<p><strong>Q7：你怎么看机器人芯片和英伟达GPU的竞争？</strong></p>
+<blockquote>
+两者定位不同。英伟达GPU是通用高算力方案，适合研发和原型验证；但在<strong>功耗、成本和量产部署</strong>上，专用芯片有明确优势。一个机器人产品不可能每台装一块3000美金的GPU。地瓜做的是<strong>把AI算力做到性价比和功耗比的量产最优解</strong>——这是BPU架构追求FPS/$而不是TOPS/$的核心逻辑。
+</blockquote>
+
+<p><strong>Q8：如果入职地瓜，前6个月你的目标是什么？</strong></p>
+<blockquote>
+第一，<strong>完全熟悉BPU工具链</strong>——从模型转换、量化到板端推理的全流程；第二，<strong>独立跑通一个具身智能任务Pipeline</strong>——比如使用RDK S100做一个视觉感知+动作规划的端到端demo；第三，<strong>融入团队</strong>，理解部门现有项目的技术栈和代码规范。我的节奏是先跑通再优化，不会一上来就追求最优方案。
+</blockquote>
+</div>
+</details>
+
+<!-- ========== 第八章C：地瓜机器人技术面作战模块 ========== -->
+<h2 id="digua-tech">第八章C：地瓜机器人技术面作战模块</h2>
+
+<div class="card card-danger">
+<strong>这部分是给技术一面/二面准备的：</strong><br>
+前面的内容偏公司认知、HR问答和岗位判断；这一章则专门把<strong>你的简历、项目代码、地瓜开源生态、岗位关键词</strong>串成一套可直接输出的技术作战地图。<br><br>
+你在地瓜技术面最好的定位不是“我懂很多前沿名词”，而是：<strong>我做过真实机器人系统，能把感知→决策→部署拉通，而且我能快速补齐BPU/RDK这条芯片落地链路。</strong>
+</div>
+
+<div class="card card-success">
+<h3 style="margin-top:0;">面试开场建议口径（技术面版，30秒）</h3>
+<blockquote>
+我的核心优势不是单点算法，而是<strong>全链路机器人系统能力</strong>。硕士阶段我做过磁触觉传感器，从硬件设计、数据采集、时序建模到UR5真机闭环全部自己拉通过；同时也做过LLM驱动机械臂、LeRobot/ALOHA模仿学习、以及农业机器人真实部署。这些经历让我比较适合地瓜这种<strong>既看算法、又强调硬件部署和芯片约束</strong>的团队。
+</blockquote>
+</div>
+
+<div class="card card-accent">
+<strong>这一章我额外补查过的资料源（2026年4月14日）：</strong><br>
+<a href="https://developer.d-robotics.cc/" target="_blank">地瓜开发者社区</a> ·
+<a href="https://developer.d-robotics.cc/rdks100" target="_blank">RDK S100 / S100P 官方页</a> ·
+<a href="https://developer.d-robotics.cc/nodehub" target="_blank">NodeHub 官方页</a> ·
+<a href="https://developer.d-robotics.cc/api/v1/fileData/horizon_j5_open_explorer_1_1_45_en_doc/oe_mapper/source/preface/learn_oe.html" target="_blank">OpenExplorer 文档</a> ·
+<a href="https://github.com/D-Robotics/robot_dev_config" target="_blank">robot_dev_config</a> ·
+<a href="https://github.com/D-Robotics/rdk_model_zoo_s" target="_blank">rdk_model_zoo_s</a> ·
+<a href="https://github.com/D-Robotics/hobot_dnn" target="_blank">hobot_dnn</a> ·
+<a href="https://github.com/D-Robotics/hobot_mipi_cam" target="_blank">hobot_mipi_cam</a> ·
+<a href="https://github.com/huggingface/lerobot" target="_blank">LeRobot</a> ·
+<a href="https://openvla.github.io/" target="_blank">OpenVLA</a> ·
+<a href="https://www.horizon.auto/technology" target="_blank">地平线技术页</a>
+</div>
+
+<h3 id="digua-tech-urgent">0. 紧急补充：地瓜面试前必须先背熟的 8 个点</h3>
+<div class="card card-warn">
+<table>
+<tr><th>紧急补充点</th><th>你必须说出的面试句</th><th>最能证明你的项目</th></tr>
+<tr><td>平台定位</td><td>地瓜不是“只卖一颗芯片”，而是在做 <strong>RDK 硬件 + TogetheROS.Bot + OpenExplorer + NodeHub + Model Zoo</strong> 的机器人平台。</td><td>你的机械臂、UR5 分拣、山主实习都说明你理解“算法只有接进系统才算完成”。</td></tr>
+<tr><td>RDK S100 核心卖点</td><td>RDK S100 / S100P 面向具身场景，官方强调 <strong>CPU + BPU + MCU 的大小脑协同</strong>、80 / 128 TOPS 算力、160+ ONNX 算子适配和硬件加速 ROS2。</td><td>你做过 ESP32 / STM32 / UR5 / ROS，天然能把“算力预算、控制环、实时链路”放在一起讲。</td></tr>
+<tr><td>你对工具链的理解</td><td>我的部署思路很清楚：<strong>先在 PyTorch/LeRobot 验证，再做 ONNX 导出与算子检查，再进入量化编译，最后板端联调真实 I/O、延迟和功耗。</strong></td><td>你已经做过从采集、训练、部署到真机闭环的完整链路，只差把平台从 UR5/ESP32 迁到 RDK/BPU。</td></tr>
+<tr><td>量化/编译难点</td><td>BPU 迁移最怕的不是“代码跑不起来”，而是<strong>预处理不一致、算子不兼容、敏感层量化掉点、板端后处理和训练时不一致</strong>。</td><td>你可以直接拿 YOLOv8、触觉模型、LeRobot policy 迁移来举例。</td></tr>
+<tr><td>多传感器实时性</td><td>机器人平台里真正的瓶颈经常不是模型，而是<strong>图像搬运、消息拷贝、时间戳对齐和多路相机调度</strong>，所以零拷贝和共享内存很关键。</td><td>你有 WebSocket 实时同步、触觉采集对齐、RGB-D 与手眼标定、ROS 多传感器联调经验。</td></tr>
+<tr><td>鲁棒性标准</td><td>我看部署不只看 mAP / 成功率，还会看<strong>端到端时延、FPS、功耗温度、掉帧恢复、故障退化运行</strong>。</td><td>山主机器人和 UR5 分拣最适合证明你知道 demo 和稳定运行是两回事。</td></tr>
+<tr><td>具身岗定位</td><td>我最匹配地瓜具身岗的地方，是<strong>多模态感知 + 真实机器人链路 + 硬件约束意识</strong>，不是只会离线训一个模型。</td><td>主打触觉分拣、LLM 机械臂、GenkiBot/LeRobot、山主实习。</td></tr>
+<tr><td>智驾岗定位</td><td>如果聊端到端智驾，我会把自己定位成<strong>懂数据闭环、懂多传感器、懂部署约束的系统型候选人</strong>。</td><td>主打 UAV 麦田项目、SLAM 机器人、山主实习，再把触觉项目映射到“感知-决策一体化”。</td></tr>
+</table>
+</div>
+
+<h3 id="digua-tech-detail">0.5 细节扩展：把官方方案翻成面试官愿意听的话</h3>
+
+<details open>
+<summary>① 地瓜到底在卖什么，不要讲成“做芯片的”</summary>
+<div class="inner">
+<blockquote>
+更准确的讲法是：地瓜在做<strong>机器人智能计算平台</strong>。芯片只是底座，真正的竞争力是把开发板、机器人 OS、工具链、模型示例、NodeHub 应用中心和开源仓库一起做出来。这样团队面试时会感觉你理解的是“平台公司”，不是“卖算力板卡的硬件公司”。
+</blockquote>
+<table>
+<tr><th>官方方案</th><th>你在面试里怎么翻译</th><th>和你最匹配的经历</th></tr>
+<tr><td>RDK S100 / S100P</td><td>它不是单一推理盒子，而是给具身智能准备的高算力端侧入口。</td><td>机械臂全栈系统、UR5 分拣、山主实习</td></tr>
+<tr><td>TogetheROS.Bot / robot_dev_config</td><td>说明地瓜在补“机器人操作系统和交叉编译环境”这一层，不只是提供 SDK。</td><td>你做过 ROS / URDF / 多传感器联调，听得懂系统层语言</td></tr>
+<tr><td>OpenExplorer</td><td>说明它把模型转换、量化、部署、调试做成了完整工具链。</td><td>你能把“训练好一个模型”和“让模型在板端稳定跑”区分开</td></tr>
+<tr><td>NodeHub</td><td>说明平台在做低门槛复用和开发者生态闭环。</td><td>你做过一键部署脚本、Agent/机械臂系统工程化</td></tr>
+<tr><td>rdk_model_zoo_s</td><td>说明生态里已经开始放 LLM、VLM、ACT policy、四足控制等真实样例，不只是传统 CV demo。</td><td>你能把 LeRobot / LLM 机械臂 / VLA 学习路径直接接上</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>② 具身智能岗真正的技术难点，你要从“做过系统”的角度回答</summary>
+<div class="inner">
+<table>
+<tr><th>技术难点</th><th>你怎么讲才显得成熟</th><th>你最该拿哪个项目举例</th></tr>
+<tr><td>多模态输入到动作输出的链路太长</td><td>先拆感知、状态、动作表示、执行安全四层，而不是上来就说“我会 VLA”。</td><td>LLM 机械臂全栈系统</td></tr>
+<tr><td>真机接触任务里最后一公里最难</td><td>视觉能看见，但真正抓取时还要面对接触、姿态误差、柔顺性和反馈闭环。</td><td>磁触觉传感器 + UR5 分拣</td></tr>
+<tr><td>Sim2Real 不是一句“仿真迁移”就够</td><td>真正难的是时延、噪声、摩擦、执行器死区和相机畸变这些分布差异。</td><td>GenkiBot / UR5 / 山主实习</td></tr>
+<tr><td>板端部署会倒逼算法结构变轻</td><td>具身系统不是越端到端越好，而是要看是否能在目标算力和时延预算内稳定闭环。</td><td>把 LeRobot / YOLO / 触觉模型迁移到 RDK 的设想</td></tr>
+</table>
+<p><strong>面试官如果追问“你具体会怎么上板？”最稳口径：</strong></p>
+<blockquote>
+我不会一上来就追求把完整 VLA 全量塞进板端，而是会先做<strong>能力拆分</strong>：先把感知模型迁到 BPU，动作头尽量轻量化，语言或复杂推理先放上位机验证；等 I/O、延迟和稳定性跑顺以后，再决定哪些模块继续下沉。我的目标不是概念最纯，而是系统先稳定跑起来。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>③ 端到端智驾岗真正会聊什么，你要把农业 / 移动机器人经历翻译过去</summary>
+<div class="inner">
+<table>
+<tr><th>智驾难点</th><th>你应该怎么回答</th><th>你可迁移的项目证据</th></tr>
+<tr><td>数据闭环</td><td>关键不是“多收数据”，而是找到失败样本、补标注、重训练、再验证。</td><td>UAV 麦田项目、触觉项目、山主实习</td></tr>
+<tr><td>感知-决策耦合</td><td>端到端减少信息瓶颈，但更依赖高质量数据、部署能力和安全兜底。</td><td>触觉分拣系统本质上就是小型感知-决策闭环</td></tr>
+<tr><td>多传感器与坐标系管理</td><td>相机、雷达、IMU、里程计不是“接上就行”，而是要做同步、标定和误差管理。</td><td>SLAM 机器人、RGB-D 抓取、UAV 飞控</td></tr>
+<tr><td>真实场景长尾</td><td>上线前要关注退化运行、掉线恢复、温度功耗和极端条件，而不是只看离线榜单。</td><td>山主机器人田间部署</td></tr>
+</table>
+<p><strong>如果面试官问“为什么你能从机器人转到智驾？”</strong></p>
+<blockquote>
+因为我迁移的不是某个单点模型，而是<strong>感知系统的方法论</strong>。我做过多传感器采集、时间同步、模型训练、部署和现场联调，这些在机器人和智驾里是高度共通的。差别更多在场景规模和安全要求，而不是底层思维方式完全不同。
+</blockquote>
+</div>
+</details>
+
+<h3 id="digua-tech-stories">0.8 项目故事总表：每个项目各打哪个地瓜方向</h3>
+<table>
+<tr><th>项目</th><th>最适合打的方向</th><th>这段故事的主轴</th><th>必须讲出的数字</th><th>面试官最可能追问</th></tr>
+<tr><td>磁触觉分拣系统</td><td>具身应用算法 / 感知决策融合</td><td>从传感器、采集、建模到 UR5 真机闭环，我不是只做模型，而是把系统拉通。</td><td>99.26% / 96.88% / 99.77% / 97.77% / 18.6s</td><td>触觉为什么必要、手眼标定怎么做、如果迁到 BPU 先迁哪一块</td></tr>
+<tr><td>具身智能机械臂全栈系统</td><td>具身系统 / VLA 部署 / 边缘大模型</td><td>我已经在做“语言到动作”的工程原型，而且知道系统解耦和执行安全的重要性。</td><td>95%+ 意图识别、毫秒级状态同步</td><td>为什么不是炫技 demo、怎么做安全约束、怎么分层下沉到 RDK</td></tr>
+<tr><td>GenkiBot / LeRobot / ALOHA</td><td>模仿学习 / 策略学习 / 开源生态认知</td><td>我不只是看过 ACT 和 Diffusion Policy，而是碰过 Teacher/Student、数据采集和策略接入。</td><td>可以强调 Teacher/Student 架构、策略桥接、实时广播链路</td><td>ACT 和 Diffusion 有什么差别、为什么行为克隆容易均值化、怎么做 sim2real</td></tr>
+<tr><td>UAV 麦田项目</td><td>数据驱动 / 端到端智驾补充</td><td>这是你最好的“数据闭环”故事：采集、标注、训练、部署、业务指标提升全部打通。</td><td>2000+ 图像、mAP 94%、2小时缩到3分钟</td><td>数据怎么标、为什么泛化、和智驾数据闭环有什么共同点</td></tr>
+<tr><td>SLAM 喷药机器人</td><td>系统集成 / 多传感器 / 机器人底层能力</td><td>你能证明自己懂同步、标定、定位、规划和控制的系统联调，不只是上层 AI。</td><td>Jetson Nano + 激光雷达 + STM32 + IMU + Cartographer</td><td>同步怎么做、为什么会抖、地图漂移怎么处理、为什么这经历对芯片平台有价值</td></tr>
+<tr><td>山主机器人实习</td><td>真实部署 / 鲁棒性 / 芯片公司最看重的落地意识</td><td>这是你最好的“我知道真实环境不等于实验室”的故事。</td><td>&lt;100ms、&gt;95%、效率 20 倍、CCTV 报道</td><td>真实难点是什么、怎么处理长尾、为什么这对平台公司有价值</td></tr>
+</table>
+
+<h3 id="digua-jd-real">0.9 这次真实 JD 怎么拆：按“北京具身智能高级算法工程师”版本准备</h3>
+<div class="card card-accent">
+<p>这一节是按你收到的真实岗位信息整理的：<strong>地瓜机器人｜具身智能高级算法工程师｜北京｜职位更新日期 2025-02-06</strong>。再结合招聘方邮件里明确提醒的考察重点：<strong>沟通表达、逻辑思维、稳定性、意向度、抗压能力、学习能力</strong>，一起准备会更贴近真实面试。</p>
+<p>补充公司理解时，你可以顺带提一句：我看了地瓜官网的 <a href="https://d-robotics.cc/aboutDg" target="_blank">About 页面</a> 和开发者社区，感觉公司在强调的是“机器人智能计算平台”和生态协同，而不只是卖芯片。</p>
+</div>
+
+<table>
+<tr><th>JD 条目</th><th>你最直接的证据</th><th>你和 JD 的距离</th><th>面试时怎么说最稳</th></tr>
+<tr><td>运动规划、感知与决策融合算法</td><td>SLAM 喷药机器人 + 视觉触觉分拣系统</td><td>规划不是你最强项，但你做过完整导航链路和抓取决策闭环</td><td>我不是单纯做感知分类，而是做过从感知输入到动作执行的闭环系统，这和地瓜强调的融合思路是一致的。</td></tr>
+<tr><td>系统架构设计与搭建，强调高效、稳定、可扩展</td><td>LLM 机械臂全栈系统、RAG Agent 五层架构</td><td>没有量产架构经验，但有很强的模块化和工程拆解能力</td><td>我擅长先把复杂系统拆层，先跑通链路，再针对瓶颈优化稳定性和扩展性。</td></tr>
+<tr><td>和硬件团队合作，完成部署验证</td><td>ESP32 / STM32 / UR5 / PLC / 山主实习</td><td>硬件协同是你的优势项</td><td>我比较适合做和硬件强耦合的算法岗位，因为我一直是在真实设备上验证，而不是只停留在离线训练。</td></tr>
+<tr><td>跟踪前沿，融入产品研发</td><td>LeRobot、OpenVLA、MiLAB VLA 论文线、地瓜 GitHub 生态</td><td>有跟踪和复现视角，但不是顶会一作 CV 方向出身</td><td>我对前沿的关注点不是“知道名词”，而是会判断哪些东西能迁移到真实系统和端侧平台。</td></tr>
+<tr><td>指导初级工程师，带动团队提升</td><td>机器人竞赛队长、实验室助教、指导 80+ 本科生实验</td><td>没有正式管理 title，但有带人和拆任务经验</td><td>虽然我没有正式带组头衔，但我做过带队、带实验和技术协作，知道怎么把复杂任务拆给不同背景的人。</td></tr>
+<tr><td>精通 Python / C++ / PyTorch</td><td>简历里有 Python 主开发、C++ 优化底层运动学、PyTorch 训练部署</td><td>符合</td><td>Python 我能快速拉通系统，C++ 我会用于性能敏感模块和工程下沉，这和实际算法岗位的协作方式一致。</td></tr>
+<tr><td>扎实数学基础</td><td>传感器标定、时序模型、手眼标定、控制与运动学</td><td>需要面试前再口述化整理</td><td>我数学基础更多是通过真实项目在用，例如坐标变换、优化训练、误差分析、时序建模，而不是停留在课本层面。</td></tr>
+<tr><td>VLM / VLA 经验优先</td><td>LLM 机械臂、GenkiBot、LeRobot、ACT / Diffusion Policy</td><td>没有正式 VLA 大模型训练经历</td><td>我对 VLA 的理解更偏系统落地和策略接入，虽然不是从大模型预训练起步，但这反而让我更关注真机执行和部署约束。</td></tr>
+<tr><td>顶会论文优先</td><td>你有论文和专利，但不是 CVPR/ECCV/ICCV 一作</td><td>这是硬门槛里的弱项</td><td>这一点我会诚实承认，但我能提供的是更强的工程闭环和跨硬件平台落地能力。</td></tr>
+</table>
+
+<div class="card card-danger">
+<h4 style="margin-top:0;">这次岗位你最需要化解的 3 个压力点</h4>
+<table>
+<tr><th>压力点</th><th>不要这么答</th><th>建议答法</th></tr>
+<tr><td>“高级算法工程师”听起来比你当前资历更高</td><td>“虽然我年限不够，但我能力肯定够。”</td><td>“我理解这个 title 对成熟度要求更高，所以我不会把自己包装成‘已经是资深专家’，而是强调我在真实系统闭环、跨硬件协同和快速补齐平台细节上的成熟度。”</td></tr>
+<tr><td>JD 写了 3 年以上算法经验</td><td>“我把科研年限都算工作经验就够了。”</td><td>“如果按严格全职口径，我确实还不满 3 年；但如果看算法研发深度，我本科大创、硕士课题、开源项目和实习连续都在做机器人算法与部署，这块我是有持续积累的。”</td></tr>
+<tr><td>JD 提了顶会 / VLA 优先</td><td>“我也可以很快转成做大模型训练的人。”</td><td>“我会把自己的差异化价值讲清楚：我更像能把多模态感知、策略和真实硬件打通的人，这对具身系统从 research 到 product 也很关键。”</td></tr>
+</table>
+</div>
+
+<details open>
+<summary>这次面试可以顺带讲的 4 个行业动态（2026 口径）</summary>
+<div class="inner">
+<table>
+<tr><th>动态</th><th>你可以怎么讲</th><th>为什么对地瓜重要</th></tr>
+<tr><td>从“做芯片”走向“做平台”</td><td>我现在更关注的是平台化能力，而不是单颗芯片参数。地瓜把官网、开发者社区、NodeHub、OpenExplorer 和 GitHub 样例都连起来了，这说明它在把开发门槛变低。</td><td>平台化意味着算法工程师不只是训模型，还要理解工具链、系统环境和应用落地。</td></tr>
+<tr><td>具身智能开始更强调端侧部署</td><td>官方在 RDK S100 / S100P 上强调 CPU+BPU+MCU 协同、ROS2 加速和 ONNX 适配，这说明重点已经不是“能不能跑 demo”，而是“能不能稳定在端侧跑”。</td><td>这正好匹配你“真实部署和硬件约束意识”这条优势。</td></tr>
+<tr><td>开源生态正在把 VLM / LLM / Policy 放到一起</td><td>我看到 rdk_model_zoo_s 里已经不只是传统检测模型，还有 InternVL2、DeepSeek、LeRobot_ACTpolicy、四足控制样例，这说明端侧多模态和策略模型正在汇流。</td><td>这会让地瓜的岗位更重视“跨模态、跨系统”的复合能力，而不是单一视觉背景。</td></tr>
+<tr><td>评价标准越来越偏真实系统指标</td><td>我觉得接下来行业会越来越看重稳定性、时延、带宽、功耗和故障恢复，而不只是论文榜单。</td><td>平台型公司最终卖的是可运行系统，这和你在山主和 UR5 项目里的经验很一致。</td></tr>
+</table>
+</div>
+</details>
+
+<h3 id="digua-soft">1.0 招聘方明示的软素质考点：这部分很可能比技术更影响结果</h3>
+<table>
+<tr><th>考察点</th><th>面试官真正担心什么</th><th>你最稳的回答主轴</th><th>最好的项目或经历证据</th></tr>
+<tr><td>沟通表达</td><td>技术好但说不清、跨团队合作成本高</td><td>我习惯先把问题拆成层，再按“现象-原因-方案-结果”去说，便于和算法、硬件、导师都对齐。</td><td>磁触觉项目五层拆解、LLM 机械臂系统分层、导师路线沟通</td></tr>
+<tr><td>逻辑思维</td><td>遇到复杂问题会不会乱、会不会只会堆术语</td><td>我解决问题的方式一直是先建结构，再定位瓶颈，再做验证，而不是靠感觉调参。</td><td>传感器标定链路、Streamlit / WebSocket 解耦、数据闭环重训</td></tr>
+<tr><td>稳定性</td><td>会不会随便跳、遇到压力就撤</td><td>我换方向是长期技术路线选择，不是短期情绪决策；如果加入，我希望在芯片平台和具身系统交叉点持续做深。</td><td>从本科到硕士持续围绕机器人、感知、部署积累</td></tr>
+<tr><td>意向度</td><td>是不是海投、是不是拿 offer 刷流程</td><td>我这次是有针对性准备的，专门看了地瓜官网、开发者社区、RDK S100、NodeHub 和开源生态，不是只看了 JD 标题。</td><td>你已经把这部分内容写进手册了，还能提招聘方建议关注官方渠道</td></tr>
+<tr><td>抗压能力</td><td>遇到故障、延期、路线争议时会不会失控</td><td>我比较抗压，因为我做过长周期、强耦合、反复试错的项目，知道很多问题不是一次就能调通。</td><td>18 个月触觉系统、山主田间部署、比赛带队</td></tr>
+<tr><td>学习能力</td><td>新平台、新工具链能不能迅速上手</td><td>我的优势是迁移快，已经多次从材料/硬件/控制/模型/前端跨过去，缺的通常是平台细节，不是底层理解能力。</td><td>从 ESP32 到 UR5，再到 LeRobot / LLM / Agent 的跨栈经历</td></tr>
+<tr><td>责任心</td><td>能不能把事情收尾，而不是只做 demo</td><td>我比较看重“交付结果”，会把验证、异常处理、失败样本和复盘一起做完。</td><td>88 次连续测试、农业机器人部署、RAG 工具链热切换</td></tr>
+</table>
+
+<div class="card">
+<h4 style="margin-top:0;">软素质 30 秒总答法</h4>
+<blockquote>
+我觉得自己比较适合地瓜这种岗位，不只是因为我能做算法，更因为我做事的方式比较偏<strong>系统型工程师</strong>：沟通上我会先对齐目标再展开方案，逻辑上我习惯把复杂问题分层拆解，抗压上我做过很多长周期真机项目，知道反复联调是常态；稳定性上，我想找的是能长期沉淀“具身算法和芯片平台结合”能力的团队，所以这次不是海投，而是有明确方向地准备。
+</blockquote>
+</div>
+
+<details>
+<summary>如果面试官直接问：“你为什么想来地瓜？”</summary>
+<div class="inner">
+<blockquote>
+我这次意向度是比较明确的。第一，地瓜做的是机器人智能计算平台，这和我想做“算法真正落到系统里”的方向很一致；第二，我过去做的很多工作都处在感知、策略和硬件接口的交界处，而地瓜恰好最看重这类跨层能力；第三，我不想只做离线模型效果，更想进入一个需要同时考虑性能、稳定性和部署约束的平台型团队。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>如果面试官质疑：“你从学校出来，稳定性怎么证明？”</summary>
+<div class="inner">
+<blockquote>
+我理解这个问题本质上不是在问“你会不会跳槽”，而是在问“你是不是想清楚了方向”。我自己的路线其实很一致，本科的大创、竞赛，到硕士的触觉分拣、机械臂系统、农业机器人实习，主线一直都是机器人感知和系统落地。现在我选择地瓜，也是因为它正好处在我最想深耕的那个交叉点上：具身算法、真实硬件和芯片部署。
+</blockquote>
+</div>
+</details>
+
+<h3 id="digua-foundation">1.1 代码 / 算法 / 计算机基础：面试前一定要过一遍的复习清单</h3>
+
+<details open>
+<summary>① Python / C++ / 工程实现</summary>
+<div class="inner">
+<ul>
+  <li><strong>Python：</strong> 多线程 vs 多进程、GIL 的影响、生成器、装饰器、深拷贝浅拷贝、列表和字典常见时间复杂度。</li>
+  <li><strong>C++：</strong> RAII、智能指针、引用和指针区别、左值右值、move 语义、STL 常用容器复杂度、线程同步基础。</li>
+  <li><strong>工程题：</strong> Python 先快速验证、C++ 再优化热点；什么时候要做异步队列，什么时候必须加锁或无锁设计。</li>
+  <li><strong>结合你项目最好答法：</strong> 我在项目里通常用 Python 快速拉通采集、训练和服务，再把性能敏感部分往 C++ 或板端推理下沉。</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>② 机器学习 / 深度学习 / 数学基础</summary>
+<div class="inner">
+<ul>
+  <li><strong>线性代数：</strong> 矩阵乘法含义、特征值 / 特征向量、SVD 直觉、坐标变换和齐次矩阵。</li>
+  <li><strong>概率统计：</strong> 条件概率、贝叶斯思维、偏差-方差、过拟合判断、混淆矩阵指标。</li>
+  <li><strong>优化：</strong> SGD / Adam 区别、学习率策略、梯度爆炸和消失、BatchNorm / LayerNorm 作用。</li>
+  <li><strong>时序建模：</strong> 为什么要用 BiLSTM、Attention 在你项目里解决了什么、为什么不用纯 Transformer。</li>
+  <li><strong>量化基础：</strong> PTQ 和 QAT 区别，为什么敏感层会掉点，为什么输入预处理不一致会造成灾难性偏差。</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>③ 机器人 / 控制 / 部署基础</summary>
+<div class="inner">
+<ul>
+  <li><strong>运动学：</strong> FK / IK 分别做什么，奇异位姿是什么，URDF 的作用是什么。</li>
+  <li><strong>手眼标定：</strong> Eye-to-Hand 和 Eye-in-Hand 区别，为什么坐标变换链一错全部都错。</li>
+  <li><strong>控制：</strong> PID 三项分别管什么，抖动可能来自什么，如何区分参数问题和通信延迟问题。</li>
+  <li><strong>多传感器：</strong> 时间同步为什么关键，RGB-D、IMU、轮式里程计怎么理解，SLAM 为什么会漂。</li>
+  <li><strong>部署：</strong> ONNX 导出、算子兼容、量化编译、板端推理、零拷贝、吞吐 / 延迟 / 功耗 / 温度这些指标怎么取舍。</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>④ 你这次最值得重点刷的高频基础问答</summary>
+<div class="inner">
+<table>
+<tr><th>高频问题</th><th>你至少要答到的深度</th></tr>
+<tr><td>为什么行为克隆容易失效？</td><td>分布外状态、误差累积、平均化动作，顺带引出 ACT / Diffusion Policy。</td></tr>
+<tr><td>为什么你项目里不是纯端到端？</td><td>因为真实系统要考虑可解释性、调试成本和部署预算，分层往往更稳。</td></tr>
+<tr><td>手眼标定误差主要来自哪里？</td><td>相机内参、角点检测、姿态覆盖不足、机械臂重复定位误差。</td></tr>
+<tr><td>为什么数据质量比模型更重要？</td><td>标注错误、时间错位、分布偏差会直接污染监督信号。</td></tr>
+<tr><td>为什么零拷贝对机器人平台重要？</td><td>多路图像 / 点云链路里，瓶颈经常是数据搬运而不是模型本身。</td></tr>
+<tr><td>如果板端精度掉很多怎么办？</td><td>先检查预处理、算子等价性、量化敏感层、后处理一致性。</td></tr>
+<tr><td>你怎么看 GPU 和专用芯片？</td><td>GPU 适合研发验证，专用芯片适合功耗、成本、量产和端侧实时性。</td></tr>
+</table>
+</div>
+</details>
+
+<h3 id="digua-tech-match">1. 你的简历与地瓜技术面的直接映射</h3>
+<table>
+<tr><th>地瓜技术面常看点</th><th>你简历里的直接证据</th><th>可量化数字 / 代码依据</th><th>面试时怎么说</th></tr>
+<tr><td>感知与决策融合</td><td>视觉-触觉融合水果分拣系统</td><td>分类99.26%，成熟度96.88%，位置识别99.77%，88次真机成功率97.77%</td><td>我不是只做分类，而是把传感器信号、视觉定位、抓取决策和机械臂执行做成了闭环系统。</td></tr>
+<tr><td>真实硬件部署</td><td>UR5 + PLC + ESP32 + Ubuntu 上位机；山主机器人田间部署</td><td>分拣单周期18.6s；农业机器人延迟&lt;100ms，准确率&gt;95%</td><td>我做过实验室系统，也做过真实场景部署，知道demo和稳定运行之间有很大差距。</td></tr>
+<tr><td>VLA / 模仿学习 / 策略学习理解</td><td>GenkiBot开源平台，LeRobot、ALOHA、Diffusion Policy、ACT</td><td>代码中有 <code>train_aloha_sim.py</code>、<code>train_pusht_sim.py</code>、<code>policy_bridge.py</code></td><td>我虽然不是VLA大模型训练出身，但已经在具身学习的数据、策略和桥接部署链路上做过实操。</td></tr>
+<tr><td>系统架构能力</td><td>LLM机械臂项目：Qwen2.5 + Whisper + Edge-TTS + WebSocket + Three.js</td><td>三级意图回退，复杂指令意图识别95%+</td><td>我习惯把复杂系统拆成可调试模块，先跑通链路，再逐步优化每一段。</td></tr>
+<tr><td>嵌入式 / 资源约束理解</td><td>ESP32、STM32、Pixhawk、SOP8 MCU</td><td>传感器采集、控制链路、飞控经验</td><td>我对“算法不能脱离硬件资源预算”有真实体感，这和地瓜的芯片路线天然契合。</td></tr>
+<tr><td>Python / C++ 工程实现</td><td>Python 主开发 + C++ 优化底层运动学</td><td>简历明确写了 RAII / STL / 多线程；项目中有训练脚本、桥接脚本、前后端协同</td><td>我可以先用Python快速拉通，再把性能瓶颈往C++和部署侧下沉。</td></tr>
+</table>
+
+<h3 id="digua-tech-questions">2. 地瓜技术面必问项目深挖题库</h3>
+
+<details open>
+<summary>项目A：视觉-触觉融合水果分拣系统 —— 命中率最高，必须讲透</summary>
+<div class="inner">
+
+<p><strong>Q1：请你完整讲一下这个系统架构。</strong></p>
+<blockquote>
+我的系统可以分成四层：<strong>感知层、数据层、决策层、执行层</strong>。感知层包括自研1×4霍尔阵列磁触觉传感器和RGB-D视觉；数据层做多通道时序采集、去噪、零漂校正、时间戳对齐和半自动标注；决策层里，我用CNN-BiLSTM-Attention做水果类别/成熟度判断，同时结合YOLOv8和深度信息生成三维抓取位姿；执行层由UR5、PLC和上位机形成闭环控制。这个项目最核心的价值，不是单个模型精度高，而是<strong>让机器人能在真实场景里稳定完成感知-决策-执行闭环</strong>。
+</blockquote>
+
+<p><strong>Q2：为什么你会选霍尔阵列磁触觉，而不是压阻、电容或六维力传感器？</strong></p>
+<blockquote>
+我主要考虑三点：<strong>成本、结构集成难度、对软体抓手的适配性</strong>。六维力传感器精度高，但成本高、通常安装在腕部，不适合反映手指接触细节；压阻和电容路线容易受材料老化、形变一致性影响。霍尔+磁体路线的好处是结构相对简单、柔性集成方便，而且更适合做小型阵列化触觉。它的难点是磁信号弱、易受干扰，所以我后面重点做了去噪、零漂校正和标定，这也是项目的技术壁垒之一。
+</blockquote>
+
+<p><strong>Q3：你是怎么做数据标注和时间对齐的？</strong></p>
+<blockquote>
+我做的是<strong>半自动标注</strong>。一方面，通过标定后的力传感器/参考测量值作为Ground Truth去对齐磁信号；另一方面，上位机采集时为多通道数据统一打时间戳，再通过滑动窗口和异常值剔除去清洗噪声数据。我的经验是，触觉时序任务里，数据质量往往比模型结构更重要——这个项目里模型从92%提升到99%+，根本原因不是换了一个更复杂的网络，而是我先把数据链路做干净了。
+</blockquote>
+
+<p><strong>Q4：为什么用 CNN-BiLSTM-Attention，而不是纯CNN或Transformer？</strong></p>
+<blockquote>
+因为我的输入是<strong>多通道触觉时序信号</strong>。CNN适合提局部模式，能捕捉接触瞬间的局部变化；BiLSTM适合建模时间依赖；Attention则帮助模型聚焦关键接触阶段。相比纯CNN，它更能利用时序信息；相比直接上Transformer，这个数据规模下CNN-BiLSTM-Attention更稳、更容易训练，也更符合工程效率。我的原则一直是：<strong>选与数据规模和任务结构相匹配的模型，而不是一味追新。</strong>
+</blockquote>
+
+<p><strong>Q5：YOLOv8 + 深度相机是怎么生成三维抓取位姿的？</strong></p>
+<blockquote>
+先由YOLOv8在RGB图像上输出目标框或关键区域，再结合深度图和相机内参把像素坐标反投影到相机坐标系，之后通过Eye-to-Hand手眼标定矩阵把目标点转换到机械臂基坐标系，最后生成抓取位姿。简化理解就是：<strong>2D检测给区域，深度给尺度，手眼标定负责把视觉坐标变成机器人能执行的坐标。</strong>
+</blockquote>
+
+<p><strong>Q6：为什么整机成功率是97.77%，没有到100%？失败主要来自哪里？</strong></p>
+<blockquote>
+失败主要来自三类问题：第一，水果姿态和表面形变导致视觉估计偏差；第二，软体抓手在边界姿态下接触不稳定；第三，传感器信号在极弱接触时对抓取状态区分不够明显。这个结果反而说明我做的不是“论文里理想条件”的实验，而是真机系统。技术面里我会强调：<strong>我知道系统误差来自哪一层，也知道该优先优化哪一层。</strong>
+</blockquote>
+
+<p><strong>Q7：单周期18.6秒的瓶颈在哪里，如果让你继续优化，你先动哪一段？</strong></p>
+<blockquote>
+我会优先看三段：一是视觉检测和位姿计算延迟；二是机械臂运动规划与执行节拍；三是抓取后判定与分拣逻辑切换。通常来说，真正的瓶颈不一定是模型推理，而是<strong>机械臂动作等待、通信同步、以及串行流程过多</strong>。如果继续优化，我会先做事件驱动和流水线化，把“视觉计算”和“机械臂预位姿准备”并行起来。
+</blockquote>
+
+<p><strong>Q8：如果把这个系统迁移到地瓜的RDK / BPU平台，你第一步做什么？</strong></p>
+<blockquote>
+第一步不是直接上全系统，而是<strong>先挑最稳定、收益最大的感知子模块上板验证</strong>，比如YOLO或一个轻量分类头。我要先弄清楚模型转换、量化后精度掉点、板端I/O和推理吞吐边界。之后再决定哪些模块适合端侧，哪些留在上位机或做模型拆分。我的思路一直是：<strong>先通后优，先局部验证再做全链路迁移。</strong>
+</blockquote>
+
+</div>
+</details>
+
+<details>
+<summary>项目B：LLM机械臂 + GenkiBot / LeRobot —— 地瓜非常爱问的“系统能力”</summary>
+<div class="inner">
+
+<p><strong>Q1：你的LLM机械臂项目里，为什么不是让模型直接输出每个关节角？</strong></p>
+<blockquote>
+因为小模型直接输出精确角度非常不稳定，尤其在中文自然语言场景下更容易漂。我最终采用了<strong>三级回退机制</strong>：先输出 <code>[ACTION:name]</code> 这类动作标签；如果失败，再尝试解析角度指令；再不行就走关键词匹配。这样做的本质是把“大模型擅长的语义理解”和“程序擅长的精确定义控制”分开，各自做自己最擅长的部分。
+</blockquote>
+
+<p><strong>Q2：什么是你说的 RSTC 提示词结构？</strong></p>
+<blockquote>
+RSTC可以理解成我给LLM设计的一套稳定提示框架，重点约束它的<strong>Role、任务边界、工具使用和输出约束</strong>，让模型更稳定地产生可执行结果。技术面里不用把字母展开死记，只要明确表达：<strong>我不是简单调用LLM，而是在做可执行输出约束和系统级可靠性设计。</strong>
+</blockquote>
+
+<p><strong>Q3：为什么 WebSocket 桥接层要独立出来？</strong></p>
+<blockquote>
+因为Streamlit每次交互会重执行脚本，如果把连接状态直接写在主脚本里，前后端实时连接很容易丢。独立桥接层本质上是在做<strong>状态持久化和系统解耦</strong>：UI层负责交互，桥接层负责实时通信，Three.js前端负责可视化。这也是地瓜面试里很容易加分的一点——说明我能识别“不是算法问题，而是系统架构问题”的瓶颈。
+</blockquote>
+
+<p><strong>Q4：GenkiBot里为什么 ALOHA 用 ACT，PushT 用 Diffusion Policy？</strong></p>
+<blockquote>
+因为任务性质不一样。ALOHA是高自由度、长时序、接近真实双臂操作的任务，ACT 的 Action Chunking 思路更适合把长序列动作切成块来预测，提升高DoF控制稳定性；PushT更像低维连续动作生成，Diffusion Policy 在<strong>多模态动作分布和平滑连续输出</strong>上更有优势。所以我会说，我不是“只知道一个方法”，而是知道<strong>什么任务更适合什么策略范式</strong>。
+</blockquote>
+
+<p><strong>Q5：policy_bridge.py 这个桥接模块能体现你什么能力？</strong></p>
+<blockquote>
+它体现了我能把“训练好的策略”接到“实时可视化和交互系统”上。代码里做了三件事：一是加载LeRobot训练好的策略；二是把MuJoCo环境观测映射成6轴机械臂关节角；三是用后台线程启动WebSocket服务，把关节角实时广播给Three.js前端。这个能力在地瓜很关键，因为很多团队成员会训练模型，但不是每个人都能把模型<strong>接进真实系统链路里调起来</strong>。
+</blockquote>
+
+<p><strong>Q6：Teacher / Student 双端设计你最想强调什么？</strong></p>
+<blockquote>
+我最想强调的是<strong>数据质量和通信稳定性</strong>。模仿学习不是“录几段轨迹就能训好”，而是要考虑采样频率、动作同步、示教一致性、数据回放可验证性。Teacher/Student 双端设计的价值就在于：用稳定的遥操作链路获得更干净的示教数据，这比单纯堆模型复杂度更重要。
+</blockquote>
+
+<p><strong>Q7：你怎么理解 VLA、LLM控制、模仿学习这三者的关系？</strong></p>
+<blockquote>
+我会把它们看作三个层次：<strong>LLM控制</strong>更偏高层语义理解与任务分解；<strong>模仿学习</strong>更偏从状态到动作的低层策略学习；<strong>VLA</strong>则是试图把视觉、语言、动作统一到一个模型里。我的项目分别碰到了这三条线，所以我面试时可以很自然地说：我现在不是只会某一种路线，而是已经理解了这三条路线在系统中的分工。
+</blockquote>
+
+<p><strong>Q8：如果让你把现有机械臂系统迁移到 RDK S100，你怎么规划？</strong></p>
+<blockquote>
+我会先拆成三层：<strong>感知层</strong>先把视觉模型迁到BPU；<strong>决策层</strong>保留轻量策略或先做上位机验证；<strong>交互层</strong>根据RDK是否足够跑LLM再决定端侧还是边缘协同。短期目标是先在RDK上跑通一个稳定的视觉+动作demo；中期再考虑把动作生成和多模态融合也逐步下沉到端侧。
+</blockquote>
+
+</div>
+</details>
+
+<details>
+<summary>项目C：山主机器人实习 —— 真实场景部署题，回答要务实</summary>
+<div class="inner">
+
+<p><strong>Q1：田间场景为什么还能做到 &lt;100ms？</strong></p>
+<blockquote>
+关键不是一个超大的模型，而是做了轻量化和流程控制：模型本身要小，图像预处理要简化，推理和控制逻辑要尽量减少阻塞。此外，田间部署比实验室更怕不稳定，所以我更重视<strong>稳定的平均延迟和可复现的效果</strong>，而不是偶发的极限速度。
+</blockquote>
+
+<p><strong>Q2：农业机器人项目和地瓜有什么关系？</strong></p>
+<blockquote>
+关系非常直接。两者都不是纯算法题，而是<strong>感知模型在真实硬件和真实环境上的稳定运行问题</strong>。地瓜强调芯片和部署，我在山主的经历说明我已经理解了场景长尾、环境干扰、硬件约束这些“落地问题”。
+</blockquote>
+
+<p><strong>Q3：田间真实场景最难的是什么？</strong></p>
+<blockquote>
+最难的是光照变化、目标遮挡、样本分布漂移和机械执行误差。它们不像实验室那样可控，所以我会重点强调自己在实习中得到的一个结论：<strong>真实部署里最重要的是鲁棒性，不是单点最优精度。</strong>
+</blockquote>
+
+<p><strong>Q4：为什么这段经历对芯片平台公司有价值？</strong></p>
+<blockquote>
+因为芯片平台公司最后面对的不是论文分数，而是终端场景有没有人用、能不能稳定跑。我的实习经历说明我能站在“最终交付”的角度看模型，而不是只在训练集和验证集里优化数字。
+</blockquote>
+
+</div>
+</details>
+
+<h3 id="digua-tech-knowledge">3. 地瓜技术面知识地图：你至少要说到这个深度</h3>
+<table>
+<tr><th>主题</th><th>你至少要会说什么</th><th>结合你自己的项目怎么落地</th></tr>
+<tr><td>运动学 / 坐标变换</td><td>正解求末端位姿，逆解求关节角；齐次变换矩阵统一旋转和平移</td><td>你做过URDF建模、运动学求解、示教器和机械臂3D可视化，不怕被追问FK/IK。</td></tr>
+<tr><td>手眼标定</td><td>本质是求相机坐标系到机器人基坐标系的变换；Eye-to-Hand常见于相机固定在外部</td><td>你可以直接说：YOLOv8给2D区域，深度图+内参做反投影，手眼矩阵把点变到UR5基坐标系。</td></tr>
+<tr><td>PID / 抖动问题</td><td>P管响应，I消除稳态误差，D抑制超调；抖动常来自增益过大、延迟、摩擦/死区、噪声</td><td>你学过机械臂PID和“帕金森”问题，能把控制抖动和系统延迟联系起来说。</td></tr>
+<tr><td>行为克隆 / ACT / Diffusion</td><td>BC简单但易均值化；ACT适合高DoF长序列；Diffusion适合多模态连续动作生成</td><td>你有ALOHA ACT、PushT Diffusion、Teacher/Student 示教链路，最好用任务差异来回答。</td></tr>
+<tr><td>VLA / VLM</td><td>VLM偏视觉语言理解，VLA在其基础上进一步输出动作；目标是跨任务泛化</td><td>你可以说自己的LLM机械臂更像高层语义控制，GenkiBot更接近动作策略学习，VLA是两者更深的统一。</td></tr>
+<tr><td>数据闭环</td><td>采集→筛选→标注/自标注→训练→部署→再采集，不是“数据越多越好”，而是“数据能修正模型弱点”</td><td>你在触觉项目和田间项目里都做过“发现失败样本→补数据→重训→再验证”的闭环。</td></tr>
+<tr><td>量化 / 蒸馏 / ONNX</td><td>量化是压缩计算与存储，蒸馏是让小模型学大模型；部署前通常先做模型导出和算子兼容检查</td><td>你没在BPU实操过也没关系，但要能说出“先验证导出、再分析精度掉点、再做QAT/混合精度”。</td></tr>
+<tr><td>ROS2 / 零拷贝 / 多传感器同步</td><td>图像链路里拷贝次数太多会拖慢系统；零拷贝能减少延迟和CPU占用；同步要关注时间戳一致性</td><td>你自己有WebSocket实时同步、传感器时间对齐经验，迁移到ROS2思路是一致的。</td></tr>
+<tr><td>Sim2Real</td><td>核心不是“仿真多逼真”，而是要识别真实世界中最关键的分布差异：观测噪声、控制延迟、接触模型、相机畸变</td><td>你可以把GenkiBot和真实机械臂、田间部署、UR5系统都串起来讲。</td></tr>
+</table>
+
+<div class="card">
+<h4 style="margin-top:0;">这些公式/概念最好能口述出来</h4>
+<ul>
+  <li><strong>像素到三维点：</strong> 深度 + 相机内参 → 相机坐标；再经手眼标定矩阵转到机器人坐标。</li>
+  <li><strong>Eye-to-Hand：</strong> <code>T_base_object = T_base_camera × T_camera_object</code>。</li>
+  <li><strong>量化常见风险：</strong> 激活分布长尾、敏感层精度掉点、算子不支持、板端预处理不一致。</li>
+  <li><strong>部署评估指标：</strong> 不只看mAP/成功率，还看端到端延迟、FPS、功耗、显存/内存、温度、恢复能力。</li>
+</ul>
+</div>
+
+<h3 id="digua-tech-opensource">4. 我专门帮你补的：地瓜 / HorizonRDK 开源生态速查</h3>
+<div class="card card-accent">
+<p>这部分是我结合 GitHub 开源仓库额外整理的。技术面里如果你能自然提到下面这些名字，会显得你不是“只看官网介绍”，而是真的做过功课。</p>
+</div>
+
+<table>
+<tr><th>开源仓库 / 生态</th><th>你要知道的1句话</th><th>面试里怎么借题发挥</th></tr>
+<tr><td><strong>robot_dev_config</strong></td><td>README 直接写明它是 <strong>TogetheROS.Bot 的构建入口</strong>，说明地瓜在做机器人 OS 与交叉编译环境，而不是只给推理 SDK。</td><td>可以说：我注意到你们已经把系统层抽出来了，这意味着算法工程师要理解“部署环境”而不是只理解模型。</td></tr>
+<tr><td><strong>rdk_model_zoo_s</strong></td><td>官方样例不只放传统 CV，还出现了 <strong>InternVL2、DeepSeek-R1-Distill-Qwen、LeRobot_ACTpolicy、ASAP、walk-these-ways-go2</strong>。</td><td>这句话很好用：我看到地瓜已经开始把 VLM、边缘 LLM、ACT policy 和四足控制放进同一生态里，这让我很想参与真正的端侧落地。</td></tr>
+<tr><td><strong>hobot_dnn</strong></td><td>官方板端推理框架，核心价值是把编译好的 BPU 模型真正接进业务程序和 ROS2 节点里。</td><td>对应你最该补的“模型怎样从权重文件变成板端稳定服务”这一环。</td></tr>
+<tr><td><strong>hobot_mipi_cam</strong></td><td>README 提到图像可以经 <strong>shared mem / hbmem 零拷贝</strong> 进入下游节点，这比单纯讲“相机采图”专业很多。</td><td>如果面试官问系统优化，你就从“减少中间内存拷贝、给多路图像链路腾延迟预算”切进去。</td></tr>
+<tr><td><strong>hobot_stereonet / hobot_bev / hobot_centerpoint</strong></td><td>官方同时覆盖双目深度、BEV、多传感器 3D 感知，说明生态不是单一机械臂，而是完整空间感知体系。</td><td>你可以借机把 RGB-D、手眼标定、SLAM、UAV 视觉都映射进去。</td></tr>
+<tr><td><strong>hobot_llm</strong></td><td>说明平台已经在探索边缘大模型和机器人结合，不只是传统视觉推理。</td><td>这和你的 LLM 机械臂项目天然成对，特别适合讲“我不是第一次做语言到动作的桥接”。</td></tr>
+<tr><td><strong>NodeHub / OpenExplorer</strong></td><td>一个代表应用复用入口，一个代表模型开发全流程工具链，合起来说明平台心态非常强。</td><td>你可以顺带强调：平台型公司更需要能跨软件、模型和部署沟通的人，而这恰好是你的优势。</td></tr>
+<tr><td><strong>LeRobot / OpenVLA / Diffusion Policy</strong></td><td>这些是你回答“行业方法论”和“为什么看好具身智能”时最好的开源参照系。</td><td>你已经在 GenkiBot 和训练脚本里碰过 LeRobot/ACT/Diffusion，再补上 OpenVLA，就能把“看过”和“做过”连成闭环。</td></tr>
+</table>
+
+<blockquote>
+我额外看了地瓜 / HorizonRDK 在 GitHub 上的开源生态，比如 <strong>robot_dev_config、rdk_model_zoo_s、hobot_dnn、hobot_mipi_cam、hobot_llm</strong>。我的感受是，地瓜做的不是单一芯片，而是<strong>芯片 + 机器人OS + 模型工具链 + 场景样例 + 应用入口</strong> 的完整平台，这和我想做“算法真正落到系统里”的方向非常一致。
+</blockquote>
+
+<h3>5. BPU / RDK 部署题：不会实操也要会讲的回答框架</h3>
+
+<div class="card">
+<div class="quick-ref">
+  <div class="label">第一步</div><div class="value">在 PyTorch / LeRobot 中把模型训通，明确输入输出、时延要求和精度基线</div>
+  <div class="label">第二步</div><div class="value">导出 ONNX / 中间格式，检查算子兼容性与动态维度问题</div>
+  <div class="label">第三步</div><div class="value">进入地瓜工具链做量化与编译，优先分析敏感层，必要时做QAT或混合精度</div>
+  <div class="label">第四步</div><div class="value">板端用 <strong>hobot_dnn</strong> / ROS2 节点跑推理，验证真实I/O、吞吐、延迟、功耗</div>
+  <div class="label">第五步</div><div class="value">做系统级优化：零拷贝、消息同步、多路相机调度、故障恢复与资源监控</div>
+</div>
+</div>
+
+<details>
+<summary>Q：如果模型上板后精度掉得厉害，你怎么排查？</summary>
+<div class="inner"><blockquote>
+我会按四层排查：<strong>预处理是否一致、导出算子是否等价、量化是否击中了敏感层、板端后处理是否和训练时一致</strong>。如果是量化问题，我会先做层级敏感度分析，而不是直接把全模型都提回高精度；必要时考虑QAT、校准集重选或关键层保留更高精度。
+</blockquote></div>
+</details>
+
+<details>
+<summary>Q：为什么零拷贝对机器人平台这么重要？</summary>
+<div class="inner"><blockquote>
+因为机器人系统里最重的数据通常是图像、点云和多模态消息。每多一次内存拷贝，就会增加延迟、CPU开销和抖动。特别是在多路相机或BEV场景下，真正的瓶颈很多时候不是模型本身，而是<strong>数据搬运和进程间通信</strong>。所以像 <strong>hobot_shm</strong> 这种ROS2零拷贝组件，本质上是在给端到端实时性腾预算。
+</blockquote></div>
+</details>
+
+<details>
+<summary>Q：如果VLA模型太大，RDK跑不动怎么办？</summary>
+<div class="inner"><blockquote>
+我会优先做结构拆分和能力分层：把重的视觉理解部分、轻的动作头、甚至语言部分拆开，不一定要求一个超大模型全都端侧完成。然后再考虑<strong>小模型蒸馏、LoRA微调、动作头轻量化、感知和规划分层部署</strong>。我的目标不是“端到端概念最纯”，而是“系统最终能稳定跑起来”。
+</blockquote></div>
+</details>
+
+<details>
+<summary>Q：你觉得部署优化最该关注哪些指标？</summary>
+<div class="inner"><blockquote>
+我会看五个指标：<strong>成功率、端到端时延、吞吐/FPS、功耗温度、系统鲁棒性</strong>。其中“鲁棒性”很容易被忽略，但对机器人最重要——比如丢帧了怎么办、模型超时了怎么办、某一路相机掉线了系统能不能继续退化运行。
+</blockquote></div>
+</details>
+
+<h3>6. 技术面高频快问快答（建议背熟）</h3>
+<table>
+<tr><th>高频问题</th><th>你最稳妥的回答方向</th></tr>
+<tr><td>感知与决策融合和传统模块化有什么差别？</td><td>减少信息瓶颈和级联误差，但需要更强的数据和部署能力；我的触觉项目就是小型闭环案例。</td></tr>
+<tr><td>为什么数据质量决定模型上限？</td><td>因为脏标注、时间错位和分布偏差会直接污染监督信号，我的触觉项目就验证了这一点。</td></tr>
+<tr><td>行为克隆的主要问题是什么？</td><td>容易均值化、对分布外状态敏感，所以才会有ACT、Diffusion、offline RL等改进路线。</td></tr>
+<tr><td>ACT 为什么适合高自由度机械臂？</td><td>它通过 action chunking 预测一段动作而不是单步抖动控制，更适合长时序和高DoF任务。</td></tr>
+<tr><td>Diffusion Policy 的价值是什么？</td><td>能更好表达多模态动作分布，生成平滑连续动作，不容易像普通回归那样输出“平均动作”。</td></tr>
+<tr><td>VLA 真正难点是什么？</td><td>多模态对齐、长程任务误差累积、真机数据稀缺、以及端侧部署成本。</td></tr>
+<tr><td>手眼标定误差通常来自哪里？</td><td>相机内参误差、角点/目标点检测误差、机械臂重复定位误差、外参采样姿态不充分。</td></tr>
+<tr><td>机械臂抖动怎么排查？</td><td>先区分控制参数问题、机械间隙/摩擦问题、通信延迟问题、还是传感噪声引起的反馈抖动。</td></tr>
+<tr><td>为什么你能转到芯片部署方向？</td><td>因为我已经理解资源约束、实时性和系统调试，只是平台从ESP32/UR5迁移到RDK/BPU。</td></tr>
+<tr><td>没用过RDK，为什么觉得自己能上手？</td><td>我已经会 ROS / Python / C++ / 传感器同步 / 模型训练部署，缺的是平台细节，不是底层方法论。</td></tr>
+<tr><td>你怎么看英伟达GPU和机器人专用芯片？</td><td>GPU适合研发和原型验证，专用芯片更适合功耗、成本和量产；两者不是替代，而是分工不同。</td></tr>
+<tr><td>你最大的技术短板是什么？</td><td>BPU工具链和量产流程经验不足，但我会用“先局部验证再全链路迁移”的方式快速补齐。</td></tr>
+</table>
+
+<h3>7. 你的短板，不要硬扛，要“稳稳落地”</h3>
+<table>
+<tr><th>短板</th><th>不要这么答</th><th>建议答法</th></tr>
+<tr><td>没在BPU上真部署过</td><td>“虽然没做过，但我应该很快就能学会。”</td><td>“我还没有BPU实操，但我已经做过从训练到真实系统闭环，知道迁移时该先验证导出、量化和I/O边界。”</td></tr>
+<tr><td>没有量产项目经验</td><td>“学校项目其实和量产差不多。”</td><td>“量产经验确实是短板，但我做过真实部署，知道工程稳定性和论文效果差别很大，所以我会主动补联调和测试环节。”</td></tr>
+<tr><td>VLA大模型训练经验不够</td><td>“我也能直接做7B模型训练。”</td><td>“我更擅长真实系统和策略落地，对VLA的理解来自LLM机械臂、LeRobot和开源论文；大模型训练是我希望在团队里继续补齐的方向。”</td></tr>
+<tr><td>ROS2不是主战场</td><td>“ROS1和ROS2差不多。”</td><td>“ROS2我不是最重度用户，但我理解节点通信、同步和系统架构，特别是零拷贝和实时链路是我接下来重点补的。”</td></tr>
+</table>
+
+<h3>8. 面试前最后48小时，按这个顺序冲刺</h3>
+<div class="card card-warn">
+<ol>
+  <li><strong>背熟三个项目数字：</strong> 97.77%、18.6s、95%+、&lt;100ms、99.26%、96.88%、R²=0.957。</li>
+  <li><strong>把三个系统故事练熟：</strong> 触觉分拣闭环、LLM机械臂三级回退、GenkiBot 的 ACT / Diffusion 区别。</li>
+  <li><strong>记住三个开源关键词：</strong> <code>robot_dev_config</code>、<code>hobot_dnn</code>、<code>hobot_shm</code>。</li>
+  <li><strong>准备一个部署链路答案：</strong> PyTorch → ONNX → 量化/编译 → BPU推理 → 零拷贝与多传感器同步。</li>
+  <li><strong>准备一个“短板但可补”的答案：</strong> 没有BPU量产经验，但已有真实系统部署经验，补的是平台细节不是底层能力。</li>
+  <li><strong>最后把一句话定位背下来：</strong> 我不是单点算法选手，我是能把机器人系统从感知做到部署的人。</li>
+</ol>
+</div>
+
+<!-- ========== 第九章：VLA导读 ========== -->
+<h2 id="vla">第九章：VLA前沿导读（面试前必须读懂）</h2>
+
+<div class="card card-success">
+<strong>一句话理解VLA：</strong><br>
+VLA = <strong>Vision-Language-Action</strong>，目标是把“看到什么、听懂什么、该怎么做”统一到一个机器人策略模型里。<br><br>
+传统机器人是：感知模块 → 规划模块 → 控制模块。<br>
+VLA希望变成：<strong>图像/语言输入 → 直接输出动作</strong>，或者至少用统一模型学到更强的跨任务泛化。
+</div>
+
+<h3>你面试时可以这样讲VLA</h3>
+<blockquote>
+我理解VLA的核心价值，是把机器人从“每个任务手工拆模块”往“统一模型跨任务泛化”推进。但它现在还有几个难点：第一，多模态对齐难；第二，长程任务误差会积累；第三，真机数据贵；第四，模型大了以后部署和训练成本都很高。所以我比较关注两类工作：一类是<strong>提升任务能力</strong>，比如Long-VLA；一类是<strong>降低成本、提升效率</strong>，比如VLA-Adapter。
+</blockquote>
+
+<h3 id="milab-papers">MiLAB / 西湖相关论文速读清单</h3>
+<table>
+<tr><th>论文</th><th>年份</th><th>你该怎么理解</th><th>链接</th></tr>
+<tr><td>QUAR-VLA</td><td>ECCV 2024</td><td>把四足机器人正式带入VLA范式；提出QUART模型和QUARD大规模多任务数据集，说明团队不只做人形，也做多形态本体</td><td><a href="https://arxiv.org/abs/2312.14457" target="_blank">arXiv</a></td></tr>
+<tr><td>GeRM</td><td>IROS 2024</td><td>把offline RL和Mixture-of-Experts结合，用演示+次优数据一起学四足多任务；体现团队很会“把低质量数据变价值”</td><td><a href="https://arxiv.org/abs/2403.13358" target="_blank">arXiv</a> / <a href="https://songwxuan.github.io/GeRM/" target="_blank">Project</a></td></tr>
+<tr><td>VLAS</td><td>ICLR 2025</td><td>把语音直接接到VLA里，不再先做ASR再转文字；还引入voice RAG做个性化任务，说明团队在多模态交互上走得很前</td><td><a href="https://arxiv.org/abs/2502.13508" target="_blank">arXiv</a></td></tr>
+<tr><td>GEVRM</td><td>ICLR 2025</td><td>引入目标视频生成和闭环鲁棒控制思想，解决部署时外部扰动带来的错误动作；重点是“让VLA更稳”</td><td><a href="https://arxiv.org/abs/2502.09268" target="_blank">arXiv</a></td></tr>
+<tr><td>MoRE</td><td>ICRA 2025</td><td>把RL fine-tuning引入四足VLA，用多个LoRA专家处理混合质量数据；重点是“让大模型RL扩展起来”</td><td><a href="https://arxiv.org/abs/2503.08007" target="_blank">arXiv</a></td></tr>
+<tr><td>OpenHelix</td><td>2025</td><td>系统总结Dual-system VLA，并提出开源双系统模型；很重要的一点是它指出当前MLLM对视觉变化不够敏感，是对行业很有价值的反思</td><td><a href="https://openhelix-robot.github.io/" target="_blank">Project</a> / <a href="https://arxiv.org/abs/2505.03912" target="_blank">arXiv</a></td></tr>
+<tr><td>Long-VLA</td><td>CoRL 2025</td><td>专门解决长程任务，把子任务拆成move/interact phase，用phase-aware masking提升长程成功率；是你最值得重点讲的一篇</td><td><a href="https://long-vla.github.io/" target="_blank">Project</a> / <a href="https://arxiv.org/abs/2508.19958" target="_blank">arXiv</a></td></tr>
+<tr><td>VLA-Adapter</td><td>AAAI 2026 Oral</td><td>把VLA做成0.5B tiny-scale模型，用Bridge Attention + ActionQuery在小模型上做到SOTA；训练门槛低到单消费级GPU 8小时级别</td><td><a href="https://vla-adapter.github.io/" target="_blank">Project</a> / <a href="https://github.com/OpenHelix-Team/VLA-Adapter" target="_blank">GitHub</a></td></tr>
+<tr><td>ReconVLA</td><td>AAAI 2026 Oral</td><td>从“机器人感知器”角度重构VLA，强调重建式理解；适合知道名字和方向，不必硬背细节</td><td><a href="https://milab.westlake.edu.cn/publications.html" target="_blank">MiLAB Publications</a></td></tr>
+<tr><td>HiF-VLA</td><td>CVPR 2026</td><td>Hindsight / Insight / Foresight 结合运动表示，说明团队开始从时序运动表征层面进一步提升VLA</td><td><a href="https://milab.westlake.edu.cn/publications.html" target="_blank">MiLAB Publications</a></td></tr>
+</table>
+
+<details open>
+<summary>🎓 面试前最推荐你精读的4篇</summary>
+<div class="inner">
+<ol>
+<li><strong>Long-VLA</strong>：因为它最能代表“长程任务”这个真正难点，也最容易在面试里讲出你理解到了问题本质。</li>
+<li><strong>VLA-Adapter</strong>：因为它最能体现“高性能不一定靠超大模型”，对工程落地和训练成本很有启发。</li>
+<li><strong>QUAR-VLA</strong>：作为MiLAB VLA主线的起点，必须知道。</li>
+<li><strong>OpenHelix</strong>：因为它不是只发模型，而是在反思现有Dual-system设计的真正问题，适合展示你会批判性看论文。</li>
+</ol>
+</div>
+</details>
+
+<details>
+<summary>🎤 如果面试官问“你最近看过哪些论文？”</summary>
+<div class="inner">
+<blockquote>
+我最近重点看了西湖和MiLAB体系的几篇VLA工作。比如QUAR-VLA是把四足机器人带入VLA范式，Long-VLA重点解决长程任务里的误差累积问题，VLA-Adapter则很有意思，它在0.5B小模型上通过Bridge Attention和ActionQuery把训练成本大幅降下来。我比较喜欢这几篇的原因，是它们不是单纯把模型做大，而是在认真解决<strong>多模态对齐、长程泛化和工程成本</strong>这些真实问题。
+</blockquote>
+</div>
+</details>
+
+<h3>VLA基础知识学习路径</h3>
+<table>
+<tr><th>主题</th><th>你至少要懂什么</th><th>学习链接</th></tr>
+<tr><td>OpenVLA</td><td>开源7B通用VLA基线、970k robot episodes、可LoRA微调</td><td><a href="https://openvla.github.io/" target="_blank">Project</a></td></tr>
+<tr><td>Open X-Embodiment</td><td>VLA训练的数据来源之一，多机器人多任务数据</td><td><a href="https://robotics-transformer-x.github.io/" target="_blank">Project</a></td></tr>
+<tr><td>LIBERO</td><td>终身机器人学习/知识迁移benchmark，很多VLA论文都报这个成绩</td><td><a href="https://libero-project.github.io/main.html" target="_blank">Official</a></td></tr>
+<tr><td>CALVIN</td><td>长程语言条件操作benchmark，看序列长度和长期成功率</td><td><a href="http://calvin.cs.uni-freiburg.de/" target="_blank">Official</a></td></tr>
+<tr><td>Diffusion Policy</td><td>当前机器人策略学习常见路线之一，适合和VLA对照理解</td><td><a href="https://diffusion-policy.cs.columbia.edu/" target="_blank">Project</a></td></tr>
+<tr><td>LoRA</td><td>参数高效微调方法，VLA和LLM都大量使用</td><td><a href="https://arxiv.org/abs/2106.09685" target="_blank">Paper</a></td></tr>
+<tr><td>Prismatic-VLM</td><td>VLA-Adapter用的VLM骨干架构</td><td><a href="https://arxiv.org/abs/2402.07865" target="_blank">Paper</a></td></tr>
+<tr><td>Qwen2.5-0.5B</td><td>VLA-Adapter tiny-scale backbone选择</td><td><a href="https://arxiv.org/abs/2407.10671" target="_blank">Paper</a></td></tr>
+</table>
+
+<!-- ========== 第十章：术语索引 ========== -->
+<h2 id="glossary">第十章：专业术语学习索引（按项目分组）</h2>
+<p style="color:var(--text2);">你提到的很多名词我都尽量给了专业网站/官方主页。面试前不需要全学透，但至少知道它是什么、为什么和你的项目有关。</p>
+
+<h3>A. 触觉 / 机械臂 / 传感器</h3>
+<table>
+<tr><th>术语</th><th>一句话解释</th><th>学习链接</th></tr>
+<tr><td>Hall Effect Sensor</td><td>霍尔传感器，用来检测磁场变化</td><td><a href="https://en.wikipedia.org/wiki/Hall_effect_sensor" target="_blank">Wiki</a></td></tr>
+<tr><td>Magnetoelastic Effect</td><td>磁弹效应，材料形变引起磁场变化</td><td><a href="https://en.wikipedia.org/wiki/Magnetoelastic_effect" target="_blank">Wiki</a></td></tr>
+<tr><td>ESP32</td><td>低成本高集成MCU，适合传感器采集</td><td><a href="https://www.espressif.com/en/products/socs/esp32" target="_blank">Official</a></td></tr>
+<tr><td>KiCad</td><td>开源PCB设计工具</td><td><a href="https://www.kicad.org/" target="_blank">Official</a></td></tr>
+<tr><td>UR5</td><td>Universal Robots六轴协作机械臂</td><td><a href="https://www.universal-robots.com/products/ur5-robot/" target="_blank">Official</a></td></tr>
+<tr><td>ROS</td><td>机器人操作系统，中间件框架</td><td><a href="https://www.ros.org/" target="_blank">Official</a></td></tr>
+<tr><td>PLC</td><td>可编程逻辑控制器，工业自动化常用</td><td><a href="https://en.wikipedia.org/wiki/Programmable_logic_controller" target="_blank">Wiki</a></td></tr>
+<tr><td>D435i</td><td>Intel RealSense RGB-D相机</td><td><a href="https://www.intelrealsense.com/depth-camera-d435i/" target="_blank">Official</a></td></tr>
+<tr><td>Hand-Eye Calibration</td><td>手眼标定，统一机械臂与相机坐标系</td><td><a href="https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html" target="_blank">OpenCV</a></td></tr>
+<tr><td>YOLOv8</td><td>实时目标检测模型</td><td><a href="https://docs.ultralytics.com/" target="_blank">Official</a></td></tr>
+</table>
+
+<h3>B. 具身智能机械臂 / 大模型交互</h3>
+<table>
+<tr><th>术语</th><th>一句话解释</th><th>学习链接</th></tr>
+<tr><td>URDF</td><td>机器人统一描述格式，用于建模</td><td><a href="https://docs.ros.org/en/rolling/Tutorials/Intermediate/URDF/URDF-Main.html" target="_blank">ROS Docs</a></td></tr>
+<tr><td>Three.js</td><td>Web端3D图形库</td><td><a href="https://threejs.org/" target="_blank">Official</a></td></tr>
+<tr><td>WebSocket</td><td>浏览器和后端的实时双向通信协议</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API" target="_blank">MDN</a></td></tr>
+<tr><td>Whisper</td><td>OpenAI语音识别模型</td><td><a href="https://github.com/openai/whisper" target="_blank">GitHub</a></td></tr>
+<tr><td>Ollama</td><td>本地运行大模型的工具</td><td><a href="https://ollama.com/" target="_blank">Official</a></td></tr>
+<tr><td>Qwen2.5</td><td>阿里通义千问系列模型</td><td><a href="https://qwenlm.github.io/" target="_blank">Official</a></td></tr>
+<tr><td>Edge-TTS</td><td>文本转语音工具</td><td><a href="https://github.com/rany2/edge-tts" target="_blank">GitHub</a></td></tr>
+<tr><td>PID Control</td><td>经典控制方法，比例积分微分</td><td><a href="https://en.wikipedia.org/wiki/PID_controller" target="_blank">Wiki</a></td></tr>
+</table>
+
+<h3>C. RAG / Agent / 软件架构</h3>
+<table>
+<tr><th>术语</th><th>一句话解释</th><th>学习链接</th></tr>
+<tr><td>RAG</td><td>检索增强生成，先检索再回答</td><td><a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation" target="_blank">Wiki</a></td></tr>
+<tr><td>ReAct</td><td>Reason + Act 的Agent范式</td><td><a href="https://arxiv.org/abs/2210.03629" target="_blank">Paper</a></td></tr>
+<tr><td>ChromaDB</td><td>轻量向量数据库</td><td><a href="https://www.trychroma.com/" target="_blank">Official</a></td></tr>
+<tr><td>Function Calling</td><td>让LLM调用外部工具/函数</td><td><a href="https://platform.openai.com/docs/guides/function-calling" target="_blank">Docs</a></td></tr>
+<tr><td>Factory Pattern</td><td>工厂模式</td><td><a href="https://refactoring.guru/design-patterns/factory-method" target="_blank">Refactoring.Guru</a></td></tr>
+<tr><td>Strategy Pattern</td><td>策略模式</td><td><a href="https://refactoring.guru/design-patterns/strategy" target="_blank">Refactoring.Guru</a></td></tr>
+</table>
+
+<h3>D. 无人机 / SLAM / 移动机器人</h3>
+<table>
+<tr><th>术语</th><th>一句话解释</th><th>学习链接</th></tr>
+<tr><td>Pixhawk4</td><td>常用开源飞控硬件</td><td><a href="https://docs.px4.io/main/en/flight_controller/pixhawk4.html" target="_blank">PX4 Docs</a></td></tr>
+<tr><td>PX4</td><td>开源飞控软件栈</td><td><a href="https://px4.io/" target="_blank">Official</a></td></tr>
+<tr><td>MAVLink</td><td>飞控和地面站常用通信协议</td><td><a href="https://mavlink.io/en/" target="_blank">Official</a></td></tr>
+<tr><td>PaddlePaddle</td><td>飞桨深度学习框架</td><td><a href="https://www.paddlepaddle.org.cn/" target="_blank">Official</a></td></tr>
+<tr><td>PP-YOLO</td><td>飞桨系目标检测模型</td><td><a href="https://github.com/PaddlePaddle/PaddleDetection" target="_blank">GitHub</a></td></tr>
+<tr><td>Jetson Nano</td><td>NVIDIA边缘AI开发板</td><td><a href="https://developer.nvidia.com/embedded/jetson-nano-developer-kit" target="_blank">Official</a></td></tr>
+<tr><td>LiDAR</td><td>激光雷达</td><td><a href="https://en.wikipedia.org/wiki/Lidar" target="_blank">Wiki</a></td></tr>
+<tr><td>IMU</td><td>惯性测量单元</td><td><a href="https://en.wikipedia.org/wiki/Inertial_measurement_unit" target="_blank">Wiki</a></td></tr>
+<tr><td>Cartographer</td><td>Google开源SLAM系统</td><td><a href="https://google-cartographer.readthedocs.io/" target="_blank">Docs</a></td></tr>
+<tr><td>A*</td><td>经典全局路径规划算法</td><td><a href="https://en.wikipedia.org/wiki/A*_search_algorithm" target="_blank">Wiki</a></td></tr>
+<tr><td>DWA</td><td>局部避障与动态窗口法</td><td><a href="https://docs.ros.org/en/noetic/api/dwa_local_planner/html/" target="_blank">ROS Docs</a></td></tr>
+<tr><td>SLAM</td><td>即时定位与地图构建</td><td><a href="https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping" target="_blank">Wiki</a></td></tr>
+</table>
+
+<h3>E. VLA / 具身智能前沿</h3>
+<table>
+<tr><th>术语</th><th>一句话解释</th><th>学习链接</th></tr>
+<tr><td>OpenVLA</td><td>当前最重要的开源通用VLA之一，7B规模</td><td><a href="https://openvla.github.io/" target="_blank">Project</a></td></tr>
+<tr><td>VLA-Adapter</td><td>西湖相关团队提出的tiny-scale高效VLA</td><td><a href="https://vla-adapter.github.io/" target="_blank">Project</a></td></tr>
+<tr><td>OpenHelix</td><td>Dual-system VLA开源与综述框架</td><td><a href="https://openhelix-robot.github.io/" target="_blank">Project</a></td></tr>
+<tr><td>QUAR-VLA</td><td>四足机器人VLA范式</td><td><a href="https://arxiv.org/abs/2312.14457" target="_blank">arXiv</a></td></tr>
+<tr><td>Long-VLA</td><td>长程任务VLA</td><td><a href="https://long-vla.github.io/" target="_blank">Project</a></td></tr>
+<tr><td>LIBERO</td><td>终身机器人学习benchmark</td><td><a href="https://libero-project.github.io/main.html" target="_blank">Official</a></td></tr>
+<tr><td>CALVIN</td><td>长程操作benchmark</td><td><a href="http://calvin.cs.uni-freiburg.de/" target="_blank">Official</a></td></tr>
+<tr><td>LoRA</td><td>低秩适配微调</td><td><a href="https://arxiv.org/abs/2106.09685" target="_blank">Paper</a></td></tr>
+<tr><td>RLDS</td><td>机器人数据集格式/管线标准之一</td><td><a href="https://github.com/google-research/rlds" target="_blank">GitHub</a></td></tr>
+<tr><td>Open X-Embodiment</td><td>多机器人大规模数据集合</td><td><a href="https://robotics-transformer-x.github.io/" target="_blank">Project</a></td></tr>
+</table>
+
+<h3>F. 端到端智驾 / BPU芯片 / 地瓜生态</h3>
+<table>
+<tr><th>术语</th><th>一句话解释</th><th>学习链接</th></tr>
+<tr><td>BPU (Brain Processing Unit)</td><td>地平线自研智能计算架构，专为深度神经网络优化</td><td><a href="https://www.horizon.auto/technology" target="_blank">Official</a></td></tr>
+<tr><td>BPU Nash</td><td>第三代BPU架构，专为端到端全场景驾驶设计</td><td><a href="https://www.horizon.auto/technology" target="_blank">Official</a></td></tr>
+<tr><td>征程6 (Journey 6)</td><td>地平线最新车载智能计算方案，搭载BPU Nash</td><td><a href="https://www.horizon.auto/solutions/horizon-journey/horizon-journey6" target="_blank">Official</a></td></tr>
+<tr><td>SuperDrive</td><td>地平线全场景智能辅助驾驶解决方案</td><td><a href="https://www.horizon.auto/solutions/horizon-superdrive" target="_blank">Official</a></td></tr>
+<tr><td>UniAD</td><td>地平线提出的端到端自动驾驶大模型，CVPR 2023最佳论文</td><td><a href="https://arxiv.org/abs/2212.10156" target="_blank">arXiv</a></td></tr>
+<tr><td>Sparse4D</td><td>地平线感知端到端算法，nuScenes榜单第一</td><td><a href="https://arxiv.org/abs/2305.14018" target="_blank">arXiv</a></td></tr>
+<tr><td>RDK S100</td><td>地瓜具身智能全场景计算核心，80-128TOPS</td><td><a href="https://developer.d-robotics.cc/" target="_blank">Developer</a></td></tr>
+<tr><td>旭日5 (Sunrise 5)</td><td>地瓜新一代机器人智能计算芯片</td><td><a href="https://developer.d-robotics.cc/" target="_blank">Developer</a></td></tr>
+<tr><td>TogetheROS™</td><td>地平线车载机器人操作系统</td><td><a href="https://developer.horizon.auto/" target="_blank">Developer</a></td></tr>
+<tr><td>Diffusion Policy</td><td>用去噪扩散过程生成机器人动作序列</td><td><a href="https://diffusion-policy.cs.columbia.edu/" target="_blank">Project</a></td></tr>
+<tr><td>Flow Matching</td><td>Diffusion变体，确定性ODE替代随机SDE，推理更快</td><td><a href="https://arxiv.org/abs/2210.02747" target="_blank">arXiv</a></td></tr>
+<tr><td>数据闭环</td><td>采集→筛选→标注→训练→部署→再采集的循环迭代</td><td><a href="https://en.wikipedia.org/wiki/Data-driven_engineering" target="_blank">Wiki</a></td></tr>
+<tr><td>模型量化</td><td>浮点转定点(INT8/INT4)，压缩模型减少计算量</td><td><a href="https://arxiv.org/abs/2103.13630" target="_blank">Survey</a></td></tr>
+<tr><td>知识蒸馏</td><td>大模型教小模型，压缩模型规模保持精度</td><td><a href="https://arxiv.org/abs/1503.02531" target="_blank">Hinton et al.</a></td></tr>
+</table>
+<h2 id="checklist">第十一章：面试前 Checklist</h2>
+<div class="card">
+<ul>
+<li>把自我介绍五版各练2遍，做到自然，不背书。</li>
+<li>把“磁触觉项目故事”“导师路线冲突故事”“比赛兜底故事”练熟。</li>
+<li>看完4篇重点论文：QUAR-VLA、Long-VLA、VLA-Adapter、UniAD。</li>
+<li>记牢自己的数字：48W+、违约金3000、哈啰目标55W、西湖目标50W、地瓜具身50W、地瓜端到端55W。</li>
+<li>准备3个反问：岗位前6个月、团队技术栈、调薪机制。</li>
+<li>如果是西湖机器人：岗位口径统一为“具身智能算法工程师优先，RL方向强兴趣”。</li>
+<li>如果是哈啰：定位为“系统工程师潜力股”，而不是“自动驾驶专家”。</li>
+<li>如果是地瓜机器人：主打"全链路感知→决策→部署 + 理解硬件约束"，强调对BPU和芯片部署的兴趣和迁移能力。</li>
+<li>查阅地瓜开发者社区（developer.d-robotics.cc），了解RDK套件和NodeHub应用中心。</li>
+</ul>
+</div>
+
+<h3 id="quick-card">一分钟速记卡</h3>
+<div class="card card-success">
+<table>
+<tr><th>场景</th><th>一句话口径</th></tr>
+<tr><td>你是谁</td><td>浙大硕士，全链路做过硬件、数据、AI、机械臂部署</td></tr>
+<tr><td>最强项目</td><td>磁触觉传感器，从零到一，一个人闭环做通</td></tr>
+<tr><td>为什么跳</td><td>已签48W+，但长期方向更想做具身智能/智驾</td></tr>
+<tr><td>哈啰定位</td><td>我适合系统集成和链路联调，不是只做单点算法</td></tr>
+<tr><td>西湖定位</td><td>我主打具身智能算法岗，RL是我希望继续补齐的方向</td></tr>
+<tr><td>地瓜定位</td><td>全链路感知→决策→部署，理解硬件约束，能把算法落到BPU芯片上</td></tr>
+<tr><td>核心优势</td><td>把事情做通，而不是只做其中一环</td></tr>
+<tr><td>核心短板</td><td>大规模工业系统和人形/RL实战还不够，但迁移快</td></tr>
+<tr><td>谈薪原则</td><td>基于48W+锚定，不接受明显倒挂</td></tr>
+</table>
+</div>
+
+<div class="card card-accent">
+<h3 style="margin-top:0;">最后一句提醒</h3>
+<p>你的面试不应该讲成“我懂很多名词”，而应该讲成：</p>
+<blockquote>
+我是一个能把复杂问题拆开、把系统真正做通的人。过去我在传感器、无人机、移动机器人、机械臂和创业实习里已经反复证明过这一点。现在我只是希望把这套能力，放到更大的平台和更难的问题上。
+</blockquote>
+</div>
+
+<h2 id="slam-appendix">第十二章：SLAM 项目技术方案补充（树莓派 3B + ROS，按 2020 年前后口径还原）</h2>
+<p style="color:var(--text2);">这一章是专门给“项目⑤：基于 SLAM 技术的智能导航喷药机器人”补的技术底稿。依据不是空想，而是综合了你本地的《基于SLAM小车的猕猴桃农药喷洒机器人》申报书/初稿、当前 HTML 里的项目描述，以及 2020 年前后 ROS 移动机器人常见开源方案后，整理出的<strong>最可信、最能自洽、也最适合面试讲述</strong>的一整套实现链路。</p>
+
+<div class="card card-success">
+<h3 style="margin-top:0;">先把结论说清楚</h3>
+<blockquote>
+你这个项目最合理的技术口径，不应该讲成“我们自研了一个新 SLAM 算法”，而应该讲成：<strong>基于树莓派 3B 的 ROS1 移动机器人系统集成项目</strong>。主线方案是 <strong>2D 激光雷达 + 轮式里程计 + IMU + STM32 底盘控制 + ROS 导航栈</strong>，建图优先采用 <strong>Gmapping</strong>，定位采用 <strong>AMCL</strong>，全局规划用 <strong>A*</strong>，局部避障用 <strong>DWA</strong>，上位机和下位机通过 <strong>串口协议</strong> 通信，最终把导航链路和喷药执行链路闭起来。
+</blockquote>
+<p><strong>非常重要的时间线修正：</strong>你本地草稿里有一条“Ubuntu 20.04 + ROS Kinetic”的写法，这在时间线上并不匹配。<strong>ROS Kinetic 发布于 2016-05-23，主要对应 Ubuntu 16.04；ROS Melodic 发布于 2018-05-23，对应 Ubuntu 18.04。</strong>如果按 2020-2021 年树莓派 3B 项目最常见组合来讲，推荐写成下面两种之一：</p>
+<table>
+<tr><th>口径</th><th>操作系统</th><th>ROS 版本</th><th>适合怎么讲</th></tr>
+<tr><td>更像早期本科项目</td><td>Ubuntu MATE / Ubuntu 16.04</td><td>ROS Kinetic</td><td>兼容资料最多，树莓派 3B 上最常见</td></tr>
+<tr><td>更像 2020-2021 升级版</td><td>Ubuntu 18.04</td><td>ROS Melodic</td><td>生态更新，导航栈资料也更完整</td></tr>
+</table>
+<p>如果面试官不追系统版本，你可以统一讲：<strong>“树莓派 3B 跑 ROS1，主线是 Kinetic / Melodic 这一代移动机器人栈。”</strong></p>
+</div>
+
+<details open>
+<summary>① 当时市面上有哪些可行方案，为什么我建议你主讲 Gmapping 这条线</summary>
+<div class="inner">
+<table>
+<tr><th>方案</th><th>核心传感器</th><th>计算量</th><th>优点</th><th>短板</th><th>是否适合作为你的主讲方案</th></tr>
+<tr><td><strong>方案A：Gmapping + AMCL + A* + DWA</strong></td><td>2D 雷达 + 编码器 + IMU</td><td>较低</td><td>ROS1 教程最多、参数成熟、适合小中型场景</td><td>比较依赖里程计质量；大回环能力一般</td><td><strong>最适合</strong>。和你本地申报书完全一致，也最符合树莓派 3B 的算力约束。</td></tr>
+<tr><td>方案B：Hector SLAM + move_base</td><td>2D 雷达为主，可弱化里程计</td><td>中等</td><td>对高频激光扫描匹配友好，能在里程计较差时工作</td><td>更依赖较高质量/较高频率雷达；长时间稳定性受场景影响</td><td>适合作为“调研过的备选方案”讲，不建议说成主线。</td></tr>
+<tr><td>方案C：Cartographer 2D + AMCL / 纯定位</td><td>2D 雷达 + IMU + odom</td><td>较高</td><td>回环检测更强，地图质量通常更好</td><td>配置更复杂，对算力和参数调优更敏感</td><td>更像后续升级方案；树莓派 3B 单独跑会比较吃紧。</td></tr>
+</table>
+<p>为什么主讲 Gmapping：</p>
+<ul>
+<li>你本地项目申报书已经直接写了 <code>SLAM-gmapping</code>，这是最硬的本地证据。</li>
+<li>树莓派 3B 官方规格是 <strong>1.2GHz 64-bit quad-core CPU + 1GB RAM</strong>，做 2D 雷达 SLAM 可以，跑更重的方案就容易卡。</li>
+<li>Gmapping 在 2020 年前后本科/竞赛/小车项目里非常常见，面试官一听就会觉得可信，不会怀疑你在“硬吹 Cartographer 级别的大系统”。</li>
+</ul>
+<blockquote>
+最稳的答法是：<strong>“主线方案是二维激光 SLAM，建图以 Gmapping 为主；如果地图构建完成后进入重复作业，则切到 AMCL + move_base 做定位导航。Hector 和 Cartographer 我做过调研，但结合树莓派 3B 算力和项目阶段，最终主线还是 Gmapping 更稳。”</strong>
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>② 完整系统架构：硬件层、软件层、通信层、作业层怎么串起来</summary>
+<div class="inner">
+<h3>2.1 硬件分层</h3>
+<table>
+<tr><th>层级</th><th>典型器件</th><th>职责</th></tr>
+<tr><td>上位机</td><td>树莓派 3B</td><td>运行 ROS Master、传感器驱动、SLAM、定位、路径规划、串口桥接、喷药逻辑</td></tr>
+<tr><td>底盘控制层</td><td>STM32F103 / F407 驱动板</td><td>电机 PWM、编码器采集、PID 调速、泵/电磁阀控制、传感器采集</td></tr>
+<tr><td>环境感知层</td><td>2D 激光雷达、IMU、编码器、单目相机</td><td>雷达建图避障；IMU 做姿态补偿；编码器给里程计；相机辅助喷药区域识别</td></tr>
+<tr><td>执行层</td><td>差速底盘、轮毂电机、水泵、雾化喷头、四杆机构</td><td>移动与喷药执行</td></tr>
+<tr><td>能量与监测</td><td>锂电池、BMS、药箱液位/压力传感器</td><td>供电、药液余量监测、低液位返航触发</td></tr>
+</table>
+
+<h3>2.2 逻辑链路</h3>
+<pre><code>编码器/IMU --&gt; STM32 --串口--&gt; Raspberry Pi 3B --&gt; ROS odom/imu topic
+RPLIDAR ----------------------&gt; Raspberry Pi 3B --&gt; /scan
+
+/scan + /odom + tf ----------&gt; slam_gmapping --&gt; /map
+/map ------------------------&gt; map_server / RViz 保存地图
+
+已知地图 + /scan + /odom ---&gt; AMCL --&gt; map-&gt;odom
+目标点 ----------------------&gt; move_base(A* + DWA) --&gt; /cmd_vel
+/cmd_vel --------------------&gt; 串口桥接节点 --&gt; STM32
+STM32 -----------------------&gt; 电机/PID/喷头/液位监测
+</code></pre>
+
+<h3>2.3 你应该讲清楚的 ROS 坐标系</h3>
+<pre><code>map
+ └── odom
+      └── base_link
+           ├── laser
+           ├── imu_link
+           └── camera_link
+</code></pre>
+<table>
+<tr><th>坐标系</th><th>含义</th><th>谁来维护</th></tr>
+<tr><td><code>map</code></td><td>全局静态地图坐标</td><td>Gmapping 建图阶段输出；导航阶段由 AMCL 间接维护 <code>map-&gt;odom</code></td></tr>
+<tr><td><code>odom</code></td><td>连续但会漂移的局部坐标</td><td>编码器 / IMU 融合里程计</td></tr>
+<tr><td><code>base_link</code></td><td>机器人本体中心</td><td>底盘自身</td></tr>
+<tr><td><code>laser</code></td><td>雷达安装坐标</td><td>静态外参</td></tr>
+</table>
+
+<p>面试里很加分的一句是：<strong>“SLAM 能不能跑稳，很多时候不是算法本身，而是 <code>tf</code> 关系、时间戳、里程计质量和串口通信是否一致。”</strong></p>
+</div>
+</details>
+
+<details>
+<summary>③ 推荐的软件栈与目录结构：树莓派 3B 上到底装什么</summary>
+<div class="inner">
+<h3>3.1 2020 年前后最像真的软件栈</h3>
+<table>
+<tr><th>模块</th><th>推荐包/组件</th><th>作用</th></tr>
+<tr><td>雷达驱动</td><td><code>rplidar_ros</code> / 对应雷达驱动</td><td>发布 <code>/scan</code></td></tr>
+<tr><td>里程计 / IMU</td><td>自写串口节点 + <code>robot_localization</code>（或轻量级自融合）</td><td>发布 <code>/wheel_odom</code>、<code>/imu/data</code>、<code>/odom</code></td></tr>
+<tr><td>建图</td><td><code>slam_gmapping</code></td><td>二维栅格地图构建</td></tr>
+<tr><td>存图</td><td><code>map_server</code></td><td>保存 <code>map.pgm</code> / <code>map.yaml</code></td></tr>
+<tr><td>定位</td><td><code>amcl</code></td><td>在已有地图中定位</td></tr>
+<tr><td>导航</td><td><code>move_base</code> + 全局规划器 + <code>dwa_local_planner</code></td><td>路径规划与局部避障</td></tr>
+<tr><td>可视化</td><td><code>rviz</code></td><td>看地图、位姿、轨迹、代价地图</td></tr>
+<tr><td>仿真</td><td><code>gazebo</code> / Autolabor 仿真器</td><td>先离线验证</td></tr>
+</table>
+
+<h3>3.2 工作空间结构</h3>
+<pre><code>catkin_ws/
+└── src/
+    ├── spray_robot_bringup/
+    │   ├── launch/
+    │   └── config/
+    ├── spray_robot_description/
+    │   ├── urdf/
+    │   └── meshes/
+    ├── spray_robot_base/
+    │   ├── src/         # 串口桥接、喷药控制、odom发布
+    │   └── msg/
+    ├── spray_robot_slam/
+    │   ├── launch/
+    │   └── config/
+    ├── spray_robot_nav/
+    │   ├── launch/
+    │   └── config/
+    └── spray_robot_gazebo/
+        ├── launch/
+        └── worlds/
+</code></pre>
+
+<h3>3.3 如果有远程电脑协助调试</h3>
+<p>树莓派 3B 负责核心节点，笔记本只负责 RViz / rqt / 录包，是很常见的做法。典型环境变量：</p>
+<pre><code># Raspberry Pi 3B
+export ROS_MASTER_URI=http://192.168.1.10:11311
+export ROS_IP=192.168.1.10
+
+# Laptop
+export ROS_MASTER_URI=http://192.168.1.10:11311
+export ROS_IP=192.168.1.20
+</code></pre>
+<p>这样讲能体现你理解了 ROS1 的<strong>分布式节点</strong>和网络通信方式，而不是只会单机点 launch。</p>
+</div>
+</details>
+
+<details>
+<summary>④ 传感器配置、话题设计、串口协议：这是面试最容易深挖的部分</summary>
+<div class="inner">
+<h3>4.1 关键话题设计</h3>
+<table>
+<tr><th>Topic</th><th>消息类型</th><th>来源</th><th>用途</th></tr>
+<tr><td><code>/scan</code></td><td><code>sensor_msgs/LaserScan</code></td><td>雷达驱动</td><td>建图、定位、避障</td></tr>
+<tr><td><code>/imu/data</code></td><td><code>sensor_msgs/Imu</code></td><td>串口桥接节点</td><td>姿态补偿、里程计融合</td></tr>
+<tr><td><code>/wheel_odom</code></td><td><code>nav_msgs/Odometry</code></td><td>串口桥接节点</td><td>编码器里程计</td></tr>
+<tr><td><code>/odom</code></td><td><code>nav_msgs/Odometry</code></td><td>EKF / 自融合节点</td><td>给 Gmapping 和 move_base 用</td></tr>
+<tr><td><code>/cmd_vel</code></td><td><code>geometry_msgs/Twist</code></td><td>move_base</td><td>下发给底盘</td></tr>
+<tr><td><code>/spray_cmd</code></td><td>自定义 / <code>std_msgs</code></td><td>喷药决策节点</td><td>控制泵开关和喷头高度</td></tr>
+<tr><td><code>/tank_state</code></td><td><code>std_msgs/Float32</code></td><td>STM32 上传</td><td>药箱余量监测</td></tr>
+</table>
+
+<h3>4.2 一个很像真实项目的串口协议</h3>
+<p>推荐你统一讲成<strong>双向短帧 + CRC16 + 固定频率通信</strong>：</p>
+<table>
+<tr><th>方向</th><th>频率</th><th>字段</th><th>说明</th></tr>
+<tr><td>STM32 -&gt; Pi</td><td>50Hz</td><td>左编码器、右编码器、yaw、gyro_z、电池电压、药液余量</td><td>上传状态，供 odom/imu/监控使用</td></tr>
+<tr><td>Pi -&gt; STM32</td><td>20Hz</td><td>线速度 <code>vx</code>、角速度 <code>wz</code>、泵开关、喷头高度</td><td>导航与作业控制命令</td></tr>
+</table>
+
+<pre><code>// 下发命令帧（Pi -&gt; STM32）
+// 0xAA 0x55 | len | vx(float) | wz(float) | pump(uint8) | height_mm(uint16) | crc16
+
+// 回传状态帧（STM32 -&gt; Pi）
+// 0x55 0xAA | len | left_cnt(int32) | right_cnt(int32) | yaw(float) | gyro_z(float)
+//           | battery(float) | tank_level(float) | crc16
+</code></pre>
+
+<h3>4.3 串口桥接节点示例（ROS 侧）</h3>
+<pre><code class="language-python">import serial, struct, rospy
+from geometry_msgs.msg import Twist
+from nav_msgs.msg import Odometry
+
+ser = serial.Serial('/dev/ttyUSB0', 115200, timeout=0.02)
+odom_pub = rospy.Publisher('/wheel_odom', Odometry, queue_size=20)
+
+def cmd_cb(msg):
+    frame = struct.pack('&lt;2sBffBH', b'\\xAA\\x55', 11,
+                        msg.linear.x, msg.angular.z, 0, 1200)
+    ser.write(frame)
+
+rospy.Subscriber('/cmd_vel', Twist, cmd_cb, queue_size=10)
+</code></pre>
+
+<h3>4.4 STM32 底盘控制要点</h3>
+<ul>
+<li>底层自己闭合速度环，不要把实时 PID 放到树莓派上做。</li>
+<li>编码器计数转轮速，再由差速模型求线速度和角速度。</li>
+<li>IMU 可以先做姿态角估计，再上传给上位机参与 odom 修正。</li>
+<li>喷药泵、电磁阀、伺服抬升最好也挂在 STM32 控，避免 Linux 调度抖动。</li>
+</ul>
+
+<pre><code class="language-c">void chassis_update(void) {
+    read_encoder();
+    read_imu();
+    speed_pid_left(target_left_rpm, current_left_rpm);
+    speed_pid_right(target_right_rpm, current_right_rpm);
+    pump_control(target_pump_on);
+    spray_height_control(target_height_mm);
+}</code></pre>
+</div>
+</details>
+
+<details>
+<summary>⑤ Gmapping / AMCL / A* / DWA 到底怎么配，哪些参数最关键</summary>
+<div class="inner">
+<h3>5.1 Gmapping 建图阶段</h3>
+<p>Gmapping 的输入本质上是 <code>/scan</code> + <code>odom-&gt;base_link</code> 的位姿关系，输出是 <code>/map</code>。你可以把它理解成：<strong>用粒子滤波维护“机器人可能在哪”和“地图长什么样”</strong>。</p>
+<pre><code class="language-xml">&lt;launch&gt;
+  &lt;node pkg="rplidar_ros" type="rplidarNode" name="rplidar"&gt;
+    &lt;param name="serial_port" value="/dev/ttyUSB1"/&gt;
+    &lt;param name="frame_id" value="laser"/&gt;
+  &lt;/node&gt;
+
+  &lt;node pkg="robot_localization" type="ekf_localization_node" name="ekf"&gt;
+    &lt;rosparam command="load" file="$(find spray_robot_slam)/config/ekf.yaml"/&gt;
+  &lt;/node&gt;
+
+  &lt;node pkg="gmapping" type="slam_gmapping" name="slam_gmapping"&gt;
+    &lt;param name="base_frame" value="base_link"/&gt;
+    &lt;param name="odom_frame" value="odom"/&gt;
+    &lt;param name="map_update_interval" value="2.0"/&gt;
+    &lt;param name="maxUrange" value="8.0"/&gt;
+    &lt;param name="linearUpdate" value="0.20"/&gt;
+    &lt;param name="angularUpdate" value="0.10"/&gt;
+    &lt;param name="particles" value="30"/&gt;
+  &lt;/node&gt;
+&lt;/launch&gt;</code></pre>
+
+<p>这些参数为什么重要：</p>
+<ul>
+<li><code>particles</code>：粒子数越多越稳，但树莓派越吃力，30 左右是很像本科项目的折中值。</li>
+<li><code>linearUpdate / angularUpdate</code>：控制多大位移/转角才更新一次地图，太小会抖，太大又跟不上。</li>
+<li><code>maxUrange</code>：要结合雷达真实量程，不要盲目设大。</li>
+</ul>
+
+<h3>5.2 里程计与 IMU 融合示例</h3>
+<pre><code class="language-yaml">frequency: 30
+sensor_timeout: 0.1
+two_d_mode: true
+publish_tf: true
+map_frame: map
+odom_frame: odom
+base_link_frame: base_link
+world_frame: odom
+
+odom0: /wheel_odom
+odom0_config: [false, false, false,
+               false, false, false,
+               true,  true,  false,
+               false, false, true,
+               false, false, false]
+
+imu0: /imu/data
+imu0_config: [false, false, false,
+              false, false, true,
+              false, false, false,
+              false, false, true,
+              false, false, false]</code></pre>
+
+<h3>5.3 建图完成后切导航</h3>
+<p>标准流程是：</p>
+<ol>
+<li>建图：<code>rplidar + odom + gmapping + rviz</code></li>
+<li>存图：<code>rosrun map_server map_saver -f orchard_map</code></li>
+<li>定位：<code>map_server + amcl</code></li>
+<li>导航：<code>move_base</code> 输出 <code>/cmd_vel</code></li>
+</ol>
+
+<pre><code class="language-xml">&lt;node pkg="map_server" type="map_server" name="map_server"
+      args="$(find spray_robot_nav)/maps/orchard_map.yaml"/&gt;
+
+&lt;node pkg="amcl" type="amcl" name="amcl"/&gt;
+
+&lt;node pkg="move_base" type="move_base" name="move_base"&gt;
+  &lt;rosparam file="$(find spray_robot_nav)/config/costmap_common.yaml" command="load"/&gt;
+  &lt;rosparam file="$(find spray_robot_nav)/config/local_costmap.yaml" command="load"/&gt;
+  &lt;rosparam file="$(find spray_robot_nav)/config/global_costmap.yaml" command="load"/&gt;
+  &lt;rosparam file="$(find spray_robot_nav)/config/dwa_local_planner.yaml" command="load"/&gt;
+&lt;/node&gt;</code></pre>
+
+<h3>5.4 DWA 参数应该怎么讲</h3>
+<pre><code class="language-yaml">max_vel_x: 0.45
+min_vel_x: 0.05
+max_rot_vel: 1.0
+acc_lim_x: 0.8
+acc_lim_theta: 1.2
+xy_goal_tolerance: 0.15
+yaw_goal_tolerance: 0.12
+sim_time: 1.5
+path_distance_bias: 32.0
+goal_distance_bias: 20.0
+occdist_scale: 0.05</code></pre>
+<ul>
+<li><strong>转弯太迟：</strong>增大 <code>occdist_scale</code> 或减小 <code>sim_time</code>。</li>
+<li><strong>走得抖：</strong>降低最大角速度、缩小加速度约束、检查串口延迟和 PID。</li>
+<li><strong>快到点了还转圈：</strong>放宽 <code>xy_goal_tolerance</code> / <code>yaw_goal_tolerance</code>。</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>⑥ 喷药系统如何和导航系统闭环，不要把它讲成“两套互不相干的东西”</summary>
+<div class="inner">
+<p>这个项目真正像工程系统的地方，不是“会建图”本身，而是<strong>导航链路和喷药作业链路耦合在一起</strong>。推荐按下面四步讲：</p>
+<ol>
+<li>机器人先通过 Gmapping / AMCL 知道自己在果园哪一行、哪一段。</li>
+<li>底盘沿规划路径低速前进，保证喷头相对植株的运动轨迹稳定。</li>
+<li>单目相机或预设作业规则决定何时开泵、喷多大、喷多高。</li>
+<li>药箱余量过低时，STM32 上传告警，ROS 侧触发暂停作业并返航补给。</li>
+</ol>
+
+<table>
+<tr><th>子模块</th><th>输入</th><th>输出</th><th>说明</th></tr>
+<tr><td>导航模块</td><td>地图、定位、目标点</td><td><code>/cmd_vel</code></td><td>负责“往哪走”</td></tr>
+<tr><td>底盘控制</td><td><code>/cmd_vel</code></td><td>电机 PWM</td><td>负责“怎么稳地走”</td></tr>
+<tr><td>喷药控制</td><td>位姿、视觉结果、液位</td><td>泵开关、喷头高度</td><td>负责“什么时候喷、喷多少”</td></tr>
+<tr><td>安全策略</td><td>避障、低液位、急停</td><td>停机/返航</td><td>负责“出问题别乱跑”</td></tr>
+</table>
+
+<blockquote>
+你可以把它总结成一句：<strong>“导航不是目的，导航只是让喷药作业在对的位置、以合适的速度发生。”</strong>
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>⑦ 仿真链路怎么搭：Gazebo / RViz / Autolabor 该怎么串</summary>
+<div class="inner">
+<h3>7.1 为什么一定要先仿真</h3>
+<ul>
+<li>树莓派、底盘、雷达、串口、PID、喷头一上来就全联调，定位问题会非常痛苦。</li>
+<li>仿真可以先把 “话题名、tf、规划器、速度接口” 这些纯软件问题排干净。</li>
+</ul>
+
+<h3>7.2 Gazebo 版本的最小闭环</h3>
+<pre><code>URDF 底盘模型
+  - 差速两驱 / 四轮差速简化
+  - 激光雷达插件
+  - IMU 插件
+  - diff_drive 插件
+
+Gazebo 世界
+  - 果园行间通道
+  - 两侧障碍物 / 植株
+  - 几个临时障碍箱体
+
+ROS 节点
+  - gmapping
+  - map_server
+  - amcl
+  - move_base
+  - rviz
+</code></pre>
+
+<h3>7.3 一组很像真实开发过程的命令</h3>
+<pre><code># 1. 启动仿真世界
+roslaunch spray_robot_gazebo orchard_world.launch
+
+# 2. 在仿真中建图
+roslaunch spray_robot_slam sim_gmapping.launch use_sim_time:=true
+
+# 3. 保存地图
+rosrun map_server map_saver -f orchard_map
+
+# 4. 切到定位导航
+roslaunch spray_robot_nav sim_nav.launch map_file:=orchard_map.yaml use_sim_time:=true
+</code></pre>
+
+<h3>7.4 如果你们当时用了 Autolabor / 简化仿真器</h3>
+<p>这也完全讲得通。最合理的说法是：<strong>“我们做过两级验证：先在轻量级仿真环境验证话题链路和导航逻辑，再上 Gazebo 或真机做联调。”</strong> 这样既和你本地材料一致，也不会把仿真吹得过头。</p>
+</div>
+</details>
+
+<details>
+<summary>⑧ 真机调试时最典型的 8 类问题，以及应该怎么排</summary>
+<div class="inner">
+<table>
+<tr><th>现象</th><th>最常见根因</th><th>优先检查</th></tr>
+<tr><td>地图边建边歪</td><td>里程计尺度不准、base_link 与 laser 外参错</td><td>轮径、轮距、静态 tf、雷达安装偏角</td></tr>
+<tr><td>原地旋转时地图抖动</td><td>IMU yaw 漂、角速度方向符号错</td><td>IMU 坐标系、右手系、角速度单位</td></tr>
+<tr><td>直线走偏</td><td>左右轮 PID 不一致、地面打滑</td><td>编码器读数、左右轮系数、低速测试</td></tr>
+<tr><td>DWA 明明看到障碍却不躲</td><td>local costmap 没更新、障碍层配置不对</td><td>传感器源、膨胀层、障碍层、雷达 frame</td></tr>
+<tr><td>快到终点反复震荡</td><td>目标容差太严、控制频率低、底盘响应滞后</td><td><code>xy_goal_tolerance</code>、<code>yaw_goal_tolerance</code>、串口延迟</td></tr>
+<tr><td>真机比 RViz 慢半拍</td><td>串口缓存堆积、树莓派 CPU 占满</td><td>波特率、日志打印、雷达频率、粒子数</td></tr>
+<tr><td>喷药时车体姿态变化大</td><td>液体晃动、重心偏移、地面起伏</td><td>底盘配重、速度上限、四杆机构刚度</td></tr>
+<tr><td>返航逻辑失效</td><td>液位阈值、状态机切换不清晰</td><td>低液位触发条件、任务状态枚举、急停优先级</td></tr>
+</table>
+
+<p>最能体现工程经验的一句话：</p>
+<blockquote>
+<strong>“我后来形成了一个排障顺序：先查传感器和坐标系，再查通信和执行，再查算法参数。否则很容易把硬件问题错当成 SLAM 问题。”</strong>
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>⑨ 如果面试官问“你们具体用了什么 SLAM、怎么配置的”，你可以直接这样答</summary>
+<div class="inner">
+<blockquote>
+我们这个项目本质上是 ROS1 移动机器人系统集成。硬件上是树莓派 3B 做上位机，STM32 做底盘闭环控制，传感器以 2D 激光雷达、编码器和 IMU 为主；软件上跑的是 ROS 的经典导航链路。建图阶段主线采用的是 <strong>Gmapping</strong>，因为它对树莓派 3B 这类低功耗平台更友好，而且和我们的二维雷达+轮式里程计方案匹配；建图完成后，用 <strong>AMCL</strong> 做定位，<strong>A*</strong> 做全局规划，<strong>DWA</strong> 做局部避障。树莓派和 STM32 之间通过串口节点通信，上位机下发 <code>cmd_vel</code> 和喷药指令，下位机上传编码器、IMU 和药箱余量。整个系统难点不是单个算法，而是 <strong>tf 坐标、时间同步、里程计标定、串口协议和底盘 PID</strong> 一起联调。
+</blockquote>
+
+<p><strong>如果面试官追问“为什么不是 Cartographer？”</strong></p>
+<blockquote>
+Cartographer 我们做过调研，它的回环能力更强，但对算力和参数调试要求更高。考虑到项目阶段、树莓派 3B 的资源约束，以及我们当时主要目标是把小场景喷药导航链路跑通，最终还是优先选择了工程上更稳、资料更成熟的 Gmapping。
+</blockquote>
+
+<p><strong>如果继续追问“AMCL 算不算 SLAM？”</strong></p>
+<blockquote>
+严格说 <strong>AMCL 是定位，不是建图</strong>。所以我的讲法会分成两个阶段：<strong>建图阶段是 Gmapping，重复作业阶段是 AMCL + move_base</strong>。这样口径更专业，也更符合真实开发流程。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>⑩ 参考资料与外部依据（建议你面试前至少扫一遍官方页）</summary>
+<div class="inner">
+<table>
+<tr><th>类别</th><th>资料</th><th>你应该记住什么</th></tr>
+<tr><td>本地依据</td><td>你仓库里的《基于SLAM小车的猕猴桃农药喷洒机器人》申报书、初稿、当前 HTML 项目稿</td><td>这三份材料已经把“树莓派 3B + ROS + Gmapping + A* + DWA + 串口 + 喷药机构”这条主线钉死了</td></tr>
+<tr><td>硬件</td><td><a href="https://www.raspberrypi.com/products/raspberry-pi-3-model-b/" target="_blank">Raspberry Pi 3 Model B 官方页</a></td><td>1.2GHz 四核 + 1GB RAM，决定了方案不能讲得太重</td></tr>
+<tr><td>ROS 时间线</td><td><a href="https://www.ros.org/news/2016/05/ros-kinetic-kame-released.html" target="_blank">ROS Kinetic Released（2016-05-23）</a></td><td>Kinetic 对应 Ubuntu 16.04 这一代</td></tr>
+<tr><td>ROS 时间线</td><td><a href="https://www.ros.org/news/2018/05/ros-melodic-morenia-released.html" target="_blank">ROS Melodic Released（2018-05-23）</a></td><td>Melodic 对应 Ubuntu 18.04 这一代</td></tr>
+<tr><td>Gmapping</td><td><a href="https://github.com/ros-perception/slam_gmapping" target="_blank">slam_gmapping</a></td><td>二维激光 + 位姿数据构图，最适合你的主线口径</td></tr>
+<tr><td>Hector SLAM</td><td><a href="https://github.com/tu-darmstadt-ros-pkg/hector_slam" target="_blank">hector_slam</a></td><td>可作为“里程计差时的备选思路”</td></tr>
+<tr><td>Cartographer</td><td><a href="https://google-cartographer.readthedocs.io/" target="_blank">Google Cartographer 文档</a></td><td>更强但更重，适合作为升级路线</td></tr>
+<tr><td>导航栈</td><td><a href="https://index.ros.org/p/move_base/" target="_blank">move_base</a></td><td>ROS1 导航总调度节点</td></tr>
+<tr><td>局部规划</td><td><a href="https://docs.ros.org/en/noetic/api/dwa_local_planner/html/" target="_blank">dwa_local_planner 文档</a></td><td>局部避障与速度采样</td></tr>
+<tr><td>雷达</td><td><a href="https://www.slamtec.com/en/lidar/a1" target="_blank">RPLIDAR A1</a> / <a href="https://www.slamtec.com/en/lidar/a2" target="_blank">RPLIDAR A2</a></td><td>这类 2D 雷达正是 2020 年本科小车最常见搭配</td></tr>
+<tr><td>农业参考</td><td><a href="https://index.ros.org/" target="_blank">ROS Index</a> + 你本地《基于ROS的无人喷雾车导航和避障系统设计》提取文本</td><td>可以用来支撑“农业无人喷雾车通常就是这套 ROS1 架构”</td></tr>
+</table>
+</div>
+</details>
+
+<div class="card card-accent">
+<h3 style="margin-top:0;">这一节你最后要背下来的 4 句定位</h3>
+<ul>
+<li><strong>第一句：</strong> 这不是我自研新 SLAM 算法的项目，而是我把 ROS 移动机器人全链路真正接起来、调稳定的项目。</li>
+<li><strong>第二句：</strong> 主线方案是树莓派 3B + ROS1 + 2D 激光雷达 + 编码器/IMU + STM32 底盘控制，建图以 Gmapping 为主。</li>
+<li><strong>第三句：</strong> 真正的难点不是论文里的算法名词，而是 tf、时间同步、里程计误差、串口协议和底盘 PID 一起联调。</li>
+<li><strong>第四句：</strong> 导航只是手段，最终目的是让喷药系统在正确的位置、以稳定姿态执行作业。</li>
+</ul>
+</div>
+
+<h2 id="embodied-frontier">第十三章：具身智能前沿概念、方法、模型与论文补充（截至 2026-04-15 已核实）</h2>
+<p style="color:var(--text2);">这一章不是泛泛的“论文名词堆砌”，而是按当前具身智能最主流的技术逻辑来讲：<strong>什么是真正的具身智能、为什么 VLA 会火、现在最热的方法到底在解决什么、最新代表模型之间差别是什么、哪些是研究热点、哪些已经开始变成工程趋势。</strong> 时间上我重点核查到了 <strong>2025-03-12 的 Gemini Robotics</strong>、<strong>2025-03-17 的 NVIDIA GR00T N1</strong>、<strong>2025-02-20 的 Figure Helix</strong>、<strong>2025-04-22 的 pi0.5</strong>，以及 <strong>2026-03-03 的 MEM</strong>、<strong>2026-03-19 的 RLT</strong> 这一批更新。</p>
+
+<div class="card card-success">
+<h3 style="margin-top:0;">先把最重要的一句话讲明白</h3>
+<blockquote>
+过去的机器人更像“规则系统 + 感知模块 + 规划模块 + 控制模块”的拼装体；现在最火的具身智能路线，核心是在做一种<strong>能把视觉、语言、机器人状态、动作决策，甚至记忆和推理统一起来的机器人基础模型</strong>。这条路线常见名字有 <strong>VLA、Physical AI、Embodied Foundation Model、Embodied Agent</strong>，它们不完全等价，但都在朝同一个方向推进：<strong>让机器人不只是执行预先写死的技能，而是具备更强的泛化、组合、推理和适应能力。</strong>
+</blockquote>
+</div>
+
+<details open>
+<summary>① 先分清楚：具身智能、VLA、Physical AI、Embodied Agent 到底有什么区别</summary>
+<div class="inner">
+<table>
+<tr><th>概念</th><th>专业定义</th><th>通俗理解</th><th>你面试时怎么说最稳</th></tr>
+<tr><td><strong>具身智能</strong></td><td>智能体通过身体与物理环境闭环交互，在感知、决策、执行中不断适应世界</td><td>不是只“会看会说”，而是要“真的去做”</td><td>强调“感知-决策-执行闭环”，而不是纯视觉或纯大模型</td></tr>
+<tr><td><strong>VLA</strong><br>Vision-Language-Action</td><td>把视觉输入、语言指令和动作输出统一到一个策略模型里</td><td>机器人版“看懂你在说什么，然后直接动起来”</td><td>这是目前最热、最核心的路线之一</td></tr>
+<tr><td><strong>Embodied Agent</strong></td><td>带有任务分解、记忆、工具调用、状态更新能力的具身智能体</td><td>不仅会动，还会“想下一步做什么”</td><td>更偏任务级和系统级，不只是底层控制策略</td></tr>
+<tr><td><strong>Physical AI</strong></td><td>更强调模型对真实物理世界的理解、可执行性和泛化能力</td><td>不是会聊天的 AI，而是能在真实世界干活的 AI</td><td>它是一个更偏产业化、工程化的话语体系</td></tr>
+<tr><td><strong>World Model</strong></td><td>学习环境动态、因果关系和动作后果的内部模型</td><td>先在脑子里“想一遍会发生什么”</td><td>未来很重要，但目前更多是加速训练和提升规划能力的方向</td></tr>
+</table>
+
+<p>一句话抓主线：</p>
+<blockquote>
+<strong>具身智能</strong> 是大方向，<strong>VLA</strong> 是今天最火的模型路线，<strong>Embodied Agent</strong> 是往长程任务和任务编排走，<strong>Physical AI</strong> 是产业界更爱用的说法，<strong>World Model</strong> 是很多人认为未来必须补上的“物理常识和预测能力”。
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>② 为什么 2024-2026 这两年具身智能这么热，真正的技术拐点是什么</summary>
+<div class="inner">
+<table>
+<tr><th>拐点</th><th>发生了什么</th><th>为什么重要</th></tr>
+<tr><td>多模态大模型成熟</td><td>VLM / MLLM 已经能更稳地理解图像、视频、语言和空间语义</td><td>机器人终于有了一个比较通用的“感知+理解”底座</td></tr>
+<tr><td>机器人数据规模起来了</td><td>Google 的 Open X-Embodiment / RT-X、Mobile ALOHA、LeRobot 社区等，让跨任务、跨本体数据开始积累</td><td>没有数据，机器人基础模型只能停留在概念上</td></tr>
+<tr><td>低成本采集平台普及</td><td>ALOHA、Mobile ALOHA、双臂遥操作、低成本相机+夹爪平台让模仿学习门槛下降</td><td>真实机器人数据终于可以规模化采</td></tr>
+<tr><td>策略模型发生变化</td><td>从 BC/行为克隆，逐步发展到 ACT、Diffusion Policy、VLA、Flow Matching、Action Tokenization</td><td>动作生成的稳定性、长程性和泛化能力都更强了</td></tr>
+<tr><td>人形机器人产业推动</td><td>Figure、Tesla、1X、Agility、NVIDIA、Physical Intelligence、Google DeepMind 等都在推整机或模型</td><td>资本、算力、数据、平台一起把这件事推快了</td></tr>
+</table>
+
+<p>如果要更严谨一点，可以把这波浪潮理解成三条线同时会合：</p>
+<ol>
+<li><strong>模型线：</strong> 大模型不再只是语言模型，而开始变成可驱动动作的多模态策略模型。</li>
+<li><strong>数据线：</strong> 机器人数据从“小而碎”变成“可扩展、可复用、可跨本体迁移”。</li>
+<li><strong>系统线：</strong> 机器人硬件、遥操作、仿真、推理部署、低延迟控制逐渐形成闭环。</li>
+</ol>
+</div>
+</details>
+
+<details>
+<summary>③ 现在最火的具身智能概念图谱：每个词都是什么意思，为什么火</summary>
+<div class="inner">
+<table>
+<tr><th>关键词</th><th>核心思想</th><th>为什么火</th><th>你可以怎么理解</th></tr>
+<tr><td><strong>VLA</strong></td><td>统一视觉、语言、动作</td><td>最接近“一个模型贯穿机器人主链路”的愿景</td><td>机器人版多模态基础模型</td></tr>
+<tr><td><strong>Embodied Reasoning</strong></td><td>让模型不仅输出动作，还能解释、规划、纠错</td><td>长程任务里，单纯反射式策略不够</td><td>会做事的同时，也能“想事”</td></tr>
+<tr><td><strong>Action Chunking</strong></td><td>不是一帧一帧出动作，而是一次出一个动作片段</td><td>能显著提高稳定性和长程控制能力</td><td>从“逐毫秒抖动控制”变成“按小段动作组织行为”</td></tr>
+<tr><td><strong>Diffusion Policy</strong></td><td>把动作序列当作生成任务，用去噪方式生成</td><td>在复杂接触操作里比传统 BC 更稳</td><td>不是直接猜动作，而是逐步“生成”动作</td></tr>
+<tr><td><strong>Flow Matching / Flow Policy</strong></td><td>用连续流匹配替代部分扩散过程</td><td>更适合做更快的策略推理</td><td>想保留生成式策略优点，同时把实时性做上去</td></tr>
+<tr><td><strong>Action Tokenization</strong></td><td>把连续动作离散成 token，再像语言一样建模</td><td>更适合和大模型统一接口，也利于压缩和加速</td><td>让动作像“词汇”一样被建模</td></tr>
+<tr><td><strong>World Model</strong></td><td>学动作会造成什么后果</td><td>有望降低真机试错成本，提升长程规划</td><td>在脑子里先模拟，再动手</td></tr>
+<tr><td><strong>Memory</strong></td><td>短时记忆 + 长时记忆</td><td>长任务、复杂场景、多轮交互都离不开记忆</td><td>机器人不能每一帧都“失忆”重来</td></tr>
+<tr><td><strong>Post-training / Online RL</strong></td><td>模型先学会基础动作，再在真机上进一步优化</td><td>基础模型强，但“最后一公里精度”仍需在线优化</td><td>先会大概做，再学会做得更准</td></tr>
+<tr><td><strong>Cross-Embodiment</strong></td><td>跨机器人本体训练一个模型</td><td>解决“每换一个机器人就得重来”的问题</td><td>希望机械臂、双臂、人形共享一套更抽象的能力</td></tr>
+<tr><td><strong>Loco-Manipulation</strong></td><td>移动和操作一体化</td><td>真正的人形机器人任务不会把走路和干活分开</td><td>一边走、一边伸手、一边调整姿态</td></tr>
+</table>
+</div>
+</details>
+
+<details open>
+<summary>④ 截至 2026-04-15，最值得知道的代表模型与论文时间线</summary>
+<div class="inner">
+<table>
+<tr><th>时间</th><th>模型 / 项目</th><th>机构</th><th>它为什么重要</th><th>你最该记住的点</th></tr>
+<tr><td>2023-07-28</td><td><a href="https://robotics-transformer2.github.io/" target="_blank">RT-2</a></td><td>Google DeepMind</td><td>最早把“视觉-语言知识迁移到机器人动作”这件事讲得很清楚的代表作之一</td><td>说明机器人策略开始真正借力大模型知识</td></tr>
+<tr><td>2023-10-13</td><td><a href="https://robotics-transformer-x.github.io/" target="_blank">RT-X / Open X-Embodiment</a></td><td>Google DeepMind 等</td><td>跨机器人、跨任务、跨数据集的训练范式</td><td>数据规模和跨本体泛化开始成为主旋律</td></tr>
+<tr><td>2024-01-04</td><td><a href="https://mobile-aloha.github.io/" target="_blank">Mobile ALOHA</a></td><td>斯坦福等</td><td>把低成本遥操作、移动双臂、长程家务任务结合起来</td><td>“低成本数据采集”是这波浪潮真正的基础设施</td></tr>
+<tr><td>2024-06-13</td><td><a href="https://openvla.github.io/" target="_blank">OpenVLA</a></td><td>OpenVLA 团队 / Stanford 等</td><td>开源通用 VLA 的代表，影响力很大</td><td>它把“开源版机器人基础模型”这件事做成了里程碑</td></tr>
+<tr><td>2024-10-31</td><td><a href="https://www.physicalintelligence.company/blog/pi0" target="_blank">pi0</a></td><td>Physical Intelligence</td><td>把通用机器人基础模型和真实物理任务绑定得更紧</td><td>产业界开始系统性押注“Physical AI”</td></tr>
+<tr><td>2025-02-04</td><td><a href="https://www.physicalintelligence.company/blog/openpi" target="_blank">OpenPI</a></td><td>Physical Intelligence</td><td>开源化进一步扩大研究生态</td><td>说明产业团队也开始重视开源影响力</td></tr>
+<tr><td>2025-02-20</td><td><a href="https://www.figure.ai/news/helix" target="_blank">Figure Helix</a></td><td>Figure</td><td>非常强调“视觉-语言-动作 + 全身控制 + 双系统架构”</td><td>Figure 公开把 <strong>System 2（慢思考）+ System 1（快执行）</strong> 讲得很清楚</td></tr>
+<tr><td>2025-03-12</td><td><a href="https://deepmind.google/discover/blog/gemini-robotics-brings-ai-into-the-physical-world/" target="_blank">Gemini Robotics / Gemini Robotics-ER</a></td><td>Google DeepMind</td><td>把 Gemini 的多模态推理能力往机器人执行侧推进</td><td>ER = Embodied Reasoning，强调“会推理的机器人”</td></tr>
+<tr><td>2025-03-17</td><td><a href="https://developer.nvidia.com/blog/introducing-nvidia-isaac-gr00t-n1-an-open-foundation-model-for-humanoid-robots/" target="_blank">NVIDIA Isaac GR00T N1</a></td><td>NVIDIA</td><td>人形机器人基础模型的重要产业信号</td><td>和 Omniverse / Isaac / 合成数据路线绑定很深</td></tr>
+<tr><td>2025-04-22</td><td><a href="https://www.physicalintelligence.company/blog/pi05" target="_blank">pi0.5</a></td><td>Physical Intelligence</td><td>继续强化开放世界泛化和任务覆盖</td><td>“open-world generalization” 是很重要的关键词</td></tr>
+<tr><td>2025-06-03</td><td><a href="https://huggingface.co/blog/smolvla" target="_blank">SmolVLA</a></td><td>Hugging Face LeRobot</td><td>强调更小、更易部署、更社区友好的 VLA</td><td>说明“轻量可复现”也成了热点，不再只拼大模型</td></tr>
+<tr><td>2025-06-09</td><td><a href="https://www.physicalintelligence.company/blog/real_time_action_chunking" target="_blank">Real-Time Action Chunking with Large Models</a></td><td>Physical Intelligence</td><td>把动作块生成和实时执行的矛盾讲得很明确</td><td>动作不是越细越好，合理 chunk 才能又稳又快</td></tr>
+<tr><td>2026-01-27</td><td><a href="https://www.figure.ai/news/helix-02" target="_blank">Helix 02</a></td><td>Figure</td><td>说明 Figure 在把 Helix 继续往产品化和更复杂场景推进</td><td>Figure 这条线非常值得持续关注</td></tr>
+<tr><td>2026-03-03</td><td><a href="https://www.physicalintelligence.company/blog/mem" target="_blank">MEM</a></td><td>Physical Intelligence</td><td>把短时记忆和长时记忆显式拉进具身模型</td><td>长程任务离不开记忆机制</td></tr>
+<tr><td>2026-03-19</td><td><a href="https://www.physicalintelligence.company/blog/rlt" target="_blank">RLT</a></td><td>Physical Intelligence</td><td>探索如何在强 VLA 基础上做更精确的在线强化学习优化</td><td>“基础模型 + 在线精修”是下一阶段很现实的路线</td></tr>
+</table>
+
+<p>如果你只背 6 个名字，我建议优先记：<strong>RT-2、Open X-Embodiment、OpenVLA、Gemini Robotics、GR00T N1、pi0 / pi0.5、Figure Helix</strong>。如果再往前一层，记住 <strong>MEM</strong> 和 <strong>RLT</strong>，就能体现你不只知道 2024 的 VLA，也跟到了 2026 年的记忆与后训练方向。</p>
+</div>
+</details>
+
+<details>
+<summary>⑤ 现在最主流的策略模型方法，到底各自在解决什么问题</summary>
+<div class="inner">
+<h3>5.1 传统 BC / IL 为什么不够了</h3>
+<p>传统行为克隆的核心问题不是“不能学”，而是：</p>
+<ul>
+<li>一旦出了训练分布，就容易崩。</li>
+<li>长程任务误差会累积。</li>
+<li>接触操作、双手协同、动态调整时稳定性不够。</li>
+</ul>
+
+<h3>5.2 ACT：Action Chunking Transformer</h3>
+<p><a href="https://tonyzhaozh.github.io/aloha/" target="_blank">ALOHA / ACT</a> 这条线的重要思想是：<strong>不要每一步都独立预测一个细碎动作，而是一次输出一个动作块。</strong> 这有两个直接好处：</p>
+<ul>
+<li>动作更平滑，时序结构更强。</li>
+<li>更适合双臂、接触、桌面操作这类需要连续性的任务。</li>
+</ul>
+<blockquote>
+通俗理解：不是“每 20ms 想一次我要不要抖一下手”，而是“先想好接下来 1-2 秒我要做哪一段动作”。</blockquote>
+
+<h3>5.3 Diffusion Policy</h3>
+<p><a href="https://diffusion-policy.cs.columbia.edu/" target="_blank">Diffusion Policy</a> 把动作序列看成生成问题，用去噪扩散的方式逐步生成动作。它的优点通常体现在：</p>
+<ul>
+<li>多峰动作分布处理得更好。很多操作任务不只一个“正确动作”。</li>
+<li>在复杂接触和高自由度控制上更稳。</li>
+<li>比简单 MSE 回归更不容易学成“平均动作”。</li>
+</ul>
+<p>但它的问题也很明显：<strong>推理速度和实时性压力更大</strong>。所以后面大家才会继续去做流匹配、动作块、token 化和更高效的架构。</p>
+
+<h3>5.4 VLA：把策略和大模型接起来</h3>
+<p>VLA 最大的意义不是“换个新名字”，而是它把机器人策略从“纯动作拟合器”升级成了“带语言条件、带语义理解、带泛化知识的多模态策略”。</p>
+<table>
+<tr><th>维度</th><th>传统策略网络</th><th>VLA</th></tr>
+<tr><td>输入</td><td>图像 + 状态</td><td>图像/视频 + 文本指令 + 状态 + 历史上下文</td></tr>
+<tr><td>能力</td><td>擅长固定任务</td><td>更擅长多任务、组合任务、语言条件任务</td></tr>
+<tr><td>泛化</td><td>弱</td><td>更强，但还远未解决</td></tr>
+<tr><td>代价</td><td>相对低</td><td>训练和部署都更重</td></tr>
+</table>
+
+<h3>5.5 Flow Matching / Action Tokenization / Real-time Action Chunking</h3>
+<p>这几类方法其实都在处理同一个矛盾：<strong>大模型很强，但机器人控制对实时性、稳定性、延迟极其敏感。</strong></p>
+<ul>
+<li><strong>Flow Matching：</strong> 保留生成式策略的表达力，但尽量减少慢采样问题。</li>
+<li><strong>Action Tokenization：</strong> 把动作离散化为 token，更容易接进 LLM/VLM 架构，也更容易做压缩与共享词表。</li>
+<li><strong>Real-time Action Chunking：</strong> 在“大粒度动作规划”和“小延迟实际执行”之间找平衡。</li>
+</ul>
+
+<blockquote>
+如果只用一句话概括这些方法的共同目标，就是：<strong>既想保留大模型的泛化和生成能力，又不想牺牲机器人控制的实时性和可执行性。</strong>
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>⑥ 为什么现在大家都在讲 Embodied Reasoning、System 1 / System 2、记忆和 Agent 化</summary>
+<div class="inner">
+<p>因为机器人任务越来越不是“拿起杯子”这种单步任务，而是：</p>
+<ul>
+<li>去厨房，找到杯子，判断哪个是目标杯子。</li>
+<li>如果桌上没有，就打开柜门继续找。</li>
+<li>拿起来后发现有人挡路，要绕过去。</li>
+<li>走到另一个房间再放下。</li>
+</ul>
+
+<p>这时单纯的低层动作策略不够，需要更高层的能力：</p>
+<table>
+<tr><th>能力</th><th>它解决什么问题</th><th>代表趋势</th></tr>
+<tr><td><strong>Embodied Reasoning</strong></td><td>任务分解、失败恢复、语言和空间推理</td><td>Gemini Robotics-ER</td></tr>
+<tr><td><strong>System 2</strong></td><td>慢速、抽象、语义级规划</td><td>Figure Helix 明确使用双系统话语</td></tr>
+<tr><td><strong>System 1</strong></td><td>快速、低延迟、闭环执行</td><td>执行控制层必须快、稳、可预测</td></tr>
+<tr><td><strong>Memory</strong></td><td>长程任务不能每步都忘记前情</td><td>PI 的 MEM</td></tr>
+<tr><td><strong>Agent 化</strong></td><td>外部工具调用、任务状态管理、异常处理</td><td>越来越像“机器人操作系统里的智能体”</td></tr>
+</table>
+
+<p>这也是为什么现在很多团队不再满足于“把 VLM 接个动作头”，而是开始构建<strong>分层系统</strong>：</p>
+<pre><code>高层：任务理解 / 推理 / 记忆 / 规划
+中层：技能选择 / 子目标生成 / 行为切换
+低层：实时动作控制 / 视觉伺服 / 接触闭环</code></pre>
+
+<p>这不是“倒退回模块化”，而是一个更现实的折中：<strong>越靠近电机和接触面的地方，越需要实时和稳定；越靠近任务语义和长程目标的地方，越需要大模型与推理能力。</strong></p>
+</div>
+</details>
+
+<details>
+<summary>⑦ 数据为什么仍然是具身智能最大的瓶颈，当前主流解决法有哪些</summary>
+<div class="inner">
+<h3>7.1 数据问题比 NLP / CV 更难</h3>
+<ul>
+<li>机器人数据采集贵，真机容易坏，人工遥操作也贵。</li>
+<li>动作标签不是一句文本，而是高频时序控制量。</li>
+<li>换相机、换夹爪、换机械臂、换场景，分布就可能全变。</li>
+<li>很多真实任务带接触、摩擦、遮挡，复现本身就难。</li>
+</ul>
+
+<h3>7.2 当前主流解法</h3>
+<table>
+<tr><th>路线</th><th>代表项目</th><th>解决思路</th></tr>
+<tr><td>跨数据集聚合</td><td><a href="https://robotics-transformer-x.github.io/" target="_blank">Open X-Embodiment / RT-X</a></td><td>把不同实验室、不同机器人、不同任务的数据汇总起来训练</td></tr>
+<tr><td>低成本遥操作</td><td><a href="https://mobile-aloha.github.io/" target="_blank">ALOHA / Mobile ALOHA</a></td><td>降低采数成本，让真实数据量真正起来</td></tr>
+<tr><td>社区化数据生态</td><td><a href="https://huggingface.co/docs/lerobot/index" target="_blank">LeRobot</a></td><td>把数据、模型、硬件教程、评测串成开源生态</td></tr>
+<tr><td>仿真与合成数据</td><td><a href="https://developer.nvidia.com/isaac/sim" target="_blank">NVIDIA Isaac / Omniverse</a></td><td>尽量把一部分采样成本转移到仿真中</td></tr>
+<tr><td>跨本体抽象</td><td>OpenVLA、GR00T、PI 等路线</td><td>希望同一模型能适应不同机器人本体</td></tr>
+</table>
+
+<h3>7.3 为什么“跨本体”很难</h3>
+<p>因为不同本体的动作空间差别太大：</p>
+<ul>
+<li>单臂抓取和双臂协同不是一回事。</li>
+<li>轮式移动机械臂和人形全身控制也不是一回事。</li>
+<li>夹爪、灵巧手、吸盘、双足步态、手腕力控，动作语义都不一样。</li>
+</ul>
+
+<p>所以现在很多模型虽然会讲“通用”，但你要严谨地理解为：<strong>它们是在朝通用走，还远不到真正跨所有本体、所有任务都无缝迁移的阶段。</strong></p>
+</div>
+</details>
+
+<details>
+<summary>⑧ 世界模型、仿真、合成数据、后训练为什么被越来越多人看成下一阶段重点</summary>
+<div class="inner">
+<p>如果说 2023-2024 的关键词是“VLA 能不能做出来”，那 2025-2026 一个越来越清晰的问题就是：<strong>做出来以后，怎么让它更便宜、更稳、更长程、更像真实机器人，而不是一个漂亮 demo。</strong></p>
+
+<table>
+<tr><th>方向</th><th>解决的问题</th><th>为什么重要</th></tr>
+<tr><td>World Model</td><td>预测动作后果、做更长程规划</td><td>减少纯真机试错，提高长任务可靠性</td></tr>
+<tr><td>仿真 / 合成数据</td><td>补充难采集、危险、昂贵任务的数据</td><td>真实数据永远不够，仿真是必要补充</td></tr>
+<tr><td>Post-training / Online RL</td><td>把基础模型在特定任务和本体上再优化</td><td>“会做”和“做得准”之间还有一段距离</td></tr>
+<tr><td>Memory</td><td>避免长程任务时语境丢失</td><td>没有记忆，就难以做真正长时任务</td></tr>
+<tr><td>Real-time Control</td><td>让强模型能真正跑在机器人上</td><td>不解决延迟和稳定性，能力再强也不能落地</td></tr>
+</table>
+
+<blockquote>
+从产业视角看，下一阶段的胜负手可能不是“谁再发一个更大的 VLA”，而是<strong>谁能把数据、世界模型、后训练、记忆、低延迟执行和真实机器人平台一起打通。</strong>
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>⑨ 这些最新模型之间怎么对比，分别代表什么路线</summary>
+<div class="inner">
+<table>
+<tr><th>模型 / 团队</th><th>更偏哪条路线</th><th>最大特点</th><th>你应该怎么评价</th></tr>
+<tr><td>RT-2 / RT-X</td><td>Google 的“语言知识 + 大规模机器人数据”路线</td><td>早期里程碑，打通“VLM 知识迁移到机器人”</td><td>学术影响巨大，是很多后续 VLA 的起点之一</td></tr>
+<tr><td>OpenVLA</td><td>开源通用 VLA 路线</td><td>开放、可复现、社区影响大</td><td>最适合学习和面试讨论的开源代表</td></tr>
+<tr><td>Gemini Robotics / ER</td><td>强多模态推理 + 具身执行</td><td>强调 reasoning、长程理解和具身世界接口</td><td>代表“大模型能力向具身侧延伸”的路线</td></tr>
+<tr><td>Figure Helix / Helix 02</td><td>产品化人形 + 双系统架构</td><td>System 1 / System 2 叙事很鲜明，整机目标明确</td><td>更像“为了人形机器人产品而设计的系统”</td></tr>
+<tr><td>NVIDIA GR00T N1</td><td>人形基础模型 + 仿真生态 + 合成数据</td><td>和 Isaac / Omniverse / GPU 生态天然耦合</td><td>很强的产业平台路线，不只是发一个模型</td></tr>
+<tr><td>pi0 / pi0.5 / MEM / RLT</td><td>Physical AI + 记忆 + 后训练 + 开放世界</td><td>近两年更新非常快，研究和工程都很主动</td><td>目前最值得持续追踪的前沿团队之一</td></tr>
+<tr><td>SmolVLA / LeRobot</td><td>轻量开源、社区落地</td><td>小模型、低门槛、可部署</td><td>说明“轻量化”和“普及化”也开始变热</td></tr>
+</table>
+
+<p>所以现在不是只有一条路线，而是至少有三条并行主线：</p>
+<ol>
+<li><strong>通用 VLA 路线：</strong> 追求更强的跨任务、跨场景、跨语言指令泛化。</li>
+<li><strong>人形整机路线：</strong> 追求全身控制、真实场景部署、产品化能力。</li>
+<li><strong>平台与生态路线：</strong> 追求数据、仿真、工具链、部署和社区生态。</li>
+</ol>
+</div>
+</details>
+
+<details>
+<summary>⑩ 当前这个领域最难的技术问题是什么，不要被“会抓几次杯子”骗了</summary>
+<div class="inner">
+<table>
+<tr><th>难点</th><th>为什么难</th><th>现在的主流应对</th></tr>
+<tr><td>长程任务误差积累</td><td>每一步都可能小错，几十步后就全错</td><td>分层规划、记忆、重规划、Embodied Reasoning</td></tr>
+<tr><td>开放世界泛化</td><td>现实场景永远比训练集复杂</td><td>更大数据、更多本体、开放世界评测、pi0.5 这类方向</td></tr>
+<tr><td>接触与精细操作</td><td>摩擦、柔顺、力反馈、形变都很难学</td><td>触觉、多模态融合、后训练强化学习</td></tr>
+<tr><td>低延迟执行</td><td>机器人控制不能容忍高延迟和抖动</td><td>动作块、轻量模型、快慢系统分层</td></tr>
+<tr><td>数据成本</td><td>真机采数非常贵</td><td>遥操作、社区化、仿真、合成数据、跨本体复用</td></tr>
+<tr><td>安全与鲁棒性</td><td>机器人一旦失控，不是“答错题”，而是可能撞人撞物</td><td>安全层、约束控制、退化模式、人工接管</td></tr>
+<tr><td>评价标准不统一</td><td>成功率、延迟、长程成功率、恢复能力都重要</td><td>更细的 benchmark 和真实部署指标</td></tr>
+</table>
+
+<p>这也是为什么你看现在很多论文都会越来越重视这些指标：</p>
+<ul>
+<li>单次成功率不是唯一指标。</li>
+<li>长程任务成功率更重要。</li>
+<li>是否能失败恢复，越来越重要。</li>
+<li>推理时延、部署成本、功耗和硬件约束，越来越重要。</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>⑪ 如果你要把这部分讲给不懂的人听，最通俗但不失真的说法是什么</summary>
+<div class="inner">
+<blockquote>
+现在最火的具身智能，不是简单地“给机器人装了个大模型”，而是在做一种新型机器人大脑。这个大脑一方面能看懂图像、听懂语言、理解任务；另一方面又要能真正控制机械臂、轮子、双手甚至全身去执行动作。难点在于：机器人不是只要“回答得像”，而是必须“做得对、做得稳、做得快”。所以最近几年的研究热点，集中在三件事上：<strong>第一，让模型更会理解和泛化；第二，让动作生成更稳定、更实时；第三，让机器人能在真实世界里靠数据、记忆、推理和后训练不断变强。</strong>
+</blockquote>
+</div>
+</details>
+
+<details>
+<summary>⑫ 面试里最容易被追问的 8 个问题，你可以怎么答</summary>
+<div class="inner">
+<p><strong>Q1：VLA 为什么会火？</strong></p>
+<blockquote>
+因为它第一次比较系统地把机器人里的视觉理解、语言条件和动作策略统一到了一个模型里。过去机器人更像多个模块手工拼接，现在 VLA 让我们开始有机会训练一种更通用的机器人基础模型。
+</blockquote>
+
+<p><strong>Q2：VLA 和传统模块化机器人谁更好？</strong></p>
+<blockquote>
+不是简单替代关系。VLA 更强在泛化和语义理解，但底层实时控制、安全约束和工程稳定性目前仍然需要大量系统设计。未来更像是“高层更统一，低层更工程化”的混合体系。
+</blockquote>
+
+<p><strong>Q3：Diffusion Policy 和 ACT 的差别是什么？</strong></p>
+<blockquote>
+ACT 的核心是动作块建模，强调时序结构和长程动作稳定；Diffusion Policy 的核心是生成式动作建模，擅长处理多峰动作和复杂接触。前者更像把动作组织得更合理，后者更像把动作生成得更灵活。
+</blockquote>
+
+<p><strong>Q4：为什么现在大家都在讲记忆？</strong></p>
+<blockquote>
+因为真实机器人任务不是单步任务。没有记忆，机器人每一帧都像重新开始，长程任务就很难稳定完成。MEM 这类工作就是在补这一块。
+</blockquote>
+
+<p><strong>Q5：世界模型一定是未来吗？</strong></p>
+<blockquote>
+我认为大概率是重要方向，但不一定是单独存在的一块。它可能会以显式模块，也可能以内隐能力的形式融入策略模型和规划系统。核心需求一直没变，就是让机器人更会预测动作后果。
+</blockquote>
+
+<p><strong>Q6：现在最有代表性的团队有哪些？</strong></p>
+<blockquote>
+学术和基础模型层面我会看 Google DeepMind、Stanford / Berkeley / Columbia 这些开源和论文路线；产业层面我会重点关注 Figure、NVIDIA、Physical Intelligence、Google DeepMind 这一批，因为他们同时在推模型、系统和真实机器人落地。
+</blockquote>
+
+<p><strong>Q7：你怎么看人形机器人和机械臂路线？</strong></p>
+<blockquote>
+人形更通用，但控制和安全难度更高；机械臂路线更容易先在局部场景跑通闭环。很多核心方法是共通的，比如多模态感知、动作策略、记忆、后训练，但具体控制层约束差别很大。
+</blockquote>
+
+<p><strong>Q8：你觉得接下来一两年最值得看的关键词是什么？</strong></p>
+<blockquote>
+我会看五个词：<strong>Embodied Reasoning、Memory、Post-training / Online RL、Real-time Action Chunking、Cross-Embodiment Generalization</strong>。因为这些更像是在解决“从 demo 到真正可用机器人”之间的核心鸿沟。
+</blockquote>
+</div>
+</details>
+
+<div class="card card-accent">
+<h3 style="margin-top:0;">这一章最后该怎么总结</h3>
+<blockquote>
+如果只用一句话概括当前具身智能的前沿，我会这样说：<br><br>
+<strong>这个领域正在从“会做单个固定动作的机器人”走向“能理解任务、能组合技能、能长程执行、能在真实世界不断适应的机器人基础模型系统”。</strong><br><br>
+而真正决定下一阶段上限的，不只是更大的模型参数，而是 <strong>数据规模、动作表示、推理与记忆、后训练优化、实时控制和真实部署闭环</strong> 能不能一起往前走。
+</blockquote>
+</div>
+
+</div>
+
+<script>
+function doSearch(keyword) {
+  const items = document.querySelectorAll('.main h2, .main h3, .main h4, .main details, .main .card, .main table');
+  keyword = keyword.trim().toLowerCase();
+  if (!keyword) {
+    items.forEach(el => el.classList.remove('hidden-by-search'));
+    return;
+  }
+  items.forEach(el => {
+    const text = el.innerText.toLowerCase();
+    if (text.includes(keyword)) {
+      el.classList.remove('hidden-by-search');
+      if (el.tagName === 'DETAILS') el.open = true;
+    } else {
+      el.classList.add('hidden-by-search');
+    }
+  });
+}
+
+// 侧栏高亮
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.getAttribute('id');
+      document.querySelectorAll('.sidebar a, .topnav a').forEach(a => a.classList.remove('active'));
+      document.querySelectorAll(`a[href="#${id}"]`).forEach(a => a.classList.add('active'));
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+document.querySelectorAll('h2[id], h3[id]').forEach(h => observer.observe(h));
+
+// 侧边栏开关
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const main = document.querySelector('.main');
+  sidebar.classList.toggle('hidden');
+  main.classList.toggle('expanded');
+}
+// 键盘快捷键 S 切换侧边栏
+document.addEventListener('keydown', e => {
+  if (e.key === 's' && !e.ctrlKey && !e.metaKey && document.activeElement.tagName !== 'INPUT') {
+    toggleSidebar();
+  }
+});
+// 初始化：窗口较窄时自动收起侧边栏
+if (window.innerWidth < 900) toggleSidebar();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>面试知识库互跳总入口</title>
+  <style>
+    :root {
+      --bg: #f3f6f5;
+      --paper: #ffffff;
+      --soft: #f8faf9;
+      --ink: #14212b;
+      --muted: #5c6872;
+      --line: #d8e1df;
+      --teal: #0e6971;
+      --blue: #1d4f86;
+      --orange: #bd5b2f;
+      --green: #40733f;
+      --shadow: 0 14px 34px rgba(25, 43, 54, 0.08);
+      --radius: 8px;
+      --content: 1480px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(180deg, #eef4f3, #f8f8f4);
+      font-family: "Aptos", "Bahnschrift", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.72;
+      font-size: 15px;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: rgba(20, 33, 43, 0.08); border-radius: 5px; padding: 1px 5px; }
+    .shell { max-width: var(--content); margin: 0 auto; padding: 28px 22px 72px; }
+    .hero, .block {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin: 16px 0;
+    }
+    h1, h2, h3 { line-height: 1.28; letter-spacing: 0; }
+    h1 { margin: 8px 0 12px; font-size: clamp(28px, 4vw, 46px); }
+    h2 { margin: 0 0 14px; font-size: 25px; }
+    h3 { margin: 0 0 8px; font-size: 18px; }
+    .lead { color: #3c4d58; max-width: 980px; font-size: 17px; }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      margin: 14px 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(246, 249, 248, 0.94);
+      backdrop-filter: blur(12px);
+    }
+    .search {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      outline: none;
+      color: var(--ink);
+    }
+    .filters { display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+    .filter {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 8px 10px;
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .filter.active { color: #fff; background: var(--teal); border-color: var(--teal); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--soft);
+      padding: 14px;
+      min-height: 128px;
+    }
+    .card p { margin: 6px 0 10px; color: var(--muted); }
+    .links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .pill {
+      display: inline-flex;
+      border: 1px solid rgba(14, 105, 113, 0.25);
+      border-radius: 6px;
+      background: #fff;
+      padding: 5px 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--teal);
+    }
+    .tag {
+      display: inline-flex;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      margin-right: 4px;
+    }
+    .tag.blue { color: var(--blue); border-color: rgba(29, 79, 134, 0.25); }
+    .tag.orange { color: var(--orange); border-color: rgba(189, 91, 47, 0.25); }
+    .tag.green { color: var(--green); border-color: rgba(64, 115, 63, 0.25); }
+    table { width: 100%; border-collapse: collapse; background: #fff; margin: 12px 0; }
+    th, td { border: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
+    th { background: #edf4f2; }
+    details {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+    summary {
+      cursor: pointer;
+      padding: 12px 14px;
+      background: #f5f8f8;
+      font-weight: 900;
+    }
+    .details-body { padding: 14px; }
+    .hidden { display: none !important; }
+    @media (max-width: 1000px) {
+      .grid, .grid-2 { grid-template-columns: 1fr; }
+      .toolbar { grid-template-columns: 1fr; }
+      .filters { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div><span class="tag blue">Local Knowledge Graph</span><span class="tag orange">GitHub Source Map</span><span class="tag green">Interview Battle Hub</span></div>
+      <h1>面试知识库互跳总入口</h1>
+      <p class="lead">
+        这是本地所有相关面试资料的“交通枢纽”：寒武纪、诺因智能、拓竹、极佳视界、大模型、VLA、世界模型、Agent、RAG、代码复现、Hot100 和 GitHub 源码项目都从这里互相跳转。你可以按公司、知识点或源码项目筛选。
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>先从这里开始</h2>
+      <div class="grid-2">
+        <div class="card item" data-tags="final knowin bambu gigaai vla agent algo">
+          <h3>复习总控台</h3>
+          <p>文件太多时只打开这一页。它会告诉你今天看哪 6 个入口、按 24 小时 / 3 天 / 7 天怎么复习、哪些资料先别看。</p>
+          <div class="links"><a class="pill" href="./面试复习_从这里开始.html">打开从这里开始</a></div>
+        </div>
+        <div class="card item" data-tags="final algo knowin bambu gigaai">
+          <h3>今天只做四件事</h3>
+          <p>1. 背最终稿；2. 选最近公司专项；3. 抽 5 道模拟题口述；4. Hot100 刷 2 题。其他资料先当工具书。</p>
+          <div class="links">
+            <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/10_最终背诵稿_压缩版.md">背诵</a>
+            <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/12_模拟面试压测题库.md">压测</a>
+            <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/06_Hot100刷题库.md">Hot100</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <input id="search" class="search" placeholder="搜索：极佳视界、GigaWorld、GigaBrain、诺因、拓竹、VLA、ACT、OpenVLA、MCP、vLLM、Hot100..." />
+      <div class="filters">
+        <button class="filter active" data-filter="all">全部</button>
+        <button class="filter" data-filter="gigaai">极佳</button>
+        <button class="filter" data-filter="knowin">诺因</button>
+        <button class="filter" data-filter="bambu">拓竹</button>
+        <button class="filter" data-filter="cambricon">寒武纪</button>
+        <button class="filter" data-filter="agent">Agent</button>
+        <button class="filter" data-filter="vla">VLA</button>
+        <button class="filter" data-filter="source">源码</button>
+        <button class="filter" data-filter="algo">算法</button>
+        <button class="filter" data-filter="final">终稿</button>
+      </div>
+    </div>
+
+    <section class="block">
+      <h2>最常用入口</h2>
+      <div class="grid">
+        <div class="card item" data-tags="knowin bambu vla agent algo source">
+          <h3>诺因 + 拓竹总手册</h3>
+          <p>单页 HTML，含搜索、问答、代码复现、Hot100、资料来源。</p>
+          <div class="links"><a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/诺因拓竹_VLA大模型_面试备战总手册.html">打开总手册</a></div>
+        </div>
+        <div class="card item" data-tags="gigaai vla source final">
+          <h3>极佳视界 GigaAI 具身基模</h3>
+          <p>面向预训练、后训练、数据闭环、benchmark、世界模型和 VLA 的专项 HTML 手册。</p>
+          <div class="links"><a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/极佳视界_GigaAI_具身基模面试手册.html">打开极佳手册</a></div>
+        </div>
+        <div class="card item" data-tags="cambricon">
+          <h3>寒武纪 AI 现场应用手册</h3>
+          <p>当前 IDE 打开的寒武纪面试准备 HTML。</p>
+          <div class="links"><a class="pill" href="./寒武纪/寒武纪_AI现场应用工程师面试备战手册.html">打开寒武纪手册</a></div>
+        </div>
+        <div class="card item" data-tags="source knowin bambu vla agent">
+          <h3>GitHub 源码阅读路线</h3>
+          <p>10 个优质项目的本地路径、关键文件、面试映射和 7 天阅读计划。</p>
+          <div class="links"><a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/08_GitHub优质项目源码阅读路线.md">打开路线图</a></div>
+        </div>
+        <div class="card item" data-tags="final knowin bambu">
+          <h3>最终背诵稿</h3>
+          <p>面试前最后 24 小时使用，包含自我介绍、诺因核心回答、拓竹核心回答和反问。</p>
+          <div class="links"><a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/10_最终背诵稿_压缩版.md">打开背诵稿</a></div>
+        </div>
+        <div class="card item" data-tags="final agent vla">
+          <h3>自主迭代学习法</h3>
+          <p>Plan -> Act -> Review -> Re-plan 的持续学习流程，帮助你自己滚动优化准备。</p>
+          <div class="links"><a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/11_自主迭代学习法_ACT_PLAN.md">打开方法论</a></div>
+        </div>
+        <div class="card item" data-tags="final algo knowin bambu">
+          <h3>模拟面试压测题库</h3>
+          <p>诺因 2 小时模拟、拓竹大模型模拟、快问快答和最终压测流程。</p>
+          <div class="links"><a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/12_模拟面试压测题库.md">打开题库</a></div>
+        </div>
+        <div class="card item" data-tags="final knowin bambu agent vla">
+          <h3>本轮优化总结</h3>
+          <p>汇总新增文件、GitHub 项目、使用顺序、最后要背熟的 5 句话和校验结果。</p>
+          <div class="links"><a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/13_本轮自主优化总结.md">打开总结</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>公司主线</h2>
+      <div class="grid">
+        <div class="card item" data-tags="knowin vla agent source">
+          <h3>诺因智能：VLA Agent</h3>
+          <p>目标：讲清 Agent Brain、VLA、数据闭环、真机部署和源码复现。</p>
+          <div><span class="tag">OpenVLA</span><span class="tag">LeRobot</span><span class="tag">ACT</span><span class="tag">Diffusion</span></div>
+          <div class="links">
+            <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/02_诺因智能_VLA_Agent_专项知识库.md">专项知识库</a>
+            <a class="pill" href="./诺因智能_面试讲稿.md">面试讲稿</a>
+            <a class="pill" href="./诺因智能_项目技术深挖手册.md">项目深挖</a>
+          </div>
+        </div>
+        <div class="card item" data-tags="gigaai vla source">
+          <h3>极佳视界：具身基模 / 世界模型</h3>
+          <p>目标：讲清 GigaWorld 数据引擎、GigaBrain VLA、后训练、benchmark 和数据闭环。</p>
+          <div><span class="tag">GigaWorld</span><span class="tag">GigaBrain</span><span class="tag">World Model</span><span class="tag">RoboTwin</span></div>
+          <div class="links">
+            <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/极佳视界_GigaAI_具身基模面试手册.html">HTML 手册</a>
+            <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/14_极佳视界_GigaAI_具身基模专项知识库.md">专项知识库</a>
+            <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/15_极佳视界_GigaAI_面试问答与背诵稿.md">问答背诵</a>
+          </div>
+        </div>
+        <div class="card item" data-tags="bambu source algo">
+          <h3>拓竹：大模型算法</h3>
+          <p>目标：把 LLM、RAG、vLLM、3D 打印业务和 BambuStudio 源码连起来。</p>
+          <div><span class="tag">vLLM</span><span class="tag">BambuStudio</span><span class="tag">TripoSR</span><span class="tag">RAG</span></div>
+          <div class="links">
+            <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/03_拓竹_大模型算法_专项知识库.md">专项知识库</a>
+            <a class="pill" href="../_external_refs/github_interview_repos/BambuStudio/README.md">BambuStudio</a>
+            <a class="pill" href="../_external_refs/github_interview_repos/vllm/README.md">vLLM</a>
+          </div>
+        </div>
+        <div class="card item" data-tags="cambricon algo">
+          <h3>寒武纪：AI 现场应用</h3>
+          <p>目标：结合部署、现场问题排查、客户沟通、算法工程和硬件生态。</p>
+          <div><span class="tag">部署</span><span class="tag">工程排障</span><span class="tag">客户现场</span></div>
+          <div class="links"><a class="pill" href="./寒武纪/寒武纪_AI现场应用工程师面试备战手册.html">打开手册</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>知识点交叉跳转</h2>
+      <table>
+        <thead><tr><th>知识点</th><th>本地手册</th><th>源码项目</th><th>面试落点</th></tr></thead>
+        <tbody>
+          <tr class="item" data-tags="vla knowin source"><td>VLA</td><td><a href="./诺因拓竹_VLA大模型_面试知识库/02_诺因智能_VLA_Agent_专项知识库.md">诺因专项</a></td><td><a href="../_external_refs/github_interview_repos/openvla/README.md">OpenVLA</a> / <a href="../_external_refs/github_interview_repos/octo/README.md">Octo</a></td><td>视觉语言动作统一建模、动作接口、域适配</td></tr>
+          <tr class="item" data-tags="vla gigaai source"><td>世界模型数据引擎</td><td><a href="./诺因拓竹_VLA大模型_面试知识库/极佳视界_GigaAI_具身基模面试手册.html#papers">极佳论文精讲</a></td><td><a href="../_external_refs/github_interview_repos/giga-world-0/README.md">GigaWorld-0</a> / <a href="../_external_refs/github_interview_repos/giga-world-policy/Readme.md">GigaWorld-Policy</a></td><td>用世界模型扩充具身数据，再用真实 benchmark 校准</td></tr>
+          <tr class="item" data-tags="vla gigaai source"><td>VLA 后训练</td><td><a href="./诺因拓竹_VLA大模型_面试知识库/14_极佳视界_GigaAI_具身基模专项知识库.md">极佳专项</a></td><td><a href="../_external_refs/github_interview_repos/giga-brain-0/README.md">GigaBrain-0</a> / <a href="../_external_refs/github_interview_repos/lerobot/README.md">LeRobot</a></td><td>LeRobot 数据、norm stats、delta mask、server/client</td></tr>
+          <tr class="item" data-tags="vla knowin source"><td>模仿学习 baseline</td><td><a href="./诺因智能_算法部署与工程坑点手册.md">部署坑点</a></td><td><a href="../_external_refs/github_interview_repos/act/README.md">ACT</a> / <a href="../_external_refs/github_interview_repos/diffusion_policy/README.md">Diffusion Policy</a></td><td>chunk、horizon、temporal ensemble、queue</td></tr>
+          <tr class="item" data-tags="agent knowin bambu source"><td>Agent Brain</td><td><a href="./Agent_VLA记忆与大小脑协同补充手册.md">记忆与大小脑</a></td><td><a href="../_external_refs/github_interview_repos/langgraph/README.md">LangGraph</a> / <a href="../_external_refs/github_interview_repos/mcp-python-sdk/README.md">MCP SDK</a></td><td>状态图、工具调用、记忆、失败恢复</td></tr>
+          <tr class="item" data-tags="bambu source"><td>LLM Serving</td><td><a href="./诺因拓竹_VLA大模型_面试知识库/03_拓竹_大模型算法_专项知识库.md">拓竹专项</a></td><td><a href="../_external_refs/github_interview_repos/vllm/README.md">vLLM</a></td><td>KV cache、吞吐、延迟、显存、并发</td></tr>
+          <tr class="item" data-tags="bambu source"><td>3D 打印业务</td><td><a href="./诺因拓竹_VLA大模型_面试知识库/03_拓竹_大模型算法_专项知识库.md">拓竹专项</a></td><td><a href="../_external_refs/github_interview_repos/BambuStudio/README.md">BambuStudio</a> / <a href="../_external_refs/github_interview_repos/TripoSR/README.md">TripoSR</a></td><td>模型、切片、参数、失败诊断、可打印性</td></tr>
+          <tr class="item" data-tags="algo knowin bambu"><td>手撕算法</td><td><a href="./诺因拓竹_VLA大模型_面试知识库/06_Hot100刷题库.md">Hot100</a></td><td>本地练习即可</td><td>20-30 分钟稳定写出正确代码</td></tr>
+        </tbody>
+      </table>
+      <div class="links"><a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/09_知识点交叉索引.md">打开完整交叉索引</a></div>
+    </section>
+
+    <section class="block">
+      <h2>GitHub 项目库</h2>
+      <div class="grid">
+        <div class="card item" data-tags="source vla knowin"><h3>LeRobot</h3><p>机器人数据采集、回放、训练、评估基础设施。</p><div class="links"><a class="pill" href="../_external_refs/github_interview_repos/lerobot/README.md">README</a><a class="pill" href="../_external_refs/github_interview_repos/lerobot/src/lerobot/scripts/">scripts</a></div></div>
+        <div class="card item" data-tags="source vla knowin"><h3>OpenVLA</h3><p>视觉语言动作模型，重点看 inference、action unnormalization、LIBERO eval。</p><div class="links"><a class="pill" href="../_external_refs/github_interview_repos/openvla/README.md">README</a><a class="pill" href="../_external_refs/github_interview_repos/openvla/experiments/robot/openvla_utils.py">openvla_utils</a></div></div>
+        <div class="card item" data-tags="source vla gigaai"><h3>GigaWorld-0</h3><p>世界模型作为具身数据引擎，重点看数据打包、训练配置和 inference。</p><div class="links"><a class="pill" href="../_external_refs/github_interview_repos/giga-world-0/README.md">README</a><a class="pill" href="../_external_refs/github_interview_repos/giga-world-0/scripts/pack_data.py">pack_data</a></div></div>
+        <div class="card item" data-tags="source vla gigaai"><h3>GigaBrain-0</h3><p>世界模型增强 VLA，重点看 LeRobot 数据转换、norm stats、server/client。</p><div class="links"><a class="pill" href="../_external_refs/github_interview_repos/giga-brain-0/README.md">README</a><a class="pill" href="../_external_refs/github_interview_repos/giga-brain-0/scripts/compute_norm_stats.py">norm_stats</a></div></div>
+        <div class="card item" data-tags="source vla gigaai"><h3>GigaWorld-Policy</h3><p>action-centered World-Action Model，重点看动作统计、T5 embedding 和 pipeline。</p><div class="links"><a class="pill" href="../_external_refs/github_interview_repos/giga-world-policy/Readme.md">README</a><a class="pill" href="../_external_refs/github_interview_repos/giga-world-policy/world_action_model/pipeline/wa_pipeline.py">pipeline</a></div></div>
+        <div class="card item" data-tags="source vla knowin"><h3>ACT</h3><p>Action Chunking Transformer，适合讲模仿学习 baseline。</p><div class="links"><a class="pill" href="../_external_refs/github_interview_repos/act/README.md">README</a><a class="pill" href="../_external_refs/github_interview_repos/act/policy.py">policy.py</a></div></div>
+        <div class="card item" data-tags="source vla knowin"><h3>Diffusion Policy</h3><p>扩散式动作生成，适合讲多峰动作和部署延迟。</p><div class="links"><a class="pill" href="../_external_refs/github_interview_repos/diffusion_policy/README.md">README</a><a class="pill" href="../_external_refs/github_interview_repos/diffusion_policy/diffusion_policy/">source</a></div></div>
+        <div class="card item" data-tags="source agent knowin bambu"><h3>LangGraph</h3><p>状态图 Agent、持久化、中断恢复和多步工作流。</p><div class="links"><a class="pill" href="../_external_refs/github_interview_repos/langgraph/README.md">README</a><a class="pill" href="../_external_refs/github_interview_repos/langgraph/libs/langgraph/">libs</a></div></div>
+        <div class="card item" data-tags="source agent knowin bambu"><h3>MCP Python SDK</h3><p>工具协议、client/server、工具治理。</p><div class="links"><a class="pill" href="../_external_refs/github_interview_repos/mcp-python-sdk/README.md">README</a><a class="pill" href="../_external_refs/github_interview_repos/mcp-python-sdk/src/mcp/">src</a></div></div>
+        <div class="card item" data-tags="source bambu"><h3>vLLM</h3><p>LLM serving、KV cache、并发吞吐、显存。</p><div class="links"><a class="pill" href="../_external_refs/github_interview_repos/vllm/README.md">README</a><a class="pill" href="../_external_refs/github_interview_repos/vllm/vllm/">vllm</a></div></div>
+        <div class="card item" data-tags="source bambu"><h3>BambuStudio</h3><p>拓竹官方开源切片软件，理解 3D 打印工作流。</p><div class="links"><a class="pill" href="../_external_refs/github_interview_repos/BambuStudio/README.md">README</a><a class="pill" href="../_external_refs/github_interview_repos/BambuStudio/src/slic3r/">slic3r</a></div></div>
+        <div class="card item" data-tags="source bambu"><h3>TripoSR</h3><p>图像到 3D 重建参考，连接多模态和 3D 可打印性。</p><div class="links"><a class="pill" href="../_external_refs/github_interview_repos/TripoSR/README.md">README</a><a class="pill" href="../_external_refs/github_interview_repos/TripoSR/tsr/system.py">system.py</a></div></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>全部本地相关资料</h2>
+      <details open>
+        <summary>诺因智能旧资料</summary>
+        <div class="details-body links">
+          <a class="pill" href="./诺因智能_Agent_VLA学习与项目升级总纲.html">学习总纲</a>
+          <a class="pill" href="./诺因智能_Agent_VLA学习与项目升级_逐题回答导航版.html">逐题导航</a>
+          <a class="pill" href="./诺因智能_Agent_VLA学习与项目升级_详细背诵面试版.html">详细背诵</a>
+          <a class="pill" href="./诺因智能_Agent_VLA论文源码级精读版.html">论文源码精读</a>
+          <a class="pill" href="./诺因智能_Agent_VLA论文精讲与双语面试稿.html">论文精讲</a>
+          <a class="pill" href="./诺因智能_RAG面试补充手册.html">RAG 补充</a>
+          <a class="pill" href="./诺因智能_面试讲稿.md">面试讲稿</a>
+          <a class="pill" href="./诺因智能_自我介绍.md">自我介绍</a>
+          <a class="pill" href="./诺因智能_项目技术深挖手册.md">项目深挖</a>
+          <a class="pill" href="./诺因智能_算法部署与工程坑点手册.md">部署坑点</a>
+        </div>
+      </details>
+      <details>
+        <summary>极佳视界 GigaAI 新增资料</summary>
+        <div class="details-body links">
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/极佳视界_GigaAI_具身基模面试手册.html">HTML 总手册</a>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/14_极佳视界_GigaAI_具身基模专项知识库.md">专项知识库</a>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/15_极佳视界_GigaAI_面试问答与背诵稿.md">问答背诵稿</a>
+          <a class="pill" href="../_external_refs/github_interview_repos/giga-world-0/README.md">GigaWorld-0 源码</a>
+          <a class="pill" href="../_external_refs/github_interview_repos/giga-brain-0/README.md">GigaBrain-0 源码</a>
+          <a class="pill" href="../_external_refs/github_interview_repos/giga-world-policy/Readme.md">GigaWorld-Policy 源码</a>
+        </div>
+      </details>
+      <details>
+        <summary>新建诺因 + 拓竹知识库</summary>
+        <div class="details-body links">
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/00_README_版图与使用路径.md">README</a>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/01_能力知识图谱.md">能力图谱</a>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/04_面试问答库_高频追问.md">问答库</a>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/05_代码复现与VibeCoding训练库.md">代码复现</a>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/06_Hot100刷题库.md">Hot100</a>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/07_资料来源与开源项目清单.md">资料来源</a>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/08_GitHub优质项目源码阅读路线.md">源码路线</a>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/09_知识点交叉索引.md">交叉索引</a>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/10_最终背诵稿_压缩版.md">最终背诵</a>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/11_自主迭代学习法_ACT_PLAN.md">自主迭代</a>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/12_模拟面试压测题库.md">模拟压测</a>
+          <a class="pill" href="./诺因拓竹_VLA大模型_面试知识库/13_本轮自主优化总结.md">优化总结</a>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <script>
+    const search = document.getElementById("search");
+    const items = Array.from(document.querySelectorAll(".item"));
+    const filters = Array.from(document.querySelectorAll(".filter"));
+    let active = "all";
+
+    function norm(s) {
+      return (s || "").toLowerCase().replace(/\s+/g, " ").trim();
+    }
+
+    function refresh() {
+      const q = norm(search.value);
+      items.forEach((item) => {
+        const tagHit = active === "all" || (item.dataset.tags || "").split(/\s+/).includes(active);
+        const textHit = !q || norm(item.innerText).includes(q);
+        item.classList.toggle("hidden", !(tagHit && textHit));
+      });
+    }
+
+    filters.forEach((button) => {
+      button.addEventListener("click", () => {
+        active = button.dataset.filter;
+        filters.forEach((b) => b.classList.toggle("active", b === button));
+        refresh();
+      });
+    });
+
+    search.addEventListener("input", refresh);
+  </script>
+</body>
+</html>

@@ -10,7 +10,7 @@ from pathlib import Path
 try:
     from ultralytics import YOLO
 except ImportError:
-    raise ImportError("Install ultralytics: pip install ultralytics")
+    YOLO = None
 
 
 class YOLODetector:
@@ -41,14 +41,32 @@ class YOLODetector:
         84: "book",
     }
 
-    def __init__(self, model_path: str = "yolov8n.pt", confidence: float = 0.5):
+    def __init__(
+        self,
+        model_path: str = "yolov8n.pt",
+        confidence: float = 0.5,
+        model_name: str = None,
+        lazy: bool = False,
+    ):
         """
         Args:
             model_path: yolov8n.pt / yolov8s.pt / yolov8m.pt / 自定义权重
             confidence: 置信度阈值
+            model_name: 兼容旧验证脚本的权重参数名
+            lazy: True 时只验证接口，不立刻加载/下载权重
         """
-        self.model = YOLO(model_path)
+        self.model_path = model_name or model_path
+        self.model_name = self.model_path
         self.confidence = confidence
+        self.model = None
+        if not lazy:
+            self._ensure_loaded()
+
+    def _ensure_loaded(self):
+        if YOLO is None:
+            raise ImportError("Install ultralytics: pip install ultralytics")
+        if self.model is None:
+            self.model = YOLO(self.model_path)
 
     def detect(
         self, image: np.ndarray, verbose: bool = False
@@ -67,6 +85,7 @@ class YOLODetector:
                 ...
             ]
         """
+        self._ensure_loaded()
         results = self.model(image, conf=self.confidence, verbose=verbose)
         detections = []
 

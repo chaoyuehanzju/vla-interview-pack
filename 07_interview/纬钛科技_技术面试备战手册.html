@@ -1,0 +1,3315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>上海纬钛科技有限公司 技术面试备战手册</title>
+  <style>
+    :root {
+      --bg: #f3efe6;
+      --paper: #fffaf2;
+      --paper-2: #f8f1e4;
+      --ink: #1f2b37;
+      --muted: #5d6b78;
+      --line: #d9cfbf;
+      --accent: #b24d26;
+      --accent-2: #145b59;
+      --accent-3: #cc8a0d;
+      --danger: #a63d40;
+      --good: #2d6a4f;
+      --shadow: 0 12px 30px rgba(42, 48, 58, 0.08);
+      --radius: 20px;
+      --header-h: 58px;
+      --content-w: 1040px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(20, 91, 89, 0.08), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(178, 77, 38, 0.08), transparent 30%),
+        linear-gradient(180deg, #f7f2e8 0%, var(--bg) 100%);
+      font-family: "Aptos", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(31, 43, 55, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31, 43, 55, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.28), transparent 88%);
+    }
+
+    a {
+      color: var(--accent-2);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code, pre {
+      font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      background: rgba(247, 242, 232, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(217, 207, 191, 0.92);
+    }
+
+    .topbar-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      min-height: var(--header-h);
+      padding: 10px 22px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .topbar-brand strong {
+      display: block;
+      font-size: 0.98rem;
+      line-height: 1.2;
+    }
+
+    .topbar-brand span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .topbar-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .topbar-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .topbar-links a {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      transition: 0.18s ease;
+    }
+
+    .topbar-links a:hover,
+    .topbar-links a.active {
+      color: var(--ink);
+      background: rgba(20, 91, 89, 0.1);
+      text-decoration: none;
+    }
+
+    .topbar-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .shell {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: calc(var(--header-h) + 26px) 22px 64px;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: calc(var(--header-h) + 18px);
+      align-self: start;
+      background: rgba(255, 250, 242, 0.88);
+      border: 1px solid rgba(217, 207, 191, 0.86);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      padding: 22px 18px;
+      max-height: calc(100vh - var(--header-h) - 36px);
+      overflow-y: auto;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: rgba(93, 107, 120, 0.24);
+      border-radius: 999px;
+    }
+
+    .brand {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand h1 {
+      margin: 0 0 6px;
+      font-size: 1.1rem;
+      line-height: 1.35;
+      font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .search {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fffdf8;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-size: 0.96rem;
+      outline: none;
+      margin-bottom: 18px;
+      color: var(--ink);
+    }
+
+    .search:focus {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 4px rgba(20, 91, 89, 0.08);
+    }
+
+    .toc {
+      display: grid;
+      gap: 8px;
+    }
+
+    .toc a {
+      display: block;
+      padding: 10px 12px;
+      color: var(--muted);
+      border-radius: 12px;
+      font-size: 0.94rem;
+      transition: 0.18s ease;
+    }
+
+    .toc a:hover,
+    .toc a.active {
+      color: var(--ink);
+      background: rgba(20, 91, 89, 0.08);
+      text-decoration: none;
+    }
+
+    .note-mini {
+      margin-top: 16px;
+      padding: 14px 14px 0;
+      border-top: 1px dashed var(--line);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .index-card {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .index-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .index-head strong {
+      font-size: 0.95rem;
+    }
+
+    .index-hint {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .directory-index {
+      display: grid;
+      gap: 8px;
+    }
+
+    .index-group {
+      border: 1px solid rgba(217, 207, 191, 0.9);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.56);
+      padding: 8px 10px;
+    }
+
+    .index-group summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink);
+      list-style: none;
+    }
+
+    .index-group summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .index-links {
+      display: grid;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(217, 207, 191, 0.9);
+    }
+
+    .index-links a {
+      display: block;
+      padding: 7px 9px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--muted);
+      transition: 0.18s ease;
+    }
+
+    .index-links a:hover {
+      color: var(--ink);
+      background: rgba(20, 91, 89, 0.08);
+      text-decoration: none;
+    }
+
+    .directory-toggle {
+      border: 1px solid rgba(217, 207, 191, 0.92);
+      background: rgba(255, 250, 242, 0.84);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      white-space: nowrap;
+    }
+
+    .directory-toggle:hover {
+      background: rgba(255, 255, 255, 0.98);
+    }
+
+    .directory-shortcut {
+      color: var(--muted);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    body.directory-hidden .shell {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 1140px;
+    }
+
+    body.directory-hidden .sidebar {
+      display: none;
+    }
+
+    section[id],
+    details[id],
+    tr[id] {
+      scroll-margin-top: calc(var(--header-h) + 24px);
+    }
+
+    .content {
+      min-width: 0;
+      max-width: var(--content-w);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(178, 77, 38, 0.12), rgba(20, 91, 89, 0.12)),
+        var(--paper);
+      border: 1px solid rgba(217, 207, 191, 0.92);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 34px;
+      margin-bottom: 24px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border-radius: 999px;
+      right: -120px;
+      top: -160px;
+      background: radial-gradient(circle, rgba(204, 138, 13, 0.18), transparent 68%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(20, 91, 89, 0.08);
+      color: var(--accent-2);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1.12;
+      font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+      max-width: 920px;
+    }
+
+    .hero p.lead {
+      margin: 0 0 20px;
+      max-width: 960px;
+      font-size: 1.08rem;
+      color: #31404d;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 207, 191, 0.92);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 0.92rem;
+      color: #41505e;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 2px 0 2px;
+    }
+
+    .hero-actions a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(217, 207, 191, 0.92);
+      background: rgba(255, 255, 255, 0.76);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(42, 48, 58, 0.05);
+    }
+
+    .hero-actions a:hover {
+      background: rgba(20, 91, 89, 0.08);
+      text-decoration: none;
+    }
+
+    .hero-grid,
+    .dual,
+    .triple,
+    .quad {
+      display: grid;
+      gap: 16px;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1.15fr 0.95fr;
+      margin-top: 18px;
+    }
+
+    .dual {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .triple {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .quad {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .card {
+      background: rgba(255, 250, 242, 0.94);
+      border: 1px solid rgba(217, 207, 191, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 18px;
+      scroll-margin-top: calc(var(--header-h) + 24px);
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 1.4rem;
+      font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-title span {
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .alert {
+      border-left: 5px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, rgba(178, 77, 38, 0.08), rgba(178, 77, 38, 0.02));
+      margin: 12px 0;
+    }
+
+    .alert.good {
+      border-left-color: var(--good);
+      background: linear-gradient(90deg, rgba(45, 106, 79, 0.09), rgba(45, 106, 79, 0.02));
+    }
+
+    .alert.warn {
+      border-left-color: var(--accent-3);
+      background: linear-gradient(90deg, rgba(204, 138, 13, 0.11), rgba(204, 138, 13, 0.02));
+    }
+
+    .alert.danger {
+      border-left-color: var(--danger);
+      background: linear-gradient(90deg, rgba(166, 61, 64, 0.09), rgba(166, 61, 64, 0.02));
+    }
+
+    .metric {
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--paper-2);
+      border: 1px solid rgba(217, 207, 191, 0.88);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .metric p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .kpi {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .tagbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(20, 91, 89, 0.08);
+      color: var(--accent-2);
+    }
+
+    .tag.infer {
+      background: rgba(204, 138, 13, 0.12);
+      color: #946406;
+    }
+
+    .tag.risk {
+      background: rgba(166, 61, 64, 0.12);
+      color: var(--danger);
+    }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .step {
+      position: relative;
+      background: #fffdf8;
+      border: 1px solid rgba(217, 207, 191, 0.92);
+      border-radius: 18px;
+      padding: 18px;
+      min-height: 168px;
+    }
+
+    .step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .step .num {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .step h4 {
+      margin: 8px 0 8px;
+      font-size: 1.02rem;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.95rem;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    th, td {
+      padding: 14px 14px;
+      border-bottom: 1px solid rgba(217, 207, 191, 0.8);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: rgba(20, 91, 89, 0.08);
+      color: var(--ink);
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin: 10px 0;
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    .mono-box,
+    pre {
+      border-radius: 18px;
+      background: #18222d;
+      color: #e8f1f8;
+      padding: 16px 18px;
+      overflow-x: auto;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    pre {
+      margin: 14px 0;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    .cols-note {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-top: 12px;
+    }
+
+    details {
+      border: 1px solid rgba(217, 207, 191, 0.94);
+      border-radius: 18px;
+      background: rgba(255, 252, 247, 0.94);
+      padding: 0;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    details[open] {
+      box-shadow: var(--shadow);
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 18px;
+      font-weight: 700;
+      position: relative;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    .details-body {
+      padding: 0 18px 18px;
+      border-top: 1px solid rgba(217, 207, 191, 0.84);
+      color: #334251;
+    }
+
+    .quote {
+      margin: 14px 0;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, rgba(20, 91, 89, 0.08), rgba(20, 91, 89, 0.02));
+      border-left: 4px solid var(--accent-2);
+    }
+
+    .quote strong {
+      color: var(--accent-2);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer-list li {
+      margin-top: 10px;
+    }
+
+    .source-list li {
+      margin-top: 12px;
+    }
+
+    .small {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1180px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .hero-grid,
+      .dual,
+      .triple,
+      .quad,
+      .pipeline {
+        grid-template-columns: 1fr;
+      }
+
+      .step:not(:last-child)::after {
+        content: "↓";
+        right: 50%;
+        top: auto;
+        bottom: -18px;
+        transform: translateX(50%);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner {
+        padding-inline: 14px;
+        gap: 12px;
+      }
+
+      .topbar-brand span,
+      .directory-shortcut {
+        display: none;
+      }
+
+      .topbar-links a {
+        padding: 7px 10px;
+        font-size: 0.84rem;
+      }
+
+      .hero,
+      .card,
+      .sidebar {
+        padding: 22px;
+      }
+
+      .shell {
+        padding: calc(var(--header-h) + 22px) 14px 44px;
+      }
+
+      .hero h2 {
+        font-size: 1.9rem;
+      }
+
+      th, td {
+        padding: 12px;
+      }
+
+      .directory-toggle {
+        padding: 8px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <div>
+          <strong>纬钛科技技术面试手册</strong>
+          <span>文档式排布，优先服务临场速查与背诵</span>
+        </div>
+      </div>
+      <div class="topbar-links">
+        <a href="#overview">总览</a>
+        <a href="#products">产品</a>
+        <a href="#algorithms">算法</a>
+        <a href="#interview-20">20 问</a>
+        <a href="#project-scripts">背稿</a>
+        <a href="#rag-agent-prep">RAG Agent</a>
+        <a href="#magnetic-deepdive">磁触觉</a>
+      </div>
+      <div class="topbar-tools">
+        <button id="directoryToggle" class="directory-toggle" type="button" aria-controls="directoryPanel" aria-expanded="true">隐藏目录 · S</button>
+        <span class="directory-shortcut">目录快捷键 `S`</span>
+      </div>
+    </div>
+  </nav>
+  <div class="shell">
+    <aside id="directoryPanel" class="sidebar">
+      <div class="brand">
+        <h1>纬钛科技技术面手册</h1>
+        <p>技术面为主，HR 面为辅。把“会做项目”升级成“懂视触觉闭环”。</p>
+      </div>
+      <input id="searchInput" class="search" type="text" placeholder="搜索关键词：GelSight / slip / NormalFlow" />
+      <nav class="toc">
+        <a href="#overview">总纲判断</a>
+        <a href="#last-minute">即背稿区</a>
+        <a href="#company">公司与岗位</a>
+        <a href="#products">产品矩阵</a>
+        <a href="#architecture">技术主线</a>
+        <a href="#sensor-family">传感器家族</a>
+        <a href="#algorithms">核心算法</a>
+        <a href="#repo-map">GitHub 阅读地图</a>
+        <a href="#interview-bank">高频技术题</a>
+        <a href="#interview-20">技术面 20 问</a>
+        <a href="#intro-3min">3 分钟自介</a>
+        <a href="#project-scripts">项目背稿</a>
+        <a href="#sensor-compare">传感器对比页</a>
+        <a href="#magnetic-deepdive">磁触觉项目深拆</a>
+        <a href="#self-story">你的项目讲法</a>
+        <a href="#rag-agent-prep">RAG × Agent 项目稿</a>
+        <a href="#hr">HR 补充题</a>
+        <a href="#plan">冲刺计划</a>
+        <a href="#sources">资料来源</a>
+      </nav>
+      <div class="index-card">
+        <div class="index-head">
+          <strong>问题索引</strong>
+          <span class="index-hint">按 S 显隐目录</span>
+        </div>
+        <div id="directoryIndex" class="directory-index"></div>
+      </div>
+      <div class="note-mini">
+        <p><strong>本地已拉取仓库</strong></p>
+        <p><code>ViTai-SDK-Release-2</code> / <code>gsrobotics</code> / <code>digit-interface</code> / <code>tacto</code> / <code>sparsh</code> / <code>normalflow</code></p>
+        <p><strong>本轮补充材料</strong></p>
+        <p><code>C:\Users\ROG\Desktop\毕设相关参考资料</code> / <code>E:\hcy\HCY\磁传感</code></p>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="hero">
+        <div class="eyebrow">上海纬钛科技有限公司 | 截至 2026-04-18</div>
+        <h2>技术面试备战手册</h2>
+        <p class="lead">
+          这份手册不是通用模板，而是围绕纬钛的真实技术路线整理的“面试作战图”。
+          核心目标只有一个：让你在技术面里把 <strong>视触觉硬件、感知算法、控制闭环、产品化接口</strong> 四层讲成一条连续的链，而不是只会堆术语。
+        </p>
+
+        <div class="chips">
+          <div class="chip">技术面主线：传感器 → 状态重建 → 控制闭环 → 产品接口</div>
+          <div class="chip">你的优势：触觉视觉感知 + 机械臂控制 + 系统集成</div>
+          <div class="chip">你的风险：把 Agent 讲得太重，稀释触觉主线</div>
+          <div class="chip">重点补足：GelSight / DIGIT / TACTO / Sparsh / NormalFlow</div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#last-minute">先背这页</a>
+          <a href="#sensor-compare">传感器对比速记</a>
+          <a href="#interview-20">技术面 20 问</a>
+          <a href="#project-scripts">项目口述稿</a>
+        </div>
+
+        <div class="hero-grid">
+          <div class="alert">
+            <strong>一句话判断</strong><br />
+            纬钛不是泛泛而谈“机器人 + 大模型”的公司，而是一个 <strong>以视触觉传感器为入口、把感知状态直接送进灵巧操控闭环</strong> 的公司。你面试时要证明的，不是“我也懂一点大模型”，而是“我知道触觉数据如何被采、被校准、被重建、被控制器和策略使用，最后落到真实操作任务里”。
+          </div>
+          <div class="alert warn">
+            <strong>推断边界</strong><br />
+            纬钛公开文档已经展示了 SDK、Web GUI、Simulator 和多类输出接口，但没有公开完整的内部 6D 力重建模型和全部硬件细节。手册中凡是涉及 <strong>6D force 内部实现、量产标定细节、任务模型结构</strong> 的部分，都按“公开 API + 同路线开源仓库”做保守推断，并已显式标注。
+          </div>
+        </div>
+      </section>
+
+      <section id="overview" class="card" data-search="总纲 判断 你该怎么打 纬钛 面试">
+        <div class="section-title">
+          <h3>总纲判断</h3>
+          <span>Playbook</span>
+        </div>
+        <div class="quad">
+          <div class="metric">
+            <strong>你要证明什么</strong>
+            <p>不是“我懂机器人”，而是“我懂接触感知如何进入机器人闭环，并且能落到真实系统”。</p>
+          </div>
+          <div class="metric">
+            <strong>面试主线</strong>
+            <p>硬件结构、标定流程、状态重建、控制接口、任务闭环、工程部署。</p>
+          </div>
+          <div class="metric">
+            <strong>你的强卖点</strong>
+            <p>你有从传感器、视觉、机械臂控制到整机集成的真实项目经历，这和纬钛路线高度同频。</p>
+          </div>
+          <div class="metric">
+            <strong>最危险的话术</strong>
+            <p>“我最近也在学 Agent，所以很想来。”这会把你从触觉核心候选人，讲成一个漂浮的泛 AI 候选人。</p>
+          </div>
+        </div>
+
+        <div class="quote">
+          <strong>建议你把面试目标记成这三问：</strong><br />
+          1. 为什么视触觉比纯视觉或单点力传感更关键？<br />
+          2. 触觉图像是怎样变成深度、剪切、滑移、力或位姿信息的？<br />
+          3. 这些信息如何真正提升抓取、插拔、柔性物体操作、灵巧手控制和具身策略？
+        </div>
+
+        <div class="alert good">
+          <strong>你最应该打出的个人标签</strong><br />
+          我不是只会写模型的人，我的核心优势是把传感、感知、控制和系统集成连起来做成闭环。触觉与视觉融合、机械臂执行和非结构化环境任务，是我真正做过并且能讲清楚的。
+        </div>
+      </section>
+
+      <section id="last-minute" class="card" data-search="即背稿区 直接背诵 自我介绍 为什么纬钛 最有代表性的项目 面试前">
+        <div class="section-title">
+          <h3>即背稿区</h3>
+          <span>Use This First</span>
+        </div>
+
+        <div class="alert danger">
+          <strong>先说最重要的结论</strong><br />
+          你这场面试不要追求“全都讲到”，而要追求“把一条链讲透”。最稳的打法是：<strong>自我介绍 40 秒 → 核心项目 90 秒 → 技术细节 2 分钟 → 指标和难点 1 分钟 → 再扩展到 90397 和 ROS 复现。</strong>
+        </div>
+
+        <div class="alert good">
+          <strong>1 分钟自我介绍直接背</strong><br />
+          李老师您好，我叫韩超越，现在是浙江大学农业机械化工程硕士，核心方向是机器人感知与控制，尤其关注触觉、视觉和操作闭环。<br /><br />
+          我硕士阶段最核心的项目，是视觉-触觉融合的水果原位感知与自动分拣机器人系统。这个项目里我不是只做单点算法，而是从自研气动软体夹爪、自研磁触觉传感器、RGB-D 视觉定位，到 UR5、PLC、ESP32 的整机联调都参与了。我重点做了磁触觉信号采集与建模、视觉三维定位、手眼标定、抓取控制策略和系统集成。最终实现了水果分类准确率 <code>99.26%</code>、猕猴桃成熟度分级准确率 <code>96.88%</code>、整机分拣成功率 <code>97.77%</code>。<br /><br />
+          除了这个主项目，我还做过基于承金师兄版本的树莓派 ROS 磁触觉系统复现，完整跑通过传感器采集、ROS 节点通信、电机控制和数据处理链路；后面又进一步做了 <code>MLX90397 + STM32F042</code> 的多传感器采集板和上位机。我对纬钛感兴趣，主要是因为我过去做的是磁触觉，但本质上面对的是同一类问题：传感器结构、标定、漂移、力估计、接触建模和控制闭环。我希望把这条从传感器到任务闭环的能力，迁移到纬钛的视触觉和灵巧操控方向上。
+        </div>
+
+        <div class="dual">
+          <div class="alert">
+            <strong>如果面试官说“先讲一个最有代表性的项目”</strong><br />
+            我最想讲的是我硕士阶段做的视觉-触觉融合水果原位感知与自动分拣机器人系统。因为这个项目最能代表我的特点，不是只做一个模型，而是把末端执行器、触觉传感、视觉定位、机械臂控制和整机系统真正串成了闭环。
+          </div>
+          <div class="alert">
+            <strong>如果面试官说“你为什么想来纬钛”</strong><br />
+            因为纬钛做的不是孤立的触觉论文，而是在把高分辨率触觉做成产品和操控能力。我过去虽然做的是磁触觉，但在材料、封装、采集、标定、力估计和任务闭环上，面对的是同一类核心问题，所以我觉得自己的能力迁移性很强。
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>你必须背住的数字</th>
+              <th>代表什么</th>
+              <th>怎么说最自然</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>0 - 0.325 MPa</code></td>
+              <td>软体夹爪的工作压力范围。</td>
+              <td>我做的气动软体夹爪工作压力在 0 到 0.325 MPa 之间，说明这套系统不是静态传感 demo，而是真正可控的执行器系统。</td>
+            </tr>
+            <tr>
+              <td><code>13.21 N</code></td>
+              <td>软体夹爪最大输出力。</td>
+              <td>这个数字能说明夹爪不是“只能摸一下”，而是具备实际抓取能力。</td>
+            </tr>
+            <tr>
+              <td><code>29.5°</code></td>
+              <td>软体夹爪最大弯曲角。</td>
+              <td>可以顺带说明你做过执行器机械特性测试。</td>
+            </tr>
+            <tr>
+              <td><code>37.62 wt%</code></td>
+              <td>你最终选择的磁粉含量。</td>
+              <td>面试里主动说“磁粉含量不是越高越好”会很加分。</td>
+            </tr>
+            <tr>
+              <td><code>R² = 0.957 / MAE = 0.322 N / RMSE = 0.832 N</code></td>
+              <td>随机森林力估计结果。</td>
+              <td>这是你证明自己不是只会定性描述，而是做过完整回归标定的关键指标。</td>
+            </tr>
+            <tr>
+              <td><code>99.77% / 0.04 mm</code></td>
+              <td>k-NN 位置估计精度和平均误差。</td>
+              <td>这组数字很适合回答“你的位置标定做到什么程度”。</td>
+            </tr>
+            <tr>
+              <td><code>9000 cycles / CV &lt; 2%</code></td>
+              <td>循环稳定性测试结果。</td>
+              <td>这组数字很适合证明你考虑了传感器长期稳定性，不只是一次性好看结果。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="mono-box">
+          <strong>现场回答顺序直接背</strong><br /><br />
+          1. 先讲这个项目解决什么问题。<br />
+          2. 再讲我在里面具体做了什么，不要一上来讲“我们团队”。<br />
+          3. 然后讲技术路线，按硬件、采集、算法、控制四层讲。<br />
+          4. 接着讲最关键的数字和实验设计。<br />
+          5. 最后讲这个项目为什么对纬钛有价值。
+        </div>
+
+        <div class="quote">
+          <strong>一句最稳的收束</strong><br />
+          我想强调的是，我做过的不只是一个触觉模型，而是从传感器、数据、标定、算法到执行闭环的一整条链，这也是我觉得自己和纬钛最匹配的地方。
+        </div>
+      </section>
+
+      <section id="company" class="card" data-search="公司 岗位 纬钛 上海 vitai gf225 gfbci gfbct sdk web gui simulator">
+        <div class="section-title">
+          <h3>公司与岗位判断</h3>
+          <span>Fit</span>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>公开信息</th>
+              <th>你在面试里该怎么理解</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>公司定位</strong></td>
+              <td>以视触觉传感和手眼协同技术为核心，提升机器人多模态感知和灵巧操控能力上限。</td>
+              <td>这不是单点传感器公司，更像“传感器 + SDK + 仿真 + 任务闭环”平台型公司。</td>
+            </tr>
+            <tr>
+              <td><strong>公开产品线</strong></td>
+              <td>官方文档列出了 <code>GF225 Sensor</code>、<code>GFBCI</code>、<code>GFBCT</code>、<code>ViTaiSDK</code>、<code>WEB-GUI</code>、<code>ViTai-Simulator</code>。</td>
+              <td>岗位不会只看论文感，你需要展示“我能把设备、软件接口、任务系统连起来”。</td>
+            </tr>
+            <tr>
+              <td><strong>SDK 暴露能力</strong></td>
+              <td>官方示例里已经能输出 <code>raw / warped / diff / depth / marker vectors / xyz / force6d / slip</code>。</td>
+              <td>这意味着纬钛内部已经把触觉从“图像”抽象成“状态接口”，非常利于控制和策略层调用。</td>
+            </tr>
+            <tr>
+              <td><strong>ROS2 集成</strong></td>
+              <td>官方 ROS2 示例会发布 <code>/raw_img</code>、<code>/warped_img</code>、<code>/depth_map</code>、<code>/markers</code>、<code>/vector</code>、<code>/slip_state</code>。</td>
+              <td>面试官很可能会关注你是否理解多传感器时间同步、topic 设计和下游控制模块对接。</td>
+            </tr>
+            <tr>
+              <td><strong>仿真路线</strong></td>
+              <td>官方文档已有 ViTai Simulator，要求 Isaac Sim 5.1+、Python 3.11、CUDA 12.8，并提供 <code>VitaiScene</code> 和示例脚本。</td>
+              <td>这家公司明显不满足于纯实物采数据，已经在搭建“真实世界 + 仿真世界 + SDK”三位一体工具链。</td>
+            </tr>
+            <tr>
+              <td><strong>最新融资</strong></td>
+              <td>根据 2025 年 4 月 15 日公开媒体报道，纬钛完成近亿元天使及天使+轮融资。</td>
+              <td>可以作为公司势头和市场认可度的背景信息，但技术面里不要喧宾夺主。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="tagbar">
+          <span class="tag">产品化程度高</span>
+          <span class="tag">触觉是入口，不是配角</span>
+          <span class="tag">强系统集成导向</span>
+          <span class="tag infer">6D force 细节属保守推断</span>
+        </div>
+
+        <div class="alert">
+          <strong>你对岗位的最好理解</strong><br />
+          如果是算法岗，重点不是“端到端 policy 大而全”，而是 <strong>如何让 tactile state 变得可用、稳定、可控、可泛化</strong>。如果是系统/平台岗，重点是 <strong>设备接口、数据流、ROS2/仿真/部署</strong>。如果是具身智能研究岗，重点是 <strong>手眼协同与接触反馈如何进入操控策略</strong>。
+        </div>
+      </section>
+
+      <section id="products" class="card" data-search="产品矩阵 GF225 GF220 GF515 VT-GRIPPER90 五指灵巧手 UMI85 参数 分辨率 30N 60Hz USB 2.0">
+        <div class="section-title">
+          <h3>产品矩阵</h3>
+          <span>What They Actually Sell</span>
+        </div>
+
+        <p>
+          你补充的官网信息非常有价值，因为它把纬钛从“做视触觉的公司”进一步落到了“到底卖什么产品、面向哪些集成形态”。
+          这对面试有两个作用：一是让你显得真的看过公司产品，不是只看论文；二是能帮助你把技术能力和产品形态对齐。
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>层级</th>
+              <th>公开产品</th>
+              <th>你该怎么理解</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>指尖/传感器层</strong></td>
+              <td><code>GF225</code> 视触觉传感器<br /><code>GF515</code> 灵巧手版本视触觉仿生指尖</td>
+              <td>这是最核心的能力入口，说明纬钛不仅做算法，更在做真正可装机的视触觉硬件模块。</td>
+            </tr>
+            <tr>
+              <td><strong>夹爪集成层</strong></td>
+              <td><code>GF220</code> 两指夹爪视触觉传感器<br /><code>VT-GRIPPER90</code> 视触觉夹爪<br />常规两指夹爪</td>
+              <td>说明它们不满足于卖“裸传感器”，而是在把传感能力直接做进末端执行器，方便客户集成。</td>
+            </tr>
+            <tr>
+              <td><strong>灵巧手层</strong></td>
+              <td>五指灵巧手</td>
+              <td>这意味着公司在往更高自由度、更高闭环复杂度的操控平台推进，后续一定会更重视触觉反馈与手眼协同。</td>
+            </tr>
+            <tr>
+              <td><strong>数采/开发层</strong></td>
+              <td><code>VT-UMI85</code> 视触觉 UMI 数采系统</td>
+              <td>这很关键，说明他们不仅在卖设备，也在布局数据采集和开发工作流，这对训练操控策略和构建数据闭环非常重要。</td>
+            </tr>
+            <tr>
+              <td><strong>软件生态层</strong></td>
+              <td>Linux SDK，对接 OpenCV、PyTorch、TensorRT、ROS/ROS2、MuJoCo、Isaac Sim</td>
+              <td>它们不是单纯硬件公司，而是从硬件、状态接口到仿真生态都在打通。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="triple" style="margin-top: 18px;">
+          <div class="metric">
+            <strong>产品路线判断</strong>
+            <p>纬钛不是停留在“单颗传感器 demo”，而是在做从指尖、夹爪到灵巧手和数采系统的产品族。</p>
+          </div>
+          <div class="metric">
+            <strong>对岗位的含义</strong>
+            <p>算法、系统和仿真岗位都会直接受益于这条产品链，因为它天然需要状态接口、标定、集成和任务闭环。</p>
+          </div>
+          <div class="metric">
+            <strong>你该怎么讲</strong>
+            <p>把自己定位成“能把感知状态接进机械臂和末端执行器系统的人”，而不是只会离线跑模型的人。</p>
+          </div>
+        </div>
+
+        <h4 style="margin-top: 22px;">官网核心卖点</h4>
+        <div class="quad">
+          <div class="metric">
+            <strong>超高分辨率</strong>
+            <p>官网强调 10 微米级分辨率路线，单平方厘米可达数万触觉信息点，远高于传统触觉传感器。</p>
+          </div>
+          <div class="metric">
+            <strong>多维力测量</strong>
+            <p>可同时感知法向力和切向力，并服务于抓取力判断，这正是灵巧操作最缺的接触信息。</p>
+          </div>
+          <div class="metric">
+            <strong>柔性物体操作</strong>
+            <p>官网明确点名衣物、线缆、食物等柔性对象，这说明产品目标不是只做刚体抓取。</p>
+          </div>
+          <div class="metric">
+            <strong>抗环境干扰</strong>
+            <p>强调不易受温湿度、电磁场影响，说明其路线在工业与实际部署上有明确工程诉求。</p>
+          </div>
+        </div>
+
+        <div class="alert warn">
+          <strong>一个很重要的口径提醒</strong><br />
+          你给的官网文案里有“<strong>10 微米级分辨率</strong>”的路线级卖点；但在 <code>GF225</code> 标准版参数表里，又写了
+          <strong>240×240 信息点、约 100 微米空间分辨率</strong>。<br />
+          面试里不要把这两个数字混成一句话。更稳的讲法是：<strong>公司路线主打超高分辨率，高阶版本可进一步提升；公开的 GF225 标准版参数是 240×240、约 100 微米。</strong>
+        </div>
+
+        <h4 style="margin-top: 22px;">GF225 旗舰产品快查</h4>
+        <table>
+          <thead>
+            <tr>
+              <th>参数</th>
+              <th>官网公开值</th>
+              <th>面试时怎么解释</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>产品定位</strong></td>
+              <td>GF225 视触觉传感器，两指夹爪版本；五指灵巧手版本另行推出</td>
+              <td>说明纬钛是按“传感器形态 + 集成形态”双线推进的。</td>
+            </tr>
+            <tr>
+              <td><strong>传感器面积</strong></td>
+              <td>25 mm × 25 mm</td>
+              <td>是典型指尖尺度，适合局部接触闭环，而不是大面积电子皮肤路线。</td>
+            </tr>
+            <tr>
+              <td><strong>触觉信息点数量</strong></td>
+              <td>240 × 240（标准版）</td>
+              <td>这是高密度接触观测，远强于单点或稀疏阵列力传感。</td>
+            </tr>
+            <tr>
+              <td><strong>空间分辨率</strong></td>
+              <td>约 100 微米（标准版）</td>
+              <td>公开口径下，已经足以支撑细粒度接触形变与局部几何判断。</td>
+            </tr>
+            <tr>
+              <td><strong>最小感应灵敏度</strong></td>
+              <td>0.01 N</td>
+              <td>可以支撑更细腻的接触检测，适合脆弱物体或轻触阶段闭环。</td>
+            </tr>
+            <tr>
+              <td><strong>最大法向力与切向力</strong></td>
+              <td>30 N</td>
+              <td>说明它不是只能“轻轻碰一下”的科研玩具，而是有明确执行力范围。</td>
+            </tr>
+            <tr>
+              <td><strong>刷新频率</strong></td>
+              <td>30 Hz - 60 Hz</td>
+              <td>足以支撑实时感知闭环，但高动态任务仍需要考虑控制周期与通信延迟。</td>
+            </tr>
+            <tr>
+              <td><strong>环境适应性</strong></td>
+              <td>-25℃ 至 80℃，湿度 &lt; 80% RH，IP54</td>
+              <td>这说明产品明显有产业部署导向，不只是实验室验证。</td>
+            </tr>
+            <tr>
+              <td><strong>通讯</strong></td>
+              <td>USB 2.0</td>
+              <td>集成简单，但面试中可以顺带提带宽、延迟和多设备并发采流问题。</td>
+            </tr>
+            <tr>
+              <td><strong>软件支持</strong></td>
+              <td>OpenCV、PyTorch、TensorRT、ROS/ROS2、MuJoCo、Isaac Sim</td>
+              <td>这是非常强的工程信号，说明它们同时覆盖算法开发、部署加速和仿真生态。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert good">
+          <strong>这段可以直接变成你的面试表达</strong><br />
+          我注意到纬钛官网已经不是单一传感器展示，而是形成了从 GF225 指尖、GF220/VT-GRIPPER90 夹爪、GF515 灵巧手指尖到 UMI 数采系统的产品矩阵。<br />
+          这说明公司非常重视把视触觉做成真正可部署、可训练、可集成的产品链，而不是停留在论文 demo。对我来说，这类从传感器到任务系统的闭环形态非常有吸引力。
+        </div>
+      </section>
+
+      <section id="architecture" class="card" data-search="技术主线 结构 硬件 软件 架构 触觉 图像 深度 力 控制">
+        <div class="section-title">
+          <h3>技术主线</h3>
+          <span>Sensor To Policy</span>
+        </div>
+
+        <p>
+          下面这条链建议你在面试里反复使用。它足够技术，又足够产品化，而且能自然把你的项目经历挂进去。
+        </p>
+
+        <div class="pipeline">
+          <div class="step">
+            <div class="num">Step 01</div>
+            <h4>视触觉硬件</h4>
+            <p>相机、光源、弹性体、表面纹理或 marker、外壳结构共同组成“可观察的接触界面”。</p>
+          </div>
+          <div class="step">
+            <div class="num">Step 02</div>
+            <h4>标定与预处理</h4>
+            <p>背景图、几何矫正、裁剪、亮度稳定、marker 网格初始化，是所有下游算法的前提。</p>
+          </div>
+          <div class="step">
+            <div class="num">Step 03</div>
+            <h4>状态重建</h4>
+            <p>把触觉图像转成深度图、法向、剪切位移、接触区域、滑移状态、6D 力或局部点云。</p>
+          </div>
+          <div class="step">
+            <div class="num">Step 04</div>
+            <h4>控制闭环</h4>
+            <p>这些状态进入抓取控制、插拔、柔性物体操作、误差恢复或 skill 切换模块。</p>
+          </div>
+          <div class="step">
+            <div class="num">Step 05</div>
+            <h4>产品接口</h4>
+            <p>最终通过 SDK、ROS2、仿真环境和任务模型对外暴露，才有工程价值。</p>
+          </div>
+        </div>
+
+        <div class="dual" style="margin-top: 18px;">
+          <div class="metric">
+            <strong>硬件层你该会讲什么</strong>
+            <p>柔性接触层怎么形变、相机看到什么、光照如何编码形变、为什么会有 marker 或纹理、分辨率和帧率为何重要。</p>
+          </div>
+          <div class="metric">
+            <strong>软件层你该会讲什么</strong>
+            <p>背景校准、透视矫正、深度重建、位移场估计、滑移检测、6D 力回归、ROS2 topic 组织、仿真到真实的落差。</p>
+          </div>
+        </div>
+
+        <div class="mono-box">
+          <strong>你可以直接背的总结构句：</strong><br /><br />
+          视触觉不是“又一个相机”，而是把接触界面变成可观察的图像信号。<br />
+          真正关键的不是采到图像，而是能否稳定地把图像重建成控制上可用的状态，比如深度、剪切、滑移和力，并把这些状态接进机械臂和灵巧手的闭环控制里。
+        </div>
+      </section>
+
+      <section id="sensor-family" class="card" data-search="GelSight Mini DIGIT GF225 传感器 对比 tactile sensor family">
+        <div class="section-title">
+          <h3>视触觉传感器家族</h3>
+          <span>Comparison</span>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>路线</th>
+              <th>公开特征</th>
+              <th>优势</th>
+              <th>典型短板</th>
+              <th>面试时怎么说</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>GelSight 路线</strong></td>
+              <td>高分辨率、通过内部相机观测弹性体形变，可做表面几何、材料、接触状态重建。</td>
+              <td>接触信息密度高，适合精细操控、表面纹理、局部几何感知。</td>
+              <td>标定复杂，对光照、弹性体老化和背景稳定性敏感。</td>
+              <td>强调“它是密集接触感知，而不是单点力传感器”。</td>
+            </tr>
+            <tr>
+              <td><strong>GelSight Mini</strong></td>
+              <td>开源仓库展示了 live view、marker tracking、3D viewer 和 RGB→normal→depth 重建。</td>
+              <td>结构紧凑，研究界广泛使用，代码链路相对清晰。</td>
+              <td>OpenCV 采流和系统配置会影响帧率；不同传感器之间存在 domain gap。</td>
+              <td>可用于讲“从原始图像到深度图”的完整软件链。</td>
+            </tr>
+            <tr>
+              <td><strong>DIGIT</strong></td>
+              <td>低成本、小型化、高分辨率，接口层非常简洁，支持串口序列号、LED 强度、分辨率和 FPS 设置。</td>
+              <td>易接入、易复现、适合快速做 manipulation 和 sim-to-real。</td>
+              <td>接口更偏设备流读取，本身不直接给你深度或 6D 力，需要你另做算法。</td>
+              <td>适合用来对比“设备层接口”和“状态层 SDK”之间的差别。</td>
+            </tr>
+            <tr>
+              <td><strong>纬钛 GF225</strong></td>
+              <td>官方示例显示它可直接输出 warped、diff、depth、marker vectors、xyz、force6d、slip。</td>
+              <td>产品化程度高，已经把大量下游需要的状态做成统一接口。</td>
+              <td>内部标定与 6D 力重建细节未完全公开，工程表现依赖 proprietary 模型。</td>
+              <td>你要突出“它不是只给图像，而是给可用于控制和决策的状态”。</td>
+            </tr>
+            <tr>
+              <td><strong>TACTO / OmniTact 路线</strong></td>
+              <td>偏仿真和多视角触觉建模，可在 PyBullet 里渲染触觉 RGB/Depth。</td>
+              <td>适合做大规模数据生成、策略预训练和架构验证。</td>
+              <td>接触动力学和真实弹性体变形并不完全准确，domain gap 明显。</td>
+              <td>拿来解释“仿真可以加速，但不能替代真实标定与真实接触”。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert warn">
+          <strong>一个高频面试坑</strong><br />
+          不要把“视触觉”讲成只有深度图。真正有价值的是它能同时提供 <strong>局部几何、剪切、滑移、接触区域变化和接触时序</strong>。这些量才真正决定了插拔、拧动、柔性物体整理和灵巧抓取的闭环能力。
+        </div>
+      </section>
+
+      <section id="algorithms" class="card" data-search="算法 标定 深度重建 force slip pose tracking sparsh tacto">
+        <div class="section-title">
+          <h3>核心算法</h3>
+          <span>Grounded Details</span>
+        </div>
+
+        <details open>
+          <summary>1. 标定与预处理：为什么它决定了一切</summary>
+          <div class="details-body">
+            <p>
+              纬钛和 GelSight Mini 的公开代码都在强调 <code>calibrate()</code> 或 no-contact background。原因很简单：
+              视触觉后续所有状态都是“相对背景变化”上做出来的。如果背景图不稳、透视没矫正、边缘裁剪不统一，深度、marker offset、slip 状态都会漂。
+            </p>
+            <ul>
+              <li>背景标定：获取无接触参考图，用于差分图和零深度归一化。</li>
+              <li>透视或畸变矫正：统一接触面坐标系，保证像素位移对应真实物理位移。</li>
+              <li>亮度与边界处理：去除边界区域、稳定光照、降低 marker 检测误报。</li>
+              <li>网格初始化：marker 型传感器要先建立初始网格和原始坐标。</li>
+            </ul>
+            <div class="quote">
+              <strong>面试答法：</strong>
+              视触觉算法的第一性问题不是“模型结构多复杂”，而是“背景和坐标系是否稳定”。很多失败其实来自标定漂移，而不是模型不够大。
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>2. 从 RGB 触觉图像到深度图：公开代码已经给了你完整思路</summary>
+          <div class="details-body">
+            <p>
+              在 <code>gsrobotics/utilities/reconstruction.py</code> 里，GelSight Mini 的开源实现展示了一条非常清晰的重建链：
+              先用一个小网络把 <code>[R, G, B, u, v]</code> 映射到法向量的 <code>n_x, n_y</code>，再恢复 <code>n_z</code>，求出梯度，最后用 Poisson 积分重建深度图。
+            </p>
+            <pre>features = [R, G, B, u, v]
+(n_x, n_y) = f_theta(features)
+n_z = sqrt(1 - n_x^2 - n_y^2)
+g_x = -n_x / n_z
+g_y = -n_y / n_z
+depth = Poisson(g_x, g_y)</pre>
+            <ul>
+              <li>这里的核心不是“深度被直接测量”，而是“深度由表面法向或梯度积分而来”。</li>
+              <li>如果传感器里有 marker，还要先把 marker 区域做 mask 或插值，否则深度会破碎。</li>
+              <li>零深度通常还要经过多帧平均做归一化，降低静态偏差。</li>
+            </ul>
+            <div class="alert good">
+              <strong>高分表达</strong><br />
+              我理解视触觉深度图通常不是相机直接输出，而是通过已知光照和接触面形变，在标定基础上恢复法向或梯度，再积分得到的几何量。
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>3. Marker 跟踪、剪切位移与滑移：为什么它比单纯法向力更值钱</summary>
+          <div class="details-body">
+            <p>
+              在 <code>gsrobotics/utilities/marker_tracker.py</code> 里，公开实现大致是：
+              高通和 blob 检测找到 marker，拟合成网格，再用归一化互相关和 mean shift 跟踪每个 marker 的位移。
+            </p>
+            <ul>
+              <li><strong>marker_origin_vector</strong>：原始无接触位置。</li>
+              <li><strong>marker_current_vector</strong>：当前接触状态位置。</li>
+              <li><strong>marker_offset_vector</strong>：切向位移和局部形变的最直接表征。</li>
+              <li><strong>slip_state</strong>：通常来自接触区域变化、切向位移模式和时间一致性判断。</li>
+            </ul>
+            <p>
+              纬钛的官方示例也直接暴露了 <code>MARKER_ORIGIN_VECTOR</code>、<code>MARKER_CURRENT_VECTOR</code>、
+              <code>MARKER_OFFSET_VECTOR</code> 和 <code>SLIP_STATE</code>，说明这家公司非常重视“可用于控制的切向信息”。
+            </p>
+            <div class="quote">
+              <strong>面试答法：</strong>
+              在很多接触任务里，真正决定成败的不是有没有碰到，而是接触以后是否开始滑、滑向哪里、切向应力怎样演化。marker 位移场正好能补上这部分信息。
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>4. 6D 力是怎么来的：公开 API 有，内部实现要保守推断</summary>
+          <div class="details-body">
+            <p>
+              纬钛公开示例里可以直接取到 <code>FORCE6D_VECTOR</code>，而 Sparsh 开源数据里又明确展示了用
+              <code>ATI nano17</code> 做 force ground truth。这说明视触觉路线完全可以从图像和接触形变中学习或标定出法向力、切向力甚至力矩。
+            </p>
+            <ul>
+              <li>一条常见路线是：marker 位移场 / depth map / 接触区域 → 通过标定模型或回归模型得到 3D force / 6D wrench。</li>
+              <li>另一条路线是引入 FEM 或结构先验，把弹性体形变和外力之间的关系编码进去。</li>
+              <li>纬钛内部具体是偏标定、偏 FEM 还是偏学习型回归，公开文档没有完全说明。</li>
+            </ul>
+            <div class="alert warn">
+              <strong>正确话术</strong><br />
+              我会说“从 API 看，纬钛已经把 6D 力做成了可调用状态；结合公开同路线工作，我推测其内部可能采用了基于形变场和标定数据的力重建方案”。<br />
+              不要说成“它肯定就是某某模型”，这会显得不严谨。
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>5. 6DoF 位姿跟踪：NormalFlow 是非常值得背的一篇</summary>
+          <div class="details-body">
+            <p>
+              <code>normalflow/registration.py</code> 展示了一个非常漂亮的 tactile pose tracking 逻辑：
+              输入参考帧和目标帧的 normal map、contact map、height map、laplacian map，
+              先挑高曲率区域，再做 Gauss-Newton 优化估计相对位姿，最后用 height difference 补 z，并用
+              <code>SCR</code> 与 <code>CCS</code> 做失跟检测。
+            </p>
+            <pre>sample high-curvature pixels
+estimate relative transform by Gauss-Newton
+recover z-translation by height difference
+reject bad tracking via SCR / CCS</pre>
+            <ul>
+              <li>它不是把整张图扔给大网络，而是非常明确地利用了接触几何的结构信息。</li>
+              <li>公开说明里提到它在标准 CPU 上可达到约 70 Hz。</li>
+              <li>这个思路对“插拔、接触校正、沿表面滚动探索”都很有启发。</li>
+            </ul>
+            <div class="quote">
+              <strong>面试答法：</strong>
+              如果任务目标是接触中的相对位姿估计，触觉图像本质上是局部表面几何观测。像 NormalFlow 这类方法会把法向、曲率和接触区域显式建模，比纯 end-to-end 黑盒在可解释性和鲁棒性上更强。
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>6. 仿真：TACTO 和纬钛 Simulator 该怎么讲</summary>
+          <div class="details-body">
+            <p>
+              <code>tacto</code> 仓库公开了非常完整的模拟器结构：<code>sensor.py</code> 管理相机和物体，
+              <code>renderer.py</code> 用配置文件描述相机、胶体曲面和灯光，再结合 PyBullet 接触信息渲染触觉 RGB 和 Depth。
+            </p>
+            <ul>
+              <li>优点：做大规模数据生成、策略预训练、对比实验非常方便。</li>
+              <li>局限：README 明确写了它不是严格物理准确的接触动力学模拟器，依赖现有物理引擎。</li>
+              <li>纬钛官方 Simulator 则更偏产品链路，面向 Isaac Sim，说明公司在押注更工业化的仿真工具链。</li>
+            </ul>
+            <div class="alert">
+              <strong>你该怎么总结仿真价值</strong><br />
+              仿真的意义不是“完全替代真机”，而是提前验证接口、加速采样、构造稀有接触场景，并把策略训练和真实标定工作解耦。
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>7. 表征学习与基础模型：Sparsh 代表下一层能力</summary>
+          <div class="details-body">
+            <p>
+              <code>sparsh</code> 的路线很值得你了解，因为它代表了视触觉从“单任务模型”升级到“通用表征”的方向。
+              它把 DIGIT、GelSight'17、GelSight Mini 的无标签数据做自监督预训练，使用 MAE、DINO、JEPA 等算法，再迁移到力估计、滑移、位姿、抓取稳定性、纺织物识别等下游任务。
+            </p>
+            <ul>
+              <li>核心价值不是替代标定，而是降低下游任务的数据需求，提高跨任务迁移能力。</li>
+              <li>README 里直接公开了 force、slip、pose 等下游任务数据和 Hugging Face 权重。</li>
+              <li>如果纬钛以后做大规模 tactile foundation model，这类范式几乎是必经之路。</li>
+            </ul>
+            <div class="quote">
+              <strong>面试答法：</strong>
+              我认为视触觉的 scaling 方向不会只停留在更强单任务回归器，而会走向“传感器状态统一表示 + 自监督预训练 + 轻量下游 head”的体系，这样更适合多任务灵巧操作。
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section id="repo-map" class="card" data-search="repo github 阅读 地图 代码 gelsight digit tacto sparsh normalflow vitai">
+        <div class="section-title">
+          <h3>GitHub 阅读地图</h3>
+          <span>What To Read</span>
+        </div>
+
+        <p>
+          下面这些仓库我已经拉到本地并做过第一轮结构梳理。你不需要把每个 repo 全啃完，但至少要知道每个仓库回答了哪一类面试问题。
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>仓库</th>
+              <th>关键文件</th>
+              <th>你该看懂什么</th>
+              <th>面试价值</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ViTai-SDK-Release-2</strong><br /><span class="small">本地路径：<code>tactile_github/ViTai-SDK-Release-2</code></span></td>
+              <td><code>examples/vts_collect_sensor_data.py</code><br /><code>examples/vts_force6d.py</code><br /><code>examples/vts_slip_detect.py</code><br /><code>ros2/README_EN.md</code></td>
+              <td>纬钛 SDK 已经抽象出哪些状态；offline 模式怎么用；ROS2 里如何发布图像、marker、vector 和 slip。</td>
+              <td>证明你看过“公司自己的技术栈”，不是只看行业八股。</td>
+            </tr>
+            <tr>
+              <td><strong>gsrobotics</strong><br /><span class="small">本地路径：<code>tactile_github/gsrobotics</code></span></td>
+              <td><code>utilities/reconstruction.py</code><br /><code>utilities/marker_tracker.py</code><br /><code>default_config.json</code></td>
+              <td>RGB→法向→深度、marker 检测与跟踪、零深度校准、配置项如何影响感知效果。</td>
+              <td>这是你讲“深度重建和剪切估计”最扎实的公开代码证据。</td>
+            </tr>
+            <tr>
+              <td><strong>digit-interface</strong><br /><span class="small">本地路径：<code>tactile_github/digit-interface</code></span></td>
+              <td><code>digit_interface/digit.py</code></td>
+              <td>低层设备接口如何暴露序列号、分辨率、FPS、LED 强度和图像流。</td>
+              <td>让你知道“设备 API”和“状态 API”之间的层次差异。</td>
+            </tr>
+            <tr>
+              <td><strong>tacto</strong><br /><span class="small">本地路径：<code>tactile_github/tacto</code></span></td>
+              <td><code>tacto/sensor.py</code><br /><code>tacto/renderer.py</code><br /><code>tacto/config_digit.yml</code></td>
+              <td>仿真器如何定义 camera、gel、lights、object mesh，以及为什么 README 强调“不完全物理准确”。</td>
+              <td>适合回答“仿真数据有什么用，局限在哪”。</td>
+            </tr>
+            <tr>
+              <td><strong>normalflow</strong><br /><span class="small">本地路径：<code>tactile_github/normalflow</code></span></td>
+              <td><code>normalflow/registration.py</code></td>
+              <td>如何用 normal、height、laplacian 和 Gauss-Newton 做 6DoF tactile pose tracking。</td>
+              <td>适合回答“接触中的位姿估计和校正”。</td>
+            </tr>
+            <tr>
+              <td><strong>sparsh</strong><br /><span class="small">本地路径：<code>tactile_github/sparsh</code></span></td>
+              <td><code>README.md</code><br /><code>demo_forcefield.py</code><br /><code>tactile_ssl/model/vision_transformer.py</code></td>
+              <td>触觉基础模型怎么做预训练、哪些下游任务最典型、实时 demo 怎样接 DIGIT / GelSight Mini。</td>
+              <td>适合回答“触觉数据如何走向 foundation model”。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="mono-box">
+          <strong>建议的阅读顺序</strong><br /><br />
+          1. 先读 ViTai SDK，明确公司已经把哪些状态做出来了。<br />
+          2. 再读 gsrobotics，知道这些状态在公开世界里大致怎么生成。<br />
+          3. 接着读 digit-interface，理解更底层设备接口长什么样。<br />
+          4. 然后看 TACTO，补上仿真视角。<br />
+          5. 最后读 NormalFlow 和 Sparsh，补 task-level 与 foundation model 视角。
+        </div>
+      </section>
+
+      <section id="interview-bank" class="card" data-search="高频 技术题 面试 问题 回答 tactile vision force slip tracking">
+        <div class="section-title">
+          <h3>高频技术题</h3>
+          <span>Questions</span>
+        </div>
+
+        <details open>
+          <summary>Q1. 为什么视触觉对灵巧操控这么重要，纯视觉不够吗？</summary>
+          <div class="details-body">
+            <p>
+              纯视觉在接触前很强，但在接触后会遭遇遮挡、分辨率不够和力学状态不可见的问题。视触觉刚好补的是“接触发生以后”的信息密度：
+              局部表面几何、接触区域、剪切位移、滑移趋势、材料差异都能在接触面内被高分辨率观测。
+            </p>
+            <div class="tagbar">
+              <span class="tag">接触后闭环</span>
+              <span class="tag">遮挡补偿</span>
+              <span class="tag">剪切与滑移</span>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q2. 视触觉传感器和六维力传感器有什么本质区别？</summary>
+          <div class="details-body">
+            <p>
+              六维力传感器通常给你一个整体 wrench；视触觉给的是 <strong>空间分布化的接触形变</strong>，它可以进一步推断局部几何、剪切场、接触边界和材料信息。
+              两者不是替代关系。六维力更偏整体外力，视触觉更偏局部接触状态。
+            </p>
+            <div class="alert danger">
+              <strong>不要这样答</strong><br />
+              “视触觉就是更贵的力传感器。” 这会直接暴露你没有理解两者的感知维度差别。
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q3. GelSight / DIGIT / 纬钛 SDK 的区别怎么讲？</summary>
+          <div class="details-body">
+            <p>
+              一个容易拿分的讲法是分层次：
+            </p>
+            <ul>
+              <li><strong>DIGIT</strong>：更偏设备接口层，强调低成本、小型化、便于接入。</li>
+              <li><strong>GelSight Mini</strong>：公开代码比较适合学习图像到深度和 marker tracking 的完整算法链。</li>
+              <li><strong>纬钛 GF225 SDK</strong>：更偏产品化状态层，已经把深度、vector、slip、6D force 这些下游可用量统一做成接口。</li>
+            </ul>
+            <p>
+              这样答，会显得你既懂研究路线，也懂产品接口层级。
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q4. 背景校准为什么这么关键？</summary>
+          <div class="details-body">
+            <p>
+              视触觉大量状态是相对于 no-contact reference 定义的。背景不稳会直接带来差分漂移、零深度偏移、marker 错配和 slip 误判。很多人把问题归到模型，其实根源在 calibration。
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q5. 你怎么理解 slip detection？</summary>
+          <div class="details-body">
+            <p>
+              滑移不是简单看物体有没有动，而是看接触面内的切向位移和接触边界是否出现不一致演化。实用系统一般会综合：
+            </p>
+            <ul>
+              <li>marker offset 或光流的突增</li>
+              <li>接触区域的撕裂式变化</li>
+              <li>法向接触还在，但切向位移超过稳定抓取阈值</li>
+              <li>时间连续性和 hysteresis 设计，避免抖动误报</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q6. 6D 力估计为什么难？</summary>
+          <div class="details-body">
+            <p>
+              难点有四个：弹性体是非线性的、接触是分布式的、同一法向力在不同接触几何上形变模式不同、长期使用后硬件会漂。
+              所以真正可用的系统通常离不开 <strong>标定数据、结构先验和持续校正</strong>。
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q7. 为什么 NormalFlow 这种几何方法有价值，而不直接 end-to-end？</summary>
+          <div class="details-body">
+            <p>
+              因为接触中的位姿跟踪天然带有几何结构。把 normal、height、curvature 显式建模，往往更稳、更可解释，也更容易做失败检测。end-to-end 在数据够多时很强，但接触 tracking 这种任务里，结构先验非常有价值。
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q8. 触觉仿真为什么必要，但又不能替代真机？</summary>
+          <div class="details-body">
+            <p>
+              必要，因为真实采数据贵、慢、场景覆盖不足；不能替代真机，因为真实弹性体、光照、磨损、摩擦和噪声都很难被完整模拟。
+              所以正确姿势是：仿真做接口验证、数据扩充、策略预热，真实世界做标定、收敛和最终验证。
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q9. 触觉基础模型到底值不值得做？</summary>
+          <div class="details-body">
+            <p>
+              值得，但要分清楚它解决的问题。基础模型主要解决 <strong>表示共享、数据效率和跨任务迁移</strong>，不是替代标定，也不是自动解决所有操控闭环问题。
+              像 Sparsh 这种自监督路线，最重要的启发是“触觉也可以先学通用表示，再接轻量任务头”。
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q10. 如果面试官问“Agent 在这里有什么用”，你怎么答？</summary>
+          <div class="details-body">
+            <p>
+              先把层次分开。高速接触反馈和稳定抓取，一定是局部控制与感知闭环先完成；Agent 更适合做任务层调度、策略切换、异常恢复和多技能编排。不能把 Agent 说成替代 tactile feedback，这样会显得你不懂机器人实时闭环。
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q11. 你会怎么评价一个视触觉方案是否“能落地”？</summary>
+          <div class="details-body">
+            <ul>
+              <li>分辨率、帧率、延迟</li>
+              <li>背景稳定性和标定重现性</li>
+              <li>弹性体寿命、维护成本、温漂和磨损</li>
+              <li>输出是否是控制可用状态，而不只是漂亮图像</li>
+              <li>是否有 ROS2 / SDK / 仿真 / 量产装配支持</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>Q12. 如果面试官问你“为什么你适合纬钛”，最好怎么收束？</summary>
+          <div class="details-body">
+            <p>
+              因为我的经历不是停留在单点算法上，而是做过真实系统里的感知、执行和闭环集成。纬钛的技术路线需要的正是把触觉和视觉状态变成真实操作能力的人，这和我的项目能力是高度匹配的。
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <section id="interview-20" class="card" data-search="纬钛 技术面 20 问 20 答 GF225 GelSight DIGIT 标定 滑移 闭环 SDK">
+        <div class="section-title">
+          <h3>纬钛技术面 20 问 20 答</h3>
+          <span>Quick Recall</span>
+        </div>
+
+        <p>
+          上一节偏“展开讲”，这一节偏“速答卡”。建议顺序是：先把上一节的 12 个高频题答顺，再用这里的 20 题做压缩复述。
+          面试现场如果时间短，优先把答案说成“结论一句话 + 证据两句话”。
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>题目</th>
+              <th>一句话核心答案</th>
+              <th>展开时最值得补的点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Q1</strong><br />视触觉补的到底是什么缺口？</td>
+              <td>补的是接触发生后的局部状态可观测性。</td>
+              <td>接触后视觉会遮挡，局部几何、切向位移、滑移趋势、接触边界和材料线索都更适合从触觉侧进入闭环。</td>
+            </tr>
+            <tr>
+              <td><strong>Q2</strong><br />为什么纬钛这条路线有价值？</td>
+              <td>它不是只做“看得见触觉”，而是在把触觉状态产品化。</td>
+              <td>官网和 SDK 已经把传感器、夹爪、灵巧手指尖、数采系统和软件接口串成一条线，这比单点论文能力更接近真实落地。</td>
+            </tr>
+            <tr>
+              <td><strong>Q3</strong><br />GF225 的卖点怎么讲最稳？</td>
+              <td>高分辨率、多维力、柔性物体可操作、抗环境干扰。</td>
+              <td>再补公开参数：25 mm × 25 mm、240 × 240 标准版信息点、约 100 微米标准版空间分辨率、30 N、30 Hz 到 60 Hz、USB 2.0、Linux SDK。</td>
+            </tr>
+            <tr>
+              <td><strong>Q4</strong><br />“10 微米级”和“100 微米”矛盾吗？</td>
+              <td>不直接混说，按公开口径区分路线卖点和标准版参数。</td>
+              <td>更稳的表达是：公司路线强调更高分辨能力，GF225 标准版公开参数是约 100 微米；不要把两个口径并成一句营销话。</td>
+            </tr>
+            <tr>
+              <td><strong>Q5</strong><br />为什么切向力和滑移特别重要？</td>
+              <td>因为真正抓不稳，通常先坏在切向接触状态而不是法向接触是否存在。</td>
+              <td>抓得住不等于拿得稳。插拔、捋线、捏软物体、整理衣物，本质上都依赖切向位移、摩擦边界和早期滑移检测。</td>
+            </tr>
+            <tr>
+              <td><strong>Q6</strong><br />一个触觉输出什么时候才算“可用”？</td>
+              <td>不是图像漂亮，而是能稳定进入控制和决策。</td>
+              <td>要看标定重现性、时序延迟、温漂、磨损、失效检测、接口一致性，以及输出到底是 raw image 还是深度 / force / slip 这类控制量。</td>
+            </tr>
+            <tr>
+              <td><strong>Q7</strong><br />背景标定为什么是硬问题？</td>
+              <td>因为很多状态都是相对 no-contact reference 定义的。</td>
+              <td>背景一漂，差分、深度、marker 位移和 slip 都会跟着漂；很多系统看起来像模型问题，本质上是 calibration 先没站稳。</td>
+            </tr>
+            <tr>
+              <td><strong>Q8</strong><br />marker 和 markerless 怎么取舍？</td>
+              <td>marker 更利于位移场和剪切估计，markerless 更简洁但更依赖光度/几何重建。</td>
+              <td>真正落地要看任务：如果核心是 slip、shear、局部位姿，marker 往往更直观；如果更看重维护和成像简洁度，可能倾向 markerless。</td>
+            </tr>
+            <tr>
+              <td><strong>Q9</strong><br />为什么 6D force 估计难？</td>
+              <td>因为接触是分布式的，弹性体又是非线性的。</td>
+              <td>同样的力在不同接触几何、不同接触位置、不同磨损状态下都会投影成不一样的形变，所以必须依赖标定、先验和持续校正。</td>
+            </tr>
+            <tr>
+              <td><strong>Q10</strong><br />怎么把触觉接入闭环？</td>
+              <td>先用视觉做粗到位，再用触觉做接触后的局部修正。</td>
+              <td>抓取中最常见的是：视觉给抓取候选，触觉判断接触是否建立、力是否过大、是否滑移、是否需要微调姿态和抓力。</td>
+            </tr>
+            <tr>
+              <td><strong>Q11</strong><br />仿真在纬钛这类公司里有什么价值？</td>
+              <td>仿真适合接口验证、策略预热和数据扩充，但不能替代实机闭环。</td>
+              <td>TACTO 这类工具更适合补“流程”和“覆盖”，真实弹性体、磨损、光照、摩擦和传感器漂移仍然要在真机上收敛。</td>
+            </tr>
+            <tr>
+              <td><strong>Q12</strong><br />触觉基础模型值不值得做？</td>
+              <td>值得，但它解决的是表示共享和迁移，不是替代标定。</td>
+              <td>像 Sparsh 的启发是先学通用表征，再接任务头；但落到抓取与操作时，数据同步、传感器一致性和控制闭环仍然是硬约束。</td>
+            </tr>
+            <tr>
+              <td><strong>Q13</strong><br />GF225 / GelSight / DIGIT 一句话区别？</td>
+              <td>GF225 更偏产品化状态接口，GelSight 更像算法链教材，DIGIT 更偏设备接入层。</td>
+              <td>这是很稳的一句对比，能同时体现你知道设备层、算法层、产品层三种不同角色。</td>
+            </tr>
+            <tr>
+              <td><strong>Q14</strong><br />你没有直接做过商业灵巧手，为什么还适合？</td>
+              <td>因为我做过的是更底层也更可迁移的能力。</td>
+              <td>重点讲多模态感知、接触建模、系统闭环、标定与实验设计，这些能力比“只会某一款灵巧手”更能迁移到纬钛当前路线。</td>
+            </tr>
+            <tr>
+              <td><strong>Q15</strong><br />你的磁触觉项目和纬钛有什么关系？</td>
+              <td>路线不同，但核心问题高度相通。</td>
+              <td>都在解决接触感知、材料与封装、传感器漂移、标定建模、力估计、系统集成这些问题；我能把自己的磁触觉经验迁移到视触觉产品化思维里。</td>
+            </tr>
+            <tr>
+              <td><strong>Q16</strong><br />面试里该报哪些指标？</td>
+              <td>报“任务有意义”的指标，不只报分类准确率。</td>
+              <td>比如分辨率、灵敏度、R²、MAE、RMSE、循环稳定性、定位误差、抓取成功率、滑移提前量、系统延迟，这些都比单个准确率更说明问题。</td>
+            </tr>
+            <tr>
+              <td><strong>Q17</strong><br />标定数据集该怎么设计？</td>
+              <td>先把变量拆开，再保证同步和覆盖。</td>
+              <td>至少要覆盖位置、深度/力级别、接触方向、速度、材料、重复次数，并且设计出能对齐 ground truth 的同步机制和异常值清洗流程。</td>
+            </tr>
+            <tr>
+              <td><strong>Q18</strong><br />传感器漂移和磨损怎么面对？</td>
+              <td>不要回避，直接把它当成系统设计的一部分。</td>
+              <td>可讲背景重标定、偏置校正、温漂补偿、弹性体可替换设计、周期维护和线上异常监测，而不是假装模型一次训练永久有效。</td>
+            </tr>
+            <tr>
+              <td><strong>Q19</strong><br />如果 SDK 输出和 raw image 直觉不一致怎么办？</td>
+              <td>优先排查标定、曝光、背景、时序和坐标系，而不是先怀疑模型。</td>
+              <td>很多“算法错了”其实是 no-contact frame 不一致、灯光漂、坐标轴定义没对齐、topic 时间戳不同步或者弹性体局部磨损造成的。</td>
+            </tr>
+            <tr>
+              <td><strong>Q20</strong><br />如果入职，你最先想做什么？</td>
+              <td>先把状态链路摸透，再找能提升闭环价值的切入点。</td>
+              <td>第一阶段先吃透 SDK 输出、标定方式、ROS2 topic、典型任务；第二阶段围绕 slip、力估计、接触稳定性或数据采集链做最有杠杆的优化。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert good">
+          <strong>这 20 题的使用方法</strong><br />
+          每题都先答结论，再补“为什么”和“我做过什么”。纬钛这类技术面里，最怕的是一上来堆概念，不讲状态怎么来、怎么被用、为什么可信。
+        </div>
+      </section>
+
+      <section id="intro-3min" class="card" data-search="3 分钟 自我介绍 磁触觉 软体夹爪 水果 机器人 感知 控制 Agent">
+        <div class="section-title">
+          <h3>结合你简历的 3 分钟技术面自我介绍</h3>
+          <span>Pitch</span>
+        </div>
+
+        <div class="alert good">
+          <strong>可直接背诵版</strong><br />
+          李老师您好，我叫韩超越，现在是浙江大学农业机械化工程硕士，核心方向一直是机器人感知与控制，尤其关注触觉、视觉和操作闭环怎么真正结合起来。<br /><br />
+          我硕士阶段最核心的一条主线，是围绕水果原位感知与自动分拣做完整系统。我不是只做单点算法，而是从末端执行器、传感器、数据采集、建模，到视觉定位、机械臂控制和整机联调都做过。这里面我比较有代表性的工作，是做了磁触觉传感器增强的气动软体夹爪系统。我自己参与了磁弹性体制备、磁化、Hall 阵列采集、电路板与上位机联调、标定实验设计，以及力和位置估计算法。比如在标定环节，我做过位置网格标定、不同深度下的力标定、长周期循环稳定性测试，也做了同步、漂移补偿和特征建模，最后把传感状态真正接进了分拣系统里。<br /><br />
+          除了这条触觉主线，我也做过具身智能机械臂全栈实践，包括视觉识别、机械臂控制、语音交互和行为克隆，也做过基于 FastAPI、LangChain、Redis 的 LLM Agent 和工具调度系统。所以我的特点不是只会某一个模型，而是更擅长把感知、执行和软件系统真正串起来。<br /><br />
+          我对纬钛感兴趣，主要是因为公司做的不是孤立的传感器研究，而是在把高分辨率触觉做成可落地的产品和操控能力。这和我的经历很契合。我过去做磁触觉，虽然技术路线和视触觉不一样，但在材料、封装、标定、漂移、力估计、接触建模和系统闭环上，其实面对的是同一类核心问题。所以如果有机会加入，我希望继续把自己的传感器到任务闭环能力，迁移到纬钛的视触觉和灵巧操控方向上。
+        </div>
+
+        <div class="dual">
+          <div class="metric">
+            <strong>这版自我介绍的主线</strong>
+            <p>机器人感知与控制 → 磁触觉项目是核心证据 → 完整系统集成 → 具身机械臂与 Agent 是辅助加分项 → 落到“我适合把触觉状态接入操控闭环”。</p>
+          </div>
+          <div class="metric">
+            <strong>你要主动打出的关键词</strong>
+            <p>接触感知、标定、漂移补偿、力估计、位置估计、系统闭环、多模态感知、真实机器人集成、非结构化对象、可落地。</p>
+          </div>
+        </div>
+
+        <div class="quote">
+          <strong>90 秒压缩版收束句</strong><br />
+          我最想强调的是，我做过的不只是“一个触觉模型”，而是从传感器到执行闭环的一整条链路。纬钛需要的正是把触觉状态真正转成操控能力的人，这也是我最有信心的地方。
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>段落</th>
+              <th>你在讲什么</th>
+              <th>为什么对纬钛有效</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>第一段</td>
+              <td>先立住“机器人感知与控制”身份，不要先讲泛化的大模型兴趣。</td>
+              <td>纬钛的技术面本质上更关心你是否理解接触、操控与产品化，而不是你会不会讲行业热点。</td>
+            </tr>
+            <tr>
+              <td>第二段</td>
+              <td>把磁触觉项目讲成你的王牌项目，尤其讲你做了硬件、软件、算法和实验链路。</td>
+              <td>这能快速区分你和只做视觉算法、只做控制、或只会调包的人。</td>
+            </tr>
+            <tr>
+              <td>第三段</td>
+              <td>把具身机械臂和 Agent 放在第二顺位，当作“我能接系统”的证据。</td>
+              <td>这样不会偏离纬钛主线，同时保留你跨系统的工程能力亮点。</td>
+            </tr>
+            <tr>
+              <td>第四段</td>
+              <td>明确说出“路线不同，但问题相通，可迁移”。</td>
+              <td>这会把磁触觉和视触觉之间可能的路线差异，转化成你的优势而不是短板。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="project-scripts" class="card" data-search="项目背稿 90秒 3分钟 磁触觉 90397 树莓派 ROS 机械臂 Agent SLAM">
+        <div class="section-title">
+          <h3>逐项目背稿</h3>
+          <span>Scripts</span>
+        </div>
+
+        <div class="alert good">
+          <strong>这节怎么用</strong><br />
+          如果面试官让你“介绍项目”，你不要临场组织语言，直接从这里选一个版本背。每个项目我都按 <strong>项目目标 → 我的工作 → 技术路线 → 难点 → 结果 → 价值</strong> 的顺序写了，可以直接复述。
+        </div>
+
+        <details open>
+          <summary>项目 1：视觉-触觉融合的水果原位感知与自动分拣机器人系统</summary>
+          <div class="details-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>维度</th>
+                  <th>你必须讲出的事实</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>项目目标</strong></td>
+                  <td>面向水果这种非规则、易损、个体差异大的对象，做原位感知、抓取与自动分拣。</td>
+                </tr>
+                <tr>
+                  <td><strong>系统组成</strong></td>
+                  <td>自研气动软体夹爪 + 自研磁触觉传感器 + RGB-D 视觉定位 + UR5 + PLC + ESP32 + 分拣执行系统。</td>
+                </tr>
+                <tr>
+                  <td><strong>你的工作</strong></td>
+                  <td>软体末端执行器设计、磁触觉信号采集与建模、视觉检测与三维定位、手眼标定、抓取控制策略、整机系统集成。</td>
+                </tr>
+                <tr>
+                  <td><strong>关键算法</strong></td>
+                  <td>构建多通道触觉时序数据集，设计 <code>CNN-BiLSTM-Attention</code> 模型做水果分类、硬度预测与成熟度分级。</td>
+                </tr>
+                <tr>
+                  <td><strong>系统指标</strong></td>
+                  <td>水果分类准确率 <code>99.26%</code>，猕猴桃成熟度分级准确率 <code>96.88%</code>，整机分拣成功率 <code>97.77%</code>。</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="alert good">
+              <strong>90 秒直接背</strong><br />
+              我最核心的项目是视觉-触觉融合的水果原位感知与自动分拣机器人系统。这个项目要解决的问题是，水果对象非规则、软硬和成熟度差异大，而且容易被夹伤，所以单纯靠视觉和固定抓取参数很难稳定完成分拣。<br /><br />
+              在这个项目里，我做的不是单一算法，而是完整系统。我参与了自研气动软体夹爪、自研磁触觉传感器、RGB-D 视觉定位、UR5 机械臂控制、PLC 和 ESP32 联动的整机系统。具体来说，我做了软体末端执行器设计、磁触觉信号采集与建模、视觉检测与三维定位、手眼标定、抓取控制策略和整机集成。<br /><br />
+              其中一个关键点是，我们把触觉真正接进了抓取闭环。前端用 RGB-D 做目标定位和抓取位姿，接触以后通过磁触觉感知接触状态和力变化，再结合时序模型做水果分类、硬度预测和成熟度分级。最后我构建了多通道触觉时序数据集，并设计了 CNN-BiLSTM-Attention 模型。整体系统实现了水果分类准确率 99.26%，猕猴桃成熟度分级准确率 96.88%，整机分拣成功率 97.77%。<br /><br />
+              这个项目对我最大的价值是，我不只是做了一个触觉传感器，而是把传感器、视觉、控制和执行闭环真正做成了一个可运行的机器人系统。
+            </div>
+
+            <div class="alert">
+              <strong>展开版直接背</strong><br />
+              这个项目的背景是水果分拣场景里，目标对象形状不规则、接触条件复杂，而且不同成熟度和硬度会直接影响抓取策略。如果只用视觉，能解决抓取前的定位问题，但解决不了接触后“夹得够不够、会不会滑、会不会夹伤”这类问题，所以我所在的这条路线是把视觉和触觉结合起来做闭环。<br /><br />
+              在硬件上，我们做了一个自研气动软体夹爪。这个夹爪的工作压力范围大约是 0 到 0.325 MPa，最大输出力大约 13.21 N，最大弯曲角大约 29.5 度。选择软体夹爪，是因为它对水果这类易损对象更友好，同时有一定包覆性。<br /><br />
+              在触觉侧，我们做了磁触觉传感器。我主要参与了磁触觉信号采集、建模和标定。传感器的思路是用磁弹性体受力后引起局部磁场变化，再通过 Hall 阵列采集三轴磁场信号，最后去做位置和力的估计。<br /><br />
+              在视觉和控制侧，我们用 RGB-D 相机做目标检测和三维定位，再通过手眼标定把目标位姿变换到 UR5 机械臂坐标系下，最后由机械臂完成抓取、搬运和分拣。我参与了视觉三维定位、手眼标定和抓取控制策略的设计。<br /><br />
+              在算法侧，我构建了多通道触觉时序数据集，并设计了 CNN-BiLSTM-Attention 模型。这里 CNN 主要负责提取局部时序和通道组合特征，BiLSTM 负责建模抓取过程中的时序依赖，Attention 负责强调抓取周期里最关键的时间片段，比如接触建立、稳定握持和释放前后的变化。<br /><br />
+              最终这个系统实现了水果分类准确率 99.26%，猕猴桃成熟度分级准确率 96.88%，整机分拣成功率 97.77%。所以这个项目最能代表我的点是：我不仅会做感知算法，还能把传感器、视觉、机械臂和整机闭环连起来做成真实系统。
+            </div>
+
+            <div class="quote">
+              <strong>如果面试官问“为什么一定要加触觉”</strong><br />
+              因为视觉解决的是接触前的定位问题，触觉解决的是接触后的闭环问题。水果这种对象真正的难点不是“看见它”，而是“碰到它以后怎么稳定、不过度、不过伤地抓住它”。
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>项目 2：磁触觉传感器设计、标定与力/位置估计</summary>
+          <div class="details-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>维度</th>
+                  <th>你必须讲出的事实</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>传感器结构</strong></td>
+                  <td>磁弹性体 + 约束层 + 传感 PCB 的三层结构，论文主版本采用 <code>1 × 4 MLX90393</code> Hall 阵列配 ESP32 采集。</td>
+                </tr>
+                <tr>
+                  <td><strong>材料路线</strong></td>
+                  <td>比较过 <code>12.54 wt%</code>、<code>37.62 wt%</code>、<code>62.70 wt%</code> 三种磁粉含量，最终选择 <code>37.62 wt%</code> 作为性能最优折中。</td>
+                </tr>
+                <tr>
+                  <td><strong>核心实验</strong></td>
+                  <td>准静态力学测试、9000 次循环稳定性测试、15 点位置标定、15 点 × 3 深度力标定。</td>
+                </tr>
+                <tr>
+                  <td><strong>关键结果</strong></td>
+                  <td>主要通道 <code>R² &gt; 0.97</code>，力分辨率优于 <code>0.021 N</code>，9000 次循环 <code>CV &lt; 2%</code>，k-NN 位置估计准确率 <code>99.77%</code>，随机森林力估计 <code>R² = 0.957</code>。</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="alert good">
+              <strong>90 秒直接背</strong><br />
+              我在这个方向上最有代表性的工作，是做磁触觉传感器的设计、标定和力/位置估计。这个传感器的基本思路是，用磁弹性体受力变形后引起局部磁场变化，再通过 Hall 阵列采集三轴磁场，最后做位置和力的估计。<br /><br />
+              在结构上，我做的是磁弹性体、约束层和 PCB 的三层结构，主版本使用 1×4 的 MLX90393 阵列加 ESP32 采集。材料上我比较了 12.54 wt%、37.62 wt% 和 62.70 wt% 三种磁粉含量，最后选 37.62 wt%，因为磁粉含量不是越高越好，它需要在磁响应幅值和材料可形变性之间找折中。<br /><br />
+              在实验设计上，我做了准静态压缩测试来测灵敏度、线性度和分辨率，做了 9000 次循环稳定性测试，还做了 15 个点的位置标定和 15 个点、3 个压入深度的力标定。位置估计最后用 k-NN 做到了 99.77% 的准确率，平均误差约 0.04 mm；力估计最后用随机森林做到了 R² 0.957、MAE 0.322 N、RMSE 0.832 N。<br /><br />
+              这个项目最能体现我的地方是，我不是只训练了一个模型，而是把材料、结构、采集、标定、算法和指标设计完整做了一遍。
+            </div>
+
+            <div class="alert">
+              <strong>展开版直接背</strong><br />
+              这个项目我想解决的是，如何在软体抓取场景里，用一个结构相对简单、成本可控、又具有一定空间分布感知能力的传感器去感知接触位置和力。我的路线选择的是磁触觉，而不是光学或者整体力传感。<br /><br />
+              在结构设计上，我采用了磁弹性体、约束层和 PCB 的三层结构。磁弹性体受力变形后，会引起永磁颗粒和 Hall 芯片之间相对位置变化，从而导致三轴磁场变化。我用的是 1×4 的 MLX90393 Hall 阵列，配 ESP32 做采集。<br /><br />
+              在材料上，我不是直接固定一种配方，而是先比较了三种磁粉含量：12.54 wt%、37.62 wt% 和 62.70 wt%。这个过程我学到一个很关键的系统结论，就是磁粉含量不是越高越好。磁粉高的时候，磁响应幅值会变大，但材料会变硬，导致形变下降、重复性变差，最后不一定带来更好的力分辨率。最后我选了 37.62 wt%，因为它在灵敏度、线性度、顺应性和一致性之间最平衡。<br /><br />
+              在指标设计上，我做了准静态加载实验，测灵敏度、线性度和满量程输出；做了 9000 次循环稳定性测试，计算循环峰值的变异系数 CV；做了 15 点位置标定和 15 点 3 深度力标定。位置估计里我比较过 LDA、欧氏最近邻和 k-NN，最后 k-NN 最好，准确率 99.77%，平均误差约 0.04 mm。力估计里我比较了线性回归、三阶多项式 Ridge 和随机森林，最后随机森林最好，R² 0.957、MAE 0.322 N、RMSE 0.832 N。<br /><br />
+              所以这个项目对我来说不是单一传感器原型，而是一次完整的“材料-结构-采集-标定-建模-验证”闭环训练。
+            </div>
+
+            <div class="quote">
+              <strong>如果面试官问“你怎么定义分辨率”</strong><br />
+              我是按工程上常见的思路做的，把静态噪声地板和灵敏度结合起来估算最小可检测力变化，再用小力范围实验做验证。也就是说，分辨率不是拍脑袋报一个数，而是和噪声、斜率直接相关。
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>项目 3：承金师兄 main-Check 树莓派 + ROS 复现项目</summary>
+          <div class="details-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>维度</th>
+                  <th>你必须讲出的事实</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>项目角色</strong></td>
+                  <td>这是你更早期的系统化起点，重点是复现并吃透树莓派边缘采集和本地 ROS 处理的完整链路。</td>
+                </tr>
+                <tr>
+                  <td><strong>树莓派端</strong></td>
+                  <td><code>sensor_reading</code> / <code>gripper_reading</code> 节点通过 SMBus 访问 MLX90393；<code>automatic_motor_control</code> 用 GPIO 驱动步进电机。</td>
+                </tr>
+                <tr>
+                  <td><strong>本地端</strong></td>
+                  <td><code>data_processing</code> 做滤波和零偏补偿，<code>signal_monitoring</code> 做接触检测，<code>ml_prediction</code> 做位置/力预测，<code>data_recording</code> 和 <code>qt_interface</code> 做记录和界面。</td>
+                </tr>
+                <tr>
+                  <td><strong>关键参数</strong></td>
+                  <td>采样发布率约 <code>100 Hz</code>，树莓派侧常用 I2C 地址 <code>0x0D / 0x0F</code> 或 <code>0x0C / 0x0E</code>，电机控制引脚为 BCM <code>17 / 18 / 27 / 22</code>。</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="alert good">
+              <strong>90 秒直接背</strong><br />
+              我在磁触觉方向比较早期的一段经历，是基于承金师兄的 main-Check 版本，完整复现树莓派加 ROS 的磁触觉系统。这个项目对我最大的意义，不是某个模型有多复杂，而是让我第一次真正把“传感器采集、ROS 节点通信、数据处理和执行器联动”完整串起来。<br /><br />
+              具体来说，树莓派端通过 SMBus 读取 MLX90393 传感器，节点里会先写寄存器做初始化，再触发单次测量，读回 7 字节数据并解析成三轴磁场，然后通过 ROS topic 发布成 Float32MultiArray。另一个节点在树莓派上通过 GPIO 驱动步进电机，控制夹爪闭合、停机和回零。<br /><br />
+              本地 ROS 端负责数据处理和系统逻辑。data_processing 节点会先测输入速率，再做滤波、零偏补偿和稳定化，发布 processed_sensor_data；signal_monitoring 节点对处理后信号做滑动窗口变化检测，判断是否接触；ml_prediction 节点再做位置和力预测；data_recording 和 qt_interface 负责记录和界面。<br /><br />
+              这段经历让我真正理解了，传感器不是“读出来就结束”，而是要进入一个模块化的软件系统，变成可用的状态、事件和控制信号。这也是我后面能做 90397 板子和完整上位机的基础。
+            </div>
+
+            <div class="alert">
+              <strong>展开版直接背</strong><br />
+              这个项目我当时是基于师兄的版本去做完整复现和理解。它的整体架构其实很清晰：树莓派作为边缘采集和执行端，本地 PC 作为 ROS Master 和数据处理端。<br /><br />
+              在树莓派端，sensor_reading 和 gripper_reading 两个节点通过 <code>smbus.SMBus(1)</code> 去访问 MLX90393。代码里我看得很仔细：它先写寄存器 0x00 和 0x02 做配置，再用 0x3E 触发单次测量，用 0x4E 读取 7 字节数据，并解析成 XYZ 三轴磁场读数，然后以 Float32MultiArray 发布到 <code>sensor_data_S1</code>、<code>sensor_data_S2</code> 这类 topic。采样发布率大概是 100 Hz。<br /><br />
+              树莓派端还有 automatic_motor_control 节点，通过 BCM 17、18、27、22 去驱动四相步进电机。这个节点会根据 <code>sensors_stabilized</code>、<code>contact_trigger</code>、<code>release_finish</code> 等 ROS topic 去控制闭合、停机和回零，并把 <code>motor_pos_reading</code>、<code>motor_stop</code>、<code>motor_zero</code> 回传。<br /><br />
+              在本地端，data_processing 节点会先测输入数据速率，再按代码里的 Chebyshev I 低通滤波去做实时滤波和零偏补偿，最后发布 <code>processed_sensor_data_S1/S2</code>。signal_monitoring 节点再对处理后的信号做滑动窗口变化检测，并且根据模式切换不同阈值，最终发布接触触发信号。ml_prediction 节点会继续对处理后信号做位置分类和力回归，data_recording 节点负责把数据带时间戳记录下来并做插值对齐，qt_interface 则提供人机交互。<br /><br />
+              这段经历虽然不是我原创搭建的第一版系统，但它让我第一次非常系统地理解了机器人软件架构，也让我后面在自己做 ESP32、STM32 和 90397 采集板时，知道数据链应该怎么组织。
+            </div>
+
+            <div class="quote">
+              <strong>如果面试官问“你在这个项目里到底做了什么”</strong><br />
+              我可以很明确地说，我重点做的是节点通信、数据传输与解析逻辑的复现和吃透。我的收获不是“会运行一个 demo”，而是清楚知道每个 topic 的输入输出、触发关系和系统职责。
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>项目 4：MLX90397 + STM32F042 多传感器采集板与上位机</summary>
+          <div class="details-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>维度</th>
+                  <th>你必须讲出的事实</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>目标</strong></td>
+                  <td>在 MLX90393 原型基础上，进一步提升采样密度、通信组织和系统可用性。</td>
+                </tr>
+                <tr>
+                  <td><strong>硬件</strong></td>
+                  <td><code>STM32F042</code> 主控，<code>6 × MLX90397</code>，共享 SCL、多路 SDA 的总线组织方案。</td>
+                </tr>
+                <tr>
+                  <td><strong>采样参数</strong></td>
+                  <td><code>XY_25mT_Z_25mT</code> 量程，<code>200 Hz</code> 连续模式，<code>115200</code> UART + DMA。</td>
+                </tr>
+                <tr>
+                  <td><strong>协议</strong></td>
+                  <td>帧头 <code>0xAA</code>，帧尾 <code>0x55</code>，总包长 <code>38 bytes</code>，中间为 6 个传感器的 XYZ 数据。</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="alert good">
+              <strong>90 秒直接背</strong><br />
+              在前面的磁触觉和树莓派系统基础上，我后面又做了一个更进一步的版本，就是 MLX90397 加 STM32F042 的多传感器采集板和上位机。这个项目的核心目的，是从“能采到数据”走向“更高密度、更高稳定性和更完整的工程链”。<br /><br />
+              在硬件上，我用 STM32F042 做主控，挂了 6 颗 MLX90397。一个关键难点是这些芯片地址相同，所以我采用了共享 SCL、多路 SDA 的总线组织方式，再结合模拟 I2C 去完成多芯片采样。传感器配置为 XY_25mT_Z_25mT 量程、200 Hz 连续模式，数据通过 115200 的 UART DMA 往上位机发。<br /><br />
+              在协议上，我设计了带帧头和帧尾的数据帧，帧头是 0xAA，帧尾是 0x55，总长度 38 字节，中间是 6 个传感器的 XYZ 数据。<br /><br />
+              上位机这边我做了 5 秒静态校准、count 到 mT 的换算、滤波、去偏、空间顺序重映射、CSV 记录和实时可视化。比如由于固件读数顺序和物理排列不一致，我专门做了 <code>[0, 4, 1, 5, 3, 2]</code> 的空间重映射。这个项目最能说明的是，我已经从复现走到了真正自己搭板、写固件、写上位机的阶段。
+            </div>
+
+            <div class="alert">
+              <strong>展开版直接背</strong><br />
+              我在做完早期的树莓派和 MLX90393 原型以后，感觉系统在传感密度、通信组织和可维护性上还有提升空间，所以我后面做了一个 MLX90397 和 STM32F042 的采集板。<br /><br />
+              这个项目最大的工程难点，是多颗 MLX90397 的地址冲突问题。因为它们的地址相同，不能简单地直接并联在同一条标准 I2C 总线上。所以我采用了一个比较适合这类场景的组织方法：共享 SCL，但拆分多路 SDA，再配合模拟 I2C 去完成每颗芯片的数据读写。<br /><br />
+              固件里我把传感器配置到 XY_25mT_Z_25mT 量程和 200 Hz 连续模式，然后通过 UART DMA 把 6 颗传感器的 XYZ 数据打包发送。协议上我定义了帧头 0xAA、帧尾 0x55，总长 38 字节，便于上位机做同步和异常检测。<br /><br />
+              上位机部分我做了 5 秒静态偏置校准，把原始计数换算到 mT，并加入滤波、去偏、空间顺序重映射、CSV 存储和实时曲线显示。这里有个很具体的细节，就是 MCU 输出顺序和板上真实空间顺序不一致，所以我写了一个空间映射数组 [0,4,1,5,3,2] 去恢复真实排列。<br /><br />
+              对我来说，这个项目最重要的不是“多了几个传感器”，而是说明我已经具备从板级硬件、固件到上位机完整打通链路的能力。
+            </div>
+
+            <div class="quote">
+              <strong>如果面试官问“90397 板子最难的是哪里”</strong><br />
+              我会说最难的不是单纯把数据读出来，而是同地址多芯片的总线组织、实时协议、传感器物理顺序和数据顺序不一致，以及上位机如何把这些数据真正变成可用状态。
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>项目 5：具身智能机械臂全栈开发实践</summary>
+          <div class="details-body">
+            <div class="alert good">
+              <strong>60 秒直接背</strong><br />
+              我还做过一个具身智能机械臂全栈开发实践，这个项目虽然更偏复现，但它让我把机器人感知、控制和任务执行整条链走了一遍。具体包括 URDF 建模、正逆运动学求解、遥操作、PID 控制、OpenCV 和 YOLO 视觉识别、语音交互、MCP 调用机械臂以及行为克隆训练。<br /><br />
+              这个项目对我最大的帮助是，它让我真正从系统层理解了：一个机械臂任务不是只有控制或者只有视觉，而是建模、感知、交互、控制和策略要协同工作。所以我会把这个项目当作“我能快速接系统”的证据，而不是我最核心的科研成果。
+            </div>
+
+            <div class="alert">
+              <strong>如果面试官继续追问</strong><br />
+              我可以继续展开说，我在这个项目里做过 URDF 建模和运动学求解，这让我对机器人本体和坐标链理解更扎实；做过遥操作和 PID 控制，这让我知道执行层的实时性和稳定性约束；做过 OpenCV、YOLO 和语音交互，这让我理解上层任务输入怎样映射到动作输出；做过行为克隆训练，则让我对 demonstration-driven policy 也有实践。
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>项目 6：基于 LLM 的智能代理与工具调度系统开发</summary>
+          <div class="details-body">
+            <div class="alert good">
+              <strong>60 秒直接背</strong><br />
+              我还做过一个基于 LLM 的智能代理与工具调度系统。这个项目的主要技术栈是 FastAPI、LangChain、Redis 和向量库，我负责把大模型能力封装成一个可运行的代理系统，包括接口封装、提示词设计、工具调用、记忆管理、情绪识别、语音合成和 Telegram Bot 接入。<br /><br />
+              这个项目对我来说最大的价值，不是单纯证明我会调大模型，而是让我理解了多轮交互、工具编排和系统服务化怎么做。所以在纬钛这种公司里，我会把这段经历放在第二顺位来讲，强调它更适合做任务层编排和系统交互，而不是替代底层触觉闭环。
+            </div>
+
+            <div class="quote">
+              <strong>一句收束</strong><br />
+              我做过 Agent，但我不会把 Agent 讲成万能解法；在机器人里，底层接触反馈和控制闭环必须先成立，Agent 更适合往任务层和交互层放。
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>项目 7：基于 SLAM 的智能导航喷药机器人</summary>
+          <div class="details-body">
+            <div class="alert good">
+              <strong>45 秒直接背</strong><br />
+              我本科阶段还参与过一个基于 SLAM 的智能导航喷药机器人项目。这个项目里我主要负责无人车硬件搭建、底层控制和实地实验，完成了 Jetson Nano、激光雷达和 STM32 控制底盘等模块集成，并基于 SLAM 做环境建图、定位与自主导航。<br /><br />
+              这个项目虽然和触觉关系不直接，但它让我很早就做过复杂机器人系统集成，也让我理解了传感、定位、控制和实地部署之间的关系。所以这段经历更适合作为我“系统工程能力”的补充证明。
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>其他项目快讲稿：山主机器人实习 + 无人机麦田产量评估</summary>
+          <div class="details-body">
+            <div class="alert good">
+              <strong>山主机器人实习 40 秒版</strong><br />
+              我在山主机器人做过智能农业机器人开发，参与的是面向杂交水稻制种和除杂的 AI 除杂机器人系统。这个项目里我主要参与自动化控制系统设计和多模块集成，系统集成了双目深度相机和轻量级机器学习模型，实现了作物和杂草的实时区分与物理清除。公开结果是杂草识别准确率超过 95%，相比人工除杂效率提升超过 20 倍，系统端到端延迟控制在 100 ms 以内。这段经历说明我做过真实产业场景里的机器人系统，而不只是实验室 demo。
+            </div>
+
+            <div class="alert">
+              <strong>无人机麦田项目 40 秒版</strong><br />
+              我本科还参与过一个基于超低空 UAV 的育种麦田实时产量评估项目。我主要负责目标检测模型训练、优化与部署，基于 PaddlePaddle 复现并改进了 PP-YOLO V2 轻量化检测算法，在大约 2000 张自建麦田数据集上完成训练和验证，mAP 达到 94%。同时我也参与了基于 Pixhawk4 的无人机系统集成和图像采集流程设计，把单块试验田的产量评估时间从人工 2 小时缩短到 3 分钟。这段经历更适合证明我的视觉感知、模型部署和工程落地能力。
+            </div>
+          </div>
+        </details>
+
+        <div class="alert warn">
+          <strong>你在现场的项目排序</strong><br />
+          第一优先讲水果分拣主项目。<br />
+          第二优先讲磁触觉传感器设计与标定。<br />
+          第三优先讲 90397 自研板。<br />
+          第四优先讲 承金师兄 ROS 树莓派复现。<br />
+          机械臂全栈、Agent、SLAM 都是补充项，除非面试官主动问，否则不要把它们顶到前面。
+        </div>
+      </section>
+
+      <section id="sensor-compare" class="card" data-search="GF225 GelSight DIGIT 对比 速记 页 视触觉 设备 接口 SDK">
+        <div class="section-title">
+          <h3>GF225 / GelSight / DIGIT 对比速记页</h3>
+          <span>Cheat Sheet</span>
+        </div>
+
+        <p>
+          这里默认把 <strong>GelSight Mini 公开代码路线</strong> 当作 GelSight 的代表来对比，把 <strong>DIGIT 官方接口仓库</strong> 当作 DIGIT 的代表来对比。
+          这样讲最安全，因为你引用的都是公开可验证的信息。
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>GF225</th>
+              <th>GelSight</th>
+              <th>DIGIT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>定位</strong></td>
+              <td>纬钛公开产品线中的旗舰视触觉传感器，更偏产品化与 SDK 状态输出。</td>
+              <td>视触觉经典路线，更适合学习从图像到形变、深度、marker/slip 的完整算法链。</td>
+              <td>更偏设备接入层与开发者友好型硬件接口。</td>
+            </tr>
+            <tr>
+              <td><strong>形态</strong></td>
+              <td>两指夹爪版本公开，五指灵巧手版本另有布局。</td>
+              <td>公开世界里常见于指尖式 / Mini 研究与教学场景。</td>
+              <td>紧凑型触觉相机，强调易接入与小型化。</td>
+            </tr>
+            <tr>
+              <td><strong>公开参数/能力</strong></td>
+              <td>25 mm × 25 mm，240 × 240 标准版信息点，约 100 微米标准版空间分辨率，0.01 N 最小感应灵敏度，30 N，30 Hz 到 60 Hz，USB 2.0。</td>
+              <td>公开代码重点展示 RGB 差分、normal/depth reconstruction、marker tracking、pose/slip 等算法链。</td>
+              <td>公开接口重点展示 serial number、FPS、分辨率、LED 强度、图像流读取等设备 API。</td>
+            </tr>
+            <tr>
+              <td><strong>典型输出层次</strong></td>
+              <td>更适合直接往深度、vector、slip、6D force 这类下游状态上接。</td>
+              <td>更适合从 raw tactile image 出发，自己理解重建与标定过程。</td>
+              <td>更适合作为设备流和基础图像输入，往上层算法拼接。</td>
+            </tr>
+            <tr>
+              <td><strong>开源/开放程度</strong></td>
+              <td>公开了 SDK、文档、Web GUI、ROS2 和仿真接口，但内部 proprietary 细节并非全部开放。</td>
+              <td>公开学习资料和算法链最丰富，教育价值很高。</td>
+              <td>官方接口层公开度高，便于理解设备管理与采流。</td>
+            </tr>
+            <tr>
+              <td><strong>面试时的最佳讲法</strong></td>
+              <td>“GF225 更像产品化触觉状态接口。”</td>
+              <td>“GelSight 更像算法链教材和研究路线标杆。”</td>
+              <td>“DIGIT 更像开发者友好的设备接入层。”</td>
+            </tr>
+            <tr>
+              <td><strong>你最该强调的点</strong></td>
+              <td>公开产品矩阵已经覆盖指尖、夹爪、灵巧手和数采系统，说明公司在走平台化。</td>
+              <td>你理解标定、重建、marker/slip、tracking 的算法逻辑，而不是只会用现成结果。</td>
+              <td>你知道底层设备接口长什么样，能分清设备层和状态层。</td>
+            </tr>
+            <tr>
+              <td><strong>要避免的说法</strong></td>
+              <td>不要自造未公开参数，也不要把“10 微米级”和“100 微米标准版”混成一句。</td>
+              <td>不要把 GelSight 说成“直接输出力”；它本质上先是观测接触形变。</td>
+              <td>不要把 DIGIT 说成已经天然具备所有高层语义状态。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert warn">
+          <strong>一句最稳的总括</strong><br />
+          如果面试官要你对比三者，最安全的说法是：<strong>GF225 更偏产品化状态层，GelSight 更偏算法链和研究路线，DIGIT 更偏设备接入层。</strong> 这句话短、稳，而且很少会答错。
+        </div>
+      </section>
+
+      <section id="magnetic-deepdive" class="card" data-search="磁触觉 磁弹性体 MLX90393 MLX90397 STM32 ESP32 力估计 标定 三维力 水果 分拣 论文">
+        <div class="section-title">
+          <h3>磁触觉传感器项目深拆</h3>
+          <span>Signature Project</span>
+        </div>
+
+        <div class="alert good">
+          <strong>这节怎么用</strong><br />
+          这是你最应该重点准备的一节。因为它最能证明你不是只会调模型，而是真做过“材料 - 传感器 - 电路 - 固件 - 上位机 - 标定 - 算法 - 机器人系统”的整链路工作。
+          面试里不需要一次性全部讲完，但一定要能从任何一个点往下展开。
+        </div>
+
+        <div class="quad">
+          <div class="metric">
+            <strong>材料筛选结论</strong>
+            <p><code>37.62 wt%</code> 磁粉含量是最优折中，不是越高越好。</p>
+          </div>
+          <div class="metric">
+            <strong>最终力分辨率</strong>
+            <p>集成版单通道分辨率优于 <code>0.021 N</code>。</p>
+          </div>
+          <div class="metric">
+            <strong>位置估计效果</strong>
+            <p><code>k-NN (k=5)</code> 达到 <code>99.77%</code>，平均误差约 <code>0.04 mm</code>。</p>
+          </div>
+          <div class="metric">
+            <strong>力估计效果</strong>
+            <p>随机森林 <code>R² = 0.957</code>，<code>MAE = 0.322 N</code>，<code>RMSE = 0.832 N</code>。</p>
+          </div>
+        </div>
+
+        <h4 style="margin-top: 22px;">项目路线全景</h4>
+        <table>
+          <thead>
+            <tr>
+              <th>阶段</th>
+              <th>你做了什么</th>
+              <th>技术关键词</th>
+              <th>对面试最有价值的证明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>阶段 0</strong><br />承金师兄树莓派 ROS 版本复现</td>
+              <td>基于 <code>承金师兄main-Check</code> 里的 <code>SoftMag_ros_pi-master</code> 和 <code>SoftMag_ros-master</code>，跑通树莓派采集、电机控制、ROS 节点通信、数据传输与解析链路。</td>
+              <td>Raspberry Pi、ROS1、SMBus/I2C、MLX90393、GPIO 步进电机、topic 通信、边缘采集、上位机处理。</td>
+              <td>说明你最开始就不是只看论文，而是在完整系统里理解“数据怎么采、怎么传、怎么处理、怎么驱动执行器”。</td>
+            </tr>
+            <tr>
+              <td><strong>阶段 1</strong><br />路线调研与开源复现</td>
+              <td>看磁触觉综述、三种方案调研、PCB 方案、开源 ReSkin / MLX 系列方案，复现过 <code>arduino-reskin-MLX</code>、<code>地磁传感器 rm3100</code>、树莓派 fingertip 等路线。</td>
+              <td>器件选型、BOM、封装、I2C、磁场测量、开源硬件理解。</td>
+              <td>说明你不是只会“照着论文做”，而是会做路线取舍和方案比较。</td>
+            </tr>
+            <tr>
+              <td><strong>阶段 2</strong><br />论文主系统 MTSPG</td>
+              <td>做了磁触觉传感器增强的气动软体夹爪，与 RGB-D、UR5、PLC、ESP32、分拣系统集成。</td>
+              <td>磁弹性体、1 × 4 MLX90393、软体夹爪、标定、位置估计、力估计、时序分类。</td>
+              <td>证明你能把传感器做进真实机器人任务，而不是停在离线 demo。</td>
+            </tr>
+            <tr>
+              <td><strong>阶段 3</strong><br />更高密度自研采集板</td>
+              <td>做了 <code>MLX90397 + STM32F042</code> 的 6 传感器板级方案，配套上位机和数据协议。</td>
+              <td>同地址多芯片采集、模拟 I2C、DMA 串口、空间重映射、滤波、实时可视化。</td>
+              <td>证明你能从复现走到“自己搭板、写固件、写上位机”的层级。</td>
+            </tr>
+            <tr>
+              <td><strong>阶段 4</strong><br />三维力与剪切测试设计</td>
+              <td>设计按压测试平台和散点剪切测试流程，规划同步采集位姿、6D 力和传感器数据。</td>
+              <td>ground truth、标定平台、shear、force-depth profile、实验流程工程化。</td>
+              <td>说明你理解“好模型之前先要有好数据和好实验设计”。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="dual">
+          <div>
+            <h4>硬件链路</h4>
+            <ul>
+              <li>软体夹爪为 3D 打印气动结构，材料为 Varioshore TPU，工作压力约 <code>0 - 0.325 MPa</code>，最大输出力约 <code>13.21 N</code>，最大弯曲角约 <code>29.5°</code>。</li>
+              <li>磁触觉结构是典型“磁弹性体 / 弹性约束层 / 传感 PCB”三明治路线，论文版本使用 <code>1 × 4 MLX90393</code> Hall 阵列配 ESP32 采集。</li>
+              <li>更高密度版本升级到 <code>MLX90397</code>，采用 <code>STM32F042</code> 作为主控，形成 6 颗传感器采集板。</li>
+              <li>你不仅用过现成模块，还做过元器件选型、PCB 方案对比、形状适配、舌面/指尖类结构建模，以及磁弹性体制造与磁化工艺。</li>
+            </ul>
+          </div>
+          <div>
+            <h4>软件与算法链路</h4>
+            <ul>
+              <li>更早期你就基于树莓派 + ROS 节点，把原始磁场数据、滤波去偏、接触检测、电机控制和本地 GUI/记录链跑通了。</li>
+              <li>底层有 ESP32 / STM32 固件采集、串口协议、偏置校准、mT 转换、实时缓存与 CSV 记录。</li>
+              <li>中层有信号同步、滑动窗口滤波、异常值清洗、零漂补偿、空间重映射、特征构建。</li>
+              <li>高层做位置分类、力回归、实时上位机可视化，以及分拣系统中的抓取时序分类。</li>
+              <li>系统级又和 RGB-D、UR5、PLC、分拣执行链结合，说明你做的是完整感知闭环。</li>
+            </ul>
+          </div>
+        </div>
+
+        <details open>
+          <summary>补充：承金师兄 main-Check 树莓派 + ROS 版本技术介绍</summary>
+          <div class="details-body">
+            <p>
+              这是你比较早期、但非常值得保留的一段经历。因为它训练你的不是单个模型，而是 <strong>边缘采集、ROS 网络通信、数据解析、接触检测、执行器联动</strong> 这一整条链。
+              面试里很适合讲成：我一开始先在师兄已有系统上把完整链路跑通，真正理解了“传感器数据进入 ROS 以后怎样变成可控状态”，后面才逐步走到自己做板子、做上位机和重构算法。
+            </p>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>模块</th>
+                  <th>树莓派端</th>
+                  <th>本地计算端</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>部署角色</strong></td>
+                  <td>作为边缘采集与执行端，负责 I2C 读 MLX90393、GPIO 驱动步进电机。</td>
+                  <td>作为 ROS Master 和处理端，负责滤波、去偏、接触检测、预测、记录和界面。</td>
+                </tr>
+                <tr>
+                  <td><strong>关键配置</strong></td>
+                  <td><code>start_env_loader_pi.sh</code> 读取 <code>start_config_pi.json</code>，设置 <code>ROS_MASTER_URI</code> 与 <code>ROS_IP</code>。</td>
+                  <td><code>start_env_loader.sh</code> 读取 <code>start_config.json</code>，激活环境并设置默认模式 <code>gripper_testing</code>。</td>
+                </tr>
+                <tr>
+                  <td><strong>核心节点</strong></td>
+                  <td><code>sensor_reading</code>、<code>gripper_reading</code>、<code>automatic_motor_control</code>、<code>testing_motor_control</code></td>
+                  <td><code>data_processing</code>、<code>signal_monitoring</code>、<code>ml_prediction</code>、<code>data_recording</code>、<code>qt_interface</code></td>
+                </tr>
+                <tr>
+                  <td><strong>主要能力</strong></td>
+                  <td>实时采样、topic 发布、电机开合、零位回归、安全停机。</td>
+                  <td>滤波去偏、接触检测、位置/力预测、数据录制、UI 监控。</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h4 style="margin-top: 22px;">树莓派端到底做了什么</h4>
+            <ul>
+              <li><strong>磁传感采集</strong>：<code>sensor_reading_node.py</code> 与 <code>gripper_reading_node.py</code> 通过 <code>smbus.SMBus(1)</code> 访问 MLX90393。代码里分别配置两组 I2C 地址，普通模式用 <code>0x0D / 0x0F</code>，夹爪模式用 <code>0x0C / 0x0E</code>。</li>
+              <li><strong>寄存器初始化</strong>：节点会先写传感器寄存器 <code>0x00</code> 和 <code>0x02</code> 完成量程/分辨率配置，再用 <code>0x3E</code> 触发单次测量，用 <code>0x4E</code> 读回 7 字节数据并解析成三轴磁场读数。</li>
+              <li><strong>采样策略</strong>：代码里设定 <code>publish_rate = 100</code>，每次测量后等待约 <code>0.008 s</code>，并给每个传感器分配一个线程，因此是一个典型的“多传感器并发采样 + ROS topic 发布”结构。</li>
+              <li><strong>ROS 输出</strong>：每个传感器发布到独立 topic，例如 <code>sensor_data_S1</code>、<code>sensor_data_S2</code>，消息类型为 <code>Float32MultiArray</code>，这一步就是你后来做数据解析和节点联调的起点。</li>
+              <li><strong>步进电机控制</strong>：<code>automatic_motor_control_node.py</code> 在树莓派上直接使用 <code>RPi.GPIO</code> 驱动 4 相步进电机，控制引脚为 BCM <code>17 / 18 / 27 / 22</code>，并通过 ROS topic 接收开合和急停信号。</li>
+              <li><strong>执行器逻辑</strong>：代码中设定 <code>steps_per_rev = 200</code>、<code>full_stroke_angle = 85</code>，从而计算最大步数；当收到 <code>sensors_stabilized</code> 且 <code>start_flag</code> 为真时开始闭合，收到 <code>contact_trigger</code> 后立即停机，收到 <code>release_finish</code> 后执行回零。</li>
+            </ul>
+
+            <h4 style="margin-top: 22px;">本地 ROS 端怎么把 raw data 变成可用状态</h4>
+            <ul>
+              <li><strong>data_processing</strong>：订阅 <code>sensor_data_S1/S2</code>，先测量输入速率，再按代码中的 <code>Chebyshev I</code> 低通滤波配置去做实时滤波。它会用约 <code>500</code> 点稳定窗口和 <code>100</code> 点平均窗口完成零点初始化，最后发布 <code>processed_sensor_data_S1/S2</code>。</li>
+              <li><strong>signal_monitoring</strong>：对 <code>processed_sensor_data</code> 做滑动窗口变化检测。窗口大小约 <code>20</code>，并且根据 <code>sensor / gripper_testing / gripper_automatic</code> 三种模式切换阈值，最终发布 <code>contact_trigger</code> 和 <code>contact_detect</code>。</li>
+              <li><strong>ml_prediction</strong>：加载本地训练好的 <code>LSTM</code>、<code>MLP</code> 和回归模型，对每个传感器的处理后数据做位置分类和力回归，发布 <code>prediction_position_S1/S2</code> 与 <code>prediction_force_S1/S2</code>。</li>
+              <li><strong>data_recording</strong>：提供 <code>/record_data</code> 服务，对传感器数据、预测结果、压力数据做带时间戳记录，并在写盘前做插值对齐。这一点很重要，因为它说明这个系统不是只能“在线看”，还能形成可复现实验数据。</li>
+              <li><strong>qt_interface</strong>：负责 UI 交互、模式切换、状态显示和人工控制，把 <code>restart</code>、<code>stop_all</code>、<code>mode_change</code>、<code>motor_pos_reading</code> 等 topic 串成完整的人机界面。</li>
+            </ul>
+
+            <div class="mono-box">
+              <strong>这套系统的 topic 链可以这样背</strong><br /><br />
+              树莓派传感器节点发布 <code>sensor_data_S1/S2</code><br />
+              → 本地 <code>data_processing</code> 做滤波和零偏补偿，发布 <code>processed_sensor_data_S1/S2</code><br />
+              → <code>signal_monitoring</code> 从处理后数据判断是否接触，发布 <code>contact_trigger</code> / <code>contact_detect</code><br />
+              → 树莓派电机节点收到 <code>contact_trigger</code> 后停机，并通过 <code>motor_pos_reading</code> / <code>motor_stop</code> / <code>motor_zero</code> 回传状态<br />
+              → 同时本地 <code>ml_prediction</code> 与 <code>data_recording</code> 分别负责预测和记录
+            </div>
+
+            <h4 style="margin-top: 22px;">你在这条线里可以怎么定义自己的工作</h4>
+            <ul>
+              <li>不是只“看懂了代码”，而是复现了树莓派端和本地端的 ROS 节点协同，真正理解了 topic 的输入输出和触发关系。</li>
+              <li>你做过数据传输和解析逻辑的复现，清楚原始磁场数据是如何从 I2C 设备读出，再通过 <code>Float32MultiArray</code> 进入 ROS 网络的。</li>
+              <li>你理解了为什么要把系统拆成采集节点、处理节点、接触检测节点、预测节点和控制节点，这本质上是在做模块化机器人软件架构。</li>
+              <li>这段经历为你后面自己做 ESP32 / STM32 / 90397 板子、上位机和实验平台打了系统基础，因为你先把“软件链怎么组织”学会了。</li>
+            </ul>
+
+            <div class="quote">
+              <strong>面试里可以这样讲</strong><br />
+              我最早在磁触觉方向上，不是先从自己搭板开始，而是先基于师兄已有的树莓派 ROS 系统把整条链复现了一遍。那次我重点学到的是：传感器不是读出来就结束了，后面还要经过 ROS 节点通信、滤波去偏、接触检测、执行器联动和记录界面，这让我后面自己做硬件和上位机时，系统思路会更完整。
+            </div>
+
+            <div class="alert warn">
+              <strong>讲这段经历时的边界</strong><br />
+              这段更适合作为“系统化起点”和“ROS 工程能力”来讲，不要把它包装成你完全原创的传感器系统。最稳的说法是：<strong>我基于师兄版本完整复现并吃透了链路，重点做了节点通信、数据传输与解析的理解和落地，这为我后面自己的系统设计打了基础。</strong>
+            </div>
+          </div>
+        </details>
+
+        <details open>
+          <summary>1. 磁弹性体、结构封装和制造工艺是怎么做的？</summary>
+          <div class="details-body">
+            <p>
+              你的论文路线本质上是在做一种将局部机械形变转换成磁场变化的软传感结构。磁弹性体受压后，永磁颗粒与 Hall 芯片之间的相对距离和姿态变化，引起三轴磁场响应变化，从而实现接触感知。
+            </p>
+            <ul>
+              <li>结构上采用“磁弹性层 + 约束层 + PCB”三层思路，既要保证磁信号幅值，也要保证机械顺应性和可重复变形。</li>
+              <li>论文中一个典型浇注配方是：<code>Ecoflex-0010 A/B = 15 g : 15 g</code>，硅胶稀释剂 <code>3 g</code>，二甲基硅油 <code>10 g</code>，平均粒径约 <code>5 μm</code> 的 NdFeB 磁粉 <code>33 g</code>。</li>
+              <li>工艺上包括行星混合、真空脱泡、室温固化和后磁化。你在资料里明确记录了混合过久会升温、影响固化；模具要尽量减少开放面，避免表面不平；后磁化比预磁化更利于加工。</li>
+              <li>你还走过 DIW 打印路线，材料体系包括 Dragon Skin 30、延迟剂、稀释剂、SiO2 纳米颗粒和 NdFeB。一个记录的配比中磁粉达到约 <code>45.04 wt%</code>，最终打印参数为：打印速度 <code>1 mm/s</code>、打印压力 <code>450 kPa</code>、针头 <code>16G</code>、线间距 <code>2 mm</code>、连续 S 形路径。</li>
+              <li>磁化设备上你做过专门调研，包括 MAG-2070 等设备。资料里也记录了一个很真实的工程问题：磁化机不一定能把剩磁真正打满，所以实测磁场幅值可能显著低于理论预期。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>2. 为什么磁粉含量最后选 37.62 wt%，不是越高越好？</summary>
+          <div class="details-body">
+            <p>
+              这是一个非常适合在面试里主动讲出来的取舍。你比较过 <code>12.54 wt%</code>、<code>37.62 wt%</code>、<code>62.70 wt%</code> 三个含量。直觉上磁粉越多，磁响应会更大，但真实系统里不是这样简单。
+            </p>
+            <ul>
+              <li>低含量时，材料更软、形变更大，但磁场响应幅值有限。</li>
+              <li>高含量时，磁响应理论上更强，但材料变硬、脆性增加、顺应性下降，导致同样外力下形变不够，反而损失有效灵敏度和一致性。</li>
+              <li>你最终选 <code>37.62 wt%</code>，是因为它在磁信号幅值、机械顺应性、线性度、分辨率和可重复性之间最平衡。</li>
+              <li>材料筛选阶段，该含量对应的力分辨率约在 <code>0.0387 - 0.0789 N</code> 范围；到了最终集成版，通过结构和算法优化，整体力分辨率进一步做到优于 <code>0.021 N</code>。</li>
+            </ul>
+            <div class="quote">
+              <strong>面试里可以直接说的一句</strong><br />
+              磁粉含量不是越高越好，它要在“磁信号幅值”和“材料可形变性”之间找最优折中。这个判断说明你理解的是传感器系统，而不是只看单一信号强度。
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>3. 电路板、固件和上位机是怎么搭起来的？</summary>
+          <div class="details-body">
+            <p>
+              这是你和很多只做论文算法同学最大的区别之一。你不只是用了 Hall 传感器，而是真的搭过采集链。
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>层级</th>
+                  <th>论文主版本</th>
+                  <th>高密度自研版本</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>主控</strong></td>
+                  <td>ESP32</td>
+                  <td>STM32F042</td>
+                </tr>
+                <tr>
+                  <td><strong>磁传感芯片</strong></td>
+                  <td>1 × 4 MLX90393 阵列</td>
+                  <td>6 × MLX90397</td>
+                </tr>
+                <tr>
+                  <td><strong>通信特点</strong></td>
+                  <td>面向原型验证和系统接入</td>
+                  <td>115200 UART + DMA，帧头 <code>0xAA</code>，帧尾 <code>0x55</code>，总包长 <code>38 bytes</code></td>
+                </tr>
+                <tr>
+                  <td><strong>关键难点</strong></td>
+                  <td>采集稳定、偏置校准、与系统联动</td>
+                  <td>多芯片同地址问题、并行采样、空间顺序映射、实时上位机</td>
+                </tr>
+              </tbody>
+            </table>
+            <ul>
+              <li>在 <code>MLX90397</code> 版本里，你用了一个很值得讲的板级思路：多个芯片共享 SCL，但拆分多路 SDA，结合自写模拟 I2C 库去解决同地址芯片的并行采样问题。</li>
+              <li>固件里把传感器配置为连续采样模式，公开代码显示采用了 <code>XY_25mT_Z_25mT</code> 量程和 <code>200 Hz</code> 连续模式，再通过 UART DMA 把 6 颗传感器的 XYZ 数据打包上送。</li>
+              <li>上位机部分你做了 5 秒静态偏置校准、count 到 mT 的换算、滑窗 / Z-score / IQR 等多种过滤、空间顺序重映射、CSV 记录和实时曲线显示。</li>
+              <li>你还处理了一个很工程化的问题：MCU 输出顺序和物理空间布局不一致，因此专门在上位机中写了 <code>SENSOR_SPATIAL_MAPPING = [0, 4, 1, 5, 3, 2]</code> 去恢复真实空间顺序。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>4. 标定、同步和算法建模的逻辑是什么？</summary>
+          <div class="details-body">
+            <p>
+              你的算法部分并不是“堆一个黑盒模型”，而是非常完整的实验建模链。核心逻辑是：先保证同步和漂移可控，再做位置和力的可解释建模，最后再做系统级时序识别。
+            </p>
+            <ul>
+              <li><strong>同步</strong>：由于纹理分析仪和磁传感阵列没有硬件级同步，你通过互相关把力曲线与磁场模长曲线对齐，本质上是在消除启动延迟和串口缓存差异。</li>
+              <li><strong>特征</strong>：位置标定时构造 <code>16 维</code> 特征，包括 4 个 Hall 芯片的三轴磁场变化和 4 个模长特征，并加入零漂补偿。</li>
+              <li><strong>位置估计</strong>：比较过 LDA、欧氏最近邻和 k-NN，最后 <code>k = 5</code> 的 k-NN 表现最好。</li>
+              <li><strong>力估计</strong>：比较了线性回归、三阶多项式 Ridge 和随机森林。最终随机森林在非线性、位置依赖和多通道特征融合上更有优势。</li>
+              <li><strong>系统级时序建模</strong>：在水果夹持阶段，你又进一步做了 <code>1D-CNN + BiLSTM + Attention</code>，输入是抓取周期中的 <code>(110, 24)</code> 触觉时序片段，用于纹理 / 类别识别。</li>
+            </ul>
+            <div class="mono-box">
+              <strong>最值得主动讲的两个算法意识</strong><br /><br />
+              1. 先做数据同步、漂移补偿和特征构建，再谈模型。<br />
+              2. 位置估计和力估计分开建模，比一上来硬做“大一统黑盒回归”更稳、更可解释。
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>5. 每个核心指标怎么定义、怎么测、最后成绩是什么？</summary>
+          <div class="details-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>指标</th>
+                  <th>定义 / 公式思路</th>
+                  <th>实验怎么测</th>
+                  <th>你目前能报的结果</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>灵敏度</strong></td>
+                  <td>磁输出对外力变化的斜率，可写成 <code>S = dB / dF</code>，单位通常是 <code>mT/N</code>。</td>
+                  <td>做准静态压缩实验，拟合磁通变化和外力的关系曲线。</td>
+                  <td>最终集成版各通道约 <code>0.252 - 0.634 mT/N</code>。</td>
+                </tr>
+                <tr>
+                  <td><strong>线性度</strong></td>
+                  <td>通常用拟合优度 <code>R²</code> 衡量，越接近 1 越线性。</td>
+                  <td>在固定压头和位移条件下重复加载，拟合磁输出和外力曲线。</td>
+                  <td>主要通道 <code>R² &gt; 0.97</code>。</td>
+                </tr>
+                <tr>
+                  <td><strong>FSO</strong></td>
+                  <td>满量程输出，表示测试力范围内磁响应的最大有效变化量。</td>
+                  <td>在设定最大加载范围内记录磁场最大变化。</td>
+                  <td>用于比较不同配方和结构的有效输出幅值。</td>
+                </tr>
+                <tr>
+                  <td><strong>零偏</strong></td>
+                  <td>零载荷时的剩余输出偏置。</td>
+                  <td>静态无载时重复采样，取偏置基线。</td>
+                  <td>通过上位机静态校准和零漂补偿控制。</td>
+                </tr>
+                <tr>
+                  <td><strong>力分辨率</strong></td>
+                  <td>可理解为最小可检测力变化，工程上常用“磁噪声地板 / 灵敏度”估算。</td>
+                  <td>结合静态噪声和拟合斜率推算，并在小力范围内验证。</td>
+                  <td>最终 4 个通道约 <code>0.00813 / 0.01552 / 0.02045 / 0.01456 N</code>，整体优于 <code>0.021 N</code>。</td>
+                </tr>
+                <tr>
+                  <td><strong>循环稳定性</strong></td>
+                  <td>用循环峰值的变异系数 <code>CV = std(peak) / mean(peak)</code> 衡量稳定性。</td>
+                  <td>做 <code>9000</code> 次压缩释放循环，速度约 <code>6 mm/s</code>。</td>
+                  <td><code>CV &lt; 2%</code>。</td>
+                </tr>
+                <tr>
+                  <td><strong>位置估计精度</strong></td>
+                  <td>分类准确率 + 平均定位误差。</td>
+                  <td>在 <code>3 × 5</code> 网格共 15 个点进行压头重复实验。</td>
+                  <td><code>k-NN</code> 准确率 <code>99.77%</code>，平均误差约 <code>0.04 mm</code>。</td>
+                </tr>
+                <tr>
+                  <td><strong>力估计精度</strong></td>
+                  <td>回归任务常用 <code>R²</code>、<code>MAE</code>、<code>RMSE</code>。</td>
+                  <td>15 点 × 3 深度，过滤后得到 <code>64513</code> 帧有效同步数据，再做分组交叉验证。</td>
+                  <td>随机森林 <code>R² = 0.957</code>，<code>MAE = 0.322 N</code>，<code>RMSE = 0.832 N</code>。</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="alert warn">
+              <strong>一个很重要的严谨点</strong><br />
+              材料筛选阶段的分辨率数据，和最终集成版的分辨率数据不是同一阶段的结果。面试里最好主动说明“前者是材料筛选，后者是最终集成测试”，这样会显得你非常严谨。
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>6. 实验流程是怎么一步一步设计出来的？</summary>
+          <div class="details-body">
+            <ol>
+              <li>先做路线调研和开源复现，确定磁触觉是否适合你的软体抓取场景。</li>
+              <li>做磁弹性体配方试验，比较不同磁粉含量对顺应性和磁响应的影响。</li>
+              <li>做准静态加载实验，测灵敏度、线性度、满量程输出和分辨率。</li>
+              <li>做 9000 次循环稳定性测试，排查疲劳和漂移问题。</li>
+              <li>做位置标定：15 个点、11 次重复、2 mm 压入深度，用于区域识别。</li>
+              <li>做力标定：同样的 15 个点，但扩展到 3 个压入深度，用于回归建模。</li>
+              <li>做上位机实时验证，确保模型不只是离线可用，而是能够在线显示、在线校准、在线记录。</li>
+              <li>最后把触觉数据接进水果夹持分拣系统，在完整抓取周期里做 24 通道时序识别。</li>
+            </ol>
+            <p>
+              如果面试官继续追问“为什么这样设计”，你就说：因为我不想只得到一个好看的离线结果，而是希望每一步都能支持最终系统集成。
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>7. 这套工作为什么对纬钛有价值？</summary>
+          <div class="details-body">
+            <ul>
+              <li>虽然你做的是磁触觉，不是视触觉，但面对的问题几乎一模一样：材料与封装、背景/偏置、漂移、标定、力估计、接触建模、系统集成。</li>
+              <li>纬钛需要的不是只会“看论文的人”，而是能把传感器状态做成控制可用状态的人。你已经在自己的项目里干过这件事。</li>
+              <li>你做过器件选型、PCB 设计取舍、上位机、固件、实验平台规划，这意味着你对硬件同学、算法同学、控制同学都能对得上话。</li>
+              <li>你还有具身机械臂和 Agent 项目经历，能进一步把这套触觉能力往任务层和系统层接上去。</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>8. 面试官可能怎么追问，你应该怎么答？</summary>
+          <div class="details-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>追问</th>
+                  <th>最稳的答法</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>为什么不用纯视觉或纯力传感？</td>
+                  <td>因为我的目标是局部接触状态。磁触觉能在软体抓取里以较低结构复杂度感知接触位置、力和变化趋势，和纯视觉或整体力传感关注的问题不同。</td>
+                </tr>
+                <tr>
+                  <td>为什么不用更高磁粉含量？</td>
+                  <td>高磁粉会提高磁场幅值，但也会让材料过硬，最终损失有效形变与一致性，所以我按系统性能而不是按单点信号最大来选配方。</td>
+                </tr>
+                <tr>
+                  <td>为什么位置估计和力估计分开做？</td>
+                  <td>因为接触位置本身就强烈影响磁场分布。先把位置建模清楚，力回归会更稳、更可解释，也更利于排错。</td>
+                </tr>
+                <tr>
+                  <td>你怎么保证时序对齐？</td>
+                  <td>没有硬件同步时，我用互相关去找力曲线和磁响应曲线的最优时延，这一步在实验里比盲目训练模型更重要。</td>
+                </tr>
+                <tr>
+                  <td>90397 板子最难的地方是什么？</td>
+                  <td>不是写一个读取程序，而是同地址多芯片的总线组织、实时数据协议、物理顺序和采样顺序不一致、以及上位机可用性。</td>
+                </tr>
+                <tr>
+                  <td>如果继续做下一版，你最想改什么？</td>
+                  <td>我会优先改磁化一致性、封装重复性、FPC/更高密度布局、温漂补偿和剪切 ground truth 平台，这些都直接决定它能不能继续往真实应用走。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <div class="alert warn">
+          <strong>你在面试里要守住的边界</strong><br />
+          不要把磁触觉说成“比视触觉更好”，也不要把自己的路线讲成对纬钛路线的替代。更稳的说法是：<strong>路线不同，但接触感知、标定、力估计、材料和系统闭环这些核心问题高度相通，而我已经做过一整条链。</strong>
+        </div>
+      </section>
+
+      <section id="self-story" class="card" data-search="你的项目 自我介绍 gelsight 机械臂 触觉 视觉 agent">
+        <div class="section-title">
+          <h3>你的项目讲法</h3>
+          <span>Personal Fit</span>
+        </div>
+
+        <div class="dual">
+          <div class="metric">
+            <strong>你最该强调</strong>
+            <p>触觉视觉融合、机械臂执行闭环、非结构化对象、系统级实现、真实指标。</p>
+          </div>
+          <div class="metric">
+            <strong>你最该降权</strong>
+            <p>泛泛的 Agent 话术、空泛的大模型兴趣、和触觉主线弱相关的包装。</p>
+          </div>
+        </div>
+
+        <div class="alert good">
+          <strong>30 秒自我介绍</strong><br />
+          我目前的核心方向是机器人感知与控制，尤其是触觉视觉融合和机械臂闭环系统。硕士阶段我围绕水果分拣和抓取做过从传感器、视觉定位到机械臂控制的完整系统，也做过具身机械臂全栈实践。相比只做单点模型，我更擅长把感知状态真正接入执行闭环，这也是我对纬钛最感兴趣的地方。
+        </div>
+
+        <div class="alert">
+          <strong>90 秒项目版自我介绍</strong><br />
+          我的优势主要在于多模态感知和真实机器人系统集成。比如在水果原位感知与自动分拣项目里，我做过软体末端执行器、触觉信息建模、RGB-D 视觉定位、机械臂抓取控制和整机集成；这让我对“接触状态如何影响抓取与执行”有比较强的直觉。除此之外，我还做过具身智能机械臂全栈开发，包括视觉识别、语音交互、控制和行为克隆，也做过基于 LLM 的 Agent 系统开发。所以如果在纬钛，我最希望切入的是把视触觉状态和操控闭环、任务系统连接起来的工作。
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>你的经历</th>
+              <th>对纬钛最有价值的能力</th>
+              <th>面试里怎么讲</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>水果原位感知与自动分拣系统</strong></td>
+              <td>多模态感知、机械臂抓取、闭环系统、真实指标、非标准对象操作。</td>
+              <td>重点讲“真实系统闭环”和“接触 / 视觉 / 控制联动”，不要只讲准确率。</td>
+            </tr>
+            <tr>
+              <td><strong>具身智能机械臂全栈实践</strong></td>
+              <td>软件系统组织能力、ROS/控制/视觉/执行整合能力。</td>
+              <td>把它作为“我能快速接系统”的证据，不要说成你最核心的科研成果。</td>
+            </tr>
+            <tr>
+              <td><strong>LLM Agent 项目</strong></td>
+              <td>任务编排、工具调用、多模态接口思维。</td>
+              <td>放在第二顺位，强调“适合作为任务层补充，而不是替代接触反馈”。</td>
+            </tr>
+            <tr>
+              <td><strong>SLAM 与导航项目</strong></td>
+              <td>系统工程、感知与控制一体化能力。</td>
+              <td>可以证明你做过复杂机器人系统，但别让它压过视触觉主线。</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <details open>
+          <summary>如果面试官问“你用过 GelSight，具体用过什么”，你应该怎么答</summary>
+          <div class="details-body">
+            <p>不要只说“我用过”，最好按 4 个层次答：</p>
+            <ol>
+              <li>你用的是哪一类视触觉传感器，主要做什么任务。</li>
+              <li>你拿到的是 raw 图像、差分图，还是做过深度 / 形变 / marker 位移重建。</li>
+              <li>你有没有做过背景标定、光照稳定、数据采集与同步。</li>
+              <li>你在实际系统里遇到过什么问题，比如漂移、磨损、帧率、稳定性或任务泛化问题。</li>
+            </ol>
+            <div class="quote">
+              <strong>推荐表达：</strong><br />
+              我用过 GelSight 路线的视触觉传感器，知道它不是直接输出力，而是先观察接触面形变，再通过标定与重建得到可用状态。我比较关注的不是“图像好不好看”，而是这些状态能不能稳定进入抓取或操作闭环。
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>如果被问“你没有直接做过商业灵巧手，为什么还适合？”</summary>
+          <div class="details-body">
+            <p>
+              可以答：我虽然不一定直接做过纬钛当前产品线，但我做过的核心能力正好是可迁移的，包括多模态感知、接触相关状态建模、机械臂闭环控制和系统集成。对纬钛来说，关键不是候选人是否只会某一款手，而是能否理解视触觉状态怎样提升操控任务。
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>如果被问“为什么农业机器人经验和我们有关？”</summary>
+          <div class="details-body">
+            <p>
+              因为农业场景和家庭 / 服务 / 工业灵巧操作的共同点，恰恰是 <strong>对象非标准、环境非结构化、接触条件复杂</strong>。你可以说，农业场景训练了我在不确定环境里做稳定感知和执行闭环的能力，这对通用视触觉操控非常有帮助。
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <section id="rag-agent-prep" class="card" data-search="RAG ReAct Agent LangGraph 智能客服 扫地机器人 Chroma MMR 动态提示词 记忆 面试 稿">
+        <div class="section-title">
+          <h3>RAG × Agent 项目面试补充稿</h3>
+          <span>Cross-Track</span>
+        </div>
+
+        <p>
+          这一节用于“跨岗位兜底”：当面试官从触觉路线跳到 Agent / LLM 系统工程时，你可以用这套讲法稳定接住。
+          建议定位成 <strong>第二项目</strong> 或 <strong>系统工程补充项目</strong>，强调你具备“感知闭环 + Agent 治理闭环”的双栈能力。
+        </p>
+
+        <div class="alert good">
+          <strong>一句话总述（建议背）</strong><br />
+          这个项目不是普通聊天 demo，而是一个面向扫地机器人场景的 <strong>RAG + ReAct + LangGraph</strong> 智能客服 Agent。
+          我把检索、工具调度、动态提示词切换、分层记忆和可观测性做成了可运行的工程闭环。
+        </div>
+
+        <div class="dual">
+          <div>
+            <h4>2 分钟正式口径</h4>
+            <p>
+              项目核心不是“模型能回话”，而是同一个 Agent 实例能在多轮中完成客服问答、报告生成和长期记忆协同。底层用 ChromaDB 做知识库，
+              检索用 MMR（k=3，fetch_k=6）保证相关性与多样性；中间层基于 LangGraph ReAct，让模型在“思考-行动-观察-再规划”里自主决定调哪个工具、调几次、什么时候停。
+            </p>
+            <p>
+              中间件层做了三件事：工具监控、Guard Rail、安全约束与动态提示词切换。报告场景通过 fill_context_for_report 注入 runtime context，
+              同一 Agent 从客服模式热切到报告写手模式，不重建图。记忆层做了线程短期记忆和 semantic / episodic / procedural 长期记忆，并加入 ttl、decay、evaluator、reflection，
+              防止记忆无边界膨胀。
+            </p>
+            <p>
+              最后通过 Agent Brain 面板展示意图、工具轨迹、状态快照和 trace。这个项目真正体现的是系统治理能力，而不是单点模型调用。
+            </p>
+          </div>
+          <div>
+            <h4>80 秒口语版</h4>
+            <p>
+              这是一个 RAG + ReAct Agent 系统。它能自己判断什么时候查知识库、什么时候调工具、什么时候切到报告模式。
+              检索层是 ChromaDB + MMR，决策层是 LangGraph ReAct，中间件层负责安全和提示词切换，记忆层是短期线程记忆 + 三类长期记忆。
+            </p>
+            <p>
+              所以我的价值不只是“会接模型”，而是把检索、决策、执行、记忆、治理做成统一工程闭环。
+            </p>
+            <div class="mono-box">
+              <strong>5 句防忘词：</strong><br /><br />
+              1) 这是 RAG + ReAct + LangGraph 系统。<br />
+              2) 同一 Agent 可做问答和报告。<br />
+              3) 检索是 MMR，不是纯 Top-K。<br />
+              4) 中间件做安全、监控、动态提示词。<br />
+              5) 记忆是短期 + 三类长期，并且可观测。
+            </div>
+          </div>
+        </div>
+
+        <details open>
+          <summary>面试深挖短答（跨轨道高频）</summary>
+          <div class="details-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>追问</th>
+                  <th>建议回答</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>为什么不是纯 RAG？</td>
+                  <td>RAG 只解决“找知识”，Agent 解决“下一步做什么”。报告生成、工具调用、记忆协同都需要决策层。</td>
+                </tr>
+                <tr>
+                  <td>为什么用 LangGraph？</td>
+                  <td>它更适合有状态多轮任务，支持线程隔离、checkpointer、可恢复执行。</td>
+                </tr>
+                <tr>
+                  <td>MMR 比 Top-K 强在哪？</td>
+                  <td>在相关性之外增加多样性，减少重复片段，回答更稳。</td>
+                </tr>
+                <tr>
+                  <td>为什么做动态提示词切换？</td>
+                  <td>客服问答和报告生成约束不同。通过 runtime context 热切换可以避免角色混乱，同时保留同一会话状态。</td>
+                </tr>
+                <tr>
+                  <td>记忆为什么不直接拼聊天记录？</td>
+                  <td>直接拼会越长越乱。分层记忆可区分稳定画像、事件快照和可复用流程，还能做 ttl/decay 生命周期治理。</td>
+                </tr>
+                <tr>
+                  <td>这个项目最诚实的不足？</td>
+                  <td>部分工具仍是 mock；多模态主要是占位输入；报告外部数据是样例集，生产需接真实数据源。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <div class="alert warn">
+          <strong>临场策略提醒</strong><br />
+          在纬钛面试里，这个项目请作为“系统工程能力补充”，不要压过视触觉主线。推荐话术是：
+          “我主线是触觉感知与操控闭环，这个 Agent 项目体现的是我在复杂系统编排、记忆治理和可观测性上的工程能力。”
+        </div>
+      </section>
+
+      <section id="hr" class="card" data-search="HR 补充 面试 价值观 稳定性 职业规划">
+        <div class="section-title">
+          <h3>HR 补充题</h3>
+          <span>Secondary</span>
+        </div>
+
+        <p>
+          这里故意只保留少量高价值内容。对纬钛这类公司，你最该准备的是技术逻辑，而不是大量空泛话术。
+        </p>
+
+        <div class="triple">
+          <div class="metric">
+            <strong>为什么想来纬钛</strong>
+            <p>因为我真正感兴趣的是接触感知和灵巧操控，而纬钛恰好是在把视触觉从论文能力做成产品和操控平台。</p>
+          </div>
+          <div class="metric">
+            <strong>为什么不去纯大厂</strong>
+            <p>我更希望在技术主线非常清晰的团队里做高杠杆工作，尤其是能深度参与传感器到任务闭环的场景。</p>
+          </div>
+          <div class="metric">
+            <strong>未来规划</strong>
+            <p>继续往机器人感知与操控方向做深，优先把真实系统能力做扎实，而不是只追热点概念。</p>
+          </div>
+        </div>
+
+        <div class="alert warn">
+          <strong>HR 面也别说得太虚</strong><br />
+          最稳的策略是：价值观和职业规划也尽量落回“我喜欢真实系统、复杂接触场景、可落地的技术闭环”。这比“我热爱前沿科技”有力量得多。
+        </div>
+      </section>
+
+      <section id="plan" class="card" data-search="计划 冲刺 学习 复习 mock interview">
+        <div class="section-title">
+          <h3>冲刺计划</h3>
+          <span>7 Days</span>
+        </div>
+
+        <div class="dual">
+          <div>
+            <h4>5 天高效版</h4>
+            <ol>
+              <li>第 1 天：读纬钛官方文档和 SDK 示例，背清楚输出数据类型和 ROS2 topic。</li>
+              <li>第 2 天：看 gsrobotics，吃透背景标定、深度重建、marker tracking。</li>
+              <li>第 3 天：看 DIGIT、TACTO，补上设备接口层和仿真层视角。</li>
+              <li>第 4 天：看 NormalFlow 和 Sparsh，补上位姿跟踪与基础模型视角。</li>
+              <li>第 5 天：把你的项目重写成 3 套讲法：30 秒、90 秒、问题追问版。</li>
+            </ol>
+          </div>
+          <div>
+            <h4>面试前一晚 Checklist</h4>
+            <ul class="footer-list">
+              <li>能讲清楚视触觉为什么不是“又一个相机”。</li>
+              <li>能说明深度图和 slip 不是什么 magic output，而是标定与重建结果。</li>
+              <li>能比较 GelSight Mini、DIGIT、纬钛 SDK 的层次差异。</li>
+              <li>能用你的项目讲“真实闭环”，而不是只报指标。</li>
+              <li>能说清仿真价值和局限。</li>
+              <li>能把 Agent 放回任务层，而不是替代底层触觉闭环。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mono-box">
+          <strong>最后的答题原则</strong><br /><br />
+          少讲大词，多讲链路。<br />
+          少讲“我也懂”，多讲“这个状态怎么来的，怎么被用”。<br />
+          少讲空泛热情，多讲真实系统里的难点和取舍。
+        </div>
+      </section>
+
+      <section id="sources" class="card" data-search="来源 资料 参考 文献 github docs">
+        <div class="section-title">
+          <h3>资料来源</h3>
+          <span>References</span>
+        </div>
+
+        <ul class="source-list">
+          <li>
+            纬钛官方产品文档与 SDK 文档：
+            <a href="https://docs.vitai.site/" target="_blank">docs.vitai.site</a>。
+            主要用于确认公开产品线、SDK、WEB-GUI、ViTai-Simulator 和 API 能力边界。
+          </li>
+          <li>
+            纬钛官方 GitHub：
+            <a href="https://github.com/ViTai-Tech/ViTai-SDK-Release" target="_blank">ViTai-SDK-Release</a>。
+            本地已拉取并阅读示例脚本与 ROS2 集成。
+          </li>
+          <li>
+            GelSight Mini 官方仓库：
+            <a href="https://github.com/gelsightinc/gsrobotics" target="_blank">gelsightinc/gsrobotics</a>。
+            主要用于学习 RGB→normal→depth、marker tracking 和配置结构。
+          </li>
+          <li>
+            DIGIT 官方接口仓库：
+            <a href="https://github.com/facebookresearch/digit-interface" target="_blank">facebookresearch/digit-interface</a>，
+            对应论文
+            <a href="https://doi.org/10.1109/LRA.2020.2977257" target="_blank">DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor</a>。
+          </li>
+          <li>
+            TACTO 仿真仓库：
+            <a href="https://github.com/facebookresearch/tacto" target="_blank">facebookresearch/tacto</a>，
+            对应论文
+            <a href="https://arxiv.org/abs/2012.08456" target="_blank">TACTO: A Fast, Flexible, and Open-source Simulator</a>。
+          </li>
+          <li>
+            NormalFlow 仓库：
+            <a href="https://github.com/rpl-cmu/normalflow" target="_blank">rpl-cmu/normalflow</a>，
+            论文链接见仓库 README。
+          </li>
+          <li>
+            Sparsh 仓库：
+            <a href="https://github.com/facebookresearch/sparsh" target="_blank">facebookresearch/sparsh</a>，
+            预印本：
+            <a href="https://arxiv.org/abs/2410.24090" target="_blank">Sparsh: Self-supervised touch representations</a>。
+          </li>
+          <li>
+            GelSight 奠基性论文：
+            <a href="https://arxiv.org/abs/1704.08793" target="_blank">GelSight: High-Resolution Robot Tactile Sensors for Estimating Geometry and Force</a>。
+          </li>
+          <li>
+            你的论文与答辩材料：
+            <code>C:\Users\ROG\Desktop\毕设相关参考资料\打印版3.16-毕业论文 - hcy.pdf</code>、
+            <code>C:\Users\ROG\Desktop\毕设相关参考资料\3.14-毕业论文 - hcy.docx</code>、
+            <code>C:\Users\ROG\Desktop\毕设相关参考资料\韩超越-IBE-2026硕士学位论文答辩.pptx</code>、
+            <code>C:\Users\ROG\Desktop\毕设相关参考资料\中期进展报告.docx</code>。
+            本轮磁触觉深拆部分主要依据这组材料整理。
+          </li>
+          <li>
+            磁触觉路线调研与工艺资料：
+            <code>E:\hcy\HCY\磁传感\技术路线-方案汇总</code>、
+            <code>E:\hcy\HCY\磁传感\磁弹性体制造+充磁机</code>、
+            <code>E:\hcy\HCY\磁传感\三维力</code>。
+            主要用于梳理方案比较、PCB 设计思路、磁弹性体制造、磁化机调研和三维力实验平台设计。
+          </li>
+          <li>
+            自研高密度采集板与上位机代码：
+            <code>E:\hcy\HCY\磁传感\90397</code> 下的 <code>main.py</code>、<code>397上位机-数据顺序更改.py</code>、STM32 工程 <code>IC_3_V2_IC_6_V2\IC_6_V2.0</code>。
+            本轮用这些代码确认了多传感器采集协议、DMA 串口发送、空间重映射和上位机滤波逻辑。
+          </li>
+          <li>
+            树莓派 ROS 复现项目代码：
+            <code>E:\hcy\HCY\磁传感\承金师兄main-Check\SoftMag_ros_pi-master</code>、
+            <code>E:\hcy\HCY\磁传感\承金师兄main-Check\SoftMag_ros-master</code>、
+            <code>E:\hcy\HCY\磁传感\承金师兄main-Check\传感器接线图ras.ppt</code>。
+            本轮新增的“树莓派 + ROS 版本技术介绍”主要依据这组代码与配置文件整理。
+          </li>
+          <li>
+            你做过或复现过的补充材料还包括：
+            <code>承金师兄main-Check</code>、
+            <code>元器件选型，电路板设计相关</code>、
+            <code>arduino-reskin-MLX</code>、
+            <code>fingertip树莓派</code>、
+            <code>地磁传感器rm3100</code>、
+            <code>SW建模-舌头等</code>。
+            面试时可把它们当作“路线比较与工程积累”的证据，不必逐个展开。
+          </li>
+          <li>
+            公司进展背景采用公开媒体报道交叉核对。关于融资，参考 2025 年 4 月 15 日公开报道中的“近亿元天使及天使+轮”信息。
+          </li>
+        </ul>
+
+        <div class="alert warn">
+          <strong>最后的严谨性说明</strong><br />
+          本手册对纬钛内部 proprietary 细节不做武断判断。凡是 SDK 已公开展示的内容，我按公开能力写；凡是内部算法与量产实现未公开的部分，我只做保守推断，并用 GelSight / DIGIT / TACTO / Sparsh / NormalFlow 等公开路线作技术对照。
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const body = document.body;
+    const searchInput = document.getElementById("searchInput");
+    const directoryToggle = document.getElementById("directoryToggle");
+    const directoryIndex = document.getElementById("directoryIndex");
+    const sections = [...document.querySelectorAll("main section[id], main section.hero, main section.card")];
+    const navLinks = [...document.querySelectorAll(".toc a, .topbar-links a")];
+
+    function setDirectoryVisible(visible) {
+      body.classList.toggle("directory-hidden", !visible);
+      directoryToggle.setAttribute("aria-expanded", String(visible));
+      directoryToggle.textContent = visible ? "隐藏目录 · S" : "显示目录 · S";
+    }
+
+    directoryToggle.addEventListener("click", () => {
+      setDirectoryVisible(body.classList.contains("directory-hidden"));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key.toLowerCase() !== "s") return;
+      const activeElement = document.activeElement;
+      const tag = activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || activeElement?.isContentEditable) return;
+      event.preventDefault();
+      setDirectoryVisible(body.classList.contains("directory-hidden"));
+    });
+
+    function normalizeText(text) {
+      return (text || "").replace(/\s+/g, " ").trim();
+    }
+
+    function ensureTargetId(element, prefix, index) {
+      if (!element.id) {
+        element.id = `${prefix}-${index + 1}`;
+      }
+      return element.id;
+    }
+
+    function createIndexGroup(title, items, open = false) {
+      if (!items.length) return null;
+
+      const group = document.createElement("details");
+      group.className = "index-group";
+      group.open = open;
+
+      const summary = document.createElement("summary");
+      summary.textContent = `${title} (${items.length})`;
+      group.appendChild(summary);
+
+      const links = document.createElement("div");
+      links.className = "index-links";
+
+      items.forEach((item) => {
+        const link = document.createElement("a");
+        link.href = `#${item.id}`;
+        link.textContent = item.label;
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          openAnchorTarget(item.id, true);
+          history.replaceState(null, "", `#${item.id}`);
+        });
+        links.appendChild(link);
+      });
+
+      group.appendChild(links);
+      return group;
+    }
+
+    function buildIndexItemsFromDetails(sectionId) {
+      const section = document.getElementById(sectionId);
+      if (!section) return [];
+      const details = [...section.querySelectorAll(":scope details")];
+
+      return details.map((detail, index) => {
+        const id = ensureTargetId(detail, `${sectionId}-detail`, index);
+        const summary = detail.querySelector(":scope summary");
+        return {
+          id,
+          label: normalizeText(summary?.innerText || `条目 ${index + 1}`)
+        };
+      });
+    }
+
+    function buildIndexItemsFromTableRows(sectionId, selector) {
+      const rows = [...document.querySelectorAll(selector)];
+      return rows.map((row, index) => {
+        const id = ensureTargetId(row, `${sectionId}-row`, index);
+        const firstCell = row.querySelector("td, th");
+        return {
+          id,
+          label: normalizeText(firstCell?.innerText || `问题 ${index + 1}`)
+        };
+      });
+    }
+
+    function renderDirectoryIndex() {
+      const groups = [
+        createIndexGroup("技术主线详题", buildIndexItemsFromDetails("algorithms"), false),
+        createIndexGroup("高频技术题", buildIndexItemsFromDetails("interview-bank"), true),
+        createIndexGroup("技术面 20 问", buildIndexItemsFromTableRows("interview-20", "#interview-20 tbody tr"), false),
+        createIndexGroup("项目背稿", buildIndexItemsFromDetails("project-scripts"), true),
+        createIndexGroup("磁触觉深拆", buildIndexItemsFromDetails("magnetic-deepdive"), false),
+        createIndexGroup("项目讲法", buildIndexItemsFromDetails("self-story"), false)
+      ].filter(Boolean);
+
+      directoryIndex.innerHTML = "";
+      groups.forEach((group) => directoryIndex.appendChild(group));
+    }
+
+    function openAnchorTarget(id, smooth = false) {
+      const target = document.getElementById(id);
+      if (!target) return;
+
+      if (target.tagName.toLowerCase() === "details") {
+        target.open = true;
+      }
+
+      const parentDetails = target.closest("details");
+      if (parentDetails) {
+        parentDetails.open = true;
+      }
+
+      target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    }
+
+    renderDirectoryIndex();
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll("main section").forEach((section) => {
+        const source = ((section.dataset.search || "") + " " + section.innerText).toLowerCase();
+        section.classList.toggle("hidden", query && !source.includes(query));
+      });
+    });
+
+    const linkMap = new Map();
+    navLinks.forEach((link) => {
+      const id = link.getAttribute("href")?.slice(1);
+      if (!id) return;
+      if (!linkMap.has(id)) {
+        linkMap.set(id, []);
+      }
+      linkMap.get(id).push(link);
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((link) => link.classList.remove("active"));
+          const id = entry.target.id;
+          if (id && linkMap.has(id)) {
+            linkMap.get(id).forEach((link) => link.classList.add("active"));
+          }
+        });
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: 0.01 }
+    );
+
+    document.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
+
+    if (window.location.hash) {
+      openAnchorTarget(window.location.hash.slice(1));
+    }
+
+    window.addEventListener("hashchange", () => {
+      if (window.location.hash) {
+        openAnchorTarget(window.location.hash.slice(1), true);
+      }
+    });
+  </script>
+</body>
+</html>
